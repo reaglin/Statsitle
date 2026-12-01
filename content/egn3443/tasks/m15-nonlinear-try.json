@@ -1,0 +1,40 @@
+{
+  "id": "st.m15.nonlinear.try",
+  "title": "BOD: the model and where the search starts",
+  "analysis": "NonlinearRegression",
+  "intro": "The river sample of the Learn page. Change the model, or give the search starting values of your own, and watch the parameters, σ̂ and the curve.",
+  "tables": [
+    {
+      "name": "BOD",
+      "columns": {
+        "Day": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          10,
+          14
+        ],
+        "BOD (mg/L)": [
+          6.9,
+          12.1,
+          16.3,
+          19.2,
+          21.4,
+          24.6,
+          27.0,
+          28.6
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "River BOD, to try",
+    "XColumn": "@BOD/Day",
+    "YColumn": "@BOD/BOD (mg/L)",
+    "Form": "RiseToLimit",
+    "Confidence": 0.95
+  }
+}

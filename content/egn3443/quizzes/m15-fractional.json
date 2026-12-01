@@ -1,0 +1,77 @@
+{
+  "id": "st.m15.fractional.quiz",
+  "title": "Plan a fraction",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m15.o4",
+      "prompt": "A screening experiment has six factors, each at two levels. How many runs does a **quarter fraction** (a 2⁶⁻² design, one replicate) need?",
+      "answer": 16,
+      "tolerance": 0,
+      "explanation": "A full 2⁶ is 64 runs; a quarter of it is 2⁶⁻² = 2⁴ = 16 runs."
+    },
+    {
+      "id": "q2",
+      "kind": "choice",
+      "objective": "st.m15.o4",
+      "prompt": "A half fraction of five factors is built from a full 2⁴ in A, B, C, D with the generator E = ABCD. What is its defining relation, and its resolution?",
+      "options": [
+        "I = ABCDE, resolution V",
+        "I = ABCD, resolution IV",
+        "I = ABCDE, resolution IV",
+        "I = E, resolution I"
+      ],
+      "correct": [0],
+      "explanation": "Multiply E = ABCD by E: I = ABCDE. The shortest (and only) word has five letters, so the resolution is V: main effects and two-factor interactions are clear of each other (each main effect is aliased with a four-factor interaction, each two-factor interaction with a three-factor one)."
+    },
+    {
+      "id": "q3",
+      "kind": "choice",
+      "objective": "st.m15.o4",
+      "prompt": "In a 2⁴⁻¹ design with defining relation I = ABCD, what is the alias of the BC interaction?",
+      "options": ["AD", "ABC", "BCD", "It has none"],
+      "correct": [0],
+      "explanation": "Multiply BC by the word ABCD: BC × ABCD = AB²C²D = AD, since B² = C² = I. So the estimate labelled BC is really BC + AD."
+    },
+    {
+      "id": "q4",
+      "kind": "choice",
+      "objective": "st.m15.o4",
+      "prompt": "A half fraction of three factors uses C = AB, so I = ABC (4 runs). The estimate labelled A comes out large. What can be said?",
+      "options": [
+        "The estimate is A + BC: the large value could be the main effect of A or the BC interaction, and this design cannot tell which",
+        "The main effect of A is large; the BC interaction cannot affect it",
+        "A is aliased with ABC, a three-factor interaction, so it is almost surely A",
+        "Nothing, because a design with 4 runs estimates no effects"
+      ],
+      "correct": [0],
+      "explanation": "A × ABC = BC, so A is aliased with BC in this resolution III design. Unless BC can be assumed negligible, a follow-up (more runs, or the other half of the fraction) is needed to separate them."
+    },
+    {
+      "id": "q5",
+      "kind": "multiple",
+      "objective": "st.m15.o4",
+      "prompt": "Which of these are good practice when planning a fractional factorial screening experiment? Choose all that apply.",
+      "options": [
+        "Randomize the order in which the runs are made",
+        "Choose the highest resolution the run budget allows, at least IV when two-factor interactions are likely",
+        "Plan a follow-up to de-alias the effects that turn out to be large",
+        "List the runs in standard order and make them in that order to save time"
+      ],
+      "correct": [0, 1, 2],
+      "explanation": "Randomizing protects the effects from drift; a higher resolution keeps main effects clear of two-factor interactions; and a fraction's aliases are resolved by a follow-up. Standard order is for listing the runs, not for making them."
+    },
+    {
+      "id": "q6",
+      "kind": "numeric",
+      "objective": "st.m15.o4",
+      "prompt": "In the 8-run catalyst half fraction, the time factor D was set by D = ABC. In the run with A = +1 (170 °C), B = −1 (2 %) and C = +1 (500 rpm), was the time at its low (−1) or high (+1) level? Type −1 or 1.",
+      "answer": -1,
+      "tolerance": 0,
+      "explanation": "D = A × B × C = (+1)(−1)(+1) = −1: the low level, 30 min. Every run's D column is the product of its A, B and C."
+    }
+  ]
+}

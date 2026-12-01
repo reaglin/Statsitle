@@ -1,0 +1,127 @@
+{
+  "id": "st.m15.interactions.ex",
+  "title": "Weld strength: two electrodes",
+  "analysis": "MultipleRegression",
+  "intro": "A welding engineer made 14 test welds at currents from 100 to 160 A, seven with the standard electrode (Electrode = 0) and seven with a new coated one (Electrode = 1), and measured each weld's tensile strength (MPa). Does the new electrode change how strength grows with current?\n\nFit Strength = b₀ + b₁·Current + b₂·Electrode + b₃·Current·Electrode. Find the interaction coefficient b₃ (three decimals) and its p-value (four decimals), the partial F for the two electrode terms together (two decimals), and adjusted R² (four decimals).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Multiple regression**, set **Data table** to the table you pasted, **Response column (y)** to *Strength*, **Predictor columns** to *Current, Electrode, Current\\*Electrode*, **Coefficient to read** to *Current\\*Electrode* and **Terms to test together** to *Electrode, Current\\*Electrode*; then read **Chosen coefficient (b)**, **p-value of b**, **Partial F** and **Adjusted R²**. Ctrl+L brings you back.",
+  "tables": [
+    {
+      "name": "Welds",
+      "columns": {
+        "Current": [
+          100,
+          110,
+          120,
+          130,
+          140,
+          150,
+          160,
+          100,
+          110,
+          120,
+          130,
+          140,
+          150,
+          160
+        ],
+        "Electrode": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Strength": [
+          305,
+          324,
+          335,
+          350,
+          361,
+          368,
+          381,
+          333,
+          349,
+          371,
+          386,
+          407,
+          422,
+          440
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Weld strength",
+    "Table": "@Welds/",
+    "Response": "Strength",
+    "Predictors": "Current, Electrode, Current*Electrode",
+    "CoefficientOf": "Current*Electrode",
+    "TermsToTest": "Electrode, Current*Electrode",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  },
+  "ask": [
+    {
+      "result": "ChosenEstimate",
+      "prompt": "Interaction coefficient b₃ (MPa per A)",
+      "tolerance": 0.002,
+      "wrong": "Check the Workbench settings against the list above: Strength is the response and the predictors are Current, Electrode and Current*Electrode, in one model."
+    },
+    {
+      "result": "ChosenP",
+      "prompt": "p-value of b₃",
+      "tolerance": 0.0005,
+      "wrong": "Check the Workbench settings against the list above: Strength is the response and the predictors are Current, Electrode and Current*Electrode, in one model."
+    },
+    {
+      "result": "PartialF",
+      "prompt": "Partial F for Electrode and Current·Electrode together",
+      "wrong": "Check **Terms to test together**: it should be *Electrode, Current\\*Electrode*, both electrode terms, and read **Partial F**, not ANOVA F."
+    },
+    {
+      "result": "AdjustedRSquared",
+      "prompt": "Adjusted R²",
+      "tolerance": 0.0005,
+      "wrong": "Check the Workbench settings against the list above: Strength is the response and the predictors are Current, Electrode and Current*Electrode, in one model."
+    }
+  ],
+  "mistakes": {
+    "ChosenEstimate": [
+      {
+        "value": 1.2214,
+        "says": "That is b₁, the slope on Current, which is the slope for the standard electrode. The interaction coefficient is how much steeper the line is for the new electrode: read the Current*Electrode line."
+      }
+    ],
+    "AdjustedRSquared": [
+      {
+        "result": "RSquared",
+        "says": "That is R² itself. Adjusted R² charges for each of the three terms: 1 − (1 − R²)(n − 1)/(n − p)."
+      }
+    ],
+    "PartialF": [
+      {
+        "result": "FStatistic",
+        "says": "That is the ANOVA F of the whole model. The partial F tests only the two electrode terms: name them in Terms to test together and read Partial F."
+      },
+      {
+        "value": 12.956,
+        "says": "That tests Electrode alone. The question is about both electrode terms together: Terms to test together *Electrode, Current\\*Electrode*."
+      }
+    ]
+  },
+  "hints": [
+    "The interaction term is the product of the two columns: type Current*Electrode as a predictor, beside Current and Electrode.",
+    "The partial F compares the full model with the model on Current alone: F = ((SS_E without − SS_E with)/2) / MS_E with, on 2 and 10 degrees of freedom.",
+    "In Python: smf.ols('strength ~ current * electrode', data).fit(); in R: lm(strength ~ current * electrode) and anova(lm(strength ~ current), fit)."
+  ]
+}

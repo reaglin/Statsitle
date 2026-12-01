@@ -43,7 +43,9 @@ public enum VariableSelection
     "10) means predictors that overlap and coefficients that cannot be trusted one by one. " +
     "k-fold cross-validation reports the prediction error on held-out rows, the honest " +
     "measure of how the model would do on new data; compare it with the in-sample error. The " +
-    "Code tab writes the fit with statsmodels' OLS and R's lm.")]
+    "Code tab writes the fit with statsmodels' OLS and R's lm. Module 15: build terms in Predictor columns (speed^2, " +
+    "feed*coolant), test a group of terms together with the partial F-test, and fit a second-order response surface to " +
+    "find its stationary point.")]
 public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IHasChoices, ILinksTo, IReportsProblem, ICodeSource
 {
     private string _table = string.Empty;
@@ -85,6 +87,16 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
     private double _chosenSe = double.NaN;
     private double _chosenT = double.NaN;
     private double _chosenP = double.NaN;
+    private string _termsToTest = string.Empty;
+    private double _ssError = double.NaN;
+    private double _partialF = double.NaN;
+    private double _partialP = double.NaN;
+    private double _partialQ = double.NaN;
+    private string _stationaryPoint = string.Empty;
+    private double _stationaryX1 = double.NaN;
+    private double _stationaryX2 = double.NaN;
+    private double _stationaryResponse = double.NaN;
+    private string _stationaryNature = string.Empty;
 
     public MultipleRegression()
     {
@@ -94,7 +106,7 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
 
     public override string Title => "Multiple regression";
 
-    public override string Summary => "Several predictors: coefficients, VIF, adjusted R², selection, diagnostics, cross-validation (Modules 12–13)";
+    public override string Summary => "Several predictors: coefficients, VIF, adjusted R², selection, diagnostics, cross-validation (Modules 12–13); interactions, polynomials, the partial F-test and response surfaces (Module 15)";
 
     public override ToolKind Kind => ToolKind.FreeStanding;
 
@@ -139,9 +151,13 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
 
     [StatistleProperty(Label = "Predictor columns", Role = VariableRole.Input,
         Help = "The predictors' column names, separated by commas — 'size, age, bedrooms'. Leave " +
-               "blank to use every column of the table except the response. Each name must match " +
-               "a column header of the table exactly; a name the table does not have is reported " +
-               "with the table's column names.")]
+               "blank to use every column of the table except the response. Each name must be spelled " +
+               "as a column header of the table (capitals do not matter); a name the table does not have is reported " +
+               "with the table's column names. A term can also be built from columns (Module 15): " +
+               "'speed^2' squares a column (a polynomial term), 'speed*coolant' multiplies two (an " +
+               "interaction; feed:coolant and speed² are read too). Give the columns themselves too: 'speed, speed^2' or 'speed, coolant, " +
+               "speed*coolant'. With every variable, its square and every product of two, the model " +
+               "is a second-order response surface and its stationary point is found.")]
     public string Predictors
     {
         get => _predictors;
@@ -177,6 +193,17 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
     {
         get => _coefficientOf;
         set => SetProperty(ref _coefficientOf, value ?? string.Empty);
+    }
+
+    [StatistleProperty(Label = "Terms to test together", Role = VariableRole.Input,
+        Help = "Optional (Module 15): one or more terms of the model, separated by commas ('coolant, speed*coolant'). " +
+               "The partial F-test then asks whether they add anything together, by comparing the model with and " +
+               "without them: F = ((SS_E without − SS_E with)/q)/MS_E with them, q the number of terms tested. With " +
+               "one term it is the square of that term's t. Leave blank to skip.")]
+    public string TermsToTest
+    {
+        get => _termsToTest;
+        set => SetProperty(ref _termsToTest, value ?? string.Empty);
     }
 
     [StatistleProperty(Label = "Cross-validation folds (k)", Decimals = 0, Unit = ValueKind.Count, Role = VariableRole.Design, Min = 0, Max = 50,
@@ -309,6 +336,15 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         set => SetProperty(ref _residualSe, value);
     }
 
+    [StatistleProperty(Label = "SS error", Decimals = 4, Role = VariableRole.Calculated,
+        Help = "SS_E = Σ(yᵢ − ŷᵢ)², the sum of squared residuals the fit leaves. Two models of the same y are compared by it " +
+               "in the partial F-test.")]
+    public double SsError
+    {
+        get => _ssError;
+        set => SetProperty(ref _ssError, value);
+    }
+
     [StatistleProperty(Label = "ANOVA F", Decimals = 4, Role = VariableRole.Output,
         Help = "MS_R/MS_E: the test that at least one coefficient is not zero — that the model " +
                "explains anything at all.")]
@@ -340,6 +376,75 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
     {
         get => _dfError;
         set => SetProperty(ref _dfError, value);
+    }
+
+    [StatistleProperty(Label = "Terms tested (q)", Decimals = 0, Role = VariableRole.Calculated,
+        Help = "How many terms the partial F-test drops: the numerator degrees of freedom of the partial F.")]
+    public double PartialQ
+    {
+        get => _partialQ;
+        set => SetProperty(ref _partialQ, value);
+    }
+
+    [StatistleProperty(Label = "Partial F", Decimals = 4, Role = VariableRole.Output,
+        Help = "((SS_E of the model without the terms − SS_E of the full model)/q) / MS_E of the full model, on q and " +
+               "n − k − 1 degrees of freedom: how much the terms tested reduce the error, per term, against the noise.")]
+    public double PartialF
+    {
+        get => _partialF;
+        set => SetProperty(ref _partialF, value);
+    }
+
+    [StatistleProperty(Label = "p-value of the partial F", Decimals = 4, Unit = ValueKind.Probability, Role = VariableRole.Output,
+        Help = "Small: the terms tested together add real information; keep them. Large: the simpler model without them " +
+               "does as well.")]
+    public double PartialP
+    {
+        get => _partialP;
+        set => SetProperty(ref _partialP, value);
+    }
+
+    [StatistleProperty(Label = "Stationary point", Role = VariableRole.Output,
+        Help = "For a second-order model (every variable, its square and every product of two), the settings where the " +
+               "fitted surface is flat: x_s = −½B⁻¹b, b the linear coefficients and B the matrix of the second-order ones.")]
+    public string StationaryPoint
+    {
+        get => _stationaryPoint;
+        set => SetProperty(ref _stationaryPoint, value);
+    }
+
+    [StatistleProperty(Label = "Stationary point, first variable", Decimals = 4, Role = VariableRole.Output,
+        Help = "The first variable's value at the stationary point, in its own units.")]
+    public double StationaryX1
+    {
+        get => _stationaryX1;
+        set => SetProperty(ref _stationaryX1, value);
+    }
+
+    [StatistleProperty(Label = "Stationary point, second variable", Decimals = 4, Role = VariableRole.Output,
+        Help = "The second variable's value at the stationary point (blank for one variable).")]
+    public double StationaryX2
+    {
+        get => _stationaryX2;
+        set => SetProperty(ref _stationaryX2, value);
+    }
+
+    [StatistleProperty(Label = "Predicted response at the stationary point", Decimals = 4, Role = VariableRole.Output,
+        Help = "ŷ_s = b₀ + ½x_sᵀb: the fitted surface's value there — the best yield, if it is a maximum.")]
+    public double StationaryResponse
+    {
+        get => _stationaryResponse;
+        set => SetProperty(ref _stationaryResponse, value);
+    }
+
+    [StatistleProperty(Label = "Nature of the stationary point", Role = VariableRole.Output,
+        Help = "From the eigenvalues of B: all negative, a maximum; all positive, a minimum; mixed signs, a saddle (a " +
+               "maximum one way, a minimum another). It also says when the point lies outside the region the data cover, " +
+               "where the surface is a guess.")]
+    public string StationaryNature
+    {
+        get => _stationaryNature;
+        set => SetProperty(ref _stationaryNature, value);
     }
 
     [StatistleProperty(Label = "Largest VIF", Decimals = 4, Role = VariableRole.Output,
@@ -473,6 +578,12 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         PredictorsUsed = Equation = CoefficientTable = MaxVifPredictor = Influential = SelectionNote = HoldOutRowList = string.Empty;
         HoldOutCount = HoldOutRmse = double.NaN;
         ChosenEstimate = ChosenSe = ChosenT = ChosenP = double.NaN;
+        Terms = new Dictionary<DataColumn, IReadOnlyDictionary<DataColumn, int>>();
+        TestedTerms = [];
+        SurfaceVariables = [];
+        HasSquaredTerm = false;
+        SsError = PartialF = PartialP = PartialQ = StationaryX1 = StationaryX2 = StationaryResponse = double.NaN;
+        StationaryPoint = StationaryNature = string.Empty;
         RSquared = AdjustedRSquared = ResidualSe = FStatistic = FP = DfRegression = DfError = MaxVif = double.NaN;
         DurbinWatson = ShapiroW = ShapiroP = MaxCooksD = MaxLeverage = InSampleRmse = CvRmse = double.NaN;
 
@@ -502,11 +613,18 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         {
             foreach (string name in Predictors.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
             {
-                DataColumn? column = table.Columns.Column(name);
+                string? termProblem = null;
+                DataColumn? column = table.Columns.Column(name) ?? BuiltTerm(table, name, out termProblem);
 
                 if (column is null)
                 {
-                    Problem = $"The table has no column named '{name}'. Its columns are: {string.Join(", ", table.Columns.Names)}.";
+                    Problem = termProblem ?? $"The table has no column named '{name}'. Its columns are: {string.Join(", ", table.Columns.Names)}.";
+                    return;
+                }
+
+                if (predictors.Any(c => KeyOf(c) == KeyOf(column)))
+                {
+                    Problem = $"'{name}' is listed twice (perhaps in another order or spelling).";
                     return;
                 }
 
@@ -602,8 +720,15 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
             ChosenT = read.T;
             ChosenP = read.PValue;
         }
+        else if (CoefficientOf.Trim() is { Length: > 0 } wanted && !wanted.Equals("Intercept", StringComparison.OrdinalIgnoreCase) && wanted != "(Intercept)"
+                 && !predictors.Any(c => Names(c, wanted)) && table.Columns.Column(wanted) is null)
+        {
+            // A name that is no column and no term listed: say so, rather than leave the coefficient's numbers blank in silence.
+            Problem = $"'{wanted}' in Coefficient to read is not a term of the model ({string.Join(", ", predictors.Select(c => c.Name))}) or a column of the table. Type it as in Predictor columns.";
+        }
 
         RSquared = m.RSquared;
+        SsError = m.SumSquaresError;
         AdjustedRSquared = m.AdjustedRSquared;
         ResidualSe = m.ResidualStandardError;
         FStatistic = m.F;
@@ -622,6 +747,13 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         Influential = $"row {worst + 1} ({y.Name} = {y.Values[worst]:G6})";
         MaxLeverage = m.Leverage.Max();
 
+        if (TermsToTest.Trim().Length > 0 && PartialTest(chosen, y, m) is { } partialProblem)
+        {
+            Problem = partialProblem;
+        }
+
+        StationaryOf(chosen, m);
+
         int folds = double.IsNaN(Folds) ? 0 : (int)Math.Round(Folds);
         (InSampleRmse, CvRmse) = LinearModel.CrossValidate([.. chosen.Select(c => (IReadOnlyList<double>)c.Values)], y.Values, folds);
 
@@ -638,6 +770,297 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
             }
         }
     }
+
+    /// <summary>
+    /// The terms built from columns (Module 15): each derived predictor with the columns it multiplies and their powers.
+    /// A plain column is not in it.
+    /// </summary>
+    [StatistleIgnore]
+    public IReadOnlyDictionary<DataColumn, IReadOnlyDictionary<DataColumn, int>> Terms { get; private set; } = new Dictionary<DataColumn, IReadOnlyDictionary<DataColumn, int>>();
+
+    /// <summary>The terms the partial F-test drops, as fitted (empty without one).</summary>
+    [StatistleIgnore]
+    public IReadOnlyList<DataColumn> TestedTerms { get; private set; } = [];
+
+    /// <summary>Whether the model has a squared term, so the stationary point's rows are shown (found, or why not).</summary>
+    [StatistleIgnore]
+    public bool HasSquaredTerm { get; private set; }
+
+    /// <summary>The second-order model's variables, in order, when the model is one (for the code).</summary>
+    [StatistleIgnore]
+    public IReadOnlyList<DataColumn> SurfaceVariables { get; private set; } = [];
+
+    /// <summary>
+    /// A typed term as (column name, power) parts: products written *, × or : (Feed*Coolant, Feed:Coolant), powers written
+    /// ^2, **2, ² or ³ (Speed^2, Speed**2, Speed²), spaces anywhere. Null with a reason when it is malformed.
+    /// </summary>
+    public static List<(string Name, int Power)>? ParseTerm(string text, out string? problem)
+    {
+        problem = null;
+        string[] parts = text.Split(['*', '×', ':'], StringSplitOptions.TrimEntries);
+
+        // "x**2" splits as "x", "", "2": put the power back on its column.
+        List<string> joined = [];
+        for (int i = 0; i < parts.Length; i++)
+        {
+            if (parts[i].Length == 0 && i > 0 && i + 1 < parts.Length && text.Contains("**", StringComparison.Ordinal) && int.TryParse(parts[i + 1], NumberStyles.Integer, CultureInfo.InvariantCulture, out _))
+            {
+                joined[^1] += "^" + parts[i + 1];
+                i++;
+                continue;
+            }
+
+            joined.Add(parts[i]);
+        }
+
+        List<(string Name, int Power)> result = [];
+        foreach (string raw in joined)
+        {
+            if (raw.Length == 0)
+            {
+                problem = $"'{text}' has nothing on one side of a * (or :). Name a column on each side, as in Feed*Coolant.";
+                return null;
+            }
+
+            string part = raw.Replace("²", "^2", StringComparison.Ordinal).Replace("³", "^3", StringComparison.Ordinal);
+            string name = part;
+            int power = 1;
+            int caret = part.LastIndexOf('^');
+
+            if (caret >= 0)
+            {
+                name = part[..caret].Trim();
+                string exponent = part[(caret + 1)..].Trim();
+                if (name.Length == 0 || !int.TryParse(exponent, NumberStyles.Integer, CultureInfo.InvariantCulture, out power) || power < 1 || power > 6)
+                {
+                    problem = name.Length == 0
+                        ? $"'{text}': a power needs its column before it, as in Speed^2."
+                        : $"'{text}': '{exponent}' is not a power this program builds. Write ^2 to ^6 (Speed^2 for Speed squared).";
+                    return null;
+                }
+            }
+
+            result.Add((name, power));
+        }
+
+        return result;
+    }
+
+    /// <summary>A term's parts merged and ordered (Coolant*Feed and Feed:Coolant are the same term), for comparing two spellings.</summary>
+    private static string TermKey(IEnumerable<(string Name, int Power)> parts) =>
+        string.Join("*", parts.GroupBy(p => p.Name.ToUpperInvariant()).Select(g => $"{g.Key}^{g.Sum(p => p.Power)}").Order(StringComparer.Ordinal));
+
+    /// <summary>The key of a fitted predictor: a built term by its powers, a plain column as itself to the first power.</summary>
+    private string KeyOf(DataColumn column) =>
+        Terms.TryGetValue(column, out var powers) ? TermKey(powers.Select(kv => (kv.Key.Name, kv.Value))) : TermKey([(column.Name, 1)]);
+
+    /// <summary>Whether a typed term names this predictor, in any spelling and order the term parser reads.</summary>
+    private bool Names(DataColumn column, string text) =>
+        column.Name.Equals(text.Trim(), StringComparison.OrdinalIgnoreCase)
+        || ParseTerm(text, out _) is { } parts && TermKey(parts) == KeyOf(column);
+
+    /// <summary>
+    /// A term built from columns: "x^2" (a power from 2 to 6) or "x*z" (a product, of powers too: "x^2*z"). Null with a
+    /// reason when the text names no column or builds nothing.
+    /// </summary>
+    private DataColumn? BuiltTerm(DataTable table, string text, out string? problem)
+    {
+        problem = null;
+        bool looksBuilt = text.IndexOfAny(['*', '×', ':', '^', '²', '³']) >= 0;
+
+        if (!looksBuilt)
+        {
+            return null;
+        }
+
+        if (ParseTerm(text, out problem) is not { } parts)
+        {
+            return null;
+        }
+
+        Dictionary<DataColumn, int> powers = [];
+
+        foreach ((string name, int power) in parts)
+        {
+            DataColumn? column = table.Columns.Column(name);
+            if (column is null)
+            {
+                problem = $"'{text}' uses '{name}', which is not a column of the table. Its columns are: {string.Join(", ", table.Columns.Names)}.";
+                return null;
+            }
+
+            powers[column] = powers.GetValueOrDefault(column) + power;
+        }
+
+        if (powers.Count == 1 && powers.Values.Single() == 1)
+        {
+            return powers.Keys.Single();   // "Speed^1": the column itself
+        }
+
+        int n = powers.Keys.Min(c => c.Count);
+        if (powers.Keys.Any(c => c.Count != n))
+        {
+            problem = $"'{text}': its columns have different numbers of rows.";
+            return null;
+        }
+
+        // Its name as the model shows it: "Speed^2", "Feed*Coolant", in the order typed.
+        string termName = string.Join("*", powers.Select(kv => kv.Value == 1 ? kv.Key.Name : $"{kv.Key.Name}^{kv.Value}"));
+        var term = new DataColumn(termName, Enumerable.Range(0, n).Select(i => powers.Aggregate(1.0, (product, kv) => product * Math.Pow(kv.Key.Values[i], kv.Value))));
+        Terms = new Dictionary<DataColumn, IReadOnlyDictionary<DataColumn, int>>(Terms) { [term] = powers };
+        return term;
+    }
+
+    /// <summary>The partial F-test of the terms named in <see cref="TermsToTest"/>; a reason when one is not in the model.</summary>
+    private string? PartialTest(List<DataColumn> chosen, DataColumn y, LinearModel full)
+    {
+        List<DataColumn> tested = [];
+
+        foreach (string name in TermsToTest.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            DataColumn? term = chosen.FirstOrDefault(c => Names(c, name));
+
+            if (term is null)
+            {
+                return $"'{name}' in Terms to test together is not a term of the fitted model ({PredictorsUsed}).";
+            }
+
+            if (!tested.Contains(term))
+            {
+                tested.Add(term);
+            }
+        }
+
+        List<DataColumn> kept = [.. chosen.Where(c => !tested.Contains(c))];
+        double sseReduced;
+
+        if (kept.Count == 0)
+        {
+            sseReduced = full.SumSquaresTotal;
+        }
+        else
+        {
+            LinearModel? reduced = LinearModel.Fit([.. kept.Select(c => c.Name)], [.. kept.Select(c => (IReadOnlyList<double>)c.Values)], y.Values, Confidence);
+            if (reduced is null)
+            {
+                return "The model without the terms tested cannot be fitted.";
+            }
+
+            sseReduced = reduced.SumSquaresError;
+        }
+
+        int q = tested.Count;
+        TestedTerms = tested;
+        PartialQ = q;
+
+        if (full.DegreesOfFreedomError > 0 && full.MeanSquareError > 0)
+        {
+            PartialF = (sseReduced - full.SumSquaresError) / q / full.MeanSquareError;
+            PartialP = 1 - MathNet.Numerics.Distributions.FisherSnedecor.CDF(q, full.DegreesOfFreedomError, Math.Max(0, PartialF));
+        }
+
+        return null;
+    }
+
+    /// <summary>
+    /// When the model is a full second-order one in its variables (each variable, its square and every product of two;
+    /// one variable and its square counts), the stationary point x_s = −½B⁻¹b, the response there, and its nature from
+    /// B's eigenvalues (Montgomery and Runger, Ch. 14, response surface methods).
+    /// </summary>
+    private void StationaryOf(List<DataColumn> chosen, LinearModel m)
+    {
+        List<(IReadOnlyDictionary<DataColumn, int> Powers, double Coefficient)> terms = [];
+
+        for (int j = 0; j < chosen.Count; j++)
+        {
+            DataColumn c = chosen[j];
+            IReadOnlyDictionary<DataColumn, int> powers = Terms.TryGetValue(c, out var built) ? built : new Dictionary<DataColumn, int> { [c] = 1 };
+            terms.Add((powers, m.Coefficients[j + 1].Estimate));
+        }
+
+        List<DataColumn> variables = [.. terms.Where(t => t.Powers.Count == 1 && t.Powers.Values.Single() == 1).Select(t => t.Powers.Keys.Single())];
+        int k = variables.Count;
+        HasSquaredTerm = terms.Any(t => t.Powers.Count == 1 && t.Powers.Values.Single() == 2);
+
+        // What a full second-order model in these variables still lacks (empty when it is one).
+        List<string> missing = [];
+        foreach (DataColumn v in terms.SelectMany(t => t.Powers.Keys).Distinct().Where(v => !variables.Contains(v)))
+        {
+            missing.Add(v.Name);
+        }
+
+        for (int i = 0; i < k; i++)
+        {
+            if (!terms.Any(t => t.Powers.Count == 1 && t.Powers.TryGetValue(variables[i], out int p) && p == 2))
+            {
+                missing.Add($"{variables[i].Name}^2");
+            }
+
+            for (int j = i + 1; j < k; j++)
+            {
+                if (!terms.Any(t => t.Powers.Count == 2 && t.Powers.ContainsKey(variables[i]) && t.Powers.ContainsKey(variables[j])))
+                {
+                    missing.Add($"{variables[i].Name}*{variables[j].Name}");
+                }
+            }
+        }
+
+        bool extra = terms.Any(t => t.Powers.Values.Sum() > 2);
+
+        if (k == 0 || missing.Count > 0 || extra)
+        {
+            if (HasSquaredTerm)
+            {
+                StationaryNature = "Not found: a second-order model needs each variable, its square and every product of two, and nothing of higher order" +
+                                   (missing.Count > 0 ? $" (missing: {string.Join(", ", missing)})" : " (it has a term of third order or higher)");
+            }
+
+            return;
+        }
+
+        double[] b = new double[k];
+        var bigB = MathNet.Numerics.LinearAlgebra.Matrix<double>.Build.Dense(k, k);
+
+        foreach ((IReadOnlyDictionary<DataColumn, int> powers, double coefficient) in terms)
+        {
+            if (powers.Count == 1 && powers.Values.Single() == 1)
+            {
+                b[variables.IndexOf(powers.Keys.Single())] = coefficient;
+            }
+            else if (powers.Count == 1)
+            {
+                int i = variables.IndexOf(powers.Keys.Single());
+                bigB[i, i] = coefficient;
+            }
+            else
+            {
+                int i = variables.IndexOf(powers.Keys.First()), j = variables.IndexOf(powers.Keys.Last());
+                bigB[i, j] = bigB[j, i] = coefficient / 2;
+            }
+        }
+
+        SurfaceVariables = variables;
+        var evd = bigB.Evd(MathNet.Numerics.LinearAlgebra.Symmetricity.Symmetric);
+        double[] eigen = [.. evd.EigenValues.Select(z => z.Real).Order()];
+        double scale = eigen.Max(Math.Abs);
+
+        if (scale <= 0 || eigen.Any(e => Math.Abs(e) < 1e-10 * scale))
+        {
+            StationaryNature = "None: the surface is a ridge (an eigenvalue of B is zero), with no single stationary point";
+            return;
+        }
+
+        var xs = bigB.Solve(MathNet.Numerics.LinearAlgebra.Vector<double>.Build.Dense(b)) * -0.5;
+        StationaryPoint = string.Join(", ", variables.Select((v, i) => $"{v.Name} = {xs[i].ToString("G5", CultureInfo.CurrentCulture)}"));
+        StationaryX1 = xs[0];
+        StationaryX2 = k > 1 ? xs[1] : double.NaN;
+        StationaryResponse = m.Intercept + 0.5 * Enumerable.Range(0, k).Sum(i => xs[i] * b[i]);
+        string kind = eigen.All(e => e < 0) ? "A maximum" : eigen.All(e => e > 0) ? "A minimum" : "A saddle point (a maximum in one direction, a minimum in another)";
+        bool inside = Enumerable.Range(0, k).All(i => xs[i] >= variables[i].Values.Min() && xs[i] <= variables[i].Values.Max());
+        StationaryNature = $"{kind}; eigenvalues of B {string.Join(", ", eigen.Select(e => e.ToString("G4", CultureInfo.CurrentCulture)))}" +
+                           (inside ? "; inside the range of the data" : "; outside the range of the data, so the surface there is an extrapolation");
+    }
+
 
     /// <summary>The 0-based rows of the last hold-out test set (empty without one), for the code.</summary>
     [StatistleIgnore]
@@ -660,7 +1083,8 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
 
         for (int j = 0; j < Model.Coefficients.Count; j++)
         {
-            if (string.Equals(Model.Coefficients[j].Name, name, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(Model.Coefficients[j].Name, name, StringComparison.OrdinalIgnoreCase)
+                || j > 0 && j - 1 < Columns.Count - 1 && Names(Columns[j - 1], name))
             {
                 return j;
             }
@@ -712,6 +1136,12 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         ];
     }
 
+    /// <summary>A predictor's variable name in the code: a column's identifier, or for a built term speed_sq, speed_x_coolant.</summary>
+    private string CodeName(DataColumn column) =>
+        Terms.TryGetValue(column, out var powers)
+            ? string.Join("_x_", powers.Select(kv => CodeText.Identifier(kv.Key.Name) + kv.Value switch { 1 => "", 2 => "_sq", 3 => "_cu", _ => $"_pow{kv.Value}" }))
+            : CodeText.Identifier(column.Name);
+
     public string Code(CodeLanguage language)
     {
         var s = new ScriptBuilder(language);
@@ -722,16 +1152,32 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         }
 
         IReadOnlyList<DataColumn> predictors = [.. Columns.Take(Columns.Count - 1)];
-        string[] names = [.. predictors.Select(c => CodeText.Identifier(c.Name))];
+        string[] names = [.. predictors.Select(CodeName)];
         string yName = CodeText.Identifier(ResponseColumn.Name, "y");
         s.Imports(scipyStats: true, pandas: true, statsmodels: true);
         s.Either("from statsmodels.stats.stattools import durbin_watson\nfrom statsmodels.stats.outliers_influence import variance_inflation_factor", "# Base R plus the formulas; car::vif and car::durbinWatsonTest give the same diagnostics");
         s.Line();
         s.Comment($"The data: {ResponseColumn.Name} on {string.Join(", ", predictors.Select(c => c.Name))}");
 
-        foreach ((DataColumn column, string name) in predictors.Zip(names))
+        // The columns themselves, then any term built from them (Module 15): a square, a product.
+        List<DataColumn> written = [];
+        foreach (DataColumn column in predictors)
         {
-            s.Vector(name, column.Values);
+            IEnumerable<DataColumn> bases = Terms.TryGetValue(column, out var powers) ? powers.Keys : [column];
+            foreach (DataColumn b in bases.Where(b => !written.Contains(b)))
+            {
+                s.Vector(CodeText.Identifier(b.Name), b.Values);
+                written.Add(b);
+            }
+        }
+
+        foreach (DataColumn column in predictors.Where(Terms.ContainsKey))
+        {
+            IReadOnlyDictionary<DataColumn, int> powers = Terms[column];
+            string Py(KeyValuePair<DataColumn, int> kv) => CodeText.Identifier(kv.Key.Name) + (kv.Value == 1 ? "" : $" ** {kv.Value}");
+            string R(KeyValuePair<DataColumn, int> kv) => CodeText.Identifier(kv.Key.Name) + (kv.Value == 1 ? "" : $"^{kv.Value}");
+            s.Either($"{CodeName(column)} = {string.Join(" * ", powers.Select(Py))}   # the term {column.Name}",
+                     $"{CodeName(column)} <- {string.Join(" * ", powers.Select(R))}   # the term {column.Name}");
         }
 
         s.Vector(yName, ResponseColumn.Values);
@@ -768,6 +1214,69 @@ public sealed class MultipleRegression : Analysis, IHasFigures, IUsesProject, IH
         s.Print("ANOVA p-value", "fit.f_pvalue", "pf(summary(fit)$fstatistic[[1]], summary(fit)$fstatistic[[2]], summary(fit)$fstatistic[[3]], lower.tail = FALSE)", 4);
         s.PrintRaw("Regression degrees of freedom", "int(fit.df_model)", "p - 1");
         s.PrintRaw("Error degrees of freedom", "int(fit.df_resid)", "n - p");
+        s.Print("SS error", "fit.ssr", "sum(residuals(fit)^2)", 4);
+
+        if (TestedTerms.Count > 0 && !double.IsNaN(PartialF))
+        {
+            string[] dropped = [.. TestedTerms.Select(CodeName)];
+            string[] kept = [.. names.Where(n => !dropped.Contains(n))];
+            s.Line();
+            s.Comment($"Partial F-test: the model without {string.Join(", ", TestedTerms.Select(c => c.Name))} against the full model");
+            s.Either(kept.Length == 0 ? $"reduced = sm.OLS({yName}, np.ones(len({yName}))).fit()" : $"reduced = sm.OLS({yName}, sm.add_constant(X[[{string.Join(", ", kept.Select(k => $"'{k}'"))}]])).fit()",
+                     $"reduced <- lm({yName} ~ {(kept.Length == 0 ? "1" : string.Join(" + ", kept))}, data = data)");
+            s.Either("f_partial, p_partial, q = fit.compare_f_test(reduced)", "cmp <- anova(reduced, fit); f_partial <- cmp$F[2]; p_partial <- cmp$`Pr(>F)`[2]; q <- cmp$Df[2]");
+            s.PrintRaw("Terms tested (q)", "int(q)", "q");
+            s.Print("Partial F", "f_partial", "f_partial", 4);
+            s.Print("p-value of the partial F", "p_partial", "p_partial", 4);
+        }
+
+        if (HasSquaredTerm && (SurfaceVariables.Count == 0 || double.IsNaN(StationaryX1)))
+        {
+            s.PrintText("Stationary point", StationaryPoint);
+            s.PrintText("Nature of the stationary point", StationaryNature);
+        }
+
+        if (SurfaceVariables.Count > 0 && !double.IsNaN(StationaryX1))
+        {
+            int k = SurfaceVariables.Count;
+            string Coef(DataColumn term, bool py) => py ? $"fit.params['{CodeName(term)}']" : $"coef(fit)[[\"{CodeName(term)}\"]]";
+            DataColumn Linear(DataColumn v) => predictors.First(c => ReferenceEquals(c, v));
+            DataColumn Square(DataColumn v) => predictors.First(c => Terms.TryGetValue(c, out var pw) && pw.Count == 1 && pw.ContainsKey(v));
+            DataColumn Cross(DataColumn u, DataColumn v) => predictors.First(c => Terms.TryGetValue(c, out var pw) && pw.Count == 2 && pw.ContainsKey(u) && pw.ContainsKey(v));
+            string Matrix(bool py)
+            {
+                List<string> rows = [];
+                for (int i = 0; i < k; i++)
+                {
+                    List<string> cells = [];
+                    for (int j = 0; j < k; j++)
+                    {
+                        cells.Add(i == j ? Coef(Square(SurfaceVariables[i]), py) : $"{Coef(Cross(SurfaceVariables[i], SurfaceVariables[j]), py)} / 2");
+                    }
+
+                    rows.Add(py ? "[" + string.Join(", ", cells) + "]" : string.Join(", ", cells));
+                }
+
+                return py ? "np.array([" + string.Join(", ", rows) + "])" : $"matrix(c({string.Join(", ", rows)}), {k}, {k}, byrow = TRUE)";
+            }
+
+            s.Line();
+            s.Comment("The second-order surface: b the linear coefficients, B the second-order ones; stationary point x_s = -B^-1 b / 2");
+            s.Either("b = np.array([" + string.Join(", ", SurfaceVariables.Select(v => Coef(Linear(v), true))) + "])",
+                     "b <- c(" + string.Join(", ", SurfaceVariables.Select(v => Coef(Linear(v), false))) + ")");
+            s.Either("B = " + Matrix(true), "B <- " + Matrix(false));
+            s.Either("xs = -0.5 * np.linalg.solve(B, b)", "xs <- -0.5 * solve(B, b)");
+            s.Print("Stationary point, first variable", "xs[0]", "xs[1]", 4);
+            if (k > 1)
+            {
+                s.Print("Stationary point, second variable", "xs[1]", "xs[2]", 4);
+            }
+
+            s.PrintText("Stationary point", StationaryPoint);
+            s.Print("Predicted response at the stationary point", "fit.params['const'] + 0.5 * xs @ b", "coef(fit)[[1]] + 0.5 * sum(xs * b)", 4);
+            s.Either("print(\"Eigenvalues of B:\", np.linalg.eigvalsh(B))", "cat(\"Eigenvalues of B:\", eigen(B, symmetric = TRUE)$values, \"\\n\")");
+            s.PrintText("Nature of the stationary point", StationaryNature);
+        }
         s.Line();
         s.Comment("Variance inflation factors (1 for a single predictor)");
 
@@ -861,7 +1370,7 @@ public abstract class SelectionMethod : CalculationMethod<MultipleRegression>, I
         nameof(MultipleRegression.ChosenEstimate), nameof(MultipleRegression.ChosenSe), nameof(MultipleRegression.ChosenT), nameof(MultipleRegression.ChosenP),
         nameof(MultipleRegression.RSquared), nameof(MultipleRegression.AdjustedRSquared), nameof(MultipleRegression.ResidualSe),
         nameof(MultipleRegression.FStatistic), nameof(MultipleRegression.FP), nameof(MultipleRegression.DfRegression), nameof(MultipleRegression.DfError),
-        nameof(MultipleRegression.MaxVif), nameof(MultipleRegression.MaxVifPredictor), nameof(MultipleRegression.DurbinWatson),
+        nameof(MultipleRegression.SsError), nameof(MultipleRegression.MaxVif), nameof(MultipleRegression.MaxVifPredictor), nameof(MultipleRegression.DurbinWatson),
         nameof(MultipleRegression.ShapiroW), nameof(MultipleRegression.ShapiroP), nameof(MultipleRegression.MaxCooksD), nameof(MultipleRegression.Influential),
         nameof(MultipleRegression.MaxLeverage), nameof(MultipleRegression.InSampleRmse), nameof(MultipleRegression.CvRmse),
         nameof(MultipleRegression.HoldOutCount), nameof(MultipleRegression.HoldOutRowList), nameof(MultipleRegression.HoldOutRmse), nameof(MultipleRegression.SelectionNote),
@@ -972,4 +1481,55 @@ public sealed class BackwardElimination : SelectionMethod
         note = string.Join("; ", steps);
         return chosen;
     }
+}
+
+/// <summary>The partial (extra-sum-of-squares) F-test of a group of terms, when terms to test are named.</summary>
+public sealed class PartialFTest : CalculationMethod<MultipleRegression>
+{
+    public override string Name => "Partial F-test (extra sum of squares)";
+
+    public override string Description =>
+        "F = ((SS_E(reduced) − SS_E(full))/q) / MS_E(full) on q and n − p degrees of freedom, the reduced model being the " +
+        "full one without the q terms tested.";
+
+    public override string Citation =>
+        "Montgomery, D. C. and Runger, G. C., Applied Statistics and Probability for Engineers, 7th ed., 2018, Chapter 12 " +
+        "(tests on subsets of coefficients: the extra sum of squares method).";
+
+    public override IReadOnlyList<string> Inputs => [];
+
+    public override IReadOnlyList<string> Outputs =>
+        [nameof(MultipleRegression.PartialQ), nameof(MultipleRegression.PartialF), nameof(MultipleRegression.PartialP)];
+
+    public override bool IsApplicableTo(MultipleRegression subject) => subject is not null && subject.TermsToTest.Trim().Length > 0;
+
+    public override void Apply(MultipleRegression subject) => subject.Recalculate();
+}
+
+/// <summary>The stationary point of a second-order response surface, when the model is one.</summary>
+public sealed class SecondOrderSurface : CalculationMethod<MultipleRegression>
+{
+    public override string Name => "Stationary point of a second-order surface";
+
+    public override string Description =>
+        "ŷ = b₀ + xᵀb + xᵀBx with B holding the squares' coefficients on its diagonal and half of each product's off it; " +
+        "x_s = −½B⁻¹b, ŷ_s = b₀ + ½x_sᵀb; the eigenvalues of B say a maximum (all negative), a minimum (all positive) or " +
+        "a saddle (mixed signs).";
+
+    public override string Citation =>
+        "Montgomery, D. C. and Runger, G. C., Applied Statistics and Probability for Engineers, 7th ed., 2018, Chapter 14 " +
+        "(response surface methods and designs); Montgomery, D. C., Design and Analysis of Experiments, 9th ed., 2017, " +
+        "Chapter 11 (the canonical analysis of a second-order model).";
+
+    public override IReadOnlyList<string> Inputs => [];
+
+    public override IReadOnlyList<string> Outputs =>
+    [
+        nameof(MultipleRegression.StationaryPoint), nameof(MultipleRegression.StationaryX1), nameof(MultipleRegression.StationaryX2),
+        nameof(MultipleRegression.StationaryResponse), nameof(MultipleRegression.StationaryNature),
+    ];
+
+    public override bool IsApplicableTo(MultipleRegression subject) => subject is not null && (subject.SurfaceVariables.Count > 0 || subject.HasSquaredTerm);
+
+    public override void Apply(MultipleRegression subject) => subject.Recalculate();
 }

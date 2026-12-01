@@ -22,8 +22,8 @@ public static class WebHelp
         ProbabilityRules or DiscreteDistribution or ContinuousDistribution or SamplingDistribution or Simulation => "probability.html",
         ConfidenceInterval or SampleSize => "estimation.html",
         OneSampleTest or TwoSampleTest or ChiSquareTest => "tests.html",
-        SimpleRegression or MultipleRegression => "regression.html",
-        OneWayAnova or TwoWayAnova => "anova.html",
+        SimpleRegression or MultipleRegression or NonlinearRegression => "regression.html",
+        OneWayAnova or TwoWayAnova or FactorialDesign => "anova.html",
         _ => "index.html",
     };
 

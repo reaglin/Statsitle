@@ -156,8 +156,11 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m15.o1` | Fit and compare multiple linear, polynomial and nonlinear regression models for an engineering response | **none** | — | 0 / 0 |
-| `st.m15.o2` | Plan a factorial experiment, estimate its main effects and interactions, and explore a response surface | **none** | — | 0 / 0 |
+| `st.m15.o1` | Extend a multiple regression with indicator variables and interaction terms, interpret their coefficients, and test a group of terms together with the partial F-test | 15.1 Multiple regression in depth | 1 | 3 / 0 |
+| `st.m15.o2` | Fit polynomial and nonlinear regression models by least squares and interpret their parameters in engineering terms | 15.2 Polynomial regression; 15.3 Nonlinear regression | 2 | 3 / 0 |
+| `st.m15.o3` | Check and compare regression models by their residuals, adjusted R², residual standard error and cross-validated error, and choose the simplest adequate one | 15.2 Polynomial regression; 15.4 Checking and comparing models | 1 | 1 / 7 |
+| `st.m15.o4` | Plan a two-level factorial or fractional factorial experiment, and estimate and test its main effects and interactions | 15.5 Two-level factorial designs; 15.6 Fractional factorial designs | 1 | 2 / 6 |
+| `st.m15.o5` | Fit a second-order response surface and locate and classify its stationary point | 15.7 Response surfaces | 1 | 1 / 0 |
 
 ## Module 16: "Stochastic Processes"
 
@@ -248,18 +251,18 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 ## Totals
 
-116 outcomes; 131 graded exercises, 200 module-check questions and 207 practice questions
+119 outcomes; 137 graded exercises, 210 module-check questions and 220 practice questions
 list one of them (an exercise counts once for each outcome its item lists).
 
 ## How the outcomes meet the statewide course guides (W.13)
 
 Statistics+ follows Ron's own course, EGN3443 (https://reaglin.github.io/EGN3443/). Its outcomes are mapped here to the
-statewide guides on the Florida Course Repository: **EGN3443 Statistical Topics in Engineering** (about 4 schools) and
-**STA2023 Elementary Statistics** (40 schools, the most offered statistics course in Florida). **STA3032 Probability and
-Statistics for Engineers** (5 schools, the engineering equivalent) has no guide yet: requested 2026-12-01, and added when it
-is published. The mapping is written by hand in `tools/outcome_guides.py`; `tools/make-outcomes.py` checks it against the
-content and writes `content/egn3443/outcome-map.json`, each module page's table *The courses these outcomes meet*. Part II is
-in development, so its modules are not mapped yet.
+statewide guides on the Florida Course Repository: **EGN3443 Statistical Topics in Engineering** (about 4 schools),
+**STA2023 Elementary Statistics** (40 schools, the most offered statistics course in Florida) and **STA3032 Probability and
+Statistics for Engineers** (5 state universities, the engineering equivalent; its guide published 2026-12-01). The mapping is
+written by hand in `tools/outcome_guides.py` (STA3032 read from the EGN3443 column, with its own exceptions listed there);
+`tools/make-outcomes.py` checks it against the content and writes `content/egn3443/outcome-map.json`, each module page's
+table *The courses these outcomes meet*. Part II's Module 15 is mapped; Modules 16-18 are in development and not mapped yet.
 
 *A PlusBook accompanies a real course* (Ron, 2026-11-30): a guide outcome the book does not meet is listed for the instructor,
 who steers the course; it is not a fault the book must close.
@@ -276,16 +279,16 @@ who steers the course; it is not a fault the book must close.
 | 6 | Point estimation | `st.m7.o1` |
 | 7 | Confidence intervals | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m9.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m23.o6` |
 | 8 | Hypothesis testing | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
-| 9 | Simple and multiple linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m24.o2` |
+| 9 | Simple and multiple linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m15.o1`, `st.m15.o3`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m24.o2` |
 | 10 | Correlation analysis | `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
 | 11 | Analysis of variance | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o5` |
-| 12 | Design of experiments | `st.m19.o1` |
+| 12 | Design of experiments | `st.m15.o4`, `st.m19.o1` |
 | 13 | Statistical process control | `st.m1.o5`, `st.m23.o5` |
 | 14 | Reliability engineering | `st.m19.o4`, `st.m23.o6` |
 | 15 | Statistical software | `st.m0.o2` |
 | 16 | Communicating statistical results | `st.m0.o3`, `st.m2.o5`, `st.m7.o5`, `st.m11.o5` |
-| optional 1 | Advanced regression | `st.m12.o5`, `st.m13.o1`, `st.m13.o4`, `st.m13.o5`, `st.m19.o6`, `st.m23.o2` |
-| optional 2 | Advanced ANOVA and DOE | `st.m14.o4` |
+| optional 1 | Advanced regression | `st.m12.o5`, `st.m13.o1`, `st.m13.o4`, `st.m13.o5`, `st.m15.o1`, `st.m15.o2`, `st.m15.o3`, `st.m19.o6`, `st.m23.o2` |
+| optional 2 | Advanced ANOVA and DOE | `st.m14.o4`, `st.m15.o4`, `st.m15.o5` |
 | optional 3 | Advanced reliability | **none** |
 | optional 4 | Monte Carlo simulation | `st.m3.o3` |
 | optional 5 | Bayesian statistics | **none** |
@@ -302,17 +305,38 @@ Gaps, left to the instructor: optional 3 (Advanced reliability); optional 5 (Bay
 | 2 | Basic probability | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3`, `st.m24.o5` |
 | 3 | Random variables, sampling distributions, the CLT | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m6.o1`, `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2`, `st.m20.o4`, `st.m21.o5`, `st.m22.o5` |
 | 4 | Confidence intervals and hypothesis tests | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m23.o6` |
-| 5 | Correlation and linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m13.o2`, `st.m20.o1`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o2`, `st.m24.o6` |
+| 5 | Correlation and linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m13.o2`, `st.m15.o1`, `st.m15.o3`, `st.m20.o1`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o2`, `st.m24.o6` |
 | optional 1 | A statistical package | `st.m0.o2` |
 | optional 2 | A small project on real data | `st.m0.o3` |
 | optional 3 | Chi-square tests or one-way ANOVA | `st.m8.o2`, `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o5`, `st.m19.o5`, `st.m24.o4` |
-| topic 1 | Sampling and study design | `st.m6.o1`, `st.m19.o1`, `st.m22.o1`, `st.m22.o4` |
+| topic 1 | Sampling and study design | `st.m6.o1`, `st.m15.o4`, `st.m19.o1`, `st.m22.o1`, `st.m22.o4` |
 | optional topic 3 | Non-parametric alternatives | `st.m9.o5` |
+
+Every outcome of this guide is met.
+
+### STA3032 · Probability and Statistics for Engineers
+
+| Guide | What it asks | The book's outcomes that meet it |
+|---|---|---|
+| 1 | Describe and summarise engineering data | `st.m1.o1`, `st.m1.o4`, `st.m1.o5`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m6.o1` |
+| 2 | Probability, conditional probability, Bayes' theorem | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3` |
+| 3 | Discrete and continuous random variables, expectation and variance | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m20.o4`, `st.m21.o1`, `st.m21.o3`, `st.m21.o5`, `st.m22.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
+| 4 | The common distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m20.o4`, `st.m21.o1`, `st.m21.o3`, `st.m21.o5`, `st.m22.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
+| 5 | Sampling distributions and the CLT | `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2` |
+| 6 | Confidence intervals | `st.m1.o3`, `st.m7.o1`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m9.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m23.o6` |
+| 7 | Hypothesis tests and the two errors | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
+| 8 | Fit a regression model and judge its adequacy | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m13.o3`, `st.m13.o4`, `st.m13.o5`, `st.m15.o2`, `st.m15.o3`, `st.m19.o6`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m23.o2`, `st.m24.o2` |
+| optional 1 | Multiple regression | `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m15.o1` |
+| optional 2 | Joint distributions, covariance and correlation | `st.m20.o5`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
+| optional 3 | ANOVA for designed experiments | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o4`, `st.m14.o5`, `st.m15.o4`, `st.m15.o5`, `st.m19.o1` |
+| optional 4 | Statistical process control and reliability | `st.m1.o5`, `st.m19.o4`, `st.m23.o5`, `st.m23.o6` |
+| optional 5 | Analysis with software | `st.m0.o2` |
+| optional topic 6 | Nonparametric methods | `st.m9.o5`, `st.m21.o2`, `st.m24.o4` |
 
 Every outcome of this guide is met.
 
 ### The book's own
 
-Outcomes neither guide asks for: `st.m0.o1`, `st.m13.o3`, `st.m21.o4`, `st.m21.o6`, `st.m23.o1`.
+Outcomes no guide asks for: `st.m0.o1`, `st.m21.o4`, `st.m21.o6`, `st.m23.o1`.
 
-Thin in the guides' terms today and taught in Part II when it is written (in development): design of experiments (EGN3443 12; Module 15, the pilot), statistical process control and reliability (13, 14; Module 17), joint distributions (4; Module 17), Monte Carlo simulation and Bayesian statistics (optional 4, 5; Module 18).
+Part II's Module 15 (its pilot, written 2026-12-01) brings design of experiments (EGN3443 12 and optional 2; STA3032 optional 3) and advanced regression (EGN3443 optional 1). Still thin, and taught in Part II's Modules 16-18 when they are written (in development): statistical process control and reliability (EGN3443 13, 14; STA3032 optional 4; Module 17), joint distributions (EGN3443 4; Module 17), Monte Carlo simulation and Bayesian statistics (optional 4, 5; Module 18).

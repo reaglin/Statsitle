@@ -1,0 +1,41 @@
+{
+  "id": "st.m15.nonlinear.eg",
+  "title": "Biochemical oxygen demand: a rise to a limit",
+  "analysis": "NonlinearRegression",
+  "intro": "A river sample's biochemical oxygen demand (BOD, mg/L) after 1 to 14 days of incubation. Bacteria use oxygen fast at first and then more slowly, as the organic matter runs out, so BOD rises toward a limit: y = a·(1 − e^(−b·x)), a the ultimate BOD and b the rate (per day). The curve at x₀ = 5 days is the standard five-day BOD.",
+  "tables": [
+    {
+      "name": "BOD",
+      "columns": {
+        "Day": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          10,
+          14
+        ],
+        "BOD (mg/L)": [
+          6.9,
+          12.1,
+          16.3,
+          19.2,
+          21.4,
+          24.6,
+          27.0,
+          28.6
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "River BOD",
+    "XColumn": "@BOD/Day",
+    "YColumn": "@BOD/BOD (mg/L)",
+    "Form": "RiseToLimit",
+    "PredictAt": 5,
+    "Confidence": 0.95
+  }
+}

@@ -30,7 +30,7 @@ public sealed class ReadinessTests
     {
         var content = StatsContent.Load(Egn3443());
         Assert.Empty(content.Validate());   // the core's ContentValidator reads outcome-map.json too
-        Assert.Equal(["EGN3443", "STA2023"], content.Package.OutcomeMap.Courses.Select(c => c.Code));
+        Assert.Equal(["EGN3443", "STA2023", "STA3032"], content.Package.OutcomeMap.Courses.Select(c => c.Code));   // STA3032 published 2026-12-01
         foreach (var m in content.Package.Modules)
         {
             var section = content.Package.OutcomeMarkdown(m);
@@ -49,9 +49,10 @@ public sealed class ReadinessTests
             // after the outcomes, before the items
             Assert.True(md.IndexOf("## What you will be able to do", StringComparison.Ordinal) < md.IndexOf("## The courses these outcomes meet", StringComparison.Ordinal));
             Assert.True(md.IndexOf("## The courses these outcomes meet", StringComparison.Ordinal) < md.IndexOf("## The items in this module", StringComparison.Ordinal));
-            // Part III meets the same guides; Part II says nothing about them yet.
+            // Part III meets the same guides; Part II's Module 15 (its pilot) does, Modules 16-18 in development say nothing yet.
             Assert.Contains("## The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 24)), StringComparison.Ordinal);
-            Assert.DoesNotContain("The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 15)), StringComparison.Ordinal);
+            Assert.Contains("## The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 15)), StringComparison.Ordinal);
+            Assert.DoesNotContain("The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 16)), StringComparison.Ordinal);
         });
     }
 
@@ -97,8 +98,8 @@ public sealed class ReadinessTests
                 Assert.DoesNotContain("[[", md, StringComparison.Ordinal);
 
                 // A module in development prints only a notice.
-                var m15 = content.Package.Modules.Single(m => m.Number == 15);
-                Assert.Equal("*Module 15 is still being written, so there is nothing of it to print yet.*", ModulePrint.Notice(m15, CoursePrint.Options(content, _ => null)));
+                var m16 = content.Package.Modules.Single(m => m.Number == 16);
+                Assert.Equal("*Module 16 is still being written, so there is nothing of it to print yet.*", ModulePrint.Notice(m16, CoursePrint.Options(content, _ => null)));
             }
             finally { window.Close(); }
         });
@@ -107,8 +108,21 @@ public sealed class ReadinessTests
     [Fact]
     public void W12_code_blocks_keep_their_comments()
     {
-        var printed = CoursePrint.KeepCode("## Heading\n\n```python\n## a comment\nx = 1  # inline\n```\n\n## Another");
-        Assert.Equal("## Heading\n\n```python\n# a comment\nx = 1  # inline\n```\n\n## Another", printed);
+        // From Learning Core 1.40.1 the core prints a fenced block as written (plan E.1: CoursePrint.KeepCode is gone).
+        var content = StatsContent.Load(Egn3443());
+        var m15 = content.Package.Modules.Single(m => m.Number == 15);
+        // The program's own Python and R ([[code: …]]) start with "# The observations" and similar comment lines.
+        var md = CoursePrint.Markdown(content.Package, m15, CoursePrint.Options(content, id => content.Find(id) is { } t ? StatsTaskRunner.Build(t) : null));
+        var inside = false;
+        var comments = 0;
+        foreach (var line in md.Split('\n'))
+        {
+            if (line.TrimStart().StartsWith("```", StringComparison.Ordinal)) { inside = !inside; continue; }
+            if (!inside) continue;
+            Assert.False(line.StartsWith("## ", StringComparison.Ordinal), "a code comment moved down a heading level: " + line);
+            if (line.StartsWith("# ", StringComparison.Ordinal)) comments++;
+        }
+        Assert.True(comments > 0, "Module 15's code blocks have comments at the start of a line");
     }
 
     [Fact]

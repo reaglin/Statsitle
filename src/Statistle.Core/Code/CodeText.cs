@@ -53,8 +53,19 @@ public static class CodeText
             return fallback;
         }
 
-        return char.IsDigit(result[0]) ? "v_" + result : result;
+        result = char.IsDigit(result[0]) ? "v_" + result : result;
+
+        // A column called "yield" or "function" cannot be a variable (Module 15's yields); nor may one hide np, pd, sm or stats.
+        return Reserved.Contains(result) ? result + "_" : result;
     }
+
+    /// <summary>Python's keywords, R's reserved words, and the names the scripts import, which a column must not take.</summary>
+    private static readonly HashSet<string> Reserved = new(StringComparer.Ordinal)
+    {
+        "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del", "elif", "else", "except", "finally",
+        "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try",
+        "while", "with", "yield", "repeat", "function", "next", "np", "pd", "sm", "stats", "plt",
+    };
 
     /// <summary>A number as source text: invariant culture, shortest round-trip form; NaN and infinity by language.</summary>
     public static string Number(double value, CodeLanguage language)

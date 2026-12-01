@@ -7,7 +7,7 @@ using Statistle.Core.Plotting;
 namespace Statistle.Learning;
 
 /// <summary>What kind of control a setting gets in a <c>[[try: …]]</c> example.</summary>
-public enum TryInputKind { Unsupported, Number, Whole, Choice, Switch, Values }
+public enum TryInputKind { Unsupported, Number, Whole, Choice, Switch, Values, Text }
 
 /// <summary>
 /// A setting the learner can change: by its property name, with the range of its slider when one is given; or a column of one of the
@@ -129,6 +129,12 @@ public sealed record TrySpec(string TaskId, IReadOnlyList<TryInput> Inputs, IRea
         if (type == typeof(bool)) return TryInputKind.Switch;
         if (type.IsEnum) return TryInputKind.Choice;
         if (type == typeof(DataSeries) && property.IsSingleColumnSeries) return TryInputKind.Values;
+        // A line of text the analysis reads (Module 15: the terms of a model, the terms to test, the effect to read). Never the
+        // name, a description, or a table or column picked from a list: those name things in a project, not settings to try.
+        if (type == typeof(string) && property.Role is VariableRole.Input or VariableRole.Design
+            && property.XmlName is not ("Name" or "Description" or "Table") && !property.XmlName.EndsWith("Column", StringComparison.Ordinal)
+            && !property.XmlName.EndsWith("Table", StringComparison.Ordinal))
+            return TryInputKind.Text;
         return TryInputKind.Unsupported;
     }
 
@@ -214,7 +220,7 @@ public sealed record TrySpec(string TaskId, IReadOnlyList<TryInput> Inputs, IRea
             }
             if (property.IsResult) { yield return $"[[try: {TaskId} …]]: \"{input.Name}\" is a result of {analysis.Title}, so it cannot be changed. Name it after the |."; continue; }
             var kind = KindOf(property);
-            if (kind == TryInputKind.Unsupported) { yield return $"[[try: {TaskId} …]]: \"{input.Name}\" cannot be changed in an example (only numbers, choices, switches and a list of values can)."; continue; }
+            if (kind == TryInputKind.Unsupported) { yield return $"[[try: {TaskId} …]]: \"{input.Name}\" cannot be changed in an example (only numbers, choices, switches, a list of values and a line of text can)."; continue; }
             if (input.HasRange)
             {
                 if (kind is not (TryInputKind.Number or TryInputKind.Whole)) { yield return $"[[try: {TaskId} …]]: \"{input.Name}\" is not a number, so it takes no range."; continue; }

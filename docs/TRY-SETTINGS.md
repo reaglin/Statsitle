@@ -4,12 +4,12 @@ Made by `ExampleTests.Write_the_settings_each_analysis_can_change` (set STATISTL
 
 ## ChiSquareTest
 
-- Settings: `Test` (choice: GoodnessOfFit, Independence), `Alpha` (number), `Observed` (values), `Proportions` (choice: Equal, Entered), `Expected` (values), `EstimatedParameters` (whole), `Correction` (choice: None, Yates)
+- Settings: `Test` (choice: GoodnessOfFit, Independence), `Alpha` (number), `Observed` (values), `Proportions` (choice: Equal, Entered), `Expected` (values), `EstimatedParameters` (whole), `CategoryNames` (text), `CountsColumns` (text), `RowNames` (text), `Correction` (choice: None, Yates)
 - Results: `Categories`, `Rows`, `Columns`, `Total`, `Hypotheses`, `ExpectedTable`, `SmallestExpected`, `CellsBelowFive`, `ExpectedCheck`, `Statistic`, `DegreesOfFreedom`, `Critical`, `P`, `Decision`, `CramersV`, `Notes`
 
 ## ConfidenceInterval
 
-- Settings: `Target` (choice: MeanSigmaKnown, MeanSigmaUnknown, Proportion, Variance, TwoMeansPooled, TwoMeansWelch, PairedMeans, TwoProportions), `Source` (choice: Summary, Columns), `Confidence` (number), `SampleMean` (number), `SampleSd` (number), `Sigma` (number), `SampleSize` (number), `Successes` (number), `Sample2Mean` (number), `Sample2Sd` (number), `Sample2Size` (number), `Successes2` (number)
+- Settings: `Target` (choice: MeanSigmaKnown, MeanSigmaUnknown, Proportion, Variance, TwoMeansPooled, TwoMeansWelch, PairedMeans, TwoProportions), `Source` (choice: Summary, Columns), `Confidence` (number), `Column2` (text), `SampleMean` (number), `SampleSd` (number), `Sigma` (number), `SampleSize` (number), `Successes` (number), `Sample2Mean` (number), `Sample2Sd` (number), `Sample2Size` (number), `Successes2` (number)
 - Results: `Estimate`, `StandardError`, `Critical`, `DegreesOfFreedom`, `MarginOfError`, `Lower`, `Upper`, `SdLower`, `SdUpper`, `WilsonLower`, `WilsonUpper`, `Statement`
 
 ## ContinuousDistribution
@@ -27,10 +27,20 @@ Made by `ExampleTests.Write_the_settings_each_analysis_can_change` (set STATISTL
 - Settings: `Family` (choice: Binomial, Poisson, Geometric, NegativeBinomial, Hypergeometric, Table), `Trials` (number), `SuccessProbability` (number), `Rate` (number), `SuccessesWanted` (number), `PopulationSize` (number), `PopulationSuccesses` (number), `Draws` (number), `K` (number), `K2` (number)
 - Results: `ModelDescription`, `Exactly`, `AtMost`, `LessThan`, `AtLeast`, `MoreThan`, `Between`, `Mean`, `Variance`, `StandardDeviation`, `Support`
 
+## FactorialDesign
+
+- Settings: `Factors` (text), `Response` (text), `Terms` (choice: All, UpToTwoFactor, MainEffects), `Alpha` (number), `EffectOf` (text)
+- Results: `K`, `Runs`, `Replicates`, `Design`, `FactorKey`, `DefiningRelation`, `AliasStructure`, `EffectTable`, `ActiveEffects`, `GrandMean`, `ChosenEffect`, `ChosenCoefficient`, `ChosenSs`, `ChosenF`, `ChosenP`, `RSquared`, `SsTotal`, `SsError`, `DfError`, `MsError`, `EffectSe`, `LenthPse`, `LenthMargin`, `LenthSimultaneous`
+
 ## MultipleRegression
 
-- Settings: `Selection` (choice: AllEntered, Forward, Backward), `Confidence` (number), `Folds` (number), `HoldOutShare` (number), `HoldOutSeed` (number)
-- Results: `Count`, `PredictorsUsed`, `Equation`, `CoefficientTable`, `ChosenEstimate`, `ChosenSe`, `ChosenT`, `ChosenP`, `RSquared`, `AdjustedRSquared`, `ResidualSe`, `FStatistic`, `FP`, `DfRegression`, `DfError`, `MaxVif`, `MaxVifPredictor`, `DurbinWatson`, `ShapiroW`, `ShapiroP`, `MaxCooksD`, `Influential`, `MaxLeverage`, `InSampleRmse`, `CvRmse`, `HoldOutCount`, `HoldOutRowList`, `HoldOutRmse`, `SelectionNote`
+- Settings: `Response` (text), `Predictors` (text), `Selection` (choice: AllEntered, Forward, Backward), `Confidence` (number), `CoefficientOf` (text), `TermsToTest` (text), `Folds` (number), `HoldOutShare` (number), `HoldOutSeed` (number)
+- Results: `Count`, `PredictorsUsed`, `Equation`, `CoefficientTable`, `ChosenEstimate`, `ChosenSe`, `ChosenT`, `ChosenP`, `RSquared`, `AdjustedRSquared`, `ResidualSe`, `SsError`, `FStatistic`, `FP`, `DfRegression`, `DfError`, `PartialQ`, `PartialF`, `PartialP`, `StationaryPoint`, `StationaryX1`, `StationaryX2`, `StationaryResponse`, `StationaryNature`, `MaxVif`, `MaxVifPredictor`, `DurbinWatson`, `ShapiroW`, `ShapiroP`, `MaxCooksD`, `Influential`, `MaxLeverage`, `InSampleRmse`, `CvRmse`, `HoldOutCount`, `HoldOutRowList`, `HoldOutRmse`, `SelectionNote`
+
+## NonlinearRegression
+
+- Settings: `Form` (choice: Exponential, RiseToLimit, DecayToFloor, Power, Saturation, Logistic), `StartA` (number), `StartB` (number), `StartC` (number), `Confidence` (number), `PredictAt` (number)
+- Results: `Count`, `Equation`, `ParameterTable`, `A`, `ASe`, `AP`, `ALower`, `AUpper`, `B`, `BSe`, `BP`, `BLower`, `BUpper`, `C`, `CSe`, `CP`, `CLower`, `CUpper`, `ResidualSe`, `SsError`, `DfError`, `RSquared`, `FittedAt`, `ShapiroW`, `ShapiroP`, `Search`
 
 ## OneSampleTest
 
@@ -39,7 +49,7 @@ Made by `ExampleTests.Write_the_settings_each_analysis_can_change` (set STATISTL
 
 ## OneWayAnova
 
-- Settings: `Layout` (choice: ColumnsAreGroups, FactorAndResponse), `Alpha` (number)
+- Settings: `Layout` (choice: ColumnsAreGroups, FactorAndResponse), `Groups` (text), `Alpha` (number)
 - Results: `K`, `N`, `GroupTable`, `GrandMean`, `SsBetween`, `SsWithin`, `SsTotal`, `DfBetween`, `DfWithin`, `MsBetween`, `MsWithin`, `F`, `FCritical`, `P`, `Decision`, `EtaSquared`, `OmegaSquared`, `CohensF`, `Power`, `TukeyQ`, `TukeyTable`, `TukeyMinP`, `TukeySignificant`, `Bartlett`, `BartlettP`, `Levene`, `LeveneP`, `ShapiroW`, `ShapiroP`, `KruskalH`, `KruskalP`, `WelchF`, `WelchDf`, `WelchP`
 
 ## ProbabilityRules
@@ -69,11 +79,11 @@ Made by `ExampleTests.Write_the_settings_each_analysis_can_change` (set STATISTL
 
 ## TwoSampleTest
 
-- Settings: `TestKind` (choice: PooledT, WelchT, PairedT, TwoSampleZ, TwoProportions, VarianceRatio, MannWhitney, WilcoxonSignedRank), `Source` (choice: Summary, Columns), `AlternativeHypothesis` (choice: TwoSided, Less, Greater), `Alpha` (number), `Delta0` (number), `SampleMean` (number), `SampleSd` (number), `Sigma` (number), `SampleSize` (number), `Successes` (number), `Sample2Mean` (number), `Sample2Sd` (number), `Sigma2` (number), `Sample2Size` (number), `Successes2` (number)
+- Settings: `TestKind` (choice: PooledT, WelchT, PairedT, TwoSampleZ, TwoProportions, VarianceRatio, MannWhitney, WilcoxonSignedRank), `Source` (choice: Summary, Columns), `AlternativeHypothesis` (choice: TwoSided, Less, Greater), `Alpha` (number), `Delta0` (number), `Column2` (text), `SampleMean` (number), `SampleSd` (number), `Sigma` (number), `SampleSize` (number), `Successes` (number), `Sample2Mean` (number), `Sample2Sd` (number), `Sigma2` (number), `Sample2Size` (number), `Successes2` (number)
 - Results: `Hypotheses`, `Statistic`, `DegreesOfFreedom`, `RejectionRegion`, `PValue`, `Decision`, `CiLower`, `CiUpper`, `PooledSd`, `EffectSize`, `Z`, `Note`, `Shapiro1`, `Shapiro1P`, `Shapiro2`, `Shapiro2P`, `Levene`, `LeveneP`
 
 ## TwoWayAnova
 
-- Settings: `Alpha` (number)
+- Settings: `FactorA` (text), `FactorB` (text), `Response` (text), `Alpha` (number)
 - Results: `LevelsA`, `LevelsB`, `Replicates`, `N`, `CellTable`, `GrandMean`, `SsA`, `SsB`, `SsAB`, `SsError`, `SsTotal`, `DfA`, `DfB`, `DfAB`, `DfError`, `MsA`, `MsB`, `MsAB`, `MsError`, `FA`, `FB`, `FAB`, `PA`, `PB`, `PAB`, `DecisionA`, `DecisionB`, `DecisionAB`, `ShapiroW`, `ShapiroP`
 

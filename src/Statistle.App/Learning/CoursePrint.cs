@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 using Learning.Core.Content;
 using Statistle.Core.Code;
 using Statistle.Core.Plotting;
@@ -15,7 +14,7 @@ namespace Statistle.App.Learning;
 /// data and the results asked for, never their values), and prints its own widgets: a task's data and results as tables, its Python
 /// and R as code, a figure by its title, an example to try by what it does.
 /// </summary>
-public static partial class CoursePrint
+public static class CoursePrint
 {
     /// <summary>The book's print options; <paramref name="built"/> builds (and caches) a task by its id.</summary>
     public static ModulePrintOptions Options(StatsContent content, Func<string, BuiltTask?> built) => new()
@@ -27,27 +26,11 @@ public static partial class CoursePrint
     };
 
     /// <summary>
-    /// The module as printable Markdown: the core's page, with each fenced code block put back as written (the core's page moves
-    /// every line that starts with # down a heading level, and a Python or R comment at the start of a line is not a heading).
+    /// The module as printable Markdown: the core's page (from Learning Core 1.40.1 a fenced code block prints as written, so a
+    /// Python or R comment at the start of a line stays a comment; plan E.1).
     /// </summary>
     public static string Markdown(ContentPackage package, LearningModule module, ModulePrintOptions options) =>
-        KeepCode(ModulePrint.Markdown(package, module, options));
-
-    /// <summary>Inside a ``` fence, a line the core turned from "# comment" into "## comment" goes back to one #.</summary>
-    public static string KeepCode(string markdown)
-    {
-        var lines = markdown.Split('\n');
-        var inside = false;
-        for (var i = 0; i < lines.Length; i++)
-        {
-            if (lines[i].TrimStart().StartsWith("```", StringComparison.Ordinal)) { inside = !inside; continue; }
-            if (inside) lines[i] = MovedHeading().Replace(lines[i], "# ");
-        }
-        return string.Join('\n', lines);
-    }
-
-    [GeneratedRegex(@"^#{2,4} ")]
-    private static partial Regex MovedHeading();
+        ModulePrint.Markdown(package, module, options);
 
     /// <summary>The book's widgets as printed lines; null for one the core prints by itself.</summary>
     public static IEnumerable<string>? Figure(WidgetTag w, StatsContent content, Func<string, BuiltTask?> built)

@@ -1,0 +1,48 @@
+{
+  "id": "st.m15.polynomial.eg",
+  "title": "Reactor yield against temperature: a quadratic",
+  "analysis": "MultipleRegression",
+  "intro": "Ten batches of a reaction run at temperatures from 60 to 105 °C: the yield (%) of each. The yield rises, levels off and falls, so a straight line cannot follow it. The quadratic Yield = b₀ + b₁·T + b₂·T² can; the partial F-test of T² asks whether the curve is needed, and the stationary point is the temperature of the highest predicted yield.",
+  "tables": [
+    {
+      "name": "Reactor",
+      "columns": {
+        "Temperature": [
+          60,
+          65,
+          70,
+          75,
+          80,
+          85,
+          90,
+          95,
+          100,
+          105
+        ],
+        "Yield": [
+          68.0,
+          76.3,
+          83.5,
+          86.2,
+          91.0,
+          92.5,
+          91.4,
+          88.3,
+          84.5,
+          79.7
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Yield, quadratic",
+    "Table": "@Reactor/",
+    "Response": "Yield",
+    "Predictors": "Temperature, Temperature^2",
+    "TermsToTest": "Temperature^2",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "st.m15.interactions.try",
+  "title": "Roughness: change the terms of the model",
+  "analysis": "MultipleRegression",
+  "intro": "The sixteen cuts of the Learn page. Predictor columns lists the model's terms; Feed*Coolant is the interaction term, the product of the two columns. Terms to test together names the terms the partial F-test drops.",
+  "tables": [
+    {
+      "name": "Machining",
+      "columns": {
+        "Feed": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45
+        ],
+        "Coolant": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Roughness": [
+          0.9,
+          1.3,
+          1.43,
+          1.8,
+          2.31,
+          2.62,
+          2.82,
+          3.03,
+          0.48,
+          0.63,
+          0.97,
+          0.91,
+          1.13,
+          1.26,
+          1.62,
+          1.61
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Roughness, terms to try",
+    "Table": "@Machining/",
+    "Response": "Roughness",
+    "Predictors": "Feed, Coolant, Feed*Coolant",
+    "CoefficientOf": "Feed*Coolant",
+    "TermsToTest": "Coolant, Feed*Coolant",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  }
+}

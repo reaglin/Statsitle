@@ -1,0 +1,100 @@
+{
+  "id": "st.m15.surface.ex",
+  "title": "Conversion of a hydrogenation: find the best settings",
+  "analysis": "MultipleRegression",
+  "intro": "A central composite design in two coded variables around the current operating point of a hydrogenation: x1 for catalyst loading (x1 = (Loading − 2.0 %)/0.5 %) and x2 for hydrogen pressure (x2 = (Pressure − 30 bar)/5 bar). Thirteen runs: the 2² factorial, four axial runs at ±1.414 and five centre runs; the response is the conversion (%).\n\nFit the full second-order model. Find the stationary point in coded units, x1 and x2 (three decimals each), the predicted conversion there (two decimals), and the coefficient of x1·x2 (three decimals).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Multiple regression**, set **Data table** to the table you pasted, **Response column (y)** to *Conversion*, **Predictor columns** to *x1, x2, x1^2, x2^2, x1\\*x2* and **Coefficient to read** to *x1\\*x2*; then read **Stationary point, first variable**, **Stationary point, second variable**, **Predicted response at the stationary point** and **Chosen coefficient (b)**. Ctrl+L brings you back.",
+  "tables": [
+    {
+      "name": "Hydrogenation",
+      "columns": {
+        "x1": [
+          -1,
+          1,
+          -1,
+          1,
+          -1.414,
+          1.414,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "x2": [
+          -1,
+          -1,
+          1,
+          1,
+          0,
+          0,
+          -1.414,
+          1.414,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Conversion": [
+          55.5,
+          60.4,
+          62.5,
+          62.4,
+          59.4,
+          62.6,
+          55.4,
+          62.7,
+          64.3,
+          64.0,
+          64.0,
+          64.5,
+          64.2
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Conversion surface",
+    "Table": "@Hydrogenation/",
+    "Response": "Conversion",
+    "Predictors": "x1, x2, x1^2, x2^2, x1*x2",
+    "CoefficientOf": "x1*x2",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  },
+  "ask": [
+    {
+      "result": "StationaryX1",
+      "prompt": "x1 at the stationary point (coded)",
+      "tolerance": 0.003,
+      "wrong": "Check the Workbench settings against the list above: Conversion is the response and the predictors are x1, x2, x1^2, x2^2 and x1*x2."
+    },
+    {
+      "result": "StationaryX2",
+      "prompt": "x2 at the stationary point (coded)",
+      "tolerance": 0.003,
+      "wrong": "Check the Workbench settings against the list above: Conversion is the response and the predictors are x1, x2, x1^2, x2^2 and x1*x2."
+    },
+    {
+      "result": "StationaryResponse",
+      "prompt": "Predicted conversion at the stationary point (%)",
+      "tolerance": 0.006,
+      "wrong": "Check the Workbench settings against the list above: Conversion is the response and the predictors are x1, x2, x1^2, x2^2 and x1*x2."
+    },
+    {
+      "result": "ChosenEstimate",
+      "prompt": "Coefficient of x1·x2",
+      "tolerance": 0.002,
+      "wrong": "Check the Workbench settings against the list above: Conversion is the response and the predictors are x1, x2, x1^2, x2^2 and x1*x2."
+    }
+  ],
+  "hints": [
+    "Five terms: x1, x2, x1^2, x2^2 and x1*x2. With all of them the model is second order and the Workbench finds its stationary point.",
+    "By hand: b = (b₁, b₂), B = [[b₁₁, b₁₂/2], [b₁₂/2, b₂₂]], and x_s = −½B⁻¹b. Note the ½ on the cross-product coefficient.",
+    "In Python: smf.ols('conversion ~ x1 + x2 + I(x1**2) + I(x2**2) + x1:x2', data).fit(), then -0.5 * np.linalg.solve(B, b); in R: -0.5 * solve(B, b)."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "st.m15.factorial.try",
+  "title": "Moulding shrinkage: read the effects",
+  "analysis": "FactorialDesign",
+  "intro": "The sixteen moulding runs of the Learn page. Name an effect to read it as numbers, and change the terms in the model to see what pooling them into error does.",
+  "tables": [
+    {
+      "name": "Moulding",
+      "columns": {
+        "Temperature": [
+          200,
+          240,
+          200,
+          240,
+          200,
+          240,
+          200,
+          240,
+          200,
+          240,
+          200,
+          240,
+          200,
+          240,
+          200,
+          240
+        ],
+        "Pressure": [
+          60,
+          60,
+          90,
+          90,
+          60,
+          60,
+          90,
+          90,
+          60,
+          60,
+          90,
+          90,
+          60,
+          60,
+          90,
+          90
+        ],
+        "Hold time": [
+          4,
+          4,
+          4,
+          4,
+          8,
+          8,
+          8,
+          8,
+          4,
+          4,
+          4,
+          4,
+          8,
+          8,
+          8,
+          8
+        ],
+        "Shrinkage": [
+          1.88,
+          1.42,
+          2.03,
+          1.54,
+          1.56,
+          1.27,
+          1.59,
+          1.48,
+          1.97,
+          1.4,
+          2.02,
+          1.51,
+          1.59,
+          1.33,
+          1.63,
+          1.44
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Moulding, effects to read",
+    "Table": "@Moulding/",
+    "Factors": "Temperature, Pressure, Hold time",
+    "Response": "Shrinkage",
+    "Terms": "All",
+    "EffectOf": "AC",
+    "Alpha": 0.05
+  }
+}

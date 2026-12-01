@@ -1,0 +1,131 @@
+{
+  "id": "st.m15.check.quiz",
+  "title": "Module 15 check: advanced regression and experimental design",
+  "passThreshold": 0.8,
+  "practice": false,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m15.o1",
+      "lookAgain": "st.m15.interactions",
+      "prompt": "A model of pump efficiency (%) is ŷ = 52.0 + 0.30·Flow + 6.0·Impeller − 0.08·Flow·Impeller, where Flow is in L/min and Impeller is 0 for the standard impeller and 1 for the new one. What is the slope of efficiency on Flow **for the new impeller**? Give two decimals.",
+      "answer": 0.22,
+      "tolerance": 0.005,
+      "unit": "% per L/min",
+      "explanation": "For Impeller = 1 the model is (52.0 + 6.0) + (0.30 − 0.08)·Flow, so the slope is 0.30 − 0.08 = 0.22 % per L/min. The interaction coefficient is the change in the slope between the two impellers."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m15.o1",
+      "lookAgain": "st.m15.interactions",
+      "prompt": "A full model with p = 6 coefficients fitted to n = 30 runs has SS_E = 120. Dropping two terms gives a reduced model with SS_E = 168. What is the partial F for the two terms? Give two decimals.",
+      "answer": 4.8,
+      "tolerance": 0.005,
+      "explanation": "MS_E of the full model is 120/(30 − 6) = 5.0. F = [(168 − 120)/2] / 5.0 = 24/5 = 4.80, on 2 and 24 degrees of freedom (p ≈ 0.018)."
+    },
+    {
+      "id": "q3",
+      "kind": "choice",
+      "objective": "st.m15.o1",
+      "lookAgain": "st.m15.interactions",
+      "prompt": "In a model with Speed, Coolant (0/1) and Speed·Coolant, the Coolant coefficient has p = 0.42 and the interaction has p = 0.001. What should be done with the Coolant term?",
+      "options": [
+        "Keep it: the interaction is in the model, and a product term needs its parts (the hierarchy principle)",
+        "Drop it: its p-value is above 0.05",
+        "Drop the interaction too, since one of its parts is not significant",
+        "Replace Coolant by 1, 2 coding to make it significant"
+      ],
+      "correct": [0],
+      "explanation": "With Speed·Coolant in the model, the Coolant coefficient is the difference between the categories at Speed = 0, often outside the data, so its p-value says little. Keep the parts of every product in the model."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m15.o2",
+      "lookAgain": "st.m15.polynomial",
+      "prompt": "A quadratic fitted to the cutting force of a tool against rake angle is ŷ = 410 − 12.6·x + 0.45·x², x in degrees. At what rake angle is the fitted force smallest? Give one decimal.",
+      "answer": 14.0,
+      "tolerance": 0.05,
+      "unit": "°",
+      "explanation": "The curve is flat where −12.6 + 2(0.45)x = 0, so x = 12.6/0.9 = 14.0°. b₂ = 0.45 > 0, so the stationary point is a minimum."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m15.o2",
+      "lookAgain": "st.m15.nonlinear",
+      "prompt": "Which of these models is **nonlinear** in the sense of item 15.3, and so needs a search (nonlinear least squares) to fit?",
+      "options": [
+        "y = a·x/(b + x)",
+        "y = b₀ + b₁x + b₂x² + b₃x³",
+        "y = b₀ + b₁·ln x",
+        "y = b₀ + b₁x₁ + b₂x₂ + b₃x₁x₂"
+      ],
+      "correct": [0],
+      "explanation": "In a·x/(b + x) the parameter b sits in the denominator, so no choice of columns makes the model a sum of coefficients times known columns. The other three are linear in their coefficients (x³, ln x and x₁x₂ are just columns) and are fitted by ordinary least squares."
+    },
+    {
+      "id": "q6",
+      "kind": "numeric",
+      "objective": "st.m15.o2",
+      "lookAgain": "st.m15.nonlinear",
+      "prompt": "Oxygen demand was fitted by y = a·(1 − e^(−b·x)) with a = 24.0 mg/L and b = 0.25 per day. What is the fitted demand at x = 4 days? Give two decimals.",
+      "answer": 15.17,
+      "tolerance": 0.02,
+      "unit": "mg/L",
+      "explanation": "y = 24.0 × (1 − e^(−0.25 × 4)) = 24.0 × (1 − e^(−1)) = 24.0 × 0.6321 = 15.17 mg/L."
+    },
+    {
+      "id": "q7",
+      "kind": "choice",
+      "objective": "st.m15.o3",
+      "lookAgain": "st.m15.comparing",
+      "prompt": "Three two-parameter curves fitted to the same settlement data leave σ̂ = 4.1, 2.2 and 2.3 mm. The residuals of the second show a clear arch against time; those of the third show no pattern. Which model should be used?",
+      "options": [
+        "The third: its σ̂ is almost as small and it is adequate, while the second leaves a pattern",
+        "The second: it has the smallest σ̂",
+        "The first: the largest σ̂ means the most cautious predictions",
+        "None: models with different σ̂ cannot be compared"
+      ],
+      "correct": [0],
+      "explanation": "Adequacy comes first: an arch in the residuals means the second curve has the wrong shape, whatever its σ̂. Of the adequate models, the third is as good as any."
+    },
+    {
+      "id": "q8",
+      "kind": "numeric",
+      "objective": "st.m15.o4",
+      "lookAgain": "st.m15.factorial",
+      "prompt": "In an unreplicated 2² experiment the responses are 20 at (A−, B−), 30 at (A+, B−), 24 at (A−, B+) and 40 at (A+, B+). What is the **AB interaction effect**? Give one decimal.",
+      "answer": 3.0,
+      "tolerance": 0.05,
+      "explanation": "The AB column is + − − + over the four runs (the product of A's − + − + and B's − − + +). Effect = (20 − 30 − 24 + 40)/(N/2) = 6/2 = 3.0. Equivalently, the effect of A is 10 at low B and 16 at high B, and half their difference is 3."
+    },
+    {
+      "id": "q9",
+      "kind": "choice",
+      "objective": "st.m15.o4",
+      "lookAgain": "st.m15.fractional",
+      "prompt": "A 2⁵⁻² screening design has generators D = AB and E = AC. Which statement about it is true?",
+      "options": [
+        "Its defining relation is I = ABD = ACE = BCDE, so it is resolution III: main effects are aliased with two-factor interactions",
+        "Its defining relation is I = ABCDE, so it is resolution V",
+        "It has 16 runs, like a half fraction of five factors",
+        "Every main effect is estimated free of every interaction"
+      ],
+      "correct": [0],
+      "explanation": "D = AB gives I = ABD, E = AC gives I = ACE, and their product ABD × ACE = A²BCDE = BCDE. The shortest word, ABD, has three letters: resolution III. For example D = AB, so the D estimate is D + AB + …. It has 2⁵⁻² = 8 runs."
+    },
+    {
+      "id": "q10",
+      "kind": "numeric",
+      "objective": "st.m15.o5",
+      "lookAgain": "st.m15.surfaces",
+      "prompt": "A second-order model in coded units is ŷ = 50 + 4x₁ + 2x₂ − 2x₁² − x₂² + 0x₁x₂. Its stationary point is a maximum. What is the predicted response there? Give one decimal.",
+      "answer": 53.0,
+      "tolerance": 0.05,
+      "explanation": "With no product term, each variable has its own peak: x₁ = −4/(2 × (−2)) = 1 and x₂ = −2/(2 × (−1)) = 1. Then ŷ_s = 50 + ½(4 × 1 + 2 × 1) = 53.0. (Check: 50 + 4 + 2 − 2 − 1 = 53.)"
+    }
+  ]
+}

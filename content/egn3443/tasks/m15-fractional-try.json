@@ -1,0 +1,72 @@
+{
+  "id": "st.m15.fractional.try",
+  "title": "Catalyst yield: the aliases of a half fraction",
+  "analysis": "FactorialDesign",
+  "intro": "The eight catalyst runs of the Learn page (D = ABC). Change the terms in the model and read the aliases: each estimate belongs to a whole alias chain.",
+  "tables": [
+    {
+      "name": "Catalyst",
+      "columns": {
+        "Temperature": [
+          150,
+          170,
+          150,
+          170,
+          150,
+          170,
+          150,
+          170
+        ],
+        "Concentration": [
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "Stirring": [
+          300,
+          300,
+          300,
+          300,
+          500,
+          500,
+          500,
+          500
+        ],
+        "Time": [
+          30,
+          60,
+          60,
+          30,
+          60,
+          30,
+          30,
+          60
+        ],
+        "Yield": [
+          56.3,
+          75.9,
+          64.4,
+          68.2,
+          70.9,
+          74.7,
+          64.4,
+          84.2
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Catalyst, aliases",
+    "Table": "@Catalyst/",
+    "Factors": "Temperature, Concentration, Stirring, Time",
+    "Response": "Yield",
+    "Terms": "UpToTwoFactor",
+    "EffectOf": "AB",
+    "Alpha": 0.05
+  }
+}

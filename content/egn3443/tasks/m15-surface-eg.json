@@ -1,0 +1,99 @@
+{
+  "id": "st.m15.surface.eg",
+  "title": "Reaction yield: a central composite design",
+  "analysis": "MultipleRegression",
+  "intro": "Thirteen runs of a reaction around the best conditions found so far (180 °C and 45 min): a 2² factorial at ±1, four axial runs at ±1.414 and five centre runs. The coded variables are x1 = (Temperature − 180)/10 and x2 = (Time − 45)/10. The second-order model Yield = b₀ + b₁x1 + b₂x2 + b₁₁x1² + b₂₂x2² + b₁₂x1x2 is fitted, and its stationary point found.",
+  "tables": [
+    {
+      "name": "CCD",
+      "columns": {
+        "x1": [
+          -1,
+          1,
+          -1,
+          1,
+          -1.414,
+          1.414,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "x2": [
+          -1,
+          -1,
+          1,
+          1,
+          0,
+          0,
+          -1.414,
+          1.414,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Temperature": [
+          170,
+          190,
+          170,
+          190,
+          165.86,
+          194.14,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "Time": [
+          35,
+          35,
+          55,
+          55,
+          45,
+          45,
+          30.86,
+          59.14,
+          45,
+          45,
+          45,
+          45,
+          45
+        ],
+        "Yield": [
+          75.5,
+          77.8,
+          71.3,
+          77.4,
+          72.2,
+          77.3,
+          78.0,
+          73.8,
+          79.5,
+          80.3,
+          80.1,
+          80.3,
+          79.7
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Yield surface",
+    "Table": "@CCD/",
+    "Response": "Yield",
+    "Predictors": "x1, x2, x1^2, x2^2, x1*x2",
+    "TermsToTest": "x1^2, x2^2, x1*x2",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  }
+}

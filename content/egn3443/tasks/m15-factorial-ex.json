@@ -1,0 +1,133 @@
+{
+  "id": "st.m15.factorial.ex",
+  "title": "Adhesive bond strength",
+  "analysis": "FactorialDesign",
+  "intro": "A structural adhesive's lap-shear strength (MPa) was tested in a 2³ factorial with two replicates: cure temperature 120 or 150 °C (A), clamp pressure 0.2 or 0.6 MPa (B), and surface preparation solvent wipe or abrade-and-wipe (C, coded 0 and 1). The 16 runs were made in random order and are listed in standard order.\n\nAnalyse the experiment with every interaction in the model. Find the AB interaction effect (two decimals) and its F (one decimal), the error mean square (four decimals) and R² (four decimals).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Two-level factorial design**, set **Data table** to the table you pasted, **Factor columns** to *Cure temperature, Clamp pressure, Surface prep*, **Response column** to *Strength*, **Terms in the model** to *Every interaction*, and **Effect to read** to *AB*; then read **Chosen effect**, **F of the chosen effect**, **MS error** and **R²**. Ctrl+L brings you back.",
+  "tables": [
+    {
+      "name": "Bonds",
+      "columns": {
+        "Cure temperature": [
+          120,
+          150,
+          120,
+          150,
+          120,
+          150,
+          120,
+          150,
+          120,
+          150,
+          120,
+          150,
+          120,
+          150,
+          120,
+          150
+        ],
+        "Clamp pressure": [
+          0.2,
+          0.2,
+          0.6,
+          0.6,
+          0.2,
+          0.2,
+          0.6,
+          0.6,
+          0.2,
+          0.2,
+          0.6,
+          0.6,
+          0.2,
+          0.2,
+          0.6,
+          0.6
+        ],
+        "Surface prep": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Strength": [
+          10.7,
+          11.7,
+          10.0,
+          13.0,
+          11.8,
+          13.2,
+          11.3,
+          14.5,
+          10.6,
+          11.3,
+          9.4,
+          13.0,
+          12.2,
+          13.4,
+          11.7,
+          14.6
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Bond strength",
+    "Table": "@Bonds/",
+    "Factors": "Cure temperature, Clamp pressure, Surface prep",
+    "Response": "Strength",
+    "Terms": "All",
+    "EffectOf": "AB",
+    "Alpha": 0.05
+  },
+  "ask": [
+    {
+      "result": "ChosenEffect",
+      "prompt": "AB interaction effect (MPa)",
+      "tolerance": 0.006,
+      "wrong": "Check the Workbench settings against the list above: the three factors in the order Cure temperature, Clamp pressure, Surface prep, every interaction in the model, and AB as the effect to read."
+    },
+    {
+      "result": "ChosenF",
+      "prompt": "F of the AB effect",
+      "tolerance": 0.3,
+      "wrong": "Check the Workbench settings against the list above: the three factors in the order Cure temperature, Clamp pressure, Surface prep, every interaction in the model, and AB as the effect to read."
+    },
+    {
+      "result": "MsError",
+      "prompt": "Error mean square MS_E",
+      "tolerance": 0.0006,
+      "wrong": "Check the Workbench settings against the list above: the three factors in the order Cure temperature, Clamp pressure, Surface prep, every interaction in the model, and AB as the effect to read."
+    },
+    {
+      "result": "RSquared",
+      "prompt": "R²",
+      "tolerance": 0.0005,
+      "wrong": "Check the Workbench settings against the list above: the three factors in the order Cure temperature, Clamp pressure, Surface prep, every interaction in the model, and AB as the effect to read."
+    }
+  ],
+  "mistakes": {
+    "ChosenEffect": [
+      {
+        "result": "ChosenCoefficient",
+        "says": "That is the coefficient, half the effect. The effect is the mean at the + level of AB minus the mean at its − level."
+      }
+    ]
+  },
+  "hints": [
+    "The AB column is the product of the coded A and B columns (−1 and +1). The effect is Σ(AB·y)/(N/2) with N = 16.",
+    "Its sum of squares is (Σ AB·y)²/N, and F = SS/MS_E on 1 and 8 degrees of freedom: 16 runs, minus 1, minus 7 effects.",
+    "In Python: smf.ols('y ~ A * B * C', data).fit() and anova_lm; each coefficient is half an effect. In R: anova(lm(y ~ A * B * C))."
+  ]
+}

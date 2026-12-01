@@ -1,0 +1,80 @@
+Source: https://floridacourserepo.com/courses/sta3032/guide (read 2026-12-01; published 2026-12-01 after the request of the same day)
+Curriculum Guide
+Probability and Statistics for Engineers
+STA3032 — Probability and Statistics for Engineers
+← Course Modules
+3 credit hours
+45 contact hours
+Prerequisites: Calculus. Statewide record: "the calculus sequence". UNF: MAC 2312 Calculus II. Other universities set it after Calculus I or II: check the current catalogue. UCF requires a C or better for the degree.
+v1.0
+Course Description
+STA3032 Probability and Statistics for Engineers  is the calculus-based probability and statistics course of Florida’s engineering degrees. The statewide topics are “probability, random variables, estimation and hypothesis testing, multiple regression, applications to engineering”. UNF describes it as “a survey of the basic concepts in probability and statistics with applications in electrical, mechanical, and civil engineering. Topics include probability, common discrete and continuous probability distributions, estimation and hypothesis testing, and simple regression”.
+Five state universities carry it:  Florida Polytechnic  ( Probability and Statistics ),  Florida State  (whose engineering guides now call it  Applied Statistics for Engineers & Scientists ),  UCF  ( Probability and Statistics for Engineers , with an honors section),  UF  ( Engineering Statistics ) and  UNF  ( Probability and Statistics for Engineers ). The statewide record marks it a  common prerequisite .
+Who takes it differs by school. UCF lists it in the core of its mechanical, industrial and civil engineering degrees with a minimum grade of C ( mechanical ,  industrial ,  civil ). At UNF it is required by industrial and manufacturing courses and is one route into the mechanical capstone. At FSU it is one choice for civil engineering ( FSU programme guide ), while FSU’s industrial engineers take  EGN3443  and its electrical engineers take  EEL4021 . UNF notes it cannot count toward a mathematics or statistics major.
+Learning Outcomes
+Required Outcomes
+Describe and summarise engineering data numerically and graphically.
+Apply the rules of probability, conditional probability, independence and Bayes’ theorem.
+Work with discrete and continuous random variables: probability functions, expectation and variance.
+Use the common distributions (binomial, Poisson, normal, exponential and others) to model engineering quantities.
+Explain sampling distributions and the central limit theorem.
+Construct and interpret confidence intervals for means, proportions and variances.
+Carry out and interpret hypothesis tests, including p-values and the two kinds of error.
+Fit and interpret a regression model and judge its adequacy.
+Optional Outcomes
+Fit multiple regression models (in the statewide description; UNF names simple regression).
+Use joint distributions, covariance and correlation.
+Analyse designed experiments with analysis of variance.
+Apply statistical process control and reliability to engineering problems.
+Analyse data with software (R, MATLAB, Python, Minitab or Excel).
+Major Topics
+Required Topics
+Descriptive statistics
+Probability and counting
+Conditional probability and Bayes’ theorem
+Discrete random variables and distributions
+Continuous random variables and distributions
+Expectation and variance
+Sampling distributions and the central limit theorem
+Confidence intervals
+Hypothesis testing
+Linear regression and correlation
+Optional Topics
+Multiple regression
+Joint distributions
+Analysis of variance and design of experiments
+Statistical quality control
+Reliability
+Nonparametric methods
+Resources & Tools
+Common textbooks for this course nationally (check the syllabus for the one used): Montgomery and Runger,  Applied Statistics and Probability for Engineers ; Walpole, Myers, Myers and Ye,  Probability and Statistics for Engineers and Scientists ; Devore,  Probability and Statistics for Engineering and the Sciences .
+Statistical software: R and RStudio, Python (NumPy, SciPy, pandas), MATLAB, Minitab or Excel.
+NIST/SEMATECH e-Handbook of Statistical Methods  (free; written for engineers).
+Career Pathways
+Required for engineers who work with measurement, quality and reliability: industrial engineers (SOC 17-2112), mechanical (17-2141), civil (17-2051) and electrical (17-2071) engineers.
+Foundation for quality engineering, Six Sigma, reliability engineering and data analysis roles.
+Florida employers who rely on it include manufacturers (Jabil, Lockheed Martin, L3Harris), utilities (FPL, Duke Energy Florida, TECO), the Florida Department of Transportation and its consultants, and healthcare systems and logistics firms that hire industrial engineers.
+Where to Learn More
+The institutions’ own pages:  UCF mechanical engineering ,  UCF industrial engineering ,  UCF civil engineering ,  FSU civil engineering programme guide .
+Related numbers on this site:  STA3033  (probability and statistics for computer science, FIU),  EGN3443  and  EEL4021  (the engineering-statistics courses FSU uses for industrial and electrical engineers).
+Free open materials:  MIT OpenCourseWare 18.05 Introduction to Probability and Statistics  (notes, problem sets and exams with solutions, R tutorials);  NIST/SEMATECH e-Handbook .
+Special Information
+Offering Notes
+Institution  Title  Credits  Contact hours
+Florida Polytechnic University  Probability and Statistics  3  not published in what could be read
+Florida State University  Probability & Statistics for Sciences & Engineering (statewide record); Applied Statistics for Engineers & Scientists (FSU programme guides)  3 in FSU’s programme guide; the statewide file records a 3–5 range  not published
+University of Central Florida  Probability and Statistics for Engineers  3  not published
+University of Florida  Engineering Statistics  3  not read
+University of North Florida  Probability and Statistics for Engineers  3  not published
+All carry it at 3 credits except where FSU’s entry in the statewide file shows a range; FSU’s programme guide lists it at 3. The guide uses 45 contact hours, the Florida convention for a 3-credit lecture.
+Prerequisites differ
+The statewide record asks for “the calculus sequence”. UNF requires Calculus II (MAC 2312). Check UCF, UF, FSU and Florida Poly’s current entries: universities have set it after Calculus I or Calculus II, and a course that needs integration of probability densities is easier after Calculus II.
+Grades
+UCF requires a C or better. FSU’s engineering guides require a C-minus or better on the first attempt in pre-engineering courses and a C or better in major courses.
+FE exam
+Probability and statistics is a topic area on every discipline’s FE (Fundamentals of Engineering) exam, the first step to a Professional Engineer licence. This course is the main preparation for it.
+Not the same as general statistics
+STA2023  Elementary Statistics is not calculus-based and does not replace STA3032 in an engineering degree, though FSU’s civil engineering guide accepts it as one choice. Check your programme.
+AI Integration (Optional)
+AI assistants can write R or Python for a test or a regression in seconds, and explain output. They also choose the wrong test, ignore assumptions (independence, normality, equal variance) and report results with false confidence. The engineer’s job, which this course teaches, is to choose the method, check its assumptions and state what the result does and does not support. Use AI to check work and code, not to replace that judgement; follow the instructor’s policy.
+Generated December 1, 2026

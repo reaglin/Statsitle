@@ -1,0 +1,72 @@
+{
+  "id": "st.m15.fractional.eg",
+  "title": "Catalyst yield: a 2⁴⁻¹ half fraction",
+  "analysis": "FactorialDesign",
+  "intro": "Four factors of a catalytic reaction — temperature 150 or 170 °C (A), catalyst concentration 2 or 4 % (B), stirring 300 or 500 rpm (C) and reaction time 30 or 60 min (D) — studied in 8 runs instead of 16. The first three factors make a full 2³; the time was set by the generator D = ABC: 60 min where the product of the coded A, B and C is +1, 30 min where it is −1. The defining relation is I = ABCD, a resolution IV design. With main effects only in the model, the three two-factor alias pairs are pooled into error.",
+  "tables": [
+    {
+      "name": "Catalyst",
+      "columns": {
+        "Temperature": [
+          150,
+          170,
+          150,
+          170,
+          150,
+          170,
+          150,
+          170
+        ],
+        "Concentration": [
+          2,
+          2,
+          4,
+          4,
+          2,
+          2,
+          4,
+          4
+        ],
+        "Stirring": [
+          300,
+          300,
+          300,
+          300,
+          500,
+          500,
+          500,
+          500
+        ],
+        "Time": [
+          30,
+          60,
+          60,
+          30,
+          60,
+          30,
+          30,
+          60
+        ],
+        "Yield": [
+          56.3,
+          75.9,
+          64.4,
+          68.2,
+          70.9,
+          74.7,
+          64.4,
+          84.2
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Catalyst half fraction",
+    "Table": "@Catalyst/",
+    "Factors": "Temperature, Concentration, Stirring, Time",
+    "Response": "Yield",
+    "Terms": "MainEffects",
+    "EffectOf": "D",
+    "Alpha": 0.05
+  }
+}

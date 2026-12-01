@@ -257,6 +257,42 @@ public class CodeGenerationTests
         blocks.Columns.AddColumn("block", [1, 2, 3, 1, 2, 3, 1, 2, 3, 1, 2, 3]);
         blocks.Columns.AddColumn("yield", [73, 68, 74, 73, 67, 75, 75, 68, 78, 73, 71, 75]);
         yield return ["Two-way ANOVA, one per cell (blocks)", new TwoWayAnova { Project = batteryProject, Table = blocks.Id.ToString(CultureInfo.InvariantCulture), FactorA = "treatment", FactorB = "block", Response = "yield", Alpha = 0.1 }];
+
+        // Module 15 (Part II): nonlinear least squares against scipy's curve_fit, factorials against numpy/statsmodels, built terms.
+        yield return ["Nonlinear, rise to a limit (its example)", new NonlinearRegression()];
+        yield return ["Nonlinear, exponential, predict", Curve(NonlinearForm.Exponential, [0, 1, 2, 3, 4, 5, 6, 8], [100, 74, 55, 41, 30.5, 22.8, 16.9, 9.3], 7)];
+        yield return ["Nonlinear, decay to a floor", Curve(NonlinearForm.DecayToFloor, [0, 2, 4, 6, 8, 10, 14, 18, 24, 30], [404, 330, 276, 219, 180, 148, 105, 75, 55, 33], 20)];
+        yield return ["Nonlinear, power", Curve(NonlinearForm.Power, [1.309, 1.471, 1.490, 1.565, 1.611, 1.680], [2.138, 3.421, 3.597, 4.340, 4.882, 5.660], double.NaN)];
+        yield return ["Nonlinear, saturation", Curve(NonlinearForm.Saturation, [1, 3, 7, 14, 21, 28, 42, 56, 90], [8.7, 16.7, 23.5, 31.9, 34.4, 35.2, 38.5, 38.2, 40.3], 60)];
+        yield return ["Nonlinear, logistic", Curve(NonlinearForm.Logistic, [9, 14, 21, 28, 42, 57, 63, 70, 79], [8.93, 10.80, 18.59, 22.33, 39.35, 56.11, 61.73, 64.62, 67.08], 50)];
+        yield return ["Factorial, 2^3 replicated, AC read", FactorialDesignTests.Shrinkage(d => d.EffectOf = "AC")];
+        yield return ["Factorial, 2^3 main effects only", FactorialDesignTests.Shrinkage(d => { d.Terms = FactorialTerms.MainEffects; d.EffectOf = "B"; })];
+        yield return ["Factorial, half fraction, Lenth", FactorialDesignTests.HalfFraction(d => { d.Terms = FactorialTerms.UpToTwoFactor; d.EffectOf = "BD"; })];
+        StatistleDocument termsProject = new();
+        DataTable machining = termsProject.AddTable("Machining");
+        machining.Columns.AddColumn("Feed", ModelTermsTests.Feed);
+        machining.Columns.AddColumn("Coolant", ModelTermsTests.Coolant);
+        machining.Columns.AddColumn("Roughness", ModelTermsTests.Roughness);
+        string machiningId = machining.Id.ToString(CultureInfo.InvariantCulture);
+        yield return ["Multiple regression, interaction, partial F", new MultipleRegression { Project = termsProject, Table = machiningId, Response = "Roughness", Predictors = "Feed, Coolant, Feed*Coolant", TermsToTest = "Coolant, Feed*Coolant", CoefficientOf = "Feed*Coolant" }];
+        yield return ["Multiple regression, quadratic, one term tested", new MultipleRegression { Project = termsProject, Table = machiningId, Response = "Roughness", Predictors = "Feed, Feed^2", TermsToTest = "Feed^2", Folds = 4 }];
+        DataTable ccd = termsProject.AddTable("CCD");
+        ccd.Columns.AddColumn("x1", [-1, 1, -1, 1, -1.414, 1.414, 0, 0, 0, 0, 0, 0, 0]);
+        ccd.Columns.AddColumn("x2", [-1, -1, 1, 1, 0, 0, -1.414, 1.414, 0, 0, 0, 0, 0]);
+        ccd.Columns.AddColumn("Yield", [75.5, 77.8, 71.3, 77.4, 72.2, 77.3, 78.0, 73.8, 79.5, 80.3, 80.1, 80.3, 79.7]);
+        yield return ["Multiple regression, second-order surface", new MultipleRegression { Project = termsProject, Table = ccd.Id.ToString(CultureInfo.InvariantCulture), Response = "Yield", Predictors = "x1, x2, x1^2, x2^2, x1*x2", TermsToTest = "x1^2, x2^2, x1*x2" }];
+    }
+
+    private static NonlinearRegression Curve(NonlinearForm form, double[] x, double[] y, double predictAt)
+    {
+        var curve = new NonlinearRegression { Form = form, PredictAt = predictAt };
+        curve.Data.Clear();
+        for (int i = 0; i < x.Length; i++)
+        {
+            curve.Data.Add(x[i], y[i]);
+        }
+
+        return curve;
     }
 
     /// <summary>Eight pairs that grow roughly exponentially, for the transformations.</summary>

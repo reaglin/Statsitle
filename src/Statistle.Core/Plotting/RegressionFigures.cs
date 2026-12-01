@@ -87,6 +87,27 @@ public static class RegressionFigures
         };
     }
 
+    /// <summary>
+    /// Residuals against any variable with a zero line (Module 15: a nonlinear fit's residuals against x; a curve left in them
+    /// means the model's shape is wrong).
+    /// </summary>
+    public static PlotSpec ResidualsAgainst(string title, string xLabel, IReadOnlyList<double> x, IReadOnlyList<double> residuals)
+    {
+        double low = x.Min(), high = x.Max();
+
+        return new PlotSpec
+        {
+            Title = title,
+            ShowLegend = false,
+            Axes = [new AxisSpec(AxisSide.Bottom, xLabel), new AxisSpec(AxisSide.Left, "residual")],
+            Series =
+            [
+                new LineSeries("Zero", AxisSide.Left, [low, high], [0, 0]) { ColorHint = "#B8C4D0", Width = 1.5 },
+                new MarkerSeries("Residuals", AxisSide.Left, x, residuals) { ColorHint = "#3B6EA5" },
+            ],
+        };
+    }
+
     /// <summary>Normal Q–Q plot of the standardized residuals with the reference line.</summary>
     public static PlotSpec NormalQq(string title, LinearModel model)
     {

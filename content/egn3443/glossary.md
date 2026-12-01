@@ -673,3 +673,57 @@ The noise in one measurement of a test: the standard deviation of trial-to-trial
 ## Smallest worthwhile change
 Also: SWC
 The smallest change in a measure that matters in practice, often 0.2 × the between-athlete standard deviation.
+
+## Indicator variable
+Also: indicator variables, dummy variable, dummy variables
+A column that is 1 for one category and 0 for another (flood coolant or dry, new electrode or old), so a category can go into a regression. Its coefficient is the difference between the categories at the same values of the other predictors.
+
+## Interaction term
+Also: interaction terms
+The product of two predictors in a regression, so the effect of one can depend on the level of the other: in b₁x₁ + b₂x₂ + b₃x₁x₂ the slope of x₁ is b₁ + b₃x₂.
+
+## Partial F-test
+Also: extra-sum-of-squares test
+A test of whether a group of terms adds anything to a regression: how much leaving them out raises the error sum of squares, per term, against the full model's error mean square.
+
+## Polynomial regression
+A regression on x, x², and higher powers, to follow a curve with a peak or a valley. It is still fitted by ordinary least squares, because it is linear in its coefficients.
+
+## Nonlinear regression
+Also: nonlinear least squares
+Fitting a curve whose parameters do not enter as plain multipliers, such as y = a(1 − e^(−bx)), by searching for the parameter values that make the sum of squared residuals smallest.
+
+## Main effect
+Also: main effects
+In a factorial experiment, the mean response at a factor's high level minus the mean at its low level, averaged over the other factors.
+
+## Coded variable
+Also: coded variables, coded units
+A factor's setting rescaled so its low level is −1 and its high level +1 (or, around a centre, (setting − centre)/half-range), so effects and coefficients of different factors can be compared.
+
+## Lenth's method
+A way to judge the effects of an unreplicated factorial with no error degrees of freedom: a pseudo standard error is worked out from the many small effects, and an effect larger than the margin of error it gives is judged active.
+
+## Fractional factorial design
+Also: fractional factorial, fractional factorials, half fraction
+A planned part (a half, a quarter …) of a two-level factorial's runs, chosen by generators, that estimates the main effects and low-order interactions at the price of aliasing some effects with others, ideally with higher-order interactions.
+
+## Defining relation
+The words (products of factor letters) whose column is +1 (or −1) in every run of a fractional factorial, such as I = ABCD. Multiplying an effect by them gives its aliases.
+
+## Alias
+Also: aliases, aliased
+Two effects a fractional factorial cannot tell apart because their columns are the same: if A = BCD, the estimate of A is really A plus BCD.
+
+## Resolution
+The length of the shortest word in a fraction's defining relation. Resolution III aliases main effects with two-factor interactions; IV keeps them clear of each other; V keeps two-factor interactions clear too.
+
+## Response surface
+Also: response surfaces, response surface methodology
+A model of the response as a curved surface over two or more factors, usually second order, fitted near the best settings to locate the optimum.
+
+## Stationary point
+The settings where a fitted curve or surface is flat (every slope zero): a maximum, a minimum or a saddle point, told apart by the signs of the eigenvalues of B (the matrix of second-order coefficients, with half of each product's coefficient off the diagonal).
+
+## Central composite design
+A response-surface design: a two-level factorial, axial runs on each factor's axis at ±α, and several centre runs, so all the terms of a second-order model can be estimated.

@@ -602,6 +602,7 @@ public static class GuideCatalog
                 "Enter the confidence level for the coefficients' intervals, and the number of folds for cross-validation (5 or 10; 0 to skip).",
                 "Read the coefficient table (estimate, standard error, t, p, interval, VIF per term), R² and adjusted R², the residual standard error, the F-test, the diagnostics, and the in-sample against the cross-validated RMSE.",
                 "Open Plots for observed against predicted, residuals against fitted, and the Q–Q plot.",
+                "Module 15: build terms from the columns in Predictor columns — speed^2 for a polynomial, feed*coolant for an interaction — and name terms in Terms to test together for the partial F-test. A full second-order model (each variable, its square and every product of two) also gives its stationary point.",
             ],
             ReadingResults:
                 "Each coefficient is the change in y per unit of its predictor with the others fixed; a small " +
@@ -616,6 +617,7 @@ public static class GuideCatalog
                 "Collinear predictors (one a combination of others) make the fit impossible; the form says so — drop one.",
                 "n must exceed the number of predictors by a comfortable margin; a fit with n − p small is fragile.",
                 "The residual diagnostics apply here as in simple regression; check them before trusting any p-value.",
+                "With an interaction term (feed*coolant) keep both of its parts in the model, even if one has a large p-value (the hierarchy principle); forward or backward selection does not enforce this, so check what it kept.",
             ],
             Example:
                 "The sample project's Housing table: price on size, age, bedrooms and distance for twenty houses. " +
@@ -675,6 +677,79 @@ public static class GuideCatalog
                 "anova, TukeyHSD, ptukey and qtukey, bartlett.test, kruskal.test and pf with ncp. Welch's ANOVA is " +
                 "written out with numpy and stats.f.sf in Python (scipy has no Welch ANOVA) and is R's " +
                 "oneway.test(y ~ g, var.equal = FALSE)."),
+
+        [typeof(NonlinearRegression)] = new(
+            WhenToUse:
+                "Module 15: a curve whose shape comes from the process — oxygen demand rising to a limit, a part cooling " +
+                "toward room temperature, a scaling law, an enzyme or adsorber saturating, adoption following an S-curve — " +
+                "and whose parameters (the limit, the rate, the half-way point) mean something. Use it in place of a " +
+                "straight line through transformed data when you want the parameters themselves with honest standard errors.",
+            Steps:
+            [
+                "Type or paste the (x, y) pairs, or choose an x column and a y column of a data table.",
+                "Choose the model whose shape fits what you know of the process.",
+                "Leave the starts blank first: the program works them out from a straight-line fit to a linearized form. If the search does not settle, enter rough values read from a graph.",
+                "Read each parameter with its standard error, p-value and interval, the residual standard error σ̂, and the curve at x₀ if you gave one.",
+                "Open Plots: the data with the fitted curve, the residuals against x, and the Q–Q plot. A pattern in the residuals means another shape fits better.",
+            ],
+            ReadingResults:
+                "Each parameter is read in the model's own terms: a for a rise to a limit is the limit, b its rate per unit " +
+                "of x. The standard errors are large-sample ones (from the curve's derivatives at the fit), the same as " +
+                "scipy's curve_fit and R's nls. Compare models fitted to the same y by σ̂ and by the residual plots; R² is " +
+                "given but is only a description for a curve.",
+            Pitfalls:
+            [
+                "A nonlinear fit can stop at a poor local minimum or not settle at all: try a second start and check that the answer is the same.",
+                "The parameters can be strongly correlated (a limit and a rate trade off when the data stop before the curve levels): wide intervals mean the data do not pin the parameter down; cover more of the curve.",
+                "Fitting a straight line to ln y and back-transforming is not the same fit: it weights the points differently and gives other parameters.",
+                "Outside the range of x the curve is the model's assumption, not the data's.",
+            ],
+            Example:
+                "It opens with eight days of biochemical oxygen demand for a river sample, fitted as y = a·(1 − e^(−b·x)): " +
+                "the ultimate demand a ≈ 29.1 mg/L, the rate b ≈ 0.269 per day.",
+            Plots:
+                "The observations with the fitted curve, the residuals against x, and the normal Q–Q plot of the residuals.",
+            Code:
+                "scipy.optimize.curve_fit from the program's starting values, the standard errors from the covariance it " +
+                "returns, and t from scipy.stats; R nls from the same start, with vcov and qt."),
+
+        [typeof(FactorialDesign)] = new(
+            WhenToUse:
+                "Module 15: an experiment that sets two or more factors each at a low and a high level and runs every " +
+                "combination (a 2^k factorial) or a planned fraction of them (a 2^(k−p) fractional factorial), to find " +
+                "which factors and interactions move the response. The classic tool for screening a process.",
+            Steps:
+            [
+                "Make a data table with one row per run: a column per factor holding its setting (the real values, or −1 and +1) and a column for the response.",
+                "Choose the table and the response, and name the factor columns in the order they should get the letters A, B, C …",
+                "Choose the terms: every interaction, or only up to two-factor interactions (pooling the rest into error), or main effects only.",
+                "Optionally name one effect to read as numbers (AC, or Temperature*Time).",
+                "Read the effects table, the effects judged active, and — for a fraction — the defining relation, the aliases and the resolution.",
+                "Open Plots for the Pareto chart, the effects on normal probability paper, the main effects and the largest interaction.",
+            ],
+            ReadingResults:
+                "An effect is the mean response at its + level minus the mean at its − level; the coefficient is half that. " +
+                "With replicates (or pooled terms) each effect has an F-test against the error mean square. With one run " +
+                "per combination and every interaction in the model nothing is left for error: Lenth's pseudo standard " +
+                "error is worked out from the small effects, and an effect beyond Lenth's margin of error is judged active. " +
+                "Read an interaction before the main effects it involves: if AC is active, the effect of A depends on C.",
+            Pitfalls:
+            [
+                "Each factor column must hold exactly two values. Centre points and third levels belong in Multiple regression.",
+                "Every combination in the design must be run the same number of times; a missing run breaks the orthogonality the analysis relies on.",
+                "In a fraction, an estimate belongs to its whole alias chain: A = BCD means the A estimate is A plus BCD. Resolution IV keeps main effects clear of two-factor interactions; resolution III does not.",
+                "Randomize the run order in the real experiment; the table's order here is only how the runs are listed.",
+            ],
+            Example:
+                "Item 15.5's moulding experiment: temperature, pressure and hold time at two levels each, two replicates; " +
+                "temperature and hold time lower the shrinkage, and they interact.",
+            Plots:
+                "A Pareto chart of the absolute effects with the line an effect must pass, the effects on normal probability " +
+                "paper (the noise on a line through 0, active effects off it), the main effects plot, and the interaction " +
+                "plot of the largest two-factor interaction.",
+            Code:
+                "The coded columns and every effect's contrast in numpy, with the F-tests from scipy.stats (or Lenth's " +
+                "method), then the same model as statsmodels OLS on the coded columns; R the same with lm and anova."),
 
         [typeof(TwoWayAnova)] = new(
             WhenToUse:

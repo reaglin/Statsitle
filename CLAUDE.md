@@ -64,6 +64,16 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > had been marked built in the plan without being in the code (corrected); W.9 does not apply (no AI). Tests in `ReadinessTests.cs`;
 > `docs/REVIEW-LIST.md` is what waits for Ron. Part II stays "in development"; **Module 15 is its pilot** (D7), written next.
 > ⚠️ Ron: hand-test round 2026-12-01 (parts BA–BF), then the Store package.
+> **Module 15 written (2026-12-01, plan P.2–P.2d; Part II's pilot, D7):** Advanced Regression and Experimental Design, eight items
+> (interactions and the partial F-test, polynomial, nonlinear, checking and comparing models, two-level factorials with Lenth's method,
+> fractional factorials, response surfaces, the check); 16–18 stay in development. New in the core: **Nonlinear regression**
+> (`Methods/Regression/NonlinearLeastSquares.cs`, Levenberg–Marquardt, tested against NIST StRD certified values) and **Two-level
+> factorial design** (`Methods/Inference/Factorial.cs`, against statsmodels and Montgomery's published effects); in **Multiple
+> regression** built terms (`x^2`, `x*z`, `x:z`, `x²`), Terms to test together (partial F) and the stationary point; tests in
+> `tests/Statistle.Tests/Module15Tests.cs`, every new configuration in the Python cross-check (put a Python with numpy, scipy and statsmodels
+> first on the PATH). Examples to try can change a line of text (`TryInputKind.Text`). Learning Core **1.40.1** (code prints as written;
+> `CoursePrint.KeepCode` gone, E.1 closed). **STA3032**'s guide (published 2026-12-01) is the outcome map's third column. Reviews in
+> `docs/ux-reviews/2026-12-01-module-15.md` and `docs/STATISTICS-REVIEW-MODULE-15.md`. ⚠️ Ron: hand-test round 2026-12-01b (parts CA–CF).
 
 **Statistle** — a Windows 10/11 desktop app that calculates the statistics of Ron's course
 EGN3443 *Probability and Statistics for Engineers* (`github.com/reaglin/egn3443`), explains

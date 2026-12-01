@@ -87,19 +87,19 @@ lines += ['## Totals', '',
           f'{totals[0]} outcomes; {totals[1]} graded exercises, {totals[2]} module-check questions and {totals[3]} practice questions',
           'list one of them (an exercise counts once for each outcome its item lists).', '']
 # ---------- W.13: what each outcome meets in the course guides (tools/outcome_guides.py), and the outcome map ----------
-from outcome_guides import COURSES, PARTS, GUIDES, MAP, PART_TWO_NOTE, E, S
+from outcome_guides import COURSES, PARTS, GUIDES, MAP3 as MAP, PART_TWO_NOTE, E, S, T
 
 book = {}
 for folder in manifest['modules']:
     mod = front(os.path.join(CONTENT, folder, 'module.md'))
     if mod.get('status') == 'coming-later':
-        continue   # Part II, still to be written: no table on its pages until its modules are
+        continue   # Part II's Modules 16-18, still to be written: no table on their pages until they are
     book[mod['id']] = mod['outcomes']
 listed = {oid for outs in book.values() for oid, _ in outs}
 if set(MAP) - listed or listed - set(MAP):
     sys.exit(f'The mapping names outcomes the content does not have: {sorted(set(MAP) - listed)}; leaves out: {sorted(listed - set(MAP))}')
 for oid, pair in MAP.items():
-    for code, keys in zip((E, S), pair):
+    for code, keys in zip((E, S, T), pair):
         for k in keys:
             if k not in GUIDES[code]:
                 sys.exit(f'{oid}: {code} has no "{k}" in GUIDES')
@@ -108,22 +108,22 @@ omap = {"madeBy": "tools/make-outcomes.py (the mapping in tools/outcome_guides.p
         "courses": COURSES, "parts": PARTS, "modules": {}}
 for mid, outs in book.items():
     omap["modules"][mid] = [{"outcome": oid, "meets": [{"course": code, "what": f"{k}: {GUIDES[code][k]}"}
-                                                       for code, keys in zip((E, S), MAP[oid]) for k in keys]}
+                                                       for code, keys in zip((E, S, T), MAP[oid]) for k in keys]}
                             for oid, _ in outs]
 with open(os.path.join(CONTENT, 'outcome-map.json'), 'w', encoding='utf-8', newline='\n') as f:
     f.write(json.dumps(omap, ensure_ascii=False, indent=1) + '\n')
 
 page = ['## How the outcomes meet the statewide course guides (W.13)', '',
         "Statistics+ follows Ron's own course, EGN3443 (https://reaglin.github.io/EGN3443/). Its outcomes are mapped here to the",
-        'statewide guides on the Florida Course Repository: **EGN3443 Statistical Topics in Engineering** (about 4 schools) and',
-        '**STA2023 Elementary Statistics** (40 schools, the most offered statistics course in Florida). **STA3032 Probability and',
-        'Statistics for Engineers** (5 schools, the engineering equivalent) has no guide yet: requested 2026-12-01, and added when it',
-        'is published. The mapping is written by hand in `tools/outcome_guides.py`; `tools/make-outcomes.py` checks it against the',
-        "content and writes `content/egn3443/outcome-map.json`, each module page's table *The courses these outcomes meet*. Part II is",
-        'in development, so its modules are not mapped yet.', '',
+        'statewide guides on the Florida Course Repository: **EGN3443 Statistical Topics in Engineering** (about 4 schools),',
+        '**STA2023 Elementary Statistics** (40 schools, the most offered statistics course in Florida) and **STA3032 Probability and',
+        'Statistics for Engineers** (5 state universities, the engineering equivalent; its guide published 2026-12-01). The mapping is',
+        'written by hand in `tools/outcome_guides.py` (STA3032 read from the EGN3443 column, with its own exceptions listed there);',
+        "`tools/make-outcomes.py` checks it against the content and writes `content/egn3443/outcome-map.json`, each module page's",
+        "table *The courses these outcomes meet*. Part II's Module 15 is mapped; Modules 16-18 are in development and not mapped yet.", '',
         '*A PlusBook accompanies a real course* (Ron, 2026-11-30): a guide outcome the book does not meet is listed for the instructor,',
         'who steers the course; it is not a fault the book must close.', '']
-for code, i in ((E, 0), (S, 1)):
+for code, i in ((E, 0), (S, 1), (T, 2)):
     title = next(c['title'] for c in COURSES if c['code'] == code)
     page += [f'### {code} · {title}', '', "| Guide | What it asks | The book's outcomes that meet it |", '|---|---|---|']
     gaps = []
@@ -133,8 +133,8 @@ for code, i in ((E, 0), (S, 1)):
         if not meeting:
             gaps.append(f'{key} ({words})')
     page += ['', ('Gaps, left to the instructor: ' + '; '.join(gaps) + '.') if gaps else 'Every outcome of this guide is met.', '']
-own = [oid for oid, pair in MAP.items() if not pair[0] and not pair[1]]
-page += ["### The book's own", '', 'Outcomes neither guide asks for: ' + ', '.join(f'`{o}`' for o in own) + '.', '', PART_TWO_NOTE, '']
+own = [oid for oid, pair in MAP.items() if not any(pair)]
+page += ["### The book's own", '', 'Outcomes no guide asks for: ' + ', '.join(f'`{o}`' for o in own) + '.', '', PART_TWO_NOTE, '']
 lines += page
 
 open(os.path.join(REPO, 'docs', 'OUTCOMES.md'), 'w', encoding='utf-8', newline='\n').write('\n'.join(lines))

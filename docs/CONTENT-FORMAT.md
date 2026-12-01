@@ -96,7 +96,7 @@ the Exercise checks it.
 
 | Field | Meaning |
 |---|---|
-| `analysis` | The analysis class: `DescriptiveStatistics`, `ProbabilityRules`, `DiscreteDistribution`, `ContinuousDistribution`, `SamplingDistribution`, `ConfidenceInterval`, `SampleSize`, `OneSampleTest`, `TwoSampleTest`, `SimpleRegression`, `MultipleRegression`, `OneWayAnova`, `TwoWayAnova` (and those phase 10 adds) |
+| `analysis` | The analysis class: `DescriptiveStatistics`, `ProbabilityRules`, `DiscreteDistribution`, `ContinuousDistribution`, `SamplingDistribution`, `ConfidenceInterval`, `SampleSize`, `OneSampleTest`, `TwoSampleTest`, `SimpleRegression`, `MultipleRegression`, `OneWayAnova`, `TwoWayAnova` (and those phase 10 adds); Module 15 added `NonlinearRegression` and `FactorialDesign`, and `MultipleRegression`'s `Predictors` builds terms (`x^2`, `x*z`) with `TermsToTest` for the partial F-test |
 | `settings` | Property name → value, **as the analysis's project file writes it** (the property names in `src/Statistle.Core/Analyses/*.cs`). A list of numbers is a series, one value per line. An enum is its name. A setting not given keeps the analysis's default; `null` leaves a number blank (no alternative mean, so no power; no upper bound x₂) |
 | `tables` | Data tables the task brings: `[{ "name": "Alloys", "columns": { "A": [..], "B": [..] } }]`. A setting `"@Alloys/A"` points the analysis at that column |
 | `ask` | The results asked, by property name (only numbers). A string, or `{ "result", "prompt", "tolerance", "wrong" }`. `wrong` is what a wrong answer that matches no known mistake should check, in place of "Check the formula in the Learn tab and your arithmetic" (for a number read in the Workbench: "Check the Workbench settings against the list above.") |
@@ -197,7 +197,7 @@ This is the Learn page's worked case: … It starts there: the mean is **6 parts
 | Part | Meaning |
 |---|---|
 | the first word | the task it starts from: a task of its own (`tasks/m<N>-<what>-try.json`, id `st.m<N>.<what>.try`), **without `ask`**. Never the exercise's task or data (PLC+ D21): the Example teaches the method, the Exercise checks it |
-| `Setting` | a setting the learner changes, by property name: a list of values (a box, one per line), a number (a box), a choice (a list), a switch (a tick box) |
+| `Setting` | a setting the learner changes, by property name: a list of values (a box, one per line), a number (a box), a choice (a list), a switch (a tick box), a line of text (a box: Module 15's `Predictors`, `TermsToTest`, `EffectOf`; never a name, a table or a column picked from a list) |
 | `Setting=low..high` | a number on a slider from low to high; the task must start inside the range |
 | `@Table/Column` | a column of the task's own table, as a box of values (a regression's x or y, an ANOVA group, two samples from columns). Put it in double quotes when the column's name has a space: `"@Turning/Feed (mm/rev)"` |
 | after `\|` | the results to show, by property name (all of them when none is named), and `figure=N` (1 = the first, the default; `none`; `all`) |

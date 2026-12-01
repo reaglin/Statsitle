@@ -20,6 +20,69 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
+## Round 2026-12-01b — Module 15, Part II's pilot: Advanced Regression and Experimental Design
+
+⚠️ **For Ron.** Use `manual-test\Statistle.exe` (2.2.0, rebuilt 2026-12-01 with Module 15 and Learning Core 1.40.1). Sign in as a
+learner. Record each step ✅ / ❌ with a note. Plan P.2–P.2d.
+
+### CA. The module in the path
+
+CA1. In PlusBook Learning, **Part II · Advanced Statistics** now counts items ("Modules 15 to 18 · 0 of 8 items complete"). Module 15
+shows ○ and eight items; Modules 16–18 still say "In development".
+CA2. Open Module 15's page: five outcomes, the table **The courses these outcomes meet** with three columns (EGN3443, STA2023 and the
+new **STA3032**), and the eight items. The Part II page (click the part) says Module 15 is written.
+CA3. Open any Part I module: its courses table has the STA3032 column too.
+
+### CB. Regression that bends (15.1–15.4)
+
+CB1. **15.1** Learn: the two fitted lines (dry, flooded) and the partial F of 209.3 read clearly; the figure and the code show.
+CB2. 15.1 **Example** tab, the example to try: the Predictor columns and Terms to test together are text boxes with a grey hint under
+each. Follow steps 1–3; the numbers in the steps appear in the results. Type *Coolant\*Feed* or *Feed:Coolant* in place of
+*Feed\*Coolant*: the same model.
+CB3. 15.1 **Exercise** (weld strength): follow the intro in the Workbench (Ctrl+B, + Data table, paste). Type the Partial F you get
+by testing *Electrode* alone: the message says to test both terms. Then pass.
+CB4. **15.2** example: the line's arch in the residuals, the cubic's larger cross-validated RMSE, the centred Tc with VIF 1.16.
+Exercise (the van): pass with the stationary point, the partial F and adjusted R².
+CB5. **15.3** example: type 50 and 1 in Start for a and Start for b: the same fit, and Search says "(yours)". Clear them, choose
+*Exponential*: σ̂ 4.24. Exercise (the casting, *Decay to a floor*): pass.
+CB6. **15.4**: the example to try switches the Model; the residual pattern of each is as the steps say. The seven questions.
+
+### CC. Experiments that are planned (15.5–15.6)
+
+CC1. **15.5** Learn: the effects, the AC interaction read from the cell means, the interaction plot and the Pareto chart.
+CC2. 15.5 Example 1: type *B*, then *Pressure\*Temperature* in Effect to read. Step 3 (Main effects only): if AC is left in Effect to
+read, the problem line says it is pooled into error. Example 2 (the plasma etcher): Lenth's PSE, margin and simultaneous margin,
+the normal plot with A, C, AC (and B) off the line.
+CC3. 15.5 Exercise (adhesive bond): pass. Type the coefficient (0.525) for the effect: the message says it is half the effect.
+CC4. **15.6** Learn: the half fraction, the aliases, resolution IV, the projection paragraph. The example to try: the aliases,
+*CD* reads the AB estimate. The six questions.
+
+### CD. Response surfaces (15.7) and the check
+
+CD1. **15.7** Learn: the stationary point (0.333, −0.251), 183.3 °C and 42.5 min, the lack-of-fit paragraph.
+CD2. The example to try, steps 1–3: with *x1, x2, x1^2, x2^2* the **Nature of the stationary point** says "Not found … (missing:
+x1\*x2)".
+CD3. Exercise (hydrogenation): pass.
+CD4. **15.8 Module check**: ten questions; a wrong answer names the item to look at again; pass at 8 of 10.
+
+### CE. The new Workbench analyses on their own
+
+CE1. Ctrl+B: the list has **Nonlinear regression** (after Multiple regression) and **Two-level factorial design** (after Two-way
+ANOVA). Nonlinear regression opens with the BOD example and its three plots; the Instructions tab has its guide.
+CE2. Two-level factorial design: paste item 15.5's data (Copy the data on its Example), choose the table, the factors and the
+response. Type a misspelled factor in Effect to read: the message lists the letters and names. Give a table with a third level in a
+column: the message says a two-level factorial needs exactly two.
+CE3. Multiple regression: type *Speed^9*, *Speed\**, a column that does not exist: each says what is wrong in plain words.
+CE4. The Code tab of each new analysis: Python and R, with every result printed under the form's labels. (If R is installed,
+run the R once: the building machine had none.)
+
+### CF. Print and nothing else changed
+
+CF1. Module 15's **Print** tab: the whole module, its code blocks with `#` comments printed as comments (Learning Core 1.40.1).
+CF2. A Part I and a Part III item as before; Hand in a report still makes its PDF.
+
+---
+
 ## Round 2026-12-01 — the readiness round: Learning Core 1.40.0, the window rules W.8–W.14, version 2.2.0
 
 ⚠️ **For Ron.** Use `manual-test\Statistle.exe` (2.2.0, rebuilt 2026-12-01). Help ▸ About says 2.2.0. Sign in as a learner

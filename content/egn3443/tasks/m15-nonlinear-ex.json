@@ -1,0 +1,76 @@
+{
+  "id": "st.m15.nonlinear.ex",
+  "title": "A casting cooling in the shop",
+  "analysis": "NonlinearRegression",
+  "intro": "An aluminium casting was taken from its mould and left to cool in the shop; a thermocouple read its temperature (°C) every few minutes. Newton's law of cooling says the temperature falls exponentially toward the room's: T = c + a·e^(−b·t), c the room temperature, a the starting excess over it, and b the cooling rate (per minute).\n\nFit the curve by nonlinear least squares. Find the cooling rate b (four decimals) and its standard error (four decimals), the floor c (one decimal), and the fitted temperature at t = 20 minutes (one decimal).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Nonlinear regression**, set **x column** to *Minutes* and **y column** to *Temperature*, **Model** to *Decay to a floor*, and **Predict at x₀, optional** to 20; then read **Parameter b**, **Standard error of b**, **Parameter c** and **Fitted y at x₀**. Ctrl+L brings you back.",
+  "tables": [
+    {
+      "name": "Casting",
+      "columns": {
+        "Minutes": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          14,
+          18,
+          24,
+          30
+        ],
+        "Temperature": [
+          405,
+          327,
+          267,
+          213,
+          187,
+          154,
+          104,
+          79,
+          52,
+          36
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Casting cooling",
+    "XColumn": "@Casting/Minutes",
+    "YColumn": "@Casting/Temperature",
+    "Form": "DecayToFloor",
+    "PredictAt": 20,
+    "Confidence": 0.95
+  },
+  "ask": [
+    {
+      "result": "B",
+      "prompt": "Cooling rate b (per minute)",
+      "tolerance": 0.0005,
+      "wrong": "Check the Workbench settings against the list above: the model is Decay to a floor, with Minutes as x and Temperature as y."
+    },
+    {
+      "result": "BSe",
+      "prompt": "Standard error of b",
+      "tolerance": 0.0001,
+      "wrong": "Check the Workbench settings against the list above: the model is Decay to a floor, with Minutes as x and Temperature as y."
+    },
+    {
+      "result": "C",
+      "prompt": "Floor c, the room temperature (°C)",
+      "tolerance": 0.15,
+      "wrong": "Check the Workbench settings against the list above: the model is Decay to a floor, with Minutes as x and Temperature as y."
+    },
+    {
+      "result": "FittedAt",
+      "prompt": "Fitted temperature at 20 minutes (°C)",
+      "tolerance": 0.15,
+      "wrong": "Check the Workbench settings against the list above: the model is Decay to a floor, with Minutes as x and Temperature as y."
+    }
+  ],
+  "hints": [
+    "Choose the model Decay to a floor: y = c + a·e^(−b·x). The exponential y = a·e^(b·x) has no floor, so it bends the wrong way at the end.",
+    "If the search does not settle, type a start near what the data show: Start for a ≈ 380 (405 at the start, minus the room), Start for b ≈ 0.1, Start for c ≈ 25.",
+    "In Python: curve_fit(lambda t, a, b, c: c + a*np.exp(-b*t), t, T, p0=[380, 0.1, 25]); in R: nls(T ~ c + a*exp(-b*t), start = list(a = 380, b = 0.1, c = 25))."
+  ]
+}

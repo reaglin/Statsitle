@@ -1,0 +1,80 @@
+{
+  "id": "st.m15.polynomial.ex",
+  "title": "The van's most economical speed",
+  "analysis": "MultipleRegression",
+  "intro": "A delivery van was driven on a test loop at steady speeds from 30 to 120 km/h, and its fuel use (L/100 km) logged at each. At low speed the engine runs in low gears; at high speed air drag grows with the square of speed. Fit Fuel = b₀ + b₁·Speed + b₂·Speed².\n\nFind the speed at which the fitted curve is lowest (one decimal), the partial F that tests the Speed² term (two decimals), and adjusted R² (four decimals).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Multiple regression**, set **Data table** to the table you pasted, **Response column (y)** to *Fuel*, **Predictor columns** to *Speed, Speed^2* (Speed² is typed Speed^2) and **Terms to test together** to *Speed^2*; then read **Stationary point, first variable**, **Partial F** and **Adjusted R²**. Ctrl+L brings you back.",
+  "tables": [
+    {
+      "name": "Van",
+      "columns": {
+        "Speed": [
+          30,
+          40,
+          50,
+          60,
+          70,
+          80,
+          90,
+          100,
+          110,
+          120
+        ],
+        "Fuel": [
+          8.0,
+          7.9,
+          7.2,
+          7.2,
+          7.2,
+          7.5,
+          7.3,
+          8.4,
+          8.6,
+          9.2
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Van fuel",
+    "Table": "@Van/",
+    "Response": "Fuel",
+    "Predictors": "Speed, Speed^2",
+    "TermsToTest": "Speed^2",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  },
+  "ask": [
+    {
+      "result": "StationaryX1",
+      "prompt": "Speed of the lowest fitted fuel use (km/h)",
+      "tolerance": 0.2,
+      "wrong": "Check the Workbench settings against the list above: Fuel is the response and the predictors are Speed and Speed^2."
+    },
+    {
+      "result": "PartialF",
+      "prompt": "Partial F for Speed²",
+      "wrong": "Check **Terms to test together**: it should be *Speed^2*, and read **Partial F**, not ANOVA F."
+    },
+    {
+      "result": "AdjustedRSquared",
+      "prompt": "Adjusted R² of the quadratic",
+      "tolerance": 0.0005,
+      "wrong": "Check the Workbench settings against the list above: Fuel is the response and the predictors are Speed and Speed^2."
+    }
+  ],
+  "hints": [
+    "The fitted curve is lowest where its slope b₁ + 2b₂·Speed is zero: Speed = −b₁/(2b₂). The Workbench works it out as the stationary point.",
+    "With one term tested the partial F is the square of that term's t on the Speed^2 line of Coefficients.",
+    "In Python: np.polyfit(speed, fuel, 2) gives b₂, b₁, b₀; in R: lm(fuel ~ speed + I(speed^2))."
+  ],
+  "mistakes": {
+    "PartialF": [
+      {
+        "result": "FStatistic",
+        "says": "That is the ANOVA F of the whole model. The partial F tests the Speed^2 term alone: name it in Terms to test together and read Partial F."
+      }
+    ]
+  }
+}

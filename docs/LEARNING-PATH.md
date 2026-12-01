@@ -228,21 +228,22 @@ Ron, 2026-11-23: *"(1) Fundamental Statistics for Engineers which will still kee
 change it to introduction to Statistics for Engineers. The next part is "Advanced Statistics" … and the third part will be
 "Additional Applications of Statistics" that will cover how Statistics is used in other fields (Biology, Business, etc..)"*
 (he wrote "2 parts" and described three; three are built). Each part has a page in `content/egn3443/parts/`; a module names
-its part in its front matter (`part:`). Start here (Module 0) stays above the parts. Part II is **in development**: each
-module's `module.md` (status `coming-later`) lists its outcomes and topics, with no items yet (plan phase P). **Part III is
+its part in its front matter (`part:`). Start here (Module 0) stays above the parts. Part II: **Module 15 is written** (its pilot,
+2026-12-01, below); Modules 16–18 are **in development**, each `module.md` (status `coming-later`) listing its outcomes and topics,
+with no items yet (plan phase P). **Part III is
 written** (2026-11-23, Modules 19–24).
 
 | Part | Modules | Status |
 |---|---|---|
 | **Part I · Fundamental Statistics for Engineers** | 1 Introduction to Statistics for Engineers (was Statistics for Engineers) … 14 ANOVA, above | written |
-| **Part II · Advanced Statistics** | 15–18, below | in development |
+| **Part II · Advanced Statistics** | 15–18, below | Module 15 written 2026-12-01 (the pilot; ⚠️ Ron: hand-test round 2026-12-01b); 16–18 in development |
 | **Part III · Additional Applications of Statistics** | 19–24, below | written 2026-11-23 (⚠️ Ron: hand-test round 2026-11-23c) |
 
 ### Part II · Advanced Statistics (one module per bullet of Ron's)
 
 | Module | Topics (as Ron's bullet gives them) | Outcomes (`st.mN.oK`) | Workbench pieces it may need |
 |---|---|---|---|
-| 15 Advanced Regression and Experimental Design | Multiple linear regression in depth; polynomial regression; nonlinear regression; factorial designs (2^k, fractional); response surfaces | o1 fit and compare multiple, polynomial and nonlinear models; o2 plan a factorial experiment, estimate effects and interactions, explore a response surface | **New**: nonlinear least squares, 2^k factorial analysis, response-surface fit (multiple regression covers the linear part) |
+| 15 Advanced Regression and Experimental Design (**written 2026-12-01**) | 15.1 Multiple regression in depth (indicator variables, interactions, the partial F-test); 15.2 Polynomial regression; 15.3 Nonlinear regression; 15.4 Checking and comparing models; 15.5 Two-level factorial designs (with Lenth's method); 15.6 Fractional factorial designs; 15.7 Response surfaces; 15.8 Module check | o1 extend a multiple regression with indicators and interactions, test a group of terms with the partial F; o2 fit polynomial and nonlinear models and interpret their parameters; o3 check and compare models (residuals, adjusted R², σ̂, cross-validation); o4 plan a two-level factorial or fraction and estimate and test its effects; o5 fit a second-order surface and find and classify its stationary point | **Built**: `NonlinearRegression` (Levenberg–Marquardt, six models), `FactorialDesign` (effects, ANOVA, Lenth, aliases, resolution), and in `MultipleRegression` built terms (`x^2`, `x*z`), the partial F-test and the stationary point |
 | 16 Stochastic Processes | Markov chains; Poisson processes; Wiener processes (Brownian motion); stochastic calculus for systems evolving over time | o1 model a system as a Markov chain or Poisson process and find its long-run behaviour; o2 describe the Wiener process and the idea of stochastic calculus | **New**: Markov chain (transition matrix, steady state), Poisson process and random-walk simulation (Simulation has the generator) |
 | 17 Multivariate and Reliability Analysis | Multivariate models; quality control; system reliability; uncertainty propagation | o1 analyse correlated measurements together and monitor a process with control charts; o2 find a system's reliability from its components and propagate input uncertainty | **New**: covariance matrix / PCA, control charts (control limits exist in Descriptive statistics), series–parallel reliability, Monte Carlo propagation (Weibull exists) |
 | 18 Bayesian and Computational Statistics | Bayesian inference (prior information); parameter estimation (maximum likelihood); Monte Carlo simulation; bootstrapping | o1 update a prior with data and estimate parameters by maximum likelihood; o2 answer by Monte Carlo simulation and bootstrap an interval | **New**: conjugate-prior updates, MLE (the distribution fit has some), bootstrap (Simulation has the seeded generator) |
@@ -271,10 +272,10 @@ stands alone. The data are **illustrative** (made up, labelled so on the page) u
 Module 24's odds item treats odds **as probability only**: no betting advice, and its point is that the expected value of a
 stake is negative.
 
-Each module of Part II, when it is written, follows Part I's pattern: Learn / Example (examples to try, each with a figure) / Exercise /
+Module 15 (the pilot) follows it and Modules 16–18 will: Part II follows Part I's pattern: Learn / Example (examples to try, each with a figure) / Exercise /
 Reference, a module check, outcomes in `docs/OUTCOMES.md`, and its answers calculated by a Workbench analysis.
 
 ## Counts
 
-Start here + 14 modules in Part I, about **100 items**: 82 topics, 14 module checks, 3 start items. Part III: 6 modules, **42 items** (36 topics, 6 module checks). Part II: 4 modules in development (2026-11-23).
-New engine pieces: Simulation, Chi-square tests, Weibull + distribution fit, hold-out split, control limits.
+Start here + 14 modules in Part I, about **100 items**: 82 topics, 14 module checks, 3 start items. Part III: 6 modules, **42 items** (36 topics, 6 module checks). Part II: Module 15, **8 items** (7 topics and its check), written 2026-12-01; Modules 16–18 in development.
+New engine pieces: Simulation, Chi-square tests, Weibull + distribution fit, hold-out split, control limits; for Module 15 nonlinear regression, the two-level factorial, and built terms / partial F / stationary point in multiple regression.

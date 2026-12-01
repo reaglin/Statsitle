@@ -1,0 +1,43 @@
+{
+  "id": "st.m15.comparing.eg",
+  "title": "Concrete strength gain: the saturation curve",
+  "analysis": "NonlinearRegression",
+  "intro": "Cylinders of one concrete mix crushed at ages from 1 to 90 days. Strength grows fast and then levels off. Of the curves tried on the Learn page, the saturation curve y = a·x/(b + x) leaves the smallest σ̂ and no pattern in its residuals: a is the strength it levels toward and b the age at which it has reached half of a.",
+  "tables": [
+    {
+      "name": "Strength gain",
+      "columns": {
+        "Age (days)": [
+          1,
+          3,
+          7,
+          14,
+          21,
+          28,
+          42,
+          56,
+          90
+        ],
+        "Strength (MPa)": [
+          8.7,
+          16.7,
+          23.5,
+          31.9,
+          34.4,
+          35.2,
+          38.5,
+          38.2,
+          40.3
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Strength gain, saturation",
+    "XColumn": "@Strength gain/Age (days)",
+    "YColumn": "@Strength gain/Strength (MPa)",
+    "Form": "Saturation",
+    "PredictAt": 28,
+    "Confidence": 0.95
+  }
+}

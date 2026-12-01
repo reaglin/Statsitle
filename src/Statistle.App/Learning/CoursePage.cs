@@ -1106,7 +1106,7 @@ public sealed class CoursePage : UserControl
     private const string HelpMarkdown = """
         ## How to use this PlusBook
 
-        Statistics+ is a book in three parts: **Part I · Fundamental Statistics for Engineers** follows EGN3443, Probability and Statistics for Engineers, topic by topic; **Part III · Additional Applications of Statistics** shows how statistics is used in six fields; **Part II · Advanced Statistics** is in development.
+        Statistics+ is a book in three parts: **Part I · Fundamental Statistics for Engineers** follows EGN3443, Probability and Statistics for Engineers, topic by topic; **Part III · Additional Applications of Statistics** shows how statistics is used in six fields; **Part II · Advanced Statistics** goes beyond the course: Module 15 (advanced regression and experimental design) is written, and Modules 16–18 are in development.
 
         ### PlusBook Learning (left)
 

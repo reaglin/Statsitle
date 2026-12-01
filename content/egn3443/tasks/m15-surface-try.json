@@ -1,0 +1,99 @@
+{
+  "id": "st.m15.surface.try",
+  "title": "Reaction yield: first order or second order",
+  "analysis": "MultipleRegression",
+  "intro": "The thirteen runs of the Learn page. Fit the plane x1, x2 and then the full second-order model, and see what the curvature terms add and where the surface peaks.",
+  "tables": [
+    {
+      "name": "CCD",
+      "columns": {
+        "x1": [
+          -1,
+          1,
+          -1,
+          1,
+          -1.414,
+          1.414,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "x2": [
+          -1,
+          -1,
+          1,
+          1,
+          0,
+          0,
+          -1.414,
+          1.414,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "Temperature": [
+          170,
+          190,
+          170,
+          190,
+          165.86,
+          194.14,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180,
+          180
+        ],
+        "Time": [
+          35,
+          35,
+          55,
+          55,
+          45,
+          45,
+          30.86,
+          59.14,
+          45,
+          45,
+          45,
+          45,
+          45
+        ],
+        "Yield": [
+          75.5,
+          77.8,
+          71.3,
+          77.4,
+          72.2,
+          77.3,
+          78.0,
+          73.8,
+          79.5,
+          80.3,
+          80.1,
+          80.3,
+          79.7
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Yield surface, terms to try",
+    "Table": "@CCD/",
+    "Response": "Yield",
+    "Predictors": "x1, x2, x1^2, x2^2, x1*x2",
+    "TermsToTest": "x1^2, x2^2, x1*x2",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  }
+}

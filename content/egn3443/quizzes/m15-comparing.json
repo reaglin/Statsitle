@@ -1,0 +1,101 @@
+{
+  "id": "st.m15.comparing.quiz",
+  "title": "Check and compare the models",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "choice",
+      "objective": "st.m15.o3",
+      "prompt": "A straight line was fitted to the deflection of a beam against load. The residuals plotted against load are positive at low loads, negative in the middle and positive again at high loads. What do they say?",
+      "options": [
+        "The relation is curved; a straight line is the wrong shape for these data",
+        "The errors are not normal, so only the p-values are in doubt",
+        "The spread of the errors grows with load, so ln y should be modelled",
+        "Nothing: residuals always alternate in sign around a fitted line"
+      ],
+      "correct": [0],
+      "explanation": "A U-shape (or an arch) in the residuals against x is the signature of a curve the model has missed: the line is too high in the middle and too low at the ends. Add a squared term, or choose a curved model, and look again. A funnel, not a U, would point to growing spread."
+    },
+    {
+      "id": "q2",
+      "kind": "choice",
+      "objective": "st.m15.o3",
+      "prompt": "Two models of the same tensile strength data: model 1 has 3 terms and R² = 0.912; model 2 has the same 3 terms plus 4 more and R² = 0.921. The partial F-test of the 4 extra terms has p = 0.47. Which model should be reported, and why?",
+      "options": [
+        "Model 1: the four extra terms together add nothing beyond chance, and the simpler model is as good",
+        "Model 2: it has the higher R², so it explains more of the variation",
+        "Model 2: more terms always predict new data better",
+        "Neither: R² below 0.95 means both are inadequate"
+      ],
+      "correct": [0],
+      "explanation": "R² can only rise when terms are added, so its small rise proves nothing. The partial F-test asks whether the 4 terms together lower SS_E by more than noise would; p = 0.47 says no. By parsimony, keep model 1."
+    },
+    {
+      "id": "q3",
+      "kind": "choice",
+      "objective": "st.m15.o3",
+      "prompt": "An engineer fits y = a·e^(b·x) to corrosion data in two ways: (A) nonlinear least squares on y, and (B) a straight line through (x, ln y), transformed back. The residual plot of fit A shows a funnel: the spread grows with y. Which fit suits these data better?",
+      "options": [
+        "Fit B: an error that grows in proportion to y is constant on the log scale, which is what the line through ln y assumes",
+        "Fit A: nonlinear least squares is always more accurate than a transformation",
+        "Fit A: it minimizes the squared errors of y, which is what is measured",
+        "Both are the same fit, so it does not matter"
+      ],
+      "correct": [0],
+      "explanation": "The two fits make different assumptions about the error. Least squares on y assumes the same spread everywhere; the line through ln y assumes a spread proportional to y. A funnel in fit A's residuals says the spread grows with y, so the log fit's assumption suits these data. They are not the same fit: they weight the points differently."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m15.o3",
+      "prompt": "A model with p = 3 parameters fitted to n = 15 points leaves SS_E = 48.0. Another model of the same y with p = 2 leaves SS_E = 54.6. What is σ̂ of the **three-parameter** model? Give two decimals.",
+      "answer": 2.0,
+      "tolerance": 0.005,
+      "explanation": "σ̂ = √(SS_E/(n − p)) = √(48.0/12) = √4.0 = 2.00. The two-parameter model has σ̂ = √(54.6/13) = √4.2 = 2.05. The third parameter lowered SS_E by 6.6, not much more than the σ̂² ≈ 4 that one degree of freedom would remove by chance: if the models are nested, the partial F is 6.6/4.0 = 1.65 (p ≈ 0.22)."
+    },
+    {
+      "id": "q5",
+      "kind": "multiple",
+      "objective": "st.m15.o3",
+      "prompt": "Which of these can be used to compare a rise-to-a-limit curve with a saturation curve, both fitted by nonlinear least squares to the same y? Choose all that apply.",
+      "options": [
+        "The residual standard error σ̂ of each",
+        "The residual plots of each",
+        "The cross-validated prediction error of each",
+        "The partial F-test of one against the other"
+      ],
+      "correct": [0, 1, 2],
+      "explanation": "The two curves are not nested (neither is the other with a parameter removed), so the partial F-test does not apply. σ̂ (which allows for the number of parameters), the residual plots and the cross-validated error compare any two models of the same response."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m15.o3",
+      "prompt": "Two curves fit fatigue data from 10⁴ to 10⁶ cycles equally well (the same σ̂, no pattern in either's residuals). They disagree by 20 % about the strength at 10⁸ cycles. What does that disagreement say?",
+      "options": [
+        "The data cannot decide beyond 10⁶ cycles; the prediction at 10⁸ rests on the model's assumed shape, so it needs data there or a physical reason for one shape",
+        "The model with the smaller p-value for its exponent should be used at 10⁸ cycles",
+        "Average the two predictions; the error cancels",
+        "Both models are inadequate, because adequate models never disagree"
+      ],
+      "correct": [0],
+      "explanation": "Inside the range of the data both are adequate. Beyond it, the data say nothing, and each curve continues as its form dictates: an extrapolation. Report the range checked, and get data near 10⁸ cycles, or choose the form on physical grounds."
+    },
+    {
+      "id": "q7",
+      "kind": "choice",
+      "objective": "st.m15.o3",
+      "prompt": "Look at the residuals of the rise-to-a-limit curve fitted to the concrete of the Learn page.\n[[figure: st.m15.comparing.try 2]]\nWhat do they show?",
+      "options": [
+        "A pattern: positive at the youngest and oldest ages, a run of negatives between, so the curve's shape does not suit the data",
+        "A random band around zero, so the model is adequate",
+        "A funnel, so the spread of strength grows with age",
+        "One outlier, and otherwise no pattern"
+      ],
+      "correct": [0],
+      "explanation": "The residuals run positive, positive, then negative four times, then positive three times: a systematic shape, not scatter. The rise to a limit levels off too sharply for this concrete. The saturation curve leaves no such pattern, and its σ̂ is less than half as large."
+    }
+  ]
+}

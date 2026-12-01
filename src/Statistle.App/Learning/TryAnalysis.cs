@@ -231,6 +231,31 @@ public sealed class TryAnalysis : Border
             }
             case TryInputKind.Values:
                 return ValuesBox(name, text, tip);
+            case TryInputKind.Text:
+            {
+                // A line of text (Module 15: the model's terms, the terms to test, the effect to read), worked out again as it is typed.
+                var box = new TextBox
+                {
+                    Text = text, Width = 300, Margin = new Thickness(0, 2, 0, 2), FontFamily = new FontFamily("Consolas"),
+                    ToolTip = tip + " Type the change; the results change as you type.",
+                };
+                box.TextChanged += (_, _) =>
+                {
+                    if (_resetting) return;
+                    _now[name] = box.Text;
+                    Changed(soon: true);
+                };
+                _resets.Add(() => box.Text = text);
+                // What to type, under the box, as the list box says "one value per line" (UX review 2026-12-01).
+                var hintText = name is "EffectOf"
+                    ? "letters (AC) or factor names joined with * (Temperature*Time)"
+                    : "terms separated by commas: Feed, Coolant, Feed*Coolant, Speed^2";
+                AutomationProperties.SetHelpText(box, hintText);
+                var stack = new StackPanel();
+                stack.Children.Add(box);
+                stack.Children.Add(new TextBlock { Text = hintText, Foreground = Muted, FontSize = 11 });
+                return stack;
+            }
             default:
                 return null;
         }

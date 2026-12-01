@@ -202,7 +202,7 @@ public class RegressionTests
         Assert.Contains(m.ChoicesFor(nameof(MultipleRegression.Table)), c => c.Label == "Housing");
         Assert.Contains(m.ChoicesFor(nameof(MultipleRegression.Response)), c => c.Label == "distance");
         Assert.Same(housing, m.LinkedObject(nameof(MultipleRegression.Table)));
-        Assert.Equal(3, MethodCatalog.For(typeof(MultipleRegression)).Count);
+        Assert.Equal(5, MethodCatalog.For(typeof(MultipleRegression)).Count);   // three selections, the partial F-test, the second-order surface (Module 15)
         Assert.All(MethodCatalog.For(typeof(MultipleRegression)), mm => Assert.Empty(MethodContract.Verify(mm)));
 
         var blank = new MultipleRegression();

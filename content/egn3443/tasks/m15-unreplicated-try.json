@@ -1,0 +1,112 @@
+{
+  "id": "st.m15.unreplicated.try",
+  "title": "Plasma etch rate: an unreplicated 2⁴",
+  "analysis": "FactorialDesign",
+  "intro": "A plasma etcher's etch rate (nm/min) at two levels of four factors — RF power 200 or 300 W (A), gas flow 100 or 150 sccm (B), chamber pressure 3 or 6 Pa (C), electrode gap 0.8 or 1.2 cm (D) — each of the 16 combinations run once. With every interaction in the model no degrees of freedom are left for error, so Lenth's method judges the effects.",
+  "tables": [
+    {
+      "name": "Etch",
+      "columns": {
+        "Power": [
+          200,
+          300,
+          200,
+          300,
+          200,
+          300,
+          200,
+          300,
+          200,
+          300,
+          200,
+          300,
+          200,
+          300,
+          200,
+          300
+        ],
+        "Gas flow": [
+          100,
+          100,
+          150,
+          150,
+          100,
+          100,
+          150,
+          150,
+          100,
+          100,
+          150,
+          150,
+          100,
+          100,
+          150,
+          150
+        ],
+        "Pressure": [
+          3,
+          3,
+          3,
+          3,
+          6,
+          6,
+          6,
+          6,
+          3,
+          3,
+          3,
+          3,
+          6,
+          6,
+          6,
+          6
+        ],
+        "Gap": [
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          0.8,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ],
+        "Etch rate": [
+          513,
+          618,
+          515,
+          630,
+          490,
+          546,
+          513,
+          552,
+          519,
+          617,
+          526,
+          628,
+          499,
+          556,
+          512,
+          558
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Etch rate",
+    "Table": "@Etch/",
+    "Factors": "Power, Gas flow, Pressure, Gap",
+    "Response": "Etch rate",
+    "Terms": "All",
+    "EffectOf": "AC",
+    "Alpha": 0.05
+  }
+}

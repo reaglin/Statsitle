@@ -10,16 +10,28 @@
    "code": "STA2023",
    "title": "Elementary Statistics",
    "guide": "https://floridacourserepo.com/courses/sta2023/guide"
+  },
+  {
+   "code": "STA3032",
+   "title": "Probability and Statistics for Engineers",
+   "guide": "https://floridacourserepo.com/courses/sta3032/guide"
   }
  ],
  "parts": {
   "Part I": [
    "EGN3443",
-   "STA2023"
+   "STA2023",
+   "STA3032"
+  ],
+  "Part II": [
+   "EGN3443",
+   "STA2023",
+   "STA3032"
   ],
   "Part III": [
    "EGN3443",
-   "STA2023"
+   "STA2023",
+   "STA3032"
   ]
  },
  "modules": {
@@ -38,6 +50,10 @@
      {
       "course": "STA2023",
       "what": "optional 1: A statistical package"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 5: Analysis with software"
      }
     ]
    },
@@ -66,6 +82,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -83,6 +103,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -100,6 +128,14 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -113,6 +149,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -126,6 +166,14 @@
      {
       "course": "EGN3443",
       "what": "13: Statistical process control"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
      }
     ]
    }
@@ -141,6 +189,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -154,6 +206,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -167,6 +223,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -180,6 +240,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -197,6 +261,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    }
@@ -212,6 +280,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -225,6 +297,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -242,6 +318,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -255,6 +335,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -268,6 +352,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    }
@@ -283,6 +371,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -296,6 +392,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -309,6 +413,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -322,6 +434,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -335,6 +455,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    }
@@ -350,6 +478,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -363,6 +499,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -376,6 +520,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -389,6 +541,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    }
@@ -408,6 +568,10 @@
      {
       "course": "STA2023",
       "what": "topic 1: Sampling and study design"
+     },
+     {
+      "course": "STA3032",
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -421,6 +585,10 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "5: Sampling distributions and the CLT"
      }
     ]
    },
@@ -434,6 +602,10 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "5: Sampling distributions and the CLT"
      }
     ]
    },
@@ -447,6 +619,10 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "5: Sampling distributions and the CLT"
      }
     ]
    },
@@ -460,6 +636,10 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "5: Sampling distributions and the CLT"
      }
     ]
    }
@@ -471,6 +651,10 @@
      {
       "course": "EGN3443",
       "what": "6: Point estimation"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
      }
     ]
    },
@@ -484,6 +668,10 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "5: Sampling distributions and the CLT"
      }
     ]
    },
@@ -497,6 +685,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
      }
     ]
    },
@@ -510,6 +702,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
      }
     ]
    },
@@ -527,6 +723,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
      }
     ]
    }
@@ -542,6 +742,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -559,6 +763,10 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -572,6 +780,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -585,6 +797,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -598,6 +814,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    }
@@ -613,6 +833,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -626,6 +850,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -639,6 +867,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -656,6 +888,14 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -669,6 +909,10 @@
      {
       "course": "STA2023",
       "what": "optional topic 3: Non-parametric alternatives"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional topic 6: Nonparametric methods"
      }
     ]
    }
@@ -684,6 +928,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -697,6 +945,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -710,6 +962,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -723,6 +979,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -740,6 +1000,14 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    }
@@ -755,6 +1023,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -768,6 +1040,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -781,6 +1057,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -794,6 +1074,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -811,6 +1095,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    }
@@ -822,6 +1110,14 @@
      {
       "course": "EGN3443",
       "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 1: Multiple regression"
      }
     ]
    },
@@ -831,6 +1127,10 @@
      {
       "course": "EGN3443",
       "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 1: Multiple regression"
      }
     ]
    },
@@ -840,6 +1140,10 @@
      {
       "course": "EGN3443",
       "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 1: Multiple regression"
      }
     ]
    },
@@ -849,6 +1153,10 @@
      {
       "course": "EGN3443",
       "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 1: Multiple regression"
      }
     ]
    },
@@ -862,6 +1170,14 @@
      {
       "course": "EGN3443",
       "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 1: Multiple regression"
      }
     ]
    }
@@ -877,6 +1193,10 @@
      {
       "course": "EGN3443",
       "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -890,12 +1210,21 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
    {
     "outcome": "st.m13.o3",
-    "meets": []
+    "meets": [
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
+     }
+    ]
    },
    {
     "outcome": "st.m13.o4",
@@ -903,6 +1232,10 @@
      {
       "course": "EGN3443",
       "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -912,6 +1245,10 @@
      {
       "course": "EGN3443",
       "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    }
@@ -927,6 +1264,10 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
      }
     ]
    },
@@ -940,6 +1281,10 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
      }
     ]
    },
@@ -953,6 +1298,10 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
      }
     ]
    },
@@ -962,6 +1311,10 @@
      {
       "course": "EGN3443",
       "what": "optional 2: Advanced ANOVA and DOE"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
      }
     ]
    },
@@ -975,6 +1328,101 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
+     }
+    ]
+   }
+  ],
+  "st.m15": [
+   {
+    "outcome": "st.m15.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 1: Multiple regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m15.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m15.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m15.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "12: Design of experiments"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 2: Advanced ANOVA and DOE"
+     },
+     {
+      "course": "STA2023",
+      "what": "topic 1: Sampling and study design"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m15.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 2: Advanced ANOVA and DOE"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
      }
     ]
    }
@@ -990,6 +1438,10 @@
      {
       "course": "STA2023",
       "what": "topic 1: Sampling and study design"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 3: ANOVA for designed experiments"
      }
     ]
    },
@@ -1003,6 +1455,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -1016,6 +1472,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -1025,6 +1485,10 @@
      {
       "course": "EGN3443",
       "what": "14: Reliability engineering"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
      }
     ]
    },
@@ -1038,6 +1502,10 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -1047,6 +1515,10 @@
      {
       "course": "EGN3443",
       "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    }
@@ -1062,6 +1534,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -1071,6 +1547,10 @@
      {
       "course": "EGN3443",
       "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -1084,6 +1564,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -1097,6 +1581,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1114,6 +1606,14 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -1131,6 +1631,14 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    }
@@ -1142,6 +1650,14 @@
      {
       "course": "EGN3443",
       "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1159,6 +1675,14 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional topic 6: Nonparametric methods"
      }
     ]
    },
@@ -1168,6 +1692,14 @@
      {
       "course": "EGN3443",
       "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1185,6 +1717,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1208,6 +1748,10 @@
      {
       "course": "STA2023",
       "what": "topic 1: Sampling and study design"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
      }
     ]
    },
@@ -1217,6 +1761,10 @@
      {
       "course": "EGN3443",
       "what": "10: Correlation analysis"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
      }
     ]
    },
@@ -1230,6 +1778,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -1247,6 +1799,10 @@
      {
       "course": "STA2023",
       "what": "topic 1: Sampling and study design"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
      }
     ]
    },
@@ -1260,6 +1816,14 @@
      {
       "course": "STA2023",
       "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1273,6 +1837,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    }
@@ -1288,6 +1856,10 @@
      {
       "course": "EGN3443",
       "what": "optional 1: Advanced regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -1301,6 +1873,10 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
      }
     ]
    },
@@ -1314,6 +1890,10 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
      }
     ]
    },
@@ -1327,6 +1907,10 @@
      {
       "course": "STA2023",
       "what": "1: Visualise and summarise data"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
      }
     ]
    },
@@ -1348,6 +1932,22 @@
      {
       "course": "STA2023",
       "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
      }
     ]
    }
@@ -1363,6 +1963,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
      }
     ]
    },
@@ -1376,6 +1980,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "8: Fit a regression model and judge its adequacy"
      }
     ]
    },
@@ -1393,6 +2001,18 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "2: Probability, conditional probability, Bayes' theorem"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1410,6 +2030,14 @@
      {
       "course": "STA2023",
       "what": "optional 3: Chi-square tests or one-way ANOVA"
+     },
+     {
+      "course": "STA3032",
+      "what": "7: Hypothesis tests and the two errors"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional topic 6: Nonparametric methods"
      }
     ]
    },
@@ -1423,6 +2051,14 @@
      {
       "course": "STA2023",
       "what": "2: Basic probability"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
      }
     ]
    },
@@ -1436,6 +2072,10 @@
      {
       "course": "STA2023",
       "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
      }
     ]
    }

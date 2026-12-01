@@ -1,0 +1,79 @@
+{
+  "id": "st.m15.interactions.eg",
+  "title": "Surface roughness: feed rate, coolant and their interaction",
+  "analysis": "MultipleRegression",
+  "intro": "Sixteen cuts on a lathe, eight dry and eight with flood coolant, at feed rates from 0.10 to 0.45 mm/rev: the surface roughness Ra (µm) of each. Coolant is an indicator variable (0 = dry, 1 = flood). The model Roughness = b₀ + b₁·Feed + b₂·Coolant + b₃·Feed·Coolant lets the coolant change both the level and the slope; the partial F-test asks whether the coolant terms matter together.",
+  "tables": [
+    {
+      "name": "Machining",
+      "columns": {
+        "Feed": [
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.1,
+          0.15,
+          0.2,
+          0.25,
+          0.3,
+          0.35,
+          0.4,
+          0.45
+        ],
+        "Coolant": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "Roughness": [
+          0.9,
+          1.3,
+          1.43,
+          1.8,
+          2.31,
+          2.62,
+          2.82,
+          3.03,
+          0.48,
+          0.63,
+          0.97,
+          0.91,
+          1.13,
+          1.26,
+          1.62,
+          1.61
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Roughness with an interaction",
+    "Table": "@Machining/",
+    "Response": "Roughness",
+    "Predictors": "Feed, Coolant, Feed*Coolant",
+    "CoefficientOf": "Feed*Coolant",
+    "TermsToTest": "Coolant, Feed*Coolant",
+    "Selection": "AllEntered",
+    "Confidence": 0.95,
+    "Folds": 0,
+    "HoldOutShare": 0
+  }
+}
