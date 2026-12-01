@@ -63,7 +63,7 @@ public sealed class WindowRoomTests
             Assert.True(path.Dashboard.TextWidth < path.Common.TextWidth);
             Assert.True(parts[0].Children[0].TextWidth < parts[0].TextWidth);
 
-            // Collapse Menu folds everything; one part opens on its own; going to an item opens only its part and module.
+            // Fold the parts folds everything; one part opens on its own; going to an item opens only its part and module.
             path.Common.IsExpanded = true;
             path.FoldAll();
             Assert.All(path.AllNodes, n => Assert.False(n.IsExpanded));
@@ -124,9 +124,9 @@ public sealed class WindowRoomTests
                 {
                     page.SignIn(ada);
                     WpfHost.Pump();
-                    // W.3, W.5: PlusBook Learning's block, green, under the lavender tree, with Collapse Menu.
+                    // W.3, W.5: PlusBook Learning's block, green, under the lavender tree, with Fold the parts.
                     Assert.Equal("PlusBook Learning", page.PathTitle.Text);
-                    Assert.Equal("Collapse Menu", page.FoldAllButton.Content);
+                    Assert.Equal("Fold the parts", page.FoldAllButton.Content);   // W.11
                     Assert.True(page.PathInfo.IsExpanded);
                     Assert.True(page.PathTree.TranslatePoint(new Point(0, 0), page).Y < page.PathInfo.TranslatePoint(new Point(0, 0), page).Y);
                     var tree = page.PathTree.ActualHeight;
@@ -173,7 +173,7 @@ public sealed class WindowRoomTests
                     Assert.True(workbench);
                     Assert.False(page.Path.Workbench.IsSelected); // so choosing it again works
 
-                    // W.1: Collapse Menu folds everything; the item on screen stays when its module folds.
+                    // W.1: Fold the parts folds everything; the item on screen stays when its module folds.
                     var item = content.Package.Modules.First(m => m.Number == 2).Items[0];
                     page.Path.Select(item);
                     WpfHost.Pump();

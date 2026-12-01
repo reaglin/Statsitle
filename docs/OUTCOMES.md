@@ -13,7 +13,7 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 | `st.m0.o2` | Run the course's Python or R code and read the results it prints. | 0.2 Python and R for this course | 1 | 0 / 0 |
 | `st.m0.o3` | Organize an assignment as a report with the course's sections, from the title to the appendices. | 0.3 The report template | — | 0 / 6 |
 
-## Module 1: Statistics for Engineers
+## Module 1: Introduction to Statistics for Engineers
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
@@ -152,7 +152,167 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 | `st.m14.o4` | Differentiate between main effects and interaction effects in a multi-factor ANOVA design by analyzing F-statistics and their associated p-values for each variance component | 14.5 Multi-factor designs | 1 | 2 / 0 |
 | `st.m14.o5` | Select an appropriate post-hoc testing procedure and interpret its pairwise comparison output to identify which specific group means differ following a significant ANOVA result | 14.6 Post-hoc testing and interpreting results | 1 | 2 / 0 |
 
+## Module 15: "Advanced Regression and Experimental Design"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m15.o1` | Fit and compare multiple linear, polynomial and nonlinear regression models for an engineering response | **none** | — | 0 / 0 |
+| `st.m15.o2` | Plan a factorial experiment, estimate its main effects and interactions, and explore a response surface | **none** | — | 0 / 0 |
+
+## Module 16: "Stochastic Processes"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m16.o1` | Model a system that evolves over time as a Markov chain or a Poisson process, and find its long-run behaviour | **none** | — | 0 / 0 |
+| `st.m16.o2` | Describe the Wiener process (Brownian motion) and the idea of stochastic calculus for systems driven by noise | **none** | — | 0 / 0 |
+
+## Module 17: "Multivariate and Reliability Analysis"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m17.o1` | Analyse several correlated measurements together with multivariate models, and monitor a process with quality-control charts | **none** | — | 0 / 0 |
+| `st.m17.o2` | Find the reliability of a system from its components, and propagate the uncertainty of inputs to a result | **none** | — | 0 / 0 |
+
+## Module 18: "Bayesian and Computational Statistics"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m18.o1` | Update a prior belief with data by Bayesian inference, and estimate parameters by maximum likelihood | **none** | — | 0 / 0 |
+| `st.m18.o2` | Answer a question by Monte Carlo simulation, and put an interval on an estimate by bootstrapping | **none** | — | 0 / 0 |
+
+## Module 19: "Biology and Medicine"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m19.o1` | Explain how a clinical trial uses randomisation, blinding and a planned sample size, and compare two treatments' outcome rates | 19.1 Clinical trials | 1 | 2 / 0 |
+| `st.m19.o2` | Calculate incidence, prevalence, relative risk and the odds ratio from a study's 2 × 2 table, and explain confounding | 19.2 Epidemiology | 1 | 2 / 0 |
+| `st.m19.o3` | Find a diagnostic test's predictive values from its sensitivity, specificity and the prevalence with Bayes' rule, and read an ROC curve | 19.3 Diagnostic tests | 1 | 2 / 0 |
+| `st.m19.o4` | Estimate a survival curve with the Kaplan–Meier method, and describe time to an event with the hazard and a parametric model | 19.4 Survival analysis | 1 | 1 / 0 |
+| `st.m19.o5` | Test Hardy–Weinberg equilibrium with a chi-square test, and control the false discovery rate when many genes are tested at once | 19.5 Genetics and genomics | 1 | 2 / 0 |
+| `st.m19.o6` | Fit a dose–response line on the logit scale and estimate the LD50 or EC50 | 19.6 Dose–response and bioassay | 1 | 1 / 0 |
+
+## Module 20: "Business and Economics"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m20.o1` | Estimate a price elasticity from a log–log regression on economic data, and explain how an omitted variable can bias it | 20.1 Econometrics | 1 | 2 / 0 |
+| `st.m20.o2` | Forecast an economic series with a trend, a moving average or exponential smoothing, and give the forecast's uncertainty | 20.2 Economic forecasting | 1 | 1 / 0 |
+| `st.m20.o3` | Calculate inflation from a price index, and fit and read a Taylor rule for a central bank's policy rate | 20.3 Monetary policy | 1 | 2 / 0 |
+| `st.m20.o4` | Measure the risk of a decision with the expected value, the standard deviation and the Value at Risk | 20.4 Risk and uncertainty | 1 | 2 / 0 |
+| `st.m20.o5` | Estimate a stock's beta and alpha by regression, and explain diversification with the variance of a portfolio | 20.5 Asset pricing | 1 | 2 / 0 |
+| `st.m20.o6` | Design and analyse market research: a survey's margin of error and an A/B test of two conversion rates | 20.6 Market research and A/B testing | 1 | 1 / 0 |
+
+## Module 21: "Environmental and Earth Sciences"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m21.o1` | Estimate a design flood or rainfall from annual maxima with a probability distribution, and relate the return period to the exceedance probability | 21.1 Frequency analysis of floods and rainfall | 1 | 2 / 0 |
+| `st.m21.o2` | Detect and size a trend in a climate or environmental record with regression and the Mann–Kendall test | 21.2 Extreme values and climate trends | 1 | 2 / 0 |
+| `st.m21.o3` | Model skewed monitoring data with a lognormal distribution, judge compliance with a standard, and handle values below a detection limit | 21.3 Water and air quality monitoring | 1 | 1 / 0 |
+| `st.m21.o4` | Interpolate a quantity between measured places, and read a variogram's nugget, slope, sill and range | 21.4 Spatial statistics | — | 1 / 5 |
+| `st.m21.o5` | Describe earthquake occurrence with the Gutenberg–Richter law and the chance of at least one event with a Poisson model | 21.5 Earthquakes and natural hazards | 1 | 2 / 0 |
+| `st.m21.o6` | Estimate an animal population by mark–recapture and describe a community with a diversity index | 21.6 Ecological sampling | 1 | 2 / 0 |
+
+## Module 22: "Social Sciences and Psychology"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m22.o1` | Plan a survey sample, report a poll's margin of error, and explain the errors it does not cover (coverage, nonresponse, wording) | 22.1 Survey design and polling | 1 | 2 / 0 |
+| `st.m22.o2` | Build a scale from Likert items and judge its reliability with Cronbach's alpha and its validity | 22.2 "Measurement: Likert scales, reliability and validity" | — | 1 / 5 |
+| `st.m22.o3` | Analyse a two-group psychology experiment, report the effect size, and read and write an APA results line | 22.3 Experiments in psychology | 1 | 2 / 0 |
+| `st.m22.o4` | Tell correlation from causation in observational data, and recognise confounding and Simpson's paradox | 22.4 Correlation, causation and confounding | 1 | 2 / 0 |
+| `st.m22.o5` | Turn a raw test score into a z-score, a standard score and a percentile against norms, and explain the idea of factor analysis | 22.5 "Psychometrics: scores, norms and percentiles" | 1 | 2 / 0 |
+| `st.m22.o6` | Explain the replication crisis, p-hacking and preregistration, and plan a study with enough power | 22.6 The replication crisis | 1 | 1 / 0 |
+
+## Module 23: "Data Science and Computing"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m23.o1` | Judge a predictive model on data it has not seen, with a training and test split and cross-validation, and recognise overfitting | 23.1 "Learning from data: training, testing and cross-validation" | 1 | 2 / 0 |
+| `st.m23.o2` | Read a classifier's confusion matrix and calculate accuracy, precision, recall and the F1 score, and explain logistic regression as a classifier | 23.2 Classification and its measures | — | 2 / 5 |
+| `st.m23.o3` | Run and read an online A/B test at scale, including the traps of peeking and many metrics, and judge practical significance | 23.3 Online experiments | 1 | 1 / 0 |
+| `st.m23.o4` | Classify with naive Bayes by combining a prior with the evidence of several features | 23.4 Naive Bayes | 1 | 2 / 0 |
+| `st.m23.o5` | Group data with k-means and flag anomalies with z-scores, fences and control limits | 23.5 Clustering and anomaly detection | 1 | 2 / 0 |
+| `st.m23.o6` | Benchmark a system's performance with a confidence interval, model arrivals with the Poisson distribution, and calculate availability | 23.6 Performance and reliability of systems | 1 | 1 / 0 |
+
+## Module 24: "Sports"
+
+| ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
+|---|---|---|---|---|
+| `st.m24.o1` | Compare batting statistics by how well they track run scoring, and explain regression to the mean in player performance | 24.1 Sabermetrics and moneyball | 1 | 2 / 0 |
+| `st.m24.o2` | Fit the Pythagorean expectation as a regression on the log scale, and read a team's luck from its residual | 24.2 The Pythagorean expectation | 1 | 2 / 0 |
+| `st.m24.o3` | Calculate an Elo expected score and rating change, a win probability from the score and the time left, and the chance of winning a series | 24.3 Ratings and win probability | 1 | 2 / 0 |
+| `st.m24.o4` | Test for a hot hand with a 2 × 2 table and a runs test, and explain what chance alone produces in a sequence of shots | 24.4 Streaks and the hot hand | 1 | 2 / 0 |
+| `st.m24.o5` | Turn odds into implied probabilities, explain why they add to more than 1, and calculate an expected value | 24.5 Odds as probability | 1 | 1 / 0 |
+| `st.m24.o6` | Judge a fitness test's reliability with the test–retest correlation and the typical error, and decide whether a change is bigger than the smallest worthwhile change | 24.6 Sports science and measurement | 1 | 1 / 0 |
+
 ## Totals
 
-72 outcomes; 98 graded exercises, 140 module-check questions and 192 practice questions
+116 outcomes; 131 graded exercises, 200 module-check questions and 207 practice questions
 list one of them (an exercise counts once for each outcome its item lists).
+
+## How the outcomes meet the statewide course guides (W.13)
+
+Statistics+ follows Ron's own course, EGN3443 (https://reaglin.github.io/EGN3443/). Its outcomes are mapped here to the
+statewide guides on the Florida Course Repository: **EGN3443 Statistical Topics in Engineering** (about 4 schools) and
+**STA2023 Elementary Statistics** (40 schools, the most offered statistics course in Florida). **STA3032 Probability and
+Statistics for Engineers** (5 schools, the engineering equivalent) has no guide yet: requested 2026-12-01, and added when it
+is published. The mapping is written by hand in `tools/outcome_guides.py`; `tools/make-outcomes.py` checks it against the
+content and writes `content/egn3443/outcome-map.json`, each module page's table *The courses these outcomes meet*. Part II is
+in development, so its modules are not mapped yet.
+
+*A PlusBook accompanies a real course* (Ron, 2026-11-30): a guide outcome the book does not meet is listed for the instructor,
+who steers the course; it is not a fault the book must close.
+
+### EGN3443 · Statistical Topics in Engineering
+
+| Guide | What it asks | The book's outcomes that meet it |
+|---|---|---|
+| 1 | Probability theory | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3` |
+| 2 | Discrete probability distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m20.o4`, `st.m21.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
+| 3 | Continuous probability distributions | `st.m1.o2`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m21.o1`, `st.m21.o3`, `st.m22.o5` |
+| 4 | Joint and marginal distributions | `st.m20.o5` |
+| 5 | Sampling distributions and the CLT | `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2` |
+| 6 | Point estimation | `st.m7.o1` |
+| 7 | Confidence intervals | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m9.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m23.o6` |
+| 8 | Hypothesis testing | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
+| 9 | Simple and multiple linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m24.o2` |
+| 10 | Correlation analysis | `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
+| 11 | Analysis of variance | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o5` |
+| 12 | Design of experiments | `st.m19.o1` |
+| 13 | Statistical process control | `st.m1.o5`, `st.m23.o5` |
+| 14 | Reliability engineering | `st.m19.o4`, `st.m23.o6` |
+| 15 | Statistical software | `st.m0.o2` |
+| 16 | Communicating statistical results | `st.m0.o3`, `st.m2.o5`, `st.m7.o5`, `st.m11.o5` |
+| optional 1 | Advanced regression | `st.m12.o5`, `st.m13.o1`, `st.m13.o4`, `st.m13.o5`, `st.m19.o6`, `st.m23.o2` |
+| optional 2 | Advanced ANOVA and DOE | `st.m14.o4` |
+| optional 3 | Advanced reliability | **none** |
+| optional 4 | Monte Carlo simulation | `st.m3.o3` |
+| optional 5 | Bayesian statistics | **none** |
+| optional 6 | Nonparametric statistics | `st.m9.o5`, `st.m21.o2`, `st.m24.o4` |
+| topic 1 | Introduction: descriptive statistics, population and sample | `st.m1.o1`, `st.m1.o4`, `st.m1.o5`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m6.o1` |
+
+Gaps, left to the instructor: optional 3 (Advanced reliability); optional 5 (Bayesian statistics).
+
+### STA2023 · Elementary Statistics
+
+| Guide | What it asks | The book's outcomes that meet it |
+|---|---|---|
+| 1 | Visualise and summarise data | `st.m1.o1`, `st.m1.o4`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m23.o5` |
+| 2 | Basic probability | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3`, `st.m24.o5` |
+| 3 | Random variables, sampling distributions, the CLT | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m6.o1`, `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2`, `st.m20.o4`, `st.m21.o5`, `st.m22.o5` |
+| 4 | Confidence intervals and hypothesis tests | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m23.o6` |
+| 5 | Correlation and linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m13.o2`, `st.m20.o1`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o2`, `st.m24.o6` |
+| optional 1 | A statistical package | `st.m0.o2` |
+| optional 2 | A small project on real data | `st.m0.o3` |
+| optional 3 | Chi-square tests or one-way ANOVA | `st.m8.o2`, `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o5`, `st.m19.o5`, `st.m24.o4` |
+| topic 1 | Sampling and study design | `st.m6.o1`, `st.m19.o1`, `st.m22.o1`, `st.m22.o4` |
+| optional topic 3 | Non-parametric alternatives | `st.m9.o5` |
+
+Every outcome of this guide is met.
+
+### The book's own
+
+Outcomes neither guide asks for: `st.m0.o1`, `st.m13.o3`, `st.m21.o4`, `st.m21.o6`, `st.m23.o1`.
+
+Thin in the guides' terms today and taught in Part II when it is written (in development): design of experiments (EGN3443 12; Module 15, the pilot), statistical process control and reliability (13, 14; Module 17), joint distributions (4; Module 17), Monte Carlo simulation and Bayesian statistics (optional 4, 5; Module 18).

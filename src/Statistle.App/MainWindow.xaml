@@ -497,6 +497,15 @@
                 <MenuItem x:Name="BackupMenu" Header="_Back up my progress…" Click="Backup_Click"
                           ToolTip="Saves a copy of your progress file to a USB drive or a cloud folder, in case this computer is changed" ToolTipService.ShowOnDisabled="True" />
             </MenuItem>
+            <!-- W.8, W.11: the Course's room, from the menu as well as its bars and keys. -->
+            <MenuItem Header="_Go" SubmenuOpened="GoMenu_Opened">
+                <MenuItem x:Name="ToggleMenuItem" Header="Show or hide the _menu (PlusBook Learning)" InputGestureText="F2" Click="ToggleMenu_Click"
+                          ToolTip="Hides PlusBook Learning to the left so the page has more room, or shows it again" ToolTipService.ShowOnDisabled="True" />
+                <MenuItem x:Name="FoldPartsItem" Header="_Fold the parts" Click="FoldParts_Click"
+                          ToolTip="Folds PlusBook Tools, the parts and every module, so the list shows only the book's parts. The list stays on screen; to hide the whole list, use ◂ Hide menu or F2" ToolTipService.ShowOnDisabled="True" />
+                <MenuItem x:Name="ToggleHelpItem" Header="Show or hide _help" InputGestureText="F1" Click="ToggleHelp_Click"
+                          ToolTip="Hides help to the right so the page has more room, or shows it again" ToolTipService.ShowOnDisabled="True" />
+            </MenuItem>
             <MenuItem Header="_Help">
                 <MenuItem Header="_Help for this screen" Command="ApplicationCommands.Help" InputGestureText="F1"
                           ToolTip="Help about the screen you are on: in the Course, shows or hides the help panel on the right (what this screen is for and how to use the book); in the Workbench, the Instructions tab for what is selected." />

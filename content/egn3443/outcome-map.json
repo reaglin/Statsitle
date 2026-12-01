@@ -1,0 +1,1444 @@
+{
+ "madeBy": "tools/make-outcomes.py (the mapping in tools/outcome_guides.py, shown in docs/OUTCOMES.md)",
+ "courses": [
+  {
+   "code": "EGN3443",
+   "title": "Statistical Topics in Engineering",
+   "guide": "https://floridacourserepo.com/courses/egn3443/guide"
+  },
+  {
+   "code": "STA2023",
+   "title": "Elementary Statistics",
+   "guide": "https://floridacourserepo.com/courses/sta2023/guide"
+  }
+ ],
+ "parts": {
+  "Part I": [
+   "EGN3443",
+   "STA2023"
+  ],
+  "Part III": [
+   "EGN3443",
+   "STA2023"
+  ]
+ },
+ "modules": {
+  "st.m0": [
+   {
+    "outcome": "st.m0.o1",
+    "meets": []
+   },
+   {
+    "outcome": "st.m0.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "15: Statistical software"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 1: A statistical package"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m0.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "16: Communicating statistical results"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 2: A small project on real data"
+     }
+    ]
+   }
+  ],
+  "st.m1": [
+   {
+    "outcome": "st.m1.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m1.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m1.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m1.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m1.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "EGN3443",
+      "what": "13: Statistical process control"
+     }
+    ]
+   }
+  ],
+  "st.m2": [
+   {
+    "outcome": "st.m2.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m2.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m2.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m2.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m2.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "EGN3443",
+      "what": "16: Communicating statistical results"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   }
+  ],
+  "st.m3": [
+   {
+    "outcome": "st.m3.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m3.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m3.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 4: Monte Carlo simulation"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m3.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m3.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   }
+  ],
+  "st.m4": [
+   {
+    "outcome": "st.m4.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m4.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m4.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m4.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m4.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   }
+  ],
+  "st.m5": [
+   {
+    "outcome": "st.m5.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m5.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m5.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m5.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   }
+  ],
+  "st.m6": [
+   {
+    "outcome": "st.m6.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "topic 1: Introduction: descriptive statistics, population and sample"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA2023",
+      "what": "topic 1: Sampling and study design"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m6.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "5: Sampling distributions and the CLT"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m6.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "5: Sampling distributions and the CLT"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m6.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "5: Sampling distributions and the CLT"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m6.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "5: Sampling distributions and the CLT"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   }
+  ],
+  "st.m7": [
+   {
+    "outcome": "st.m7.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "6: Point estimation"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m7.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "5: Sampling distributions and the CLT"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m7.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m7.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m7.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "EGN3443",
+      "what": "16: Communicating statistical results"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   }
+  ],
+  "st.m8": [
+   {
+    "outcome": "st.m8.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m8.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m8.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m8.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m8.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   }
+  ],
+  "st.m9": [
+   {
+    "outcome": "st.m9.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m9.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m9.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m9.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m9.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 6: Nonparametric statistics"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional topic 3: Non-parametric alternatives"
+     }
+    ]
+   }
+  ],
+  "st.m10": [
+   {
+    "outcome": "st.m10.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m10.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m10.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m10.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m10.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   }
+  ],
+  "st.m11": [
+   {
+    "outcome": "st.m11.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m11.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m11.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m11.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m11.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "EGN3443",
+      "what": "16: Communicating statistical results"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   }
+  ],
+  "st.m12": [
+   {
+    "outcome": "st.m12.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m12.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m12.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m12.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m12.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     }
+    ]
+   }
+  ],
+  "st.m13": [
+   {
+    "outcome": "st.m13.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m13.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m13.o3",
+    "meets": []
+   },
+   {
+    "outcome": "st.m13.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m13.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     }
+    ]
+   }
+  ],
+  "st.m14": [
+   {
+    "outcome": "st.m14.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "11: Analysis of variance"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m14.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "11: Analysis of variance"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m14.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "11: Analysis of variance"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m14.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 2: Advanced ANOVA and DOE"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m14.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "11: Analysis of variance"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   }
+  ],
+  "st.m19": [
+   {
+    "outcome": "st.m19.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "12: Design of experiments"
+     },
+     {
+      "course": "STA2023",
+      "what": "topic 1: Sampling and study design"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m19.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m19.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m19.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "14: Reliability engineering"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m19.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m19.o6",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     }
+    ]
+   }
+  ],
+  "st.m20": [
+   {
+    "outcome": "st.m20.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m20.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m20.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m20.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m20.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "4: Joint and marginal distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m20.o6",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   }
+  ],
+  "st.m21": [
+   {
+    "outcome": "st.m21.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m21.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 6: Nonparametric statistics"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m21.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m21.o4",
+    "meets": []
+   },
+   {
+    "outcome": "st.m21.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m21.o6",
+    "meets": []
+   }
+  ],
+  "st.m22": [
+   {
+    "outcome": "st.m22.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     },
+     {
+      "course": "STA2023",
+      "what": "topic 1: Sampling and study design"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m22.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "10: Correlation analysis"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m22.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m22.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "10: Correlation analysis"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "topic 1: Sampling and study design"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m22.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m22.o6",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   }
+  ],
+  "st.m23": [
+   {
+    "outcome": "st.m23.o1",
+    "meets": []
+   },
+   {
+    "outcome": "st.m23.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 1: Advanced regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m23.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m23.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m23.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "13: Statistical process control"
+     },
+     {
+      "course": "STA2023",
+      "what": "1: Visualise and summarise data"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m23.o6",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "7: Confidence intervals"
+     },
+     {
+      "course": "EGN3443",
+      "what": "14: Reliability engineering"
+     },
+     {
+      "course": "STA2023",
+      "what": "4: Confidence intervals and hypothesis tests"
+     }
+    ]
+   }
+  ],
+  "st.m24": [
+   {
+    "outcome": "st.m24.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "10: Correlation analysis"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m24.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "9: Simple and multiple linear regression"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m24.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "1: Probability theory"
+     },
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m24.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "8: Hypothesis testing"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 6: Nonparametric statistics"
+     },
+     {
+      "course": "STA2023",
+      "what": "optional 3: Chi-square tests or one-way ANOVA"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m24.o5",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "2: Basic probability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m24.o6",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "10: Correlation analysis"
+     },
+     {
+      "course": "STA2023",
+      "what": "5: Correlation and linear regression"
+     }
+    ]
+   }
+  ]
+ }
+}

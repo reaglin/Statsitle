@@ -20,6 +20,75 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
+## Round 2026-12-01 — the readiness round: Learning Core 1.40.0, the window rules W.8–W.14, version 2.2.0
+
+⚠️ **For Ron.** Use `manual-test\Statistle.exe` (2.2.0, rebuilt 2026-12-01). Help ▸ About says 2.2.0. Sign in as a learner
+(or press New learner). Record each step ✅ / ❌ with a note.
+
+### BA. The path hides to the left (W.8) and Fold the parts (W.11)
+
+BA1. Open an item. Across the top of PlusBook Learning (left) is a lavender bar **◂ Hide menu**. Press it: the path disappears to the
+     left and the page takes the room; a narrow lavender **Menu (F2)** strip stays at the left edge.
+BA2. Press the strip: the path comes back at the width it had. Press **F2** twice: it hides and comes back (the focus stays sensible).
+BA3. Hide both the path (F2) and help (F1): the item has the whole window. Bring both back.
+BA4. Hide the path, Learner ▸ Sign out, sign in again: the path is still hidden for you. Sign in as another learner (or not at all):
+     it is open.
+BA5. The button under the path now reads **Fold the parts** (was Collapse Menu); it folds the parts and modules and the page stays.
+BA6. The new **Go** menu (between Learner and Help): Show or hide the menu (F2), Fold the parts, Show or hide help (F1). Press
+     Workbench (Ctrl+B) and open Go: the three are grey and their tooltip says to press Course first.
+BA7. Start here 0.1 *How Statistics+ works* describes Hide menu, the Menu strip, F2 and Fold the parts.
+
+### BB. Feedback about a page (W.10)
+
+BB1. Open item 8.3 and its **My notes** tab (Ctrl+5). At the top: **Send feedback about this page**, a line saying it goes to
+     Dr. Ron Eaglin and nothing from the progress file is sent, a ticked **Say which page: 8.3 …**, and **Send feedback…**.
+BB2. Press **Send feedback…**: the browser opens `softwareplus.ai/feedback/?program=statistle&version=2.2.0&module=8.3`.
+BB3. Untick Say which page and send again: the address has no `&module=`.
+BB4. Sign out (not signed in): the My notes tab still has the feedback box (and says to sign in for notes).
+
+### BC. The Print tab (W.12)
+
+BC1. Open any item of Module 9 and press **Print** (Ctrl+6). The band says what it prints; below it the whole module: its title, a
+     line that the check and every answer are left out, Part I and the date, *What you will be able to do*, the courses table,
+     topics, then each item.
+BC2. Each item has its lesson, its examples to try as text ("An example to try (on the Example tab …)"), **Worked example**
+     with its data table and **The results** table, and **Exercise** with its data and **Work out** blanks (no values). The module
+     check is not there.
+BC3. A code block on a lesson page (9.1's Python) keeps its comment lines as `# …` (not as headings).
+BC4. **Print this module…** opens Windows' print dialog; choose Microsoft Print to PDF: every page has the module's name at the top
+     and "Page n of m" at the foot. **Save as text…** writes a .txt you can open in Notepad.
+BC5. Open an item of Module 2, then press Print: Module 2 is shown (not Module 9). Open a Part II module's page: it has no items, so
+     there is nothing to print there.
+
+### BD. The courses these outcomes meet (W.13)
+
+BD1. Open Module 8's own page (choose *8. Hypothesis Testing I* in the path). Under *What you will be able to do* is **The courses
+     these outcomes meet**: a row per outcome, columns **EGN3443** and **STA2023**, cells such as "8: Hypothesis testing" and
+     "4: Confidence intervals and hypothesis tests".
+BD2. Module 24 (Part III) shows a table too; a Part II module (15) shows none (it is in development); Start here's table says its first
+     outcome (finding your way in Statistics+) is the book's own.
+BD3. ⚠️ Read the mapping in `docs/OUTCOMES.md`, section *How the outcomes meet the statewide course guides*: is each outcome mapped
+     fairly? The gaps listed there (EGN3443 optional 3 advanced reliability, optional 5 Bayesian) are for the instructor; Part II
+     covers them when it is written. STA3032 is waiting for its guide (requested 2026-12-01).
+
+### BE. Every screen fits 1280 × 720 (W.14)
+
+BE1. Settings ▸ Display: set the scale so the screen is about 1280 × 720 (a 1920 × 1080 screen at 150 %), or make the window
+     about 1280 × 700. Start Statistics+: the whole window is on the screen.
+BE2. In the Course at that size, help steps aside by itself (its light blue strip stays at the right) so the page keeps room for
+     its figures; F1 brings it back and it stays. All six tabs (Learn … Print) are visible.
+BE3. Open Help ▸ About, Learner ▸ Course Links…, and a note's window (right-click a paragraph ▸ Add a note): each fits on the
+     screen, nothing cut off.
+BE4. The Workbench at that size: a two-column form scrolls sideways if it must, but nothing is off the screen.
+BE5. Put the screen back as it was.
+
+### BF. Nothing else changed
+
+BF1. Do one exercise and one module check as before; Hand in a report still makes its PDF; the Workbench opens a project.
+BF2. Help ▸ Send feedback… opens the form with `version=2.2.0`.
+
+---
+
 ## Round 2026-11-23c — Part III · Additional Applications of Statistics (plan P.6, P.7)
 
 ✅ **Passed** (Ron, 2026-11-23: *"Excellent work, tests well."*)

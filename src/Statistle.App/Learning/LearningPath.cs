@@ -141,7 +141,7 @@ public sealed class LearningPath
 
     private static IEnumerable<PathNode> Self(PathNode n) => n.Children.SelectMany(Self).Prepend(n);
 
-    /// <summary>Collapse Menu (plan W.1, W.5): PlusBook Tools and every module fold, so the path shows the modules only.</summary>
+    /// <summary>Fold the parts (plan W.1, W.5, W.11; was Collapse Menu): PlusBook Tools and every module fold, so the path shows the modules only.</summary>
     public void FoldAll()
     {
         foreach (var n in AllNodes) n.IsExpanded = false;

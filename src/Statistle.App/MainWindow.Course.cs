@@ -284,7 +284,38 @@ public partial class MainWindow
     /// <summary>Presses Hide help ▸ or the strip in the Workbench (for the tests).</summary>
     public void ToggleWorkbenchHelp() => WorkbenchHelp_Click(this, new RoutedEventArgs());
 
+    /// <summary>Go: the Course's room (W.8, W.11); in the Workbench they say to go to the Course.</summary>
+    private void GoMenu_Opened(object sender, RoutedEventArgs e)
+    {
+        var inCourse = _coursePage is not null && CourseMode.IsChecked == true;
+        foreach (var item in new[] { ToggleMenuItem, FoldPartsItem, ToggleHelpItem })
+        {
+            item.IsEnabled = inCourse;
+            if (!inCourse) item.ToolTip = "These are for the Course: press Course (Ctrl+L) first";
+        }
+        if (inCourse)
+        {
+            ToggleMenuItem.ToolTip = "Hides PlusBook Learning to the left so the page has more room, or shows it again (F2)";
+            FoldPartsItem.ToolTip = "Folds PlusBook Tools, the parts and every module, so the list shows only the book's parts. The list stays on screen; to hide the whole list, use ◂ Hide menu or F2";
+            ToggleHelpItem.ToolTip = "Hides help to the right so the page has more room, or shows it again (F1, the same as Help ▸ Help for this screen)";
+        }
+    }
+
+    private void ToggleMenu_Click(object sender, RoutedEventArgs e) => _coursePage?.ToggleMenu();
+
+    private void FoldParts_Click(object sender, RoutedEventArgs e) => _coursePage?.FoldAll();
+
+    /// <summary>F2 anywhere in the window (W.8): in the Course the path hides or shows; in the Workbench it says where F2 works.</summary>
+    private void ToggleMenuKey()
+    {
+        if (_coursePage is not null && CourseMode.IsChecked == true) _coursePage.ToggleMenu();
+        else _workspace.Status = "F2 shows or hides the Course's menu: press Course (Ctrl+L) first.";
+    }
+
     /// <summary>Learner ▸ Course links… (Q17): the course website and the course in the LMS.</summary>
+
+    private void ToggleHelp_Click(object sender, RoutedEventArgs e) => _coursePage?.ToggleHelp();
+
     private void CourseLinks_Click(object sender, RoutedEventArgs e)
     {
         if (_coursePage is null) return;

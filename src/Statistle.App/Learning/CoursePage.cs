@@ -64,11 +64,19 @@ public sealed class CoursePage : UserControl
     private readonly TextBlock _pathTitle = new() { Text = "PlusBook Learning", FontSize = 15, FontWeight = FontWeights.SemiBold };
     private readonly TextBlock _totals = new() { TextWrapping = TextWrapping.Wrap };
     private readonly TextBlock _time = new() { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0) };
-    private readonly Button _foldAll = new() { Content = "Collapse Menu", Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+    private readonly Button _foldAll = new() { Content = "Fold the parts", Margin = new Thickness(0, 6, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
     private readonly Border _helpPanel = new() { Width = 320 };
     private readonly Border _helpStrip = new() { Visibility = Visibility.Collapsed };
     private readonly Button _hideHelp = new() { Content = "Hide help ▸" };
     private readonly Button _openHelp = new();
+    // W.8 (Ron, 2026-11-25): the path hides to the left as help hides to the right: Hide menu across its top, a Menu strip at the left edge.
+    private readonly Button _hideMenu = new() { Content = "◂ Hide menu" };
+    private readonly Button _openMenu = new();
+    private readonly Border _menuStrip = new() { Visibility = Visibility.Collapsed };
+    private Grid? _leftPanel;
+    private GridSplitter? _pathSplitter;
+    private ColumnDefinition? _pathColumn;
+    private GridLength _pathWidth = new(320);
     private readonly MarkdownView _help = new(); // a tab stop, so the keyboard can reach and scroll help (UX review 2026-11-23)
     private bool _showingPreferences;
 
@@ -78,6 +86,12 @@ public sealed class CoursePage : UserControl
     private readonly GlossaryPanel _glossary = new();
     private readonly TabItem _notesTab;
     private readonly TextBlock _notesSignIn;
+
+    // W.12, the Print tab (Learning Core 1.39's PrintPanel): the whole module as text, to print or to save (CoursePrint).
+    private readonly global::Learning.Wpf.PrintPanel _print = new();
+    private readonly TabItem _printTab;
+    private readonly PageFeedbackBox _pageFeedback = new();
+    private string? _printedFor;
     private Border _notesPage = new(), _glossaryPage = new();
     private readonly Button _courseText = new() { Content = "📘 Course website", Margin = new Thickness(0, 0, 6, 4), Visibility = Visibility.Collapsed };
     private readonly Button _courseLms = new() { Content = "🎓 Course in the LMS", Margin = new Thickness(0, 0, 6, 4), Visibility = Visibility.Collapsed };
@@ -138,28 +152,32 @@ public sealed class CoursePage : UserControl
         // under it in a light green block that folds down to its title, so the tree has the most room.
         var left = new Grid { Background = LearningTheme.Brush("FilesBrush") };
         left.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        left.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         left.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
         left.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        _leftPanel = left;
+        BuildMenuBar(left);
         _notSignedIn.Margin = new Thickness(10, 10, 10, 4);
         _tree.Padding = new Thickness(6, 8, 4, 8);
-        Grid.SetRow(_tree, 1);
+        Grid.SetRow(_notSignedIn, 1);
+        Grid.SetRow(_tree, 2);
         left.Children.Add(_notSignedIn);
         left.Children.Add(_tree);
         var blockBack = new Border { Background = LearningTheme.Brush("LearningBrush"), BorderBrush = LearningTheme.Brush("LearningLineBrush"), BorderThickness = new Thickness(0, 1, 0, 0) };
-        Grid.SetRow(blockBack, 2);
-        Grid.SetRow(_pathInfo, 2);
+        Grid.SetRow(blockBack, 3);
+        Grid.SetRow(_pathInfo, 3);
         left.Children.Add(blockBack);
         left.Children.Add(_pathInfo);
         _pathTitle.ToolTip = "Opens or folds the totals, your time, the key and the button under the path; folded, the path above has more room";
         _pathInfo.Header = _pathTitle;
         AutomationProperties.SetName(_pathInfo, "PlusBook Learning: totals, key and buttons");
-        AutomationProperties.SetHelpText(_pathInfo, "Your totals, your time, the key to the marks and Collapse Menu. Space opens or folds them");
+        AutomationProperties.SetHelpText(_pathInfo, "Your totals, your time, the key to the marks and Fold the parts. Space opens or folds them");
         var sectionButton = new Style(typeof(Button), (Style)Application.Current.FindResource("SectionButton"));
         sectionButton.Setters.Add(new Setter(BorderBrushProperty, LearningTheme.Brush("LearningLineBrush")));
         sectionButton.Setters.Add(new Setter(PaddingProperty, new Thickness(10, 3, 10, 3)));
         _foldAll.Style = sectionButton;
-        _foldAll.ToolTip = "Folds PlusBook Tools and every module, so the path shows only their names";
-        AutomationProperties.SetHelpText(_foldAll, "Open a module again with the arrow beside it, or the → key; each opens and folds on its own");
+        _foldAll.ToolTip = "Folds PlusBook Tools, the parts and every module, so the list shows only the book's parts. The list stays on screen; to hide the whole list, use ◂ Hide menu or F2";
+        AutomationProperties.SetHelpText(_foldAll, "Open a part or module again with the arrow beside it, or the → key; each opens and folds on its own");
         _foldAll.Click += (_, _) => FoldAll();
         _totals.ToolTip = "Items and modules complete in the whole course. My progress (in PlusBook Tools) has the detail";
         _time.ToolTip = "Time counts while you are using Statistics+ (a key or the mouse in the last two minutes), not while it sits idle";
@@ -215,7 +233,7 @@ public sealed class CoursePage : UserControl
         learnPanel.Children.Add(footer);
         learnPanel.Children.Add(_learn);
 
-        // No access keys on the tabs: Ctrl+1 to Ctrl+4 choose them, and Alt+L must open the Learner menu (UX sweep, plan 15.1).
+        // No access keys on the tabs: Ctrl+1 to Ctrl+6 choose them, and Alt+L must open the Learner menu (UX sweep, plan 15.1).
         _learnTab = Tab("Learn", learnPanel, "The lesson: the idea, the formulas, a worked case, and the Python and R (Ctrl+1)");
         AutomationProperties.SetName(_exampleParts, "This item's examples: choose one");
         _exampleParts.SelectionChanged += ExampleParts_SelectionChanged;
@@ -228,15 +246,30 @@ public sealed class CoursePage : UserControl
         _exerciseTab = Tab("Exercise", _exerciseHost, "Your turn: work out the results and check them, or answer the questions (Ctrl+3)");
         _referenceTab = Tab("Reference", _reference, "The formulas, the Python and R functions, and the sources, to look back at (Ctrl+4)");
         _notesSignIn = NotSignedInNotes();
-        var notesHost = new Grid();
-        notesHost.Children.Add(_itemNotes);
-        notesHost.Children.Add(_notesSignIn);
-        _notesTab = Tab("My notes", notesHost, "Your own notes on this item: write one, read them, change or delete them. Only you see them (Ctrl+5)");
+        // W.10 (Ron, 2026-11-25): Send feedback about this page, at the top of the tab, signed in or not.
+        _pageFeedback.Margin = new Thickness(10, 8, 10, 0);
+        _pageFeedback.Send = page => global::Learning.Wpf.WebPages.Open(PageFeedback.Url(page), Window.GetWindow(this), "Statistics+ — Send feedback");
+        _pageFeedback.Status = text => Status?.Invoke(text);
+        var notesBody = new Grid();
+        notesBody.Children.Add(_itemNotes);
+        notesBody.Children.Add(_notesSignIn);
+        var notesHost = new DockPanel();
+        DockPanel.SetDock(_pageFeedback, Dock.Top);
+        notesHost.Children.Add(_pageFeedback);
+        notesHost.Children.Add(notesBody);
+        _notesTab = Tab("My notes", notesHost, "Your own notes on this item: write one, read them, change or delete them. Only you see them. And Send feedback about this page to the author (Ctrl+5)");
         _tabs.Items.Add(_learnTab);
         _tabs.Items.Add(_exampleTab);
         _tabs.Items.Add(_exerciseTab);
         _tabs.Items.Add(_referenceTab);
         _tabs.Items.Add(_notesTab);
+        // No access key on the tab (the item's tabs have none: Ctrl+1 to Ctrl+6); the panel's buttons are P_rint this module… and _Save as text….
+        _printTab = Tab("Print", _print, "This whole module as text, to print or to save as a file: every item's lesson, its worked example and its exercise as set, the outcomes and the courses they meet; never the module check or the exercises' answers (Ctrl+6)");
+        AutomationProperties.SetName(_print, "Print: this whole module as text");
+        _print.Render = md => MarkdownView.Build(md, null);
+        _print.Status += (_, text) => Status?.Invoke(text);
+        _tabs.Items.Add(_printTab);
+        _tabs.SelectionChanged += (_, e) => { if (ReferenceEquals(e.OriginalSource, _tabs) && _tabs.SelectedItem == _printTab) ShowPrint(); };
         SetUpNotesAndGlossary();
 
         var header = new DockPanel();
@@ -258,13 +291,17 @@ public sealed class CoursePage : UserControl
         _itemPage = page;
 
         var grid = new Grid();
-        grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(320), MinWidth = 220 });
+        _pathColumn = new ColumnDefinition { Width = new GridLength(320), MinWidth = 220 };
+        grid.ColumnDefinitions.Add(_pathColumn);
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
         grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
         var splitter = new GridSplitter { Width = 5, HorizontalAlignment = HorizontalAlignment.Stretch, Background = LearningTheme.Brush("LineBrush"), ToolTip = "Drag to make PlusBook Learning wider or narrower" };
         Grid.SetColumn(splitter, 1);
+        _pathSplitter = splitter;
         var rightSide = new DockPanel();
         Grid.SetColumn(rightSide, 2);
+        DockPanel.SetDock(_menuStrip, Dock.Left);
+        rightSide.Children.Add(_menuStrip);
         BuildHelp(rightSide);
         rightSide.Children.Add(_right);
         grid.Children.Add(left);
@@ -272,13 +309,46 @@ public sealed class CoursePage : UserControl
         grid.Children.Add(rightSide);
         Content = grid;
 
+        InputBindings.Add(new KeyBinding(new RelayKey(() => ToggleMenu()), Key.F2, ModifierKeys.None));
         InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedItem = _learnTab), Key.D1, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedItem = _exampleTab), Key.D2, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedItem = _exerciseTab), Key.D3, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedItem = _referenceTab), Key.D4, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedItem = _notesTab), Key.D5, ModifierKeys.Control));
+        InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedItem = _printTab), Key.D6, ModifierKeys.Control));
+
+        // W.14: at a narrow width (a 1280 × 720 screen) help steps aside by itself, so the page keeps the room for its figures and
+        // tables; its strip stays, and it comes back when the window is wide again. The learner's own choice is not changed.
+        SizeChanged += (_, e) => { if (e.WidthChanged) FitHelpToWidth(e.NewSize.Width); };
 
         SignIn(null);
+    }
+
+    /// <summary>Below this width of the Course, help steps aside by itself (W.14): the page then keeps about 760 pixels, a figure's width.</summary>
+    public const double HelpStepsAsideBelow = 1420;
+
+    private bool _helpSteppedAside;
+
+    /// <summary>The learner opened or hid help themselves while Statistics+ is open: the width no longer moves it.</summary>
+    private bool _helpChosen;
+
+    /// <summary>Whether help stepped aside for the width (for the tests).</summary>
+    public bool HelpSteppedAside => _helpSteppedAside;
+
+    private void FitHelpToWidth(double width)
+    {
+        if (width <= 0) return;
+        if (width < HelpStepsAsideBelow && IsHelpOpen && !_helpChosen)
+        {
+            _helpSteppedAside = true;
+            SetHelp(false);
+            Status?.Invoke("The window is narrow, so help has stepped aside to give the page room: the light blue Help (F1) strip at the right edge opens it.");
+        }
+        else if (width >= HelpStepsAsideBelow && _helpSteppedAside)
+        {
+            _helpSteppedAside = false;
+            if (_session?.Data.Preferences.GetValueOrDefault(HelpPreference) != "folded") SetHelp(true);
+        }
     }
 
     private LearningProgress Progress => _session?.Data.Progress ?? _anonymous;
@@ -332,13 +402,16 @@ public sealed class CoursePage : UserControl
 
     private const string PathInfoPreference = "pathInfo";
     private const string HelpPreference = "helpPanel";
+    private const string MenuPreference = "pathPanel";
 
     /// <summary>The block under the tree and help, as this learner left them (both open the first time, and for nobody).</summary>
     private void ShowPreferences()
     {
         _showingPreferences = true;
         _pathInfo.IsExpanded = _session?.Data.Preferences.GetValueOrDefault(PathInfoPreference) != "folded";
-        SetHelp(_session?.Data.Preferences.GetValueOrDefault(HelpPreference) != "folded");
+        SetHelp(_session?.Data.Preferences.GetValueOrDefault(HelpPreference) != "folded" && !(ActualWidth > 0 && ActualWidth < HelpStepsAsideBelow));
+        _helpSteppedAside = !IsHelpOpen && _session?.Data.Preferences.GetValueOrDefault(HelpPreference) != "folded";
+        SetMenu(_session?.Data.Preferences.GetValueOrDefault(MenuPreference) != "folded");
         _showingPreferences = false;
     }
 
@@ -352,7 +425,7 @@ public sealed class CoursePage : UserControl
             Save();
         }
         Status?.Invoke(_pathInfo.IsExpanded
-            ? "PlusBook Learning's totals, time, key and Collapse Menu are open under the path."
+            ? "PlusBook Learning's totals, time, key and Fold the parts are open under the path."
             : "PlusBook Learning's block is folded to its title, so the path has more room. Choose PlusBook Learning to open it again.");
     }
 
@@ -362,7 +435,7 @@ public sealed class CoursePage : UserControl
     /// <summary>The block's title (for the tests).</summary>
     public TextBlock PathTitle => _pathTitle;
 
-    /// <summary>Collapse Menu (for the tests).</summary>
+    /// <summary>Fold the parts (for the tests).</summary>
     public Button FoldAllButton => _foldAll;
 
     /// <summary>The tree of the path (for the tests).</summary>
@@ -383,11 +456,13 @@ public sealed class CoursePage : UserControl
     /// <summary>Whether help shows on the right.</summary>
     public bool IsHelpOpen => _helpPanel.Visibility == Visibility.Visible;
 
-    /// <summary>Collapse Menu (plan W.1): PlusBook Tools and every module fold; the page on screen stays.</summary>
+    /// <summary>Fold the parts (plan W.1): PlusBook Tools and every module fold; the page on screen stays.</summary>
     public void FoldAll()
     {
         _path.FoldAll();
-        Status?.Invoke("The path shows PlusBook Tools and the modules only. Open one with the arrow beside it (or the → key); each opens and folds on its own.");
+        Status?.Invoke(IsMenuOpen
+            ? "The path shows PlusBook Tools, Start here and the book's parts, all folded. Open one with the arrow beside it (or the → key); each opens and folds on its own."
+            : "PlusBook Learning is hidden; its parts are folded for when you show it (the Menu (F2) strip at the left edge, or F2).");
     }
 
     private void SetHelp(bool open)
@@ -403,6 +478,8 @@ public sealed class CoursePage : UserControl
     public void ToggleHelp(bool fromButton = false)
     {
         var open = !IsHelpOpen;
+        _helpSteppedAside = false;   // the learner chose: help stays as they leave it, whatever the width
+        _helpChosen = true;
         var focusInHelp = _helpPanel.IsKeyboardFocusWithin;
         SetHelp(open);
         if (_session is not null)
@@ -415,6 +492,86 @@ public sealed class CoursePage : UserControl
         Status?.Invoke((open ? "Help is open on the right. Hide help (the light blue bar at its top, or F1) hides it."
                              : "Help is hidden to the right, so the page has more room. The light blue Help strip at the right edge (or F1) opens it again.")
                        + (_session is null ? " (Not signed in: this choice is not kept.)" : ""));
+    }
+
+    // ── W.8: the path hides to the left ─────────────────────────────────────
+
+    /// <summary>Whether PlusBook Learning shows on the left.</summary>
+    public bool IsMenuOpen => _leftPanel?.Visibility != Visibility.Collapsed;
+
+    /// <summary>Hide menu, the Menu strip and the button on it (for the tests).</summary>
+    public Button HideMenuButton => _hideMenu;
+
+    public Border MenuStrip => _menuStrip;
+
+    public Button OpenMenuButton => _openMenu;
+
+    private void SetMenu(bool open)
+    {
+        if (_leftPanel is null || _pathColumn is null || _pathSplitter is null) return;
+        if (!open && IsMenuOpen && _pathColumn.Width.Value > 0) _pathWidth = _pathColumn.Width;
+        _leftPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        _pathSplitter.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+        _pathColumn.MinWidth = open ? 220 : 0;
+        _pathColumn.Width = open ? _pathWidth : new GridLength(0);
+        _menuStrip.Visibility = open ? Visibility.Collapsed : Visibility.Visible;
+        _openMenu.ToolTip = "Shows PlusBook Learning again: PlusBook Tools, the parts, the modules and their items (F2)" +
+                            (_session is null ? ". Not signed in: your progress is not kept (Learner ▸ Sign in)." : "");
+    }
+
+    /// <summary>
+    /// F2, Hide menu and the Menu strip (W.8): PlusBook Learning hides to the left and comes back; the page takes the room. The learner's
+    /// choice is kept for them. From a button the focus follows to the one that now shows; F2 leaves it where it was (or moves it to the
+    /// strip when it was in the path being hidden).
+    /// </summary>
+    public void ToggleMenu(bool fromButton = false)
+    {
+        var open = !IsMenuOpen;
+        var focusInPath = _leftPanel?.IsKeyboardFocusWithin == true;
+        SetMenu(open);
+        if (_session is not null)
+        {
+            _session.Data.Preferences[MenuPreference] = open ? "open" : "folded";
+            Save();
+        }
+        if (fromButton) { if (open) _hideMenu.Focus(); else _openMenu.Focus(); }
+        else if (!open && focusInPath) _openMenu.Focus();
+        Status?.Invoke((open ? "PlusBook Learning is open on the left. Hide menu (the lavender bar at its top, or F2) hides it."
+                             : "PlusBook Learning is hidden to the left, so the page has more room. The lavender Menu strip at the left edge (or F2) shows it again.")
+                       + (_session is null ? " (Not signed in: this choice is not kept.)" : ""));
+    }
+
+    /// <summary>The lavender Hide menu bar across the top of the path, and the strip left at the left edge while the path is hidden.</summary>
+    private void BuildMenuBar(Grid left)
+    {
+        var barStyle = (Style)Application.Current.FindResource("MenuBarButton");
+        _hideMenu.Style = barStyle;
+        _hideMenu.HorizontalAlignment = HorizontalAlignment.Stretch;
+        _hideMenu.HorizontalContentAlignment = HorizontalAlignment.Center;
+        _hideMenu.Padding = new Thickness(8, 7, 8, 7);
+        _hideMenu.BorderThickness = new Thickness(0, 0, 0, 1);
+        _hideMenu.ToolTip = "Hides PlusBook Learning to the left, so the page has more room; the lavender Menu strip at the left edge (or F2) shows it again";
+        AutomationProperties.SetName(_hideMenu, "Hide menu");
+        _hideMenu.Click += (_, _) => ToggleMenu(fromButton: true);
+        Grid.SetRow(_hideMenu, 0);
+        left.Children.Add(_hideMenu);
+
+        _openMenu.Style = barStyle;
+        _openMenu.VerticalAlignment = VerticalAlignment.Stretch;
+        _openMenu.VerticalContentAlignment = VerticalAlignment.Top;
+        _openMenu.Padding = new Thickness(6, 12, 6, 12);
+        _openMenu.BorderThickness = new Thickness(0);
+        _openMenu.ToolTip = "Shows PlusBook Learning again: PlusBook Tools, the parts, the modules and their items (F2)";
+        AutomationProperties.SetName(_openMenu, "Menu (F2): show the menu");
+        var words = new StackPanel();
+        words.Children.Add(new TextBlock { Text = "▸", HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 0, 0, 6) });
+        words.Children.Add(new TextBlock { Text = "Menu (F2)", LayoutTransform = new RotateTransform(90) });
+        _openMenu.Content = words;
+        _openMenu.Click += (_, _) => ToggleMenu(fromButton: true);
+        _menuStrip.Child = _openMenu;
+        _menuStrip.SetResourceReference(Border.BackgroundProperty, "MenuBarBrush");
+        _menuStrip.SetResourceReference(Border.BorderBrushProperty, "FilesLineBrush");
+        _menuStrip.BorderThickness = new Thickness(0, 0, 1, 0);
     }
 
     /// <summary>Help on the right: the light blue Hide help bar across its top, and the strip left at the right edge while it is hidden.</summary>
@@ -516,6 +673,29 @@ public sealed class CoursePage : UserControl
     /// <summary>The My notes tab (for the tests).</summary>
     public TabItem NotesTab => _notesTab;
 
+    /// <summary>Send feedback about this page, on the My notes tab (for the tests).</summary>
+    public PageFeedbackBox PageFeedbackPart => _pageFeedback;
+
+    /// <summary>The Print tab and its panel (for the tests).</summary>
+    public TabItem PrintTab => _printTab;
+
+    public global::Learning.Wpf.PrintPanel PrintView => _print;
+
+    /// <summary>
+    /// The open item's module on the Print tab (W.12), made once per module: the core's page (ModulePrint) with this book's widgets,
+    /// worked examples and exercises (CoursePrint), its code blocks kept as written. A module in development prints only a notice.
+    /// </summary>
+    public void ShowPrint()
+    {
+        if (_item is not { } item || _printedFor == item.Module.Id) return;
+        var options = CoursePrint.Options(_content, Built);
+        var module = item.Module;
+        _print.Lead = global::Learning.Wpf.PrintPanel.LeadFor(options);
+        _print.Show(CoursePrint.Markdown(_content.Package, module, options), $"Statistics+ — Module {module.Number} {module.Title}",
+            ModulePrint.Notice(module, options) is null);
+        _printedFor = module.Id;
+    }
+
     /// <summary>The Course Links button (for the tests).</summary>
     public Button CourseLinksButton => _courseLinks;
 
@@ -533,6 +713,7 @@ public sealed class CoursePage : UserControl
     /// <summary>The item's notes: a ✎ after each paragraph that has one, the list on the My notes tab, and the count on the tab.</summary>
     private void RefreshNotes()
     {
+        _pageFeedback.Show(_item);
         if (_item is not { } item) return;
         // Both stay in the tab (the panel keeps the theme's resources); only one shows.
         _itemNotes.Visibility = _session is null ? Visibility.Collapsed : Visibility.Visible;
@@ -783,7 +964,7 @@ public sealed class CoursePage : UserControl
         PartShown = name;
         ScreenHelp("a part of the book",
             "What this part of the book is for, and the modules in it. Press a button under the title to open a module, or choose any module on the left. " +
-            "The part opens in the path when its page shows; the arrow beside a part folds or opens it, each part on its own, and **Collapse Menu** folds them all.");
+            "The part opens in the path when its page shows; the arrow beside a part folds or opens it, each part on its own, and **Fold the parts** folds them all.");
         Status?.Invoke((keptNote is null ? "" : keptNote + " ") + $"{name}: what it is and its modules." + (inDevelopment ? " This part is in development." : ""));
     }
 
@@ -931,17 +1112,18 @@ public sealed class CoursePage : UserControl
 
         - **PlusBook Tools** (+), at the top: **My progress** (▤: every module, the module checks, the outcomes to review, your time), **Hand in a report** (✉), **My notes** (✎), the **Glossary** (Aa) and the **Workbench** (∑), the calculator.
         - Then **Start here**, and the book's **parts** (📖), each with its modules. Choose a part to read what it is. A module opens on a page with what it teaches (its outcomes) and its items. Under it are its **items**, one topic each.
-        - The arrow beside PlusBook Tools, a part or a module opens or folds it, each on its own. **Collapse Menu** folds them all.
-        - Under the path, in green, are your totals, your time, the key to the marks, Collapse Menu and **Course Links**. Choose **PlusBook Learning** to fold them down and give the path more room.
+        - The arrow beside PlusBook Tools, a part or a module opens or folds it, each on its own. **Fold the parts** folds them all.
+        - Under the path, in green, are your totals, your time, the key to the marks, Fold the parts and **Course Links**. Choose **PlusBook Learning** to fold them down and give the path more room.
         - A module's mark: **★** mastered, **✓** complete, **↺** review suggested, **◐** in progress, **○** not started, **–** in development. An item's: **✓** complete, **◐** started, **○** not started.
 
-        ### The four tabs of an item
+        ### The tabs of an item
 
         - **Learn** (Ctrl+1): the lesson: the idea, the formulas, a worked case, the Python and R. **▶ Try it on the Example tab** opens the example that goes with what you have just read.
         - **Example** (Ctrl+2): examples to try, each with a figure: change the values and watch the results and the figure change. Then the worked example: the data, every result, the figures and the code (**Open in the Workbench** copies it to the calculator). With more than one, choose **Example 1**, **Example 2** … at the top. Nothing here counts toward your progress.
         - **Exercise** (Ctrl+3): your turn: work out the results (by hand, or in Python or R) and press **Check my answers**, or answer the questions.
         - **Reference** (Ctrl+4): the formulas, the Python and R functions, and the sources.
-        - **My notes** (Ctrl+5): your own notes on the item.
+        - **My notes** (Ctrl+5): your own notes on the item, and **Send feedback about this page** to the author.
+        - **Print** (Ctrl+6): the whole module as text, to print or save as a file: every lesson, each worked example, each exercise as it is set, the outcomes and the courses they meet. Never the module check or the answers.
 
         ### My notes, key terms and course links
 
@@ -978,7 +1160,9 @@ public sealed class CoursePage : UserControl
 
         ### Room on the screen
 
-        **Hide help ▸**, the light blue bar at the top of this panel, hides help to the right; the light blue **Help (F1)** strip at the right edge, or F1, opens it again. While you are signed in, Statistics+ remembers your choice, and whether PlusBook Learning's block is folded.
+        In a narrow window help steps aside by itself so the page keeps its room; the strip stays, and F1 brings it back. The **Go** menu has Show or hide the menu, Fold the parts and Show or hide help too.
+
+        **Hide help ▸**, the light blue bar at the top of this panel, hides help to the right; the light blue **Help (F1)** strip at the right edge, or F1, opens it again. **◂ Hide menu**, the lavender bar at the top of PlusBook Learning, hides the path to the left the same way; the lavender **Menu (F2)** strip at the left edge, or F2, shows it again. With both hidden the page has the whole window. While you are signed in, Statistics+ remembers each choice, and whether PlusBook Learning's block is folded.
 
         More help: Help ▸ Help on the web, or Help ▸ Send feedback to tell us what is missing.
         """;
@@ -1066,12 +1250,13 @@ public sealed class CoursePage : UserControl
         page.Children.Add(new MarkdownView { Markdown = ModuleMarkdown(m) });
         _right.Content = page;
         ScreenHelp("a module",
-            "A module's first page: what you will be able to do when you finish it (its outcomes, each with its mark), its items and where you are with each, and what the module is about. " +
+            "A module's first page: what you will be able to do when you finish it (its outcomes, each with its mark), the courses those outcomes meet (the statewide course guides, for you and your instructor), its items and where you are with each, and what the module is about. " +
             "Press the button under the title to start (or go on), or choose an item on the left. The arrow beside a module folds or opens its items.");
         Status?.Invoke($"Module {m.Number}: what it teaches and its items. Choose an item on the left, or press {(first is null ? "an item" : "the button")} to begin.");
     }
 
-    private string ModuleMarkdown(LearningModule m)
+    /// <summary>A module's first page as Markdown (public for the tests).</summary>
+    public string ModuleMarkdown(LearningModule m)
     {
         var md = new StringBuilder();
         if (m.Status == ModuleStatus.ComingLater)
@@ -1099,6 +1284,9 @@ public sealed class CoursePage : UserControl
                 _ => $"- ○ {op.Outcome.Text}",
             });
         md.AppendLine().AppendLine("*★ mastered · ↺ review suggested · ◐ in progress · ○ not started.*").AppendLine();
+        // W.13 (Learning Core 1.40.0): the courses these outcomes meet, only the module's Part's (from outcome-map.json; none for Start here
+        // or a module the map does not list).
+        if (_content.Package.OutcomeMarkdown(m) is { Length: > 0 } courses) md.AppendLine(courses).AppendLine();
         if (m.Items.Count > 0)
         {
             md.AppendLine("## The items in this module").AppendLine();
@@ -1233,7 +1421,7 @@ public sealed class CoursePage : UserControl
             item.Kind == ItemKind.Assess
                 ? "The module check: questions on the whole module, on the Exercise tab (Ctrl+3). It is complete when the items it covers are complete and you pass its questions (80 %). " +
                   "Then make a report to hand in: **Hand in a progress report** at the top right, or **Hand in a report** in PlusBook Tools."
-                : "One topic of the course: **Learn** (Ctrl+1), **Example** (Ctrl+2), **Exercise** (Ctrl+3) and **Reference** (Ctrl+4), and **My notes** (Ctrl+5) for your own notes. Read, try the example, then do the exercise; right-click a paragraph to put a note on it. " +
+                : "One topic of the course: **Learn** (Ctrl+1), **Example** (Ctrl+2), **Exercise** (Ctrl+3) and **Reference** (Ctrl+4), **My notes** (Ctrl+5) for your own notes, and **Print** (Ctrl+6) for the whole module on paper. Read, try the example, then do the exercise; right-click a paragraph to put a note on it. " +
                   "The line under the title says where you are with it. **Previous** and **Next** (top right) go through the items in order.");
         Status?.Invoke((keptNote is null ? "" : keptNote + " ") + $"{item}: {_learnFooter.Text}");
     }

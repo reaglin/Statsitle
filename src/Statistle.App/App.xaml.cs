@@ -63,6 +63,9 @@ public partial class App : Application
         }
 
         SetUpLearning();
+        // W.14 (Ron, 2026-11-30: "All the screens should fit the 1280x720"): every window, the book's and the core's dialogs alike, fits
+        // the work area of its monitor and is never placed or restored off it (the Learning Core's ScreenFit).
+        global::Learning.Wpf.ScreenFit.Register();
         var window = new MainWindow();
         MainWindow = window;
         window.Show();

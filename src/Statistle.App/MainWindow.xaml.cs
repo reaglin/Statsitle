@@ -43,10 +43,9 @@ public partial class MainWindow : Window
         _workspace = workspace;
         InitializeComponent();
 
-        // Wide enough for the two-column forms at its default size, but never larger than the screen.
-        Rect work = SystemParameters.WorkArea;
-        Width = Math.Min(Width, work.Width);
-        Height = Math.Min(Height, work.Height);
+        // Wide enough for the two-column forms at its default size, but never larger than the screen (W.14: the Learning Core's ScreenFit
+        // keeps the window inside its monitor's work area from then on).
+        global::Learning.Wpf.ScreenFit.FitFirstSize(this, 1440, 820);
 
         DataContext = _workspace;
         _workspace.FigureRenderer = _renderer;
@@ -56,6 +55,7 @@ public partial class MainWindow : Window
         _workspace.Rows.CollectionChanged += (_, _) => ScheduleSeriesHeight();
         ContentTabs.SelectionChanged += ContentTabs_SelectionChanged;
         InitializeCourse();
+        InputBindings.Add(new System.Windows.Input.KeyBinding(new ViewModels.RelayCommand(ToggleMenuKey), System.Windows.Input.Key.F2, System.Windows.Input.ModifierKeys.None));
 
         Loaded += (_, _) =>
         {

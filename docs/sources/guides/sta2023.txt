@@ -1,0 +1,65 @@
+Source: https://floridacourserepo.com/courses/sta2023/guide (read 2026-12-01)
+ Curriculum Guide
+ Statistical Methods I
+ STA2023 — Elementary Statistics
+ ← Course Modules
+ 3 credit hours
+ 45 contact hours
+ Prerequisites: No statewide prerequisite, but institutions gate on mathematics placement: completion of developmental mathematics, a qualifying placement score, or a state exemption. IMPORTANT: this is a Florida General Education Core course and satisfies the MATHEMATICS area at every Florida public institution. A Gordon Rule designation is recorded at most carriers, and a Gordon Rule course needs a grade of C or HIGHER to count - a C-minus does not. PRACTICAL: a graphing calculator is usually required and the permitted model may be restricted - Gulf Coast State College allows only the TI-83/84 on test days. Check before buying. Register by NUMBER: 39 Florida public institutions carry STA2023 at 3 credits under 22 different titles; one carries STA2023C.
+ v1.0
+ Course Description
+Statistical Methods I is Florida’s standard introductory statistics course and, for most students, the mathematics course that actually gets used later. The statewide description is recent and specific: students use descriptive and inferential statistical methods in contextual situations, with technology as appropriate, to build problem-solving ability and data interpretation. The state adds that it is “appropriate for students in a wide range of disciplines and programs” — which is the point of it.
+It is carried by 39 Florida public institutions at 3 credits under 22 distinct titles — Elementary Statistics, Statistical Methods, Statistics, Honors Elementary Statistics and others.
+⚠⚠ The statewide title carries the (GE CORE) marker.
+Learning Outcomes
+Required Outcomes
+The state’s own outcomes, from the SCNS record:
+Visualise and summarise data using descriptive statistics.
+Apply basic probability concepts to draw reasonable conclusions.
+Employ random variables, sampling distributions and the Central Limit Theorem to analyse and interpret representations of data.
+Choose an appropriate method of inferential statistics — including confidence intervals and hypothesis testing — to make broader decisions from sample data.
+Model linear relationships between quantitative variables using correlation and linear regression.
+Optional Outcomes
+Use a statistical package (R, Minitab, SPSS, Excel) rather than a calculator alone.
+Carry out and report a small project on real data.
+Extend to chi-square tests or one-way ANOVA where the institution has time.
+Major Topics
+Required Topics
+Sampling, study design, and the difference between an observational study and an experiment.
+Descriptive statistics: centre, spread, shape; boxplots and histograms.
+Probability, random variables, and the normal distribution.
+Sampling distributions and the Central Limit Theorem.
+Confidence intervals and hypothesis testing for means and proportions.
+Correlation and simple linear regression.
+Optional Topics
+Chi-square tests of independence and goodness of fit.
+One-way analysis of variance.
+Non-parametric alternatives.
+Type I and Type II error and statistical power, treated quantitatively.
+Resources & Tools
+⚠⚠ A graphing calculator is normally required, and the model may be restricted. Gulf Coast State College permits only the TI-83/84 on test days. Check your section’s rule before buying — this is a real and avoidable expense.
+Many institutions now use open resources such as OpenIntro Statistics or OpenStax Introductory Statistics.
+Software varies: Excel, StatCrunch, Minitab, SPSS or R, depending on the department.
+Career Pathways
+Statistics is a prerequisite rather than a destination, and it is named on career paths in this repository for concrete reasons:
+Registered Nurse — baccalaureate nursing requires it, and it is what makes evidence-based practice coursework readable rather than recited.
+Lawyer — expert evidence, sampling and significance appear in employment discrimination, antitrust and toxic-tort litigation.
+Psychology, sociology, education, public health, business analytics and every laboratory science require it or a successor course.
+Special Information
+This is a Florida General Education Core course
+The statewide title carries the (GE CORE) marker, which identifies a course on Florida’s limited General Education Core list under s. 1007.25, Florida Statutes. A core course satisfies its general-education subject area at every Florida public college and university, and carries that status in transfer. That is materially stronger than the ordinary “guaranteed transfer to an institution offering the same course” promise, which only protects you where the receiving school happens to offer it.
+⚠ The protection attaches to the subject area. Whether a particular programme’s own requirement is met is a programme rule, so a competitive admissions list can still name a specific course.
+Gordon Rule, and the grade that actually counts
+Florida requires designated writing and mathematics coursework for an associate or baccalaureate degree (State Board of Education Rule 6A-10.030). ⚠ A grade of C or higher is required for a Gordon Rule course to count — a C-minus does not satisfy it at most institutions, which is stricter than the ordinary passing standard and is a common and expensive surprise.
+⚠ The designation is made by the institution, not by the course number. The SCNS record shows the designation flags populated inconsistently across carriers, so the honest statement is that a designation is recorded for most of them — not which component it satisfies. Check your own institution’s Gordon Rule list.
+If your catalog calls it something else, it is still this course
+Institutions name this course many different ways. That variation is branding rather than curriculum: on a high-enrolment general-education course carried by dozens of institutions, many titles mean one course, not many courses. Register by the course number.
+⚠ This is not the calculus-based statistics course
+Programmes in engineering, economics and mathematics frequently require a calculus-based statistics course instead, numbered separately in Florida. If your degree names a specific statistics number, take that one — the credit for this course will transfer, but it may not satisfy that requirement.
+Dual enrolment
+SCNS marks the course available for dual enrolment with ELECTIVE high-school credit. The college credit is unaffected, but a student expecting it to fill a high-school mathematics graduation requirement should confirm with their counsellor first.
+AI Integration
+Statistics is a field where AI tools are genuinely useful and characteristically wrong in the same breath. A language model will produce a confident, well-formatted hypothesis test — and will frequently choose the wrong test, ignore whether its assumptions hold, or interpret a p-value as the probability that the hypothesis is true.
+⚠⚠ That last error is the one this course exists to prevent, and it is the most common misstatement in published work as well. If you cannot say what the p-value is the probability of, you cannot check the tool.
+Defensible uses: explaining output you already produced, generating practice problems, writing the code for an analysis you have already specified. Deciding which test to run is the course.
+ Generated September 17, 2026

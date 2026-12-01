@@ -29,8 +29,9 @@ In the list:
 - **PlusBook Tools** (+) is at the top. It holds **My progress** (▤: every module, the module checks, the outcomes to review, and the time you have spent), **Hand in a report** (✉: a signed progress report for your instructor), **My notes** (✎: every note you have written), the **Glossary** (Aa: the book's key terms) and the **Workbench** (∑), the calculator.
 - Then **Start here** (Module 0) and the three parts. Choose a part to read what it is; under it are its **modules**: 1 Introduction to Statistics for Engineers, 2 Descriptive Statistics, and so on. Choose a module to see what it teaches (its outcomes) and its items.
 - Under each module are its **items**. Each item is one topic of the course, numbered by module: 1.2 is the second item of Module 1.
-- The arrow beside PlusBook Tools, a part or a module opens or folds it, each on its own. **Collapse Menu** folds them all.
-- Under the list, in green, **PlusBook Learning** shows your totals, your time, the key to the marks, the **Collapse Menu** button and **Course Links**. Choose its name to fold it down, so the list has more room. While you are signed in, Statistics+ remembers whether it is folded.
+- The arrow beside PlusBook Tools, a part or a module opens or folds it, each on its own. **Fold the parts** folds them all.
+- Under the list, in green, **PlusBook Learning** shows your totals, your time, the key to the marks, the **Fold the parts** button and **Course Links**. Choose its name to fold it down, so the list has more room.
+- **◂ Hide menu**, the lavender bar at the top of the list, hides the whole list to the left so the page has the room; the lavender **Menu (F2)** strip at the left edge (or F2) shows it again. Help on the right hides the same way (**Hide help ▸**, or F1); in a narrow window it steps aside by itself and comes back when the window is wide again. The **Go** menu has the same commands. While you are signed in, Statistics+ remembers each of these choices.
 
 Each item has a mark that shows how far you are:
 
@@ -44,7 +45,7 @@ A module's mark says the same for the whole module, and two more: **★** master
 
 ## The tabs of an item
 
-Every item has the same tabs. Use the first four in order.
+Every item has the same tabs. Use the first four in order; My notes and Print whenever you like.
 
 | Tab | Keys | What it is for |
 |---|---|---|
@@ -52,9 +53,12 @@ Every item has the same tabs. Use the first four in order.
 | **Example** | Ctrl+2 | Examples to try, each with a figure, and a worked analysis on an engineering dataset: the data, every result, the figures and the code |
 | **Exercise** | Ctrl+3 | Your turn: a new dataset to work, or questions to answer |
 | **Reference** | Ctrl+4 | The formulas, the Python and R functions, and the sources, to look back at |
-| **My notes** | Ctrl+5 | Your own notes on the item. Only you see them |
+| **My notes** | Ctrl+5 | Your own notes on the item (only you see them), and **Send feedback about this page** to the author |
+| **Print** | Ctrl+6 | The whole module as text, to print or save as a file: every lesson, each worked example and each exercise as it is set, the outcomes and the courses they meet. Never the module check or the answers |
 
 **Your own notes.** Right-click a paragraph of a lesson and choose **Add a note to this paragraph**: a ✎ after the paragraph shows it, and the My notes tab lists it. Notes are kept in your progress file and never put in a report. **My notes** in PlusBook Tools has them all, with a search box.
+
+**Feedback about a page.** Something wrong, unclear or missing? On the My notes tab, **Send feedback…** opens the feedback form in your browser, told which page you are on (untick **Say which page** for the whole book). Nothing from your progress file is sent.
 
 **Key terms.** A key term has a dotted underline the first time a page uses it. Point at it to read what it means; click it to open the **Glossary**.
 

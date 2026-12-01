@@ -1,0 +1,114 @@
+Source: https://floridacourserepo.com/courses/egn3443/guide (read 2026-12-01)
+ Curriculum Guide
+ Statistical Topics in Engineering
+ EGN3443 — Statistical Topics in Engineering
+ ← Course Modules
+ 3 credit hours
+ 45 contact hours
+ Prerequisites: MAC2312 (Calculus II) with a minimum grade of C. Some institutions require MAC2313 (Calculus III). Specific requirements vary.
+ v1.0
+ Course Description
+EGN3443 – Statistical Topics in Engineering is a 3-credit, upper-division lecture course providing an applied introduction to probability and statistics for engineering majors. The course covers probability theory and probability distributions (discrete and continuous); statistical inference (point and interval estimation, hypothesis testing); regression and correlation analysis; analysis of variance (ANOVA); design of experiments; statistical process control and Six Sigma at an introductory level; and reliability engineering. The emphasis throughout is on engineering applications — statistical methods applied to manufacturing quality, reliability assessment, experimental engineering investigations, and engineering decision-making under uncertainty.
+The course sits within the Florida Statewide Course Numbering System (SCNS) under Engineering: General > Engineering Mathematics and is offered at approximately 4 Florida public institutions. EGN3443 is distinct from STA2023 (Elementary Statistics), the general-education statistics course taken by non-engineering majors. EGN3443 is calculation-intensive, calculus-based at points, and deliberately framed around engineering applications and decision contexts. Students who have taken STA2023 typically still benefit from EGN3443 because the engineering applications and depth differ substantially. Students who have taken a calculus-based statistics course (STA4321 Mathematical Statistics or similar) may have content overlap; institution-specific articulation should be checked.
+EGN3443 is an upper-division (3xxx-level) course, typically taken in the junior year of engineering programs. The course is part of the broader engineering-mathematics-and-statistics foundation that supports senior-level engineering coursework, capstone design, FE exam preparation, and entry into engineering practice. Statistics is increasingly central to modern engineering practice — every engineering discipline now relies on data analysis for design optimization, quality assurance, reliability analysis, and decision-making. EGN3443 develops the core competencies that working engineers use daily.
+Learning Outcomes
+Required Outcomes
+Upon successful completion of EGN3443, students will be able to:
+ Apply principles of probability theory: sample spaces and events; counting techniques (permutations, combinations); probability axioms; conditional probability; independent events; Bayes' theorem; the law of total probability; tree-diagram analysis.
+ Apply principles of discrete probability distributions: probability mass functions; expected value and variance of discrete random variables; the binomial distribution; the Poisson distribution; the geometric and hypergeometric distributions; identifying which distribution applies to a given engineering scenario.
+ Apply principles of continuous probability distributions: probability density functions; cumulative distribution functions; expected value and variance of continuous random variables; the uniform distribution; the exponential distribution; the normal (Gaussian) distribution; the lognormal distribution; the Weibull distribution; identifying which distribution applies to a given engineering scenario.
+ Apply principles of joint and marginal distributions at an introductory level: joint distributions; marginal distributions; covariance and correlation; independence vs. correlation; functions of random variables.
+ Apply principles of sampling distributions and the central limit theorem: the distribution of sample means; the t-distribution; the chi-square distribution; the F-distribution; the practical importance of the central limit theorem for engineering inference.
+ Apply principles of point estimation: properties of estimators (unbiasedness, consistency, efficiency); maximum likelihood estimation at an introductory level; the method of moments at an introductory level.
+ Apply principles of confidence intervals: confidence intervals for the mean (one and two populations); confidence intervals for proportions; confidence intervals for variance; the relationship between sample size and interval width.
+ Apply principles of hypothesis testing: the structure of statistical hypothesis tests; null and alternative hypotheses; Type I and Type II errors; significance level and power; tests on means (one- and two-sample t-tests); tests on proportions; tests on variances; the practical interpretation of p-values in engineering contexts.
+ Apply principles of simple and multiple linear regression: fitting linear models to data; coefficient estimation; coefficient of determination (R²); confidence intervals on regression parameters; prediction intervals; residual analysis at an introductory level; introduction to multiple regression.
+ Apply principles of correlation analysis: Pearson correlation coefficient; the relationship between correlation and regression; the difference between correlation and causation in engineering data.
+ Apply principles of analysis of variance (ANOVA): one-way ANOVA; the F-statistic for comparing multiple group means; introduction to multiple comparisons; the relationship between ANOVA and regression.
+ Apply principles of design of experiments (DOE) at an introductory level: factorial designs (full and fractional); blocking; randomization; the role of experimental design in engineering investigations.
+ Apply principles of statistical process control (SPC): control charts for variables (X-bar and R charts); control charts for attributes (p-charts and c-charts); process capability indices (Cp, Cpk); the relationship between SPC and Six Sigma quality methodology.
+ Apply principles of reliability engineering at an introductory level: reliability functions; failure-rate functions; the bathtub curve; mean time to failure (MTTF); reliability of series and parallel systems.
+ Use statistical software: most institutions use Excel for introductory work; many institutions use Minitab, R, JMP, or Python (with pandas, scipy, and statsmodels) for substantive engineering-statistics work.
+ Communicate statistical results in engineering contexts: appropriate use of figures and tables; appropriate uncertainty quantification; honest reporting of limitations and assumptions; the role of statistical communication in engineering decision-making.
+Optional Outcomes
+ Engage with more advanced regression methods: nonlinear regression; logistic regression at an introductory level; regression diagnostics in greater depth.
+ Engage with more advanced ANOVA and DOE: two-way and three-way ANOVA; factorial design with interactions; response-surface methodology at an introductory level.
+ Engage with more advanced reliability engineering: redundancy analysis; FMEA (Failure Modes and Effects Analysis); accelerated-life testing.
+ Engage with introductory simulation: Monte Carlo simulation; the use of simulation for engineering-decision support.
+ Engage with introductory Bayesian statistics: prior and posterior distributions; the rationale for Bayesian thinking in engineering.
+ Engage with nonparametric statistics: rank-based tests; the use of nonparametric methods when distributional assumptions fail.
+Major Topics
+Required Topics
+ Introduction to Engineering Statistics: The role of statistics in engineering practice; descriptive statistics review; population vs. sample; types of data (continuous, discrete, categorical); the engineering data lifecycle.
+ Probability Theory: Sample spaces and events; counting techniques (permutations, combinations); probability axioms; conditional probability; independent events; Bayes' theorem; the law of total probability.
+ Discrete Probability Distributions: Probability mass functions; expected value and variance; the binomial distribution; the Poisson distribution; the geometric and hypergeometric distributions; engineering applications of each.
+ Continuous Probability Distributions: Probability density functions; cumulative distribution functions; expected value and variance; the uniform, exponential, normal, lognormal, and Weibull distributions; engineering applications of each.
+ Joint and Marginal Distributions: Joint distributions; marginal distributions; covariance and correlation; independence; functions of random variables (introduction).
+ Sampling Distributions and the Central Limit Theorem: The distribution of sample means; the t, chi-square, and F distributions; the practical importance of the central limit theorem.
+ Point Estimation: Estimator properties (unbiasedness, consistency, efficiency); maximum likelihood estimation; method of moments.
+ Confidence Intervals: Confidence intervals for the mean (one and two populations); proportions; variance; the relationship between sample size and interval width.
+ Hypothesis Testing: Hypothesis-testing structure; null and alternative hypotheses; Type I and Type II errors; significance level and power; tests on means (one- and two-sample t-tests); tests on proportions; tests on variances; appropriate p-value interpretation.
+ Simple Linear Regression: Fitting linear models; least-squares estimation; coefficient of determination; confidence intervals on regression parameters; prediction intervals; residual analysis (introduction).
+ Introduction to Multiple Linear Regression: Multi-predictor models; coefficient estimation; model interpretation.
+ Analysis of Variance (ANOVA): One-way ANOVA; the F-statistic; multiple comparisons; the relationship between ANOVA and regression.
+ Design of Experiments (DOE): Factorial designs (full and fractional); blocking; randomization; the role of experimental design in engineering investigations.
+ Statistical Process Control (SPC): Control charts for variables (X-bar and R); control charts for attributes (p-charts and c-charts); process capability (Cp, Cpk); introduction to Six Sigma quality methodology.
+ Introductory Reliability Engineering: Reliability functions; failure-rate functions; the bathtub curve; mean time to failure; reliability of series and parallel systems.
+ Statistical Software for Engineers: Excel for introductory work; introduction to Minitab, R, JMP, or Python (with pandas, scipy, statsmodels) for substantive engineering-statistics work.
+Optional Topics
+ Advanced Regression: Nonlinear regression; logistic regression at introductory level; regression diagnostics.
+ Advanced ANOVA and DOE: Two-way and three-way ANOVA; factorial designs with interactions; response-surface methodology.
+ Advanced Reliability Engineering: Redundancy analysis; FMEA; accelerated-life testing.
+ Monte Carlo Simulation: Use of simulation for engineering-decision support.
+ Introductory Bayesian Statistics: Prior and posterior distributions; Bayesian thinking in engineering.
+ Nonparametric Statistics: Rank-based tests; appropriate use when distributional assumptions fail.
+Resources & Tools
+ Most-adopted textbooks at Florida institutions: Applied Statistics and Probability for Engineers by Montgomery and Runger (Wiley) — among the most widely-adopted engineering-statistics textbooks; Probability and Statistics for Engineers and Scientists by Walpole, Myers, Myers, Ye (Pearson); Statistics for Engineers and Scientists by Navidi (McGraw-Hill); Probability and Statistics for Engineering and the Sciences by Devore (Cengage).
+ Open-access alternatives: Introduction to Probability and Statistics Using R by Kerns (free, ipsur.org); OpenIntro Statistics by Diez, Çetinkaya-Rundel, Barr (free, openintro.org); MIT OpenCourseWare 18.05 Probability and Statistics for Applications materials.
+ Online learning platforms: Wiley Plus (paired with Montgomery and Runger); Cengage MindTap (paired with Devore); Pearson MyLab (paired with Walpole); McGraw-Hill Connect (paired with Navidi); WebAssign.
+ Statistical software: Microsoft Excel (universal; the Data Analysis ToolPak provides basic statistical functions); Minitab (institution-licensed at many Florida programs; very widely used in engineering practice for SPC and DOE); R (free, comprehensive; the dominant language in academic statistics); JMP (institution-licensed at some programs; SAS Institute product strong for DOE); Python with pandas, scipy, statsmodels, and matplotlib (free, comprehensive; increasingly common in engineering practice); MATLAB Statistics and Machine Learning Toolbox (often institution-licensed).
+ Calculators: Most institutions allow scientific or graphing calculators with statistical functions (TI-83/84 family commonly; TI-Nspire; some allow programmable calculators).
+ Reference and practice resources: NIST/SEMATECH e-Handbook of Statistical Methods (free, itl.nist.gov/div898/handbook/ — comprehensive engineering-statistics reference); the ASQ (American Society for Quality) resources; Engineering Statistics Handbook (free).
+ Tutoring and support: Institution mathematics and statistics learning centers; engineering-specific tutoring; faculty office hours; engineering peer-tutoring programs.
+Career Pathways
+EGN3443 develops engineering-statistics competencies that are foundational across virtually every modern engineering career. Specific Florida career pathways supported include:
+ Quality Engineer / Quality Assurance Engineer — Florida manufacturing, aerospace, defense, and pharmaceutical sectors; SPC and Six Sigma applications.
+ Reliability Engineer — Florida aerospace and defense (L3Harris, Lockheed Martin, Northrop Grumman); component-reliability and system-reliability applications.
+ Manufacturing Engineer / Process Engineer — Florida manufacturing sector; SPC applications; process-improvement work.
+ Industrial Engineer / Systems Engineer — Florida industrial-engineering sector; queuing theory, simulation, and optimization applications.
+ Six Sigma Black Belt / Lean Six Sigma Practitioner — Florida healthcare-systems, manufacturing, and services-sector applications.
+ Aerospace Engineer with Statistical Analysis Focus — Florida aerospace sector; flight-test data analysis; reliability of aerospace systems.
+ Biomedical Engineer with Clinical-Trials and Device-Reliability Focus — Florida biomedical sector at AdventHealth Research Institute, Moffitt Cancer Center, Sylvester Cancer Center; medical-device design and FDA submissions.
+ Environmental Engineer with Data Analysis Focus — Florida water-quality monitoring; environmental data analysis; the Florida Department of Environmental Protection.
+ Civil Engineer with Reliability Focus — structural reliability; transportation analysis; Florida Department of Transportation.
+ Data Engineer / Data Scientist (with Engineering Background) — emerging Florida tech sector; the engineering-statistics foundation supports data-science career transition.
+ FE Exam Preparation — engineering statistics is tested on the FE exam; EGN3443 is excellent preparation.
+ Pathway to Engineering Graduate Programs — the foundation for graduate-level engineering coursework that increasingly relies on statistical methods.
+Special Information
+Articulation and Transfer
+EGN3443 articulates among Florida SUS institutions that offer it. A grade of C or higher is typically required for the course to satisfy major prerequisites. Some institutions accept STA3032 (Engineering Statistics) or similar variations as equivalent.
+EGN3443 vs. STA2023 vs. STA3032 vs. STA4321
+Florida institutions offer statistics across multiple tracks:
+ STA2023 (Elementary Statistics) — general-education statistics; calculus is not required. Appropriate for non-engineering majors. Already in the corpus as a foundational gen-ed course.
+ EGN3443 (this course) / STA3032 (Engineering Statistics) — applied statistics for engineers; calculus-informed; emphasizes engineering applications. Appropriate for engineering majors. EGN3443 and STA3032 are typically equivalent for transfer purposes.
+ STA4321 (Mathematical Statistics) — calculus-based mathematical statistics; emphasizes theory. Appropriate for statistics, mathematics, and theoretical-engineering majors who need rigorous probabilistic foundation.
+Engineering students should typically take EGN3443 or STA3032 rather than STA2023; the engineering-applications orientation is essential for engineering practice.
+Position in the Engineering Curriculum
+EGN3443 is typically taken in the junior year (5th or 6th semester) of engineering programs. The course typically requires completion of Calculus I and II. EGN3443 is followed by:
+ Discipline-specific upper-division courses that draw on statistical methods
+ Senior design (capstone) courses where statistical analysis of design data is often required
+ Graduate-level engineering courses for students continuing to graduate study
+Prerequisites
+Standard prerequisites typically include:
+ MAC2312 (Calculus II) with a minimum grade of C — provides the integration foundation for continuous probability distributions
+ Some institutions require MAC2313 (Calculus III) for the partial-derivative work in some optimization-related portions, though the course is often manageable with Calculus II alone
+Specific requirements vary by institution.
+Course Format and Workload
+EGN3443 is typically a 3-credit lecture course meeting 3 hours per week. Some institutions add optional or required computer-laboratory sessions. Expect: weekly textbook reading; weekly problem sets (substantial — engineering statistics requires extensive practice with both calculation and computer-software work); 3-4 unit exams; a comprehensive final exam. Out-of-class workload typically runs 6-9 hours per week — engineering statistics is calculation-intensive and requires both formula-based work and statistical-software fluency. Consistent weekly engagement is essential; the topics build on each other systematically.
+Statistical Software Requirements
+Most institutions require students to develop competency with at least one statistical software package beyond Excel. Common choices include Minitab (very common in engineering-statistics courses; widely used in industry); R (free; increasingly common); Python with statistical libraries (free; increasingly common in engineering practice). Students should expect to spend substantial time learning the institution's chosen software.
+FE Exam Preparation
+The Fundamentals of Engineering (FE) exam includes a substantial probability-and-statistics section. EGN3443 directly prepares students for this section. Students intending to take the FE exam should retain and reference their EGN3443 materials.
+Course Code Variations
+Florida institutions title this course "Statistical Topics in Engineering," "Engineering Statistics," or "Probability and Statistics for Engineers." The course is consistently 3 credits with no laboratory. Some institutions use the alternative SCNS code STA3032 (Engineering Statistics) for substantively equivalent content; both EGN3443 and STA3032 are typically treated as equivalent for transfer purposes.
+ Generated May 6, 2026

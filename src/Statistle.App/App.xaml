@@ -31,6 +31,9 @@
         <SolidColorBrush x:Key="ButtonHoverBrush" Color="#EEF3F8" />
         <SolidColorBrush x:Key="ButtonPressedBrush" Color="#DDE6F0" />
         <SolidColorBrush x:Key="SectionInkBrush" Color="#1B2430" />
+        <!-- W.8: the bar across the top of PlusBook Learning (Hide menu) and the strip at the left edge (Menu), in the path's lavender. -->
+        <SolidColorBrush x:Key="MenuBarBrush" Color="#E4DCF4" />
+        <SolidColorBrush x:Key="MenuBarHoverBrush" Color="#D6CAEE" />
 
         <!-- The bar across the top of help (Hide help) and the strip at the right edge (Help): light blue, flat, a clear focus line. -->
         <Style x:Key="HelpBarButton" TargetType="Button">
@@ -48,6 +51,33 @@
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Bar" Property="Background" Value="{DynamicResource HelpBarHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bar" Property="BorderBrush" Value="{DynamicResource SectionInkBrush}" />
+                                <Setter TargetName="Bar" Property="BorderThickness" Value="2" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- W.8: Hide menu and the Menu strip, as Hide help and the Help strip but lavender. -->
+        <Style x:Key="MenuBarButton" TargetType="Button">
+            <Setter Property="Background" Value="{DynamicResource MenuBarBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource SectionInkBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bar" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource FilesLineBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bar" Property="Background" Value="{DynamicResource MenuBarHoverBrush}" />
                             </Trigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
                                 <Setter TargetName="Bar" Property="BorderBrush" Value="{DynamicResource SectionInkBrush}" />
