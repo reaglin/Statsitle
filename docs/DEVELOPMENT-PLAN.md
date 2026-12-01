@@ -306,6 +306,28 @@ order.
 | R.5 | SoftwarePlus.ai: the Statistics+ page and help for 2.1 (`site/statistle/` only) | ⚠️ **Committed 2026-11-23, not deployed** (SoftwarePlus `e8f58a4`): `index.html` is the Statistics+ 2.1 page (three parts, Part III's six fields, the new window, eight new pictures; the 2.0 draft `index-next.html` removed); **help/course.html** *How to use the Course* (new); the Workbench help says Statistics+ and the help column. The coordinator deploys at submission. Outside `statistle/` and not changed here: the home tile still says Statistle (`site/index.html`, `apps.json`) — **Deployed 2026-11-23** with the submission (`deploy.ps1 -Only statistle`) |
 | R.6 | Ron: WACK, then submit (Partner Center draft 2: remove the 2.0.0 package, upload 2.1.0, the listing, screenshots, notes); once live, tag `v2.1.0` | ⚠️ **Ron: WACK (elevated), then submit** — **WACK PASS 23/24 (Ron) and submitted for certification 2026-11-23** (listing, 10 screenshots and certification notes entered by Claude). **Certified and live on the Microsoft Store 2026-11-24 (Ron)**; tagged `v2.1.0`; the softwareplus.ai home tile no longer says "On the Store today as Statistle" (deployed). ⚠️ Ron: try Help ▸ Check for a new version in the Store copy |
 
+## Phase S — Release 2.2.0, the PlusBooks' 2.x package (2026-12-01)
+
+Ron, 2026-12-01 (`../PLUSBOOK-2.0-PACKAGE.md`): *"prepare a 2.0.0.0 version for every book with all the elements for the
+publish. I will complete the wack and upload, I will leave the remaining steps for the publish to you."* Statistics+ is live at
+2.1.0, so its package is **2.2.0.0** (the Store refuses a lower version). Since 2.1.0: W.8–W.14 (the readiness round), the
+Print tab, the course guides EGN3443, STA2023 and STA3032 on each module's page, and Module 15 (Part II's pilot) with Nonlinear
+regression and Two-level factorial design in the Workbench; Modules 16–18 stay "in development". **The whole book is free; no
+add-ons** (nothing to create in Partner Center).
+
+| # | Task | Done when |
+|---|---|---|
+| S.1 | Latest everything: Learning Core 1.40.1 (the newest in `C:\nuget-local`; no AI Manager in this book); every test green; content checks clean | ⚠️ **2026-12-01**: **816 tests green** (710 Core, 54 Learning, 52 App a class at a time); the Python cross-check run again with numpy, scipy 1.18 and statsmodels on the PATH and `STATISTLE_REQUIRE_PYTHON=1`: all 424 `CodeGenerationTests` pass, Module 15's new analyses among them. The generated **R** still not run (no R on this machine; REVIEW-LIST 4a) |
+| S.2 | The `.msixupload` (`packaging/make-msixupload.ps1 -IdentityName 'DeanEaglin.statistle' -Publisher 'CN=E88392BA-…'`; this script has no `HashData` call, so no PowerShell 5.1 fix was needed); the family name checked; the staged program started | ⚠️ **Built 2026-12-01**: `artifacts\Statistle_2.2.0.0_x64_bundle.msixupload`, **78.3 MB** (732 course files, Module 15 among them); family name derived from the staged manifest = `DeanEaglin.statistle_xs303fgqvwdg8` ✔; `artifacts\stage\Statistle.App.exe` 2.2.0.0 started and was closed. **Ron: WACK (elevated, `packaging/run-wack.ps1`) and upload** |
+| S.3 | Store screenshots from today's build (`StoreShots`, now with **11-module-15-factorial** and **12-print**) | ⚠️ **12 made 2026-12-01** in `resources/images/store/screenshots-2.2/` (1587 × 964); ten listed with captions in `STORE-LISTING.md` |
+| S.4 | The listing, ready to paste: short description, description, features (20), What's new in 2.2, search terms (7), testers' notes, privacy URL, no add-ons | ⚠️ **2026-12-01**: `resources/STORE-LISTING.md` and `resources/STORE-SUBMISSION.md` (where each item stands for 2.2.0, testers' notes, certification notes with Module 15 and Print, the submission order) |
+| S.5 | `RELEASES.md` (2.2.0 Prepared, not submitted), softwareplus.ai/statistle says 2.2 with What's new, the portfolio `CLAUDE.md` | ⚠️ **2026-12-01**; site deploy see the row's note in `RELEASES.md` / the report |
+| S.6 | `manual-test\Statistle.exe` rebuilt at 2.2.0 | ⚠️ **2026-12-01**. **Ron: hand-test rounds 2026-12-01 (BA–BF) and 2026-12-01b (CA–CF)** |
+| S.7 | **Ron: WACK and upload 2.2.0.0** (`artifacts\Statistle_2.2.0.0_x64_bundle.msixupload`) in a new submission on Statistics+ (9MV608S7M9X6), replacing 2.1.0's package | ⚠️ Ron |
+| S.8 | **Claude: the rest of the submission in Partner Center** (listing text, What's new, the ten screenshots, certification notes; submit), then `RELEASES.md` In certification | ⚠️ after S.7 |
+| S.9 | Add-ons | ❌ None: the whole book is free (Parts I–III) |
+| S.10 | Once live: tag `v2.2.0`; `RELEASES.md` Live; the site says 2.2 on the Store | ⬜ |
+
 ## Phase 17 — The PlusBook pattern: examples to try on the Example tab (Learning Core plan 3.21–3.22)
 
 Ron, 2026-11-17: *"the Try it goes into the Example section and always contains some type of figure … if there are multiple larger

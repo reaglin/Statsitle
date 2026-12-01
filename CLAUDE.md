@@ -74,6 +74,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > first on the PATH). Examples to try can change a line of text (`TryInputKind.Text`). Learning Core **1.40.1** (code prints as written;
 > `CoursePrint.KeepCode` gone, E.1 closed). **STA3032**'s guide (published 2026-12-01) is the outcome map's third column. Reviews in
 > `docs/ux-reviews/2026-12-01-module-15.md` and `docs/STATISTICS-REVIEW-MODULE-15.md`. ⚠️ Ron: hand-test round 2026-12-01b (parts CA–CF).
+> **2.2.0 prepared for the Store (2026-12-01, plan phase S, `../PLUSBOOK-2.0-PACKAGE.md`):** `artifacts\Statistle_2.2.0.0_x64_bundle.msixupload`
+> (78.3 MB, family name `DeanEaglin.statistle_xs303fgqvwdg8` checked), Learning Core 1.40.1, 816 tests green, twelve screenshots in
+> `resources/images/store/screenshots-2.2/` (`StoreShots` adds Module 15 and the Print tab), the listing and notes for 2.2.0 in `resources/`,
+> softwareplus.ai/statistle says 2.2. Whole book free, no add-ons. The generated R is still not run (REVIEW-LIST 4a). ⚠️ Ron: WACK and
+> upload; then Claude the rest of the submission.
 
 **Statistle** — a Windows 10/11 desktop app that calculates the statistics of Ron's course
 EGN3443 *Probability and Statistics for Engineers* (`github.com/reaglin/egn3443`), explains

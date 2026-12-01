@@ -16,7 +16,7 @@ using Statistle.Learning;
 namespace Statistle.App.Tests;
 
 /// <summary>
-/// The Microsoft Store screenshots and the softwareplus.ai pictures (plan 15.3, 15.4; 2.1.0, plan R.3): the whole window at 1600 × 1000 with a
+/// The Microsoft Store screenshots and the softwareplus.ai pictures (plan 15.3, 15.4; 2.1.0, plan R.3; 2.2.0, Module 15 and the Print tab): the whole window at 1600 × 1000 with a
 /// sample learner part-way through the course. Runs only when STATISTLE_STORE_SHOTS names a folder, and on its own
 /// (<c>--filter StoreShots</c>), because it points the learners' folder at a folder of its own before anything reads it.
 /// </summary>
@@ -126,6 +126,19 @@ public sealed class StoreShots
             page.ShowExamplePart(0);
             WpfHost.Pump();
             Shot("10-part-three-example");
+
+            // 2.2.0 (2026-12-01): Part II's Module 15, an unreplicated 2^4 read with Lenth's method, and the Print tab (W.12).
+            var factorial = content.Package.Modules.Single(m => m.Number == 15).Items.First(i => i.Id == "st.m15.factorial");
+            page.Path.Select(factorial);
+            WpfHost.Pump();
+            page.ItemTabs.SelectedIndex = 1;
+            page.ShowExamplePart(1);
+            WpfHost.Pump();
+            Shot("11-module-15-factorial");
+            page.ItemTabs.SelectedItem = page.PrintTab;
+            page.ShowPrint();
+            WpfHost.Pump();
+            Shot("12-print");
 
             // A module check.
             var check = content.Package.Modules.Single(m => m.Number == 8).Items.Single(i => i.Kind == ItemKind.Assess);

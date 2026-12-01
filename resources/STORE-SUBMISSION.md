@@ -8,6 +8,33 @@ Everything Partner Center asks for that is not listing copy. Listing text is in
 Modelled on SMADA's `resources/STORE-SUBMISSION.md` — the two apps are the same kind of
 offline desktop calculator on the same Partner Center account, so most answers are identical.
 
+## Where each item stands — 2.2.0, an update of the live 2.1.0 (plan phase S, 2026-12-01)
+
+2.1.0 is live (tag `v2.1.0`). 2.2.0 is an ordinary update of the same product: same identity `DeanEaglin.statistle`, Product
+name Statistics+, package version **2.2.0.0** (higher than the live 2.1.0.0; not 2.0.0, which the Store would refuse). The
+whole book is free; **no add-ons** (nothing to create in Partner Center).
+
+| Item | Status |
+|---|---|
+| Version | ✅ **2.2.0** (`StatistleVersion`; manifest 2.2.0.0; About and the feedback address say 2.2.0) |
+| Learning Core | ✅ 1.40.1, the newest in `C:\nuget-local` (no AI Manager: Statistics+ has no AI) |
+| Tests and content checks | See plan S.1 (counts and date there) |
+| `.msixupload` | See plan S.2: `artifacts\Statistle_2.2.0.0_x64_bundle.msixupload`, its size and the family name checked against `DeanEaglin.statistle_xs303fgqvwdg8` |
+| Listing copy | ✅ `STORE-LISTING.md` rewritten for 2.2.0 (Part II begun, the Print tab, the course tables, What's new in 2.2) |
+| Screenshots | See plan S.3: `images/store/screenshots-2.2/`, the order and captions at the end of `STORE-LISTING.md` |
+| Privacy policy | ✅ `https://softwareplus.ai/statistle/privacy/` (page feedback added 2026-12-01, RR.7); unchanged URL |
+| Certification notes | ✅ Below, updated for 2.2.0 (Module 15, the Print tab) |
+| WACK | ⚠️ **Ron**, elevated: `./packaging/run-wack.ps1` (it picks the newest `.msixbundle`, the 2.2.0 one) |
+| Upload | ⚠️ **Ron**: a new submission on the product, Packages: remove 2.1.0's, upload 2.2.0's |
+| The rest of the submission | ⚠️ **Claude**, after the upload: listing text, What's new, screenshots, certification notes; submit |
+
+**Testers' notes for 2.2.0** (what is not yet checked, for Ron and testers): the **R** that the Workbench writes for the new
+analyses (Nonlinear regression, Two-level factorial design, built terms and the partial F-test in Multiple regression) **has
+never been run**: R is not installed on the building machine (`docs/REVIEW-LIST.md` 4a; run
+`$env:STATISTLE_REQUIRE_R=1; dotnet test tests/Statistle.Tests --filter "FullyQualifiedName~CodeGenerationTests"` where R is
+installed). The generated Python for them is run by the cross-check and agrees. Module 15 is Part II's pilot (status draft) and
+waits for Ron's round 2026-12-01b (parts CA–CF); Modules 16–18 show "In development".
+
 ## Where each item stands — 2.1.0, the first release as Statistics+ (plan R.1–R.6)
 
 1.0.0 is live (Store ID 9MV608S7M9X6, https://apps.microsoft.com/detail/9MV608S7M9X6, public). **2.0.0 was never
@@ -119,7 +146,9 @@ Statistics+ is a statistics course and calculator. The expected answers, all neg
 > the book's three parts on the left, help on the right. Open **Part I** and **Module 2**, and choose an item. Its tabs:
 > Learn (a lesson), Examples (change the values and the figure redraws), Exercise (type an answer and press Check my
 > answers; the program checks it against the value it calculates), Reference, and My notes. **Part III** holds
-> applications in six fields (for example Module 24 · Sports). The Workbench (the strip at the top, or "Just the
+> applications in six fields (for example Module 24 · Sports). **Part II** opens with Module 15 (advanced regression and
+> experimental design); its Modules 16–18 are marked "In development" and open to a notice. The **Print** tab (Ctrl+6) shows the
+> open item's whole module as text, with Print and Save buttons. The Workbench (the strip at the top, or "Just the
 > Workbench" in **Course Tools** on the first screen, no sign-in) is the statistics calculator: open a sample project from
 > File > Open, or add a Data table and an analysis from the left rail; every analysis has an Instructions tab and a Code
 > tab with the Python and R.
@@ -196,6 +225,18 @@ The rest of the run makes the substring behaviour plain: it also reports `CsI`, 
 
 WACK is not a gate on submission — Store certification runs its own equivalent — but a local
 pass avoids a failed round trip.
+
+## Submission order — 2.2.0
+
+1. ~~Version 2.2.0, Learning Core 1.40.1, tests, the package, listing, screenshots, the site~~ — Claude, 2026-12-01 (plan S).
+2. **Ron:** hand-test rounds 2026-12-01 (BA–BF) and 2026-12-01b (CA–CF) on `manual-test\Statistle.exe` 2.2.0.
+3. **Ron:** WACK, elevated: `./packaging/run-wack.ps1`.
+4. **Ron, in Partner Center:** start a new submission on Statistics+ (9MV608S7M9X6); Packages: remove
+   `Statistle_2.1.0.0_x64_bundle.msixupload`, upload `artifacts\Statistle_2.2.0.0_x64_bundle.msixupload`.
+5. **Claude:** Store listings → English: the short description, description, features, What's new and search terms from
+   `STORE-LISTING.md`; the screenshots from `images/store/screenshots-2.2/` in its order; certification notes above; submit.
+   No add-ons. Update `RELEASES.md` (In certification) and deploy `softwareplus.ai/statistle`.
+6. Once live: tag `v2.2.0`; `RELEASES.md` Live; the site says 2.2 on the Store.
 
 ## Submission order — 2.1.0
 
