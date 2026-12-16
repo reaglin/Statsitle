@@ -4,7 +4,7 @@ number: 22
 part: Part III · Additional Applications of Statistics
 title: "Social Sciences and Psychology"
 status: draft
-minutes: 300
+minutes: 325
 prerequisites: [st.m10]
 outcomes:
   - st.m22.o1: Plan a survey sample, report a poll's margin of error, and explain the errors it does not cover (coverage, nonresponse, wording)

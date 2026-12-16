@@ -40,7 +40,7 @@ At each time an event happens, the share surviving is multiplied by (1 − event
 | 15 | 3 | 1 | 2/3 | 0.281 |
 | 20 | 1 | 1 | 0/1 | 0 |
 
-The censored patients (5+, 11+, 17+) leave the "at risk" count without a relapse. Plotted as steps, this is the **Kaplan–Meier curve**, the figure at the centre of most medical studies of survival. The **median survival** is the first time S(t) falls to 0.5 or below: **12 months**.
+The censored patients (5+, 11+, 17+) leave the "at risk" count without a relapse. Plotted as steps, this is the **Kaplan–Meier curve**, the figure at the center of most medical studies of survival. The **median survival** is the first time S(t) falls to 0.5 or below: **12 months**.
 
 Two groups (treatment and control) are compared with the **log-rank test**, and a predictor's effect on the hazard is estimated with **Cox regression**; both are in Part II.
 

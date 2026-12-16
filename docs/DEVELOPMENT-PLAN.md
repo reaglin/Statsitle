@@ -456,6 +456,10 @@ uget-local` (Ron, 2026-11-11) → phase 8 |
 | Q19 | 2026-11-23 | **Part III · Additional Applications of Statistics**: the fields are proposed as five modules, 19 **Biology and Medicine**, 20 **Business and Economics**, 21 **Environmental and Earth Sciences**, 22 **Social Sciences and Psychology**, 23 **Data Science and Computing** (topics and outcomes in `docs/LEARNING-PATH.md`, "The book in three parts"). Keep these, change them, or add others (Engineering management? Sports? Law?) | ✅ **Keep the five** (Ron, 2026-11-23: *"We will skip over part II (for now) and work on Part III. The fields you have there are good. Most of the statistics are covered in Part I and Part II, so these should focus specifically on applications of statistics and they are used in those fields. For example for Economics information on Econometrics, Economic forecasting, monetary policy, risk and uncertainty asset pricing are all appropriate topics…"*), **and add Sports** (*"If you can find examples, we can also add a section on Sports."*) → P.6, P.7 |
 | Q15 | 2026-11-11 | Push Statistle to GitHub? | **Yes, to the Statistle repo** (Ron, 2026-11-11). Pushed to `github.com/reaglin/Statsitle` (the repository's name has the letters swapped; ⚠️ Ron: rename it on GitHub to `Statistle` if wanted — GitHub redirects the old address, and the local remote is then updated) |
 
+## College review · 2026-12-16
+
+[Review and open findings](COLLEGE-REVIEW.md) · [Resources](RESOURCES.md). 25 resources cover 149 listed items. Recheck the tab and release diagnostics after Claude integrates LearningCore 3.5.x.x.
+
 ## References
 
 | Document | What it is for |

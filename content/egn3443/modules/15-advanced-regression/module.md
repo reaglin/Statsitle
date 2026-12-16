@@ -4,7 +4,7 @@ number: 15
 part: Part II · Advanced Statistics
 title: "Advanced Regression and Experimental Design"
 status: draft
-minutes: 360
+minutes: 385
 prerequisites: [st.m12, st.m14]
 outcomes:
   - st.m15.o1: Extend a multiple regression with indicator variables and interaction terms, interpret their coefficients, and test a group of terms together with the partial F-test

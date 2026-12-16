@@ -4,7 +4,7 @@ number: 20
 part: Part III · Additional Applications of Statistics
 title: "Business and Economics"
 status: draft
-minutes: 300
+minutes: 320
 prerequisites: [st.m11]
 outcomes:
   - st.m20.o1: Estimate a price elasticity from a log–log regression on economic data, and explain how an omitted variable can bias it

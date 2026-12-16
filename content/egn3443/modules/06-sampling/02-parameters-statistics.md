@@ -101,6 +101,6 @@ Here the parameters are known, as they are for the resistor line: μ = 100 Ω an
 
 1. **Change the seed to 2**: another sample of ten. x̄ = **100.16 Ω**, an error of **+0.16 Ω**. μ is still **100 Ω**: the parameter does not move.
 2. **Change the seed to 3.** x̄ = **99.80 Ω**, an error of **−0.20 Ω**. Each sample misses μ by a different amount, sometimes high, sometimes low.
-3. **Seed 1 again, and change the number of samples to 2000.** Now the histogram holds 2000 sample means: they centre on **100.02 Ω**, and their spread, **0.63 Ω**, is the typical size of the sampling error (σ/√n = **0.6325 Ω**).
+3. **Seed 1 again, and change the number of samples to 2000.** Now the histogram holds 2000 sample means: they center on **100.02 Ω**, and their spread, **0.63 Ω**, is the typical size of the sampling error (σ/√n = **0.6325 Ω**).
 
 [[try: st.m6.one-sample.try Seed=1..20 Trials=1..2000 | MeanOfMeans SdOfMeans TheoreticalMean TheoreticalStandardError figure=1]]

@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 8
 title: Hypothesis Testing
 status: draft
-minutes: 300
+minutes: 360
 prerequisites: [st.m7]
 outcomes:
   - st.m8.o1: Construct correctly structured null and alternative hypotheses — including directional and non-directional forms — from a given real-world engineering claim.

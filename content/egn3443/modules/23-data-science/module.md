@@ -4,7 +4,7 @@ number: 23
 part: Part III · Additional Applications of Statistics
 title: "Data Science and Computing"
 status: draft
-minutes: 300
+minutes: 310
 prerequisites: [st.m13]
 outcomes:
   - st.m23.o1: Judge a predictive model on data it has not seen, with a training and test split and cross-validation, and recognise overfitting

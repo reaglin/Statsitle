@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 9
 title: Hypothesis Testing II
 status: draft
-minutes: 300
+minutes: 290
 prerequisites: [st.m8]
 outcomes:
   - st.m9.o1: Select the appropriate hypothesis test (two-sample z-test, two-sample t-test, or paired-sample t-test) for a given engineering scenario based on data type, sample size, and sample independence

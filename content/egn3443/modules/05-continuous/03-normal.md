@@ -132,7 +132,7 @@ On the **Exercise** tab, the strength of welded joints is given as N(μ, σ²). 
 This is the Learn page's worked case: bags filled to μ = **50 kg** with σ = **0.8 kg**. It starts there: 49 kg is z = **−1.25**, P(X < 49) = **0.1056**, the share between 49 and 51 kg is **0.7887**, and the weight 95 % of bags are below is **51.32 kg**.
 
 1. **Move σ to 0.5 kg**, a steadier filler. 49 kg is now z = **−2**, only **0.0228** of bags are under it, and **0.9545** are between 49 and 51 kg. A smaller σ makes a taller, narrower bell.
-2. **Set σ back to 0.8 and move μ to 50.5 kg.** Underweight bags fall to **0.0304**, but the bell has moved off-centre: the share between 49 and 51 kg drops to **0.7036**.
+2. **Set σ back to 0.8 and move μ to 50.5 kg.** Underweight bags fall to **0.0304**, but the bell has moved off-center: the share between 49 and 51 kg drops to **0.7036**.
 3. **Back to μ = 50, with the limits at 48.4 and 51.6 kg**, μ ± 2σ. The share between them is **0.9545**, the empirical rule's 95.4 %.
 4. **Move q to 0.05.** The weight 95 % of bags exceed is **48.68 kg**, 1.645σ below the mean. **Back to the start** puts the filler back.
 

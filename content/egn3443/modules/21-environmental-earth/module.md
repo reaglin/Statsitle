@@ -4,7 +4,7 @@ number: 21
 part: Part III · Additional Applications of Statistics
 title: "Environmental and Earth Sciences"
 status: draft
-minutes: 300
+minutes: 325
 prerequisites: [st.m11]
 outcomes:
   - st.m21.o1: Estimate a design flood or rainfall from annual maxima with a probability distribution, and relate the return period to the exceedance probability

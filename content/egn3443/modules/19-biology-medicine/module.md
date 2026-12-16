@@ -4,7 +4,7 @@ number: 19
 part: Part III · Additional Applications of Statistics
 title: "Biology and Medicine"
 status: draft
-minutes: 300
+minutes: 330
 prerequisites: [st.m10]
 outcomes:
   - st.m19.o1: Explain how a clinical trial uses randomisation, blinding and a planned sample size, and compare two treatments' outcome rates

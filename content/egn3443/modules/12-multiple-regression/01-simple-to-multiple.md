@@ -23,7 +23,7 @@ Here is a case. A lab cast 12 concrete cylinders and tested them after 7, 14 or 
 
 Neither slope is significant, and the lines explain only about 11 % and 5 % of the variation. Read naively, curing time hardly matters.
 
-The reason is in how the cylinders were made: the ones cured longest came from the wetter mixes. The correlation between Curing days and W/C ratio in this sample is 0.82. The simple regression on curing time compares long-cured wet cylinders with short-cured dry ones, so the strength gained from curing is cancelled by the strength lost to water. A predictor left out of the model does not go away: its effect is mixed into the slopes of the predictors that move with it.
+The reason is in how the cylinders were made: the ones cured longest came from the wetter mixes. The correlation between Curing days and W/C ratio in this sample is 0.82. The simple regression on curing time compares long-cured wet cylinders with short-cured dry ones, so the strength gained from curing is canceled by the strength lost to water. A predictor left out of the model does not go away: its effect is mixed into the slopes of the predictors that move with it.
 
 ## The multiple regression model
 

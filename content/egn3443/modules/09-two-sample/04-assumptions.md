@@ -114,6 +114,6 @@ This is the Learn page's worked F-test: head 1 with 10 fills and s₁ = 3.0 g, h
 
 1. **Move head 2's standard deviation to 2.0 g.** The variance ratio falls to 9/4 = **2.25**, inside the critical values, and p = **0.206**: not rejected, though the rule of thumb (a ratio above 2 to 3) would already call it unequal.
 2. **Now move both sizes to 30.** The same ratio, 2.25, is now beyond the critical value **2.101**, and p = **0.033**. With more fills the F-test can tell a smaller difference in spread.
-3. **Put the sizes back to 10 and 12, and make both standard deviations 1.5 g.** F = **1.00**, right at the centre, and p = **0.98**: no evidence at all.
+3. **Put the sizes back to 10 and 12, and make both standard deviations 1.5 g.** F = **1.00**, right at the center, and p = **0.98**: no evidence at all.
 
 [[try: st.m9.heads.try SampleSd=0.5..5 SampleSize=3..40 Sample2Sd=0.5..5 Sample2Size=3..40 | Statistic RejectionRegion PValue Decision figure=1]]

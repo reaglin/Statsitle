@@ -110,7 +110,7 @@ The **Exercise** tab has eight questions: probabilities from each of the three f
 This is the Learn page's example: panel gaps normal with μ = **2.0 mm** and σ = **0.25 mm**, against a specification of 1.8 to 2.2 mm. It starts there: only **0.5763** of gaps meet it, and the density at 1.8 mm is **1.16**, a height, not a probability.
 
 1. **Move σ to 0.1 mm**, the cure the Learn page names. The limits are now 2σ from the mean, and **0.9545** of gaps meet the specification.
-2. **Move μ to 2.1 mm** with σ = 0.1. The share in specification falls to **0.84**: a process that is off-centre loses parts on one side.
+2. **Move μ to 2.1 mm** with σ = 0.1. The share in specification falls to **0.84**: a process that is off-center loses parts on one side.
 3. **Set μ back to 2.0 and σ to 0.5 mm.** Only **0.3108** meet it. The same five steps, the same CDF, every time.
 4. **Back to the start** puts the line as it runs back.
 

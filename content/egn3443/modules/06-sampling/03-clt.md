@@ -152,7 +152,7 @@ This is the Learn page's worked case: lifetimes with μ = 50 000 h and σ = 20 0
 This is the Learn page's simulation: help-desk gaps, exponential with mean 4 minutes and σ = 4 minutes, 5000 samples (seed 1). It starts at **n = 2**: the means are skewed to the right, like the population. Their standard deviation is **2.7891 min**, against σ/√n = **2.8284 min**.
 
 1. **Change n to 5.** Less skewed, but the right tail is still long. The spread is **1.7803 min** (σ/√n = **1.7889**).
-2. **Change n to 30.** The histogram follows the normal curve closely; the spread is **0.7336 min** (σ/√n = **0.7303**). The centre stays near 4 minutes at every n: **3.97** at n = 2, **3.99** at n = 30.
+2. **Change n to 30.** The histogram follows the normal curve closely; the spread is **0.7336 min** (σ/√n = **0.7303**). The center stays near 4 minutes at every n: **3.97** at n = 2, **3.99** at n = 30.
 3. **Change the population to *Uniform (a, b)*** (from 0 to 8 minutes, also with mean 4) **and n back to 2.** The means of a flat population already pile up in the middle: a triangle, with no long tail. At **n = 5** they look normal.
 
 [[try: st.m6.clt-shape.try SampleSize=2..50 Distribution | MeanOfMeans SdOfMeans TheoreticalStandardError figure=1]]

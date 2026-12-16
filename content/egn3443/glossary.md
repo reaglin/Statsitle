@@ -109,7 +109,7 @@ Also: least-squares, ordinary least squares, OLS
 The way regression chooses its line: the one that makes the sum of the squared residuals as small as possible.
 
 ## Level of significance
-Also: significance level, α
+Also: significance level
 The probability of a Type I error that a test allows, often 0.05; reject the null hypothesis when the p-value is below it.
 
 ## Margin of error

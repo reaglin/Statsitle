@@ -10,7 +10,7 @@ reference: [clustering-anomalies]
 
 # Clustering and anomaly detection
 
-Two everyday data-science tasks need no labelled examples at all. **Clustering** finds groups in data (customers who behave alike, sensor readings from different machine states). **Anomaly detection** finds the cases that fit no group: a failing server, a fraudulent login, a broken sensor. Both rest on Module 2's ideas of centre and spread.
+Two everyday data-science tasks need no labelled examples at all. **Clustering** finds groups in data (customers who behave alike, sensor readings from different machine states). **Anomaly detection** finds the cases that fit no group: a failing server, a fraudulent login, a broken sensor. Both rest on Module 2's ideas of center and spread.
 
 ## Anomalies as outliers
 
@@ -38,14 +38,14 @@ Fifty response times (ms) in one minute (illustrative data, made up for this boo
 
 k-means splits the data into k groups:
 
-1. Pick k starting centres.
-2. Assign each point to the nearest centre.
-3. Move each centre to the mean of its points.
+1. Pick k starting centers.
+2. Assign each point to the nearest center.
+3. Move each center to the mean of its points.
 4. Repeat 2 and 3 until nothing changes.
 
-Six values, k = 2, starting centres 2 and 12: 2, 3, 4, 10, 11, 12. Each value goes to the nearer centre: {2, 3, 4} and {10, 11, 12}. The new centres are their means, **3** and **11**, and nothing changes after that.
+Six values, k = 2, starting centers 2 and 12: 2, 3, 4, 10, 11, 12. Each value goes to the nearer center: {2, 3, 4} and {10, 11, 12}. The new centers are their means, **3** and **11**, and nothing changes after that.
 
-The number of clusters k is chosen by the data scientist (an "elbow" in the within-cluster variance as k grows helps). Variables on different scales must be **standardised** (z-scores) first, or the one with the largest numbers decides the clusters. A point far from every centre is an anomaly too.
+The number of clusters k is chosen by the data scientist (an "elbow" in the within-cluster variance as k grows helps). Variables on different scales must be **standardised** (z-scores) first, or the one with the largest numbers decides the clusters. A point far from every center is an anomaly too.
 
 ## In Python and R
 

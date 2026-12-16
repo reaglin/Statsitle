@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 1
 title: Introduction to Statistics for Engineers
 status: draft
-minutes: 270
+minutes: 280
 prerequisites: [st.m0]
 outcomes:
   - st.m1.o1: Calculate descriptive statistics — including measures of central tendency, spread, and shape — for a given engineering dataset.

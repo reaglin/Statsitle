@@ -1,0 +1,543 @@
+{
+  "schemaVersion": "1.0",
+  "madeBy": "plusbook-resources",
+  "bookId": "egn3443",
+  "bookTitle": "Statistics+ — Fundamental Statistics for Engineers (EGN3443), Advanced Statistics, Additional Applications of Statistics",
+  "educationLevel": "College",
+  "lastVerified": "2026-12-15",
+  "resources": [
+    {
+      "id": "stats-engineering-statistics-handbook",
+      "category": "website",
+      "scope": "book",
+      "modules": [],
+      "items": [],
+      "title": "Engineering statistics handbook",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/",
+      "cost": "free",
+      "summary": "Use a worked case to trace a question through data collection, analysis and validation.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-openintro-statistics",
+      "category": "oer",
+      "scope": "book",
+      "modules": [],
+      "items": [],
+      "title": "OpenIntro Statistics",
+      "publisher": "OpenIntro",
+      "url": "https://www.openintro.org/book/os/",
+      "cost": "free",
+      "summary": "Read an alternative worked example and use the accompanying data to reproduce an analysis.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-statistical-functions-in-python",
+      "category": "software",
+      "scope": "book",
+      "modules": [],
+      "items": [],
+      "title": "Statistical functions in Python",
+      "publisher": "SciPy",
+      "url": "https://docs.scipy.org/doc/scipy/reference/stats.html",
+      "cost": "free",
+      "summary": "Check parameter conventions, return values and test assumptions before comparing your output with the lesson.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-applied-statistics-course",
+      "category": "oer",
+      "scope": "book",
+      "modules": [],
+      "items": [],
+      "title": "Applied statistics course",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat500/index",
+      "cost": "free",
+      "summary": "Compare the course sequence and practice problems with your own study plan.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-an-introduction-to-statistical-learning",
+      "category": "website",
+      "scope": "book",
+      "modules": [],
+      "items": [],
+      "title": "An Introduction to Statistical Learning",
+      "publisher": "The authors",
+      "url": "https://www.statlearning.com/",
+      "cost": "free",
+      "summary": "Use the free books and labs to connect modeling decisions with prediction on new data.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-descriptive-statistics",
+      "category": "oer",
+      "scope": "module",
+      "modules": ["st.m0",
+        "st.m1",
+        "st.m2",
+        "st.m6",
+        "st.m19",
+        "st.m22",
+        "st.m24"
+      ],
+      "items": ["st.m0.report-template",
+        "st.m2.central-tendency",
+        "st.m2.variability", "st.m2.check"
+      ],
+      "title": "Descriptive statistics",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-introduction",
+      "cost": "free",
+      "summary": "Check the shape and spread of a distribution before explaining the behavior of a mean.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-introduction-to-modern-statistics",
+      "category": "oer",
+      "scope": "module",
+      "modules": ["st.m0",
+        "st.m1",
+        "st.m2",
+        "st.m3",
+        "st.m6",
+        "st.m7",
+        "st.m8",
+        "st.m9",
+        "st.m10",
+        "st.m19",
+        "st.m22",
+        "st.m24"
+      ],
+      "items": [],
+      "title": "Introduction to Modern Statistics",
+      "publisher": "OpenIntro",
+      "url": "https://www.openintro.org/book/ahss/",
+      "cost": "free",
+      "summary": "Compare data collection and simulation approaches to deciding whether observed differences can be explained by chance.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-statistics-tutorial",
+      "category": "software",
+      "scope": "module",
+      "modules": ["st.m0",
+        "st.m1",
+        "st.m2",
+        "st.m3",
+        "st.m4",
+        "st.m5",
+        "st.m6",
+        "st.m7",
+        "st.m8",
+        "st.m9",
+        "st.m10",
+        "st.m14",
+        "st.m16",
+        "st.m18",
+        "st.m21",
+        "st.m23",
+        "st.m24"
+      ],
+      "items": [],
+      "title": "Statistics tutorial",
+      "publisher": "SciPy",
+      "url": "https://docs.scipy.org/doc/tutorial/stats.html",
+      "cost": "free",
+      "summary": "Use a probability model to simulate samples and compare empirical results with analytic probabilities or test results.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-using-the-engineering-statistics-handbook",
+      "category": "website",
+      "scope": "module",
+      "modules": ["st.m0",
+        "st.m1",
+        "st.m2",
+        "st.m4",
+        "st.m5",
+        "st.m7",
+        "st.m8",
+        "st.m9",
+        "st.m10",
+        "st.m11",
+        "st.m12",
+        "st.m13",
+        "st.m14",
+        "st.m15",
+        "st.m17",
+        "st.m21"
+      ],
+      "items": [],
+      "title": "Using the engineering statistics handbook",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/howto.htm",
+      "cost": "free",
+      "summary": "Locate a method by analysis task and compare its assumptions with the observations in the exercise.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-poisson-distribution",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m3",
+        "st.m4",
+        "st.m5",
+        "st.m16"
+      ],
+      "items": [
+        "st.m4.poisson", "st.m4.check"
+      ],
+      "title": "Poisson distribution",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat414/Lesson12",
+      "cost": "free",
+      "summary": "Decide whether the exercise counts events in a fixed interval and relate its rate to the distribution parameter.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-seeing-theory-on-bayesian-inference",
+      "category": "simulation",
+      "scope": "module",
+      "modules": [
+        "st.m3",
+        "st.m4",
+        "st.m5",
+        "st.m16",
+        "st.m18",
+        "st.m23"
+      ],
+      "items": [
+        "st.m23.bayes", "st.m23.check"
+      ],
+      "title": "Seeing Theory on Bayesian inference",
+      "publisher": "Brown University",
+      "url": "https://seeing-theory.brown.edu/bayesian-inference/",
+      "cost": "free",
+      "summary": "Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-sampling-theory-and-methods",
+      "category": "website",
+      "scope": "module",
+      "modules": [
+        "st.m3",
+        "st.m6",
+        "st.m7",
+        "st.m8",
+        "st.m10",
+        "st.m19",
+        "st.m21",
+        "st.m22"
+      ],
+      "items": [
+        "st.m22.polling", "st.m22.check"
+      ],
+      "title": "Sampling theory and methods",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/statprogram/stat506",
+      "cost": "free",
+      "summary": "Check how the design affects representativeness and the uncertainty of a population estimate.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-epidemiological-research",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m1",
+        "st.m7",
+        "st.m8",
+        "st.m9",
+        "st.m10",
+        "st.m19",
+        "st.m22"
+      ],
+      "items": [
+        "st.m19.epidemiology", "st.m19.check"
+      ],
+      "title": "Epidemiological research",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat507/Lesson01",
+      "cost": "free",
+      "summary": "Compare sampling and study designs before deciding whether an association supports a causal interpretation.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-discrete-data-analysis",
+      "category": "website",
+      "scope": "module",
+      "modules": [
+        "st.m3",
+        "st.m4",
+        "st.m8",
+        "st.m9",
+        "st.m10",
+        "st.m19",
+        "st.m22",
+        "st.m23",
+        "st.m24"
+      ],
+      "items": [
+        "st.m10.proportions",
+        "st.m19.diagnostic",
+        "st.m23.classification", "st.m10.check", "st.m19.check", "st.m23.check"
+      ],
+      "title": "Discrete data analysis",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/statprogram/stat504",
+      "cost": "free",
+      "summary": "Connect contingency tables and response categories with appropriate probability models.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-simple-linear-regression",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m11",
+        "st.m12",
+        "st.m13",
+        "st.m15",
+        "st.m20",
+        "st.m21",
+        "st.m24"
+      ],
+      "items": [
+        "st.m11.simple", "st.m11.check"
+      ],
+      "title": "Simple linear regression",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat501/Lesson01",
+      "cost": "free",
+      "summary": "Start from a scatterplot and check which quantity the fitted slope estimates before interpreting a fitted model.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-regression-methods",
+      "category": "website",
+      "scope": "module",
+      "modules": [
+        "st.m11",
+        "st.m12",
+        "st.m13",
+        "st.m15",
+        "st.m20",
+        "st.m21",
+        "st.m22"
+      ],
+      "items": [],
+      "title": "Regression methods",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/statprogram/stat501",
+      "cost": "free",
+      "summary": "Use the course outline to compare prediction, multiple regression and diagnostics and identify the next analysis to try.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-analysis-of-variance-and-design-of-experiments",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m9",
+        "st.m10",
+        "st.m11",
+        "st.m12",
+        "st.m14",
+        "st.m15",
+        "st.m19",
+        "st.m22",
+        "st.m23"
+      ],
+      "items": [
+        "st.m14.one-way",
+        "st.m14.multi-factor",
+        "st.m15.factorial",
+        "st.m19.trials",
+        "st.m22.experiments",
+        "st.m23.experiments", "st.m14.check", "st.m15.check", "st.m19.check", "st.m22.check", "st.m23.check"
+      ],
+      "title": "Analysis of variance and design of experiments",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat502/",
+      "cost": "free",
+      "summary": "Identify the experimental unit and factors before choosing an error term for an F test.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-applied-statistical-learning",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m11",
+        "st.m12",
+        "st.m13",
+        "st.m15",
+        "st.m17",
+        "st.m18",
+        "st.m20",
+        "st.m23",
+        "st.m24"
+      ],
+      "items": [
+        "st.m13.cross-validation",
+        "st.m23.learning", "st.m13.check", "st.m23.check"
+      ],
+      "title": "Applied statistical learning",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat508/index.html",
+      "cost": "free",
+      "summary": "Compare model selection and validation techniques using prediction error on observations held out of fitting.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-applied-multivariate-analysis",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m12",
+        "st.m13",
+        "st.m14",
+        "st.m17",
+        "st.m22",
+        "st.m23"
+      ],
+      "items": [
+        "st.m22.psychometrics", "st.m22.check"
+      ],
+      "title": "Applied multivariate analysis",
+      "publisher": "Penn State",
+      "url": "https://online.stat.psu.edu/stat505/",
+      "cost": "free",
+      "summary": "Investigate relationships among multiple measurements and check whether reducing dimension would lose important information.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-forecasting-principles-and-practice",
+      "category": "oer",
+      "scope": "module",
+      "modules": [
+        "st.m11",
+        "st.m13",
+        "st.m15",
+        "st.m16",
+        "st.m20",
+        "st.m21"
+      ],
+      "items": [
+        "st.m20.forecasting",
+        "st.m21.trends", "st.m20.check", "st.m21.check"
+      ],
+      "title": "Forecasting principles and practice",
+      "publisher": "OTexts",
+      "url": "https://otexts.com/fpp3/",
+      "cost": "free",
+      "summary": "Plot the time series before fitting a model. Compare forecast errors using time-ordered observations.",
+      "verifiedDate": "2026-12-15",
+      "verificationNote": "Automated link check blocked or timed out. Confirmed the publisher and title separately via web search on 2026-12-15."
+    },
+    {
+      "id": "stats-assessing-product-reliability",
+      "category": "website",
+      "scope": "module",
+      "modules": [
+        "st.m4",
+        "st.m5",
+        "st.m16",
+        "st.m17"
+      ],
+      "items": [],
+      "title": "Assessing product reliability",
+      "publisher": "NIST",
+      "url": "https://www.itl.nist.gov/div898/handbook/toolaids/pff/apr.pdf",
+      "cost": "free",
+      "summary": "Compare lifetime models with event counts and use survival probabilities to explain what a reliability estimate means.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-statistical-modeling-tutorials",
+      "category": "software",
+      "scope": "module",
+      "modules": [
+        "st.m16",
+        "st.m17",
+        "st.m18",
+        "st.m23"
+      ],
+      "items": [],
+      "title": "Statistical modeling tutorials",
+      "publisher": "Stan",
+      "url": "https://mc-stan.org/learn-stan/tutorials.html",
+      "cost": "free",
+      "summary": "Follow a probability model from specification to simulation and examine uncertainty before accepting a point estimate.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-water-data-explorer",
+      "category": "software",
+      "scope": "module",
+      "modules": [
+        "st.m2",
+        "st.m11",
+        "st.m13",
+        "st.m21"
+      ],
+      "items": [
+        "st.m21.floods",
+        "st.m21.quality", "st.m21.check"
+      ],
+      "title": "Water data explorer",
+      "publisher": "USGS",
+      "url": "https://waterdata.usgs.gov/explore/",
+      "cost": "free",
+      "summary": "Choose a station and record the units and sampling period before comparing flow measurements over time.",
+      "verifiedDate": "2026-12-15"
+    },
+    {
+      "id": "stats-fred-economic-data",
+      "category": "software",
+      "scope": "module",
+      "modules": [
+        "st.m1",
+        "st.m2",
+        "st.m11",
+        "st.m20"
+      ],
+      "items": [
+        "st.m20.forecasting",
+        "st.m20.monetary", "st.m20.check"
+      ],
+      "title": "FRED economic data",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "url": "https://fred.stlouisfed.org/",
+      "cost": "free",
+      "summary": "Compare two economic series with matching frequency and units and note revisions before fitting a trend.",
+      "verifiedDate": "2026-12-15",
+      "verificationNote": "Automated link check blocked or timed out. Confirmed the publisher and title separately via web search on 2026-12-15."
+    },
+    {
+      "id": "stats-baseball-team-data",
+      "category": "software",
+      "scope": "module",
+      "modules": [
+        "st.m2",
+        "st.m7",
+        "st.m11",
+        "st.m24"
+      ],
+      "items": [
+        "st.m24.sabermetrics", "st.m24.check"
+      ],
+      "title": "Baseball team data",
+      "publisher": "OpenIntro",
+      "url": "https://www.openintro.org/book/statdata/?data=mlb11",
+      "cost": "free",
+      "summary": "Use team observations to compare summaries and test a proposed relationship between batting and runs scored.",
+      "verifiedDate": "2026-12-15"
+    }
+  ]
+}

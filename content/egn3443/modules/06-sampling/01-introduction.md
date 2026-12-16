@@ -113,6 +113,6 @@ This is the Learn page's Example: 2000 samples of n = 10 resistors from a line w
 
 1. **Change n to 40.** The standard deviation of the means falls to **0.3112 Ω**, about half; σ/√n is **0.3162 Ω**. Read the horizontal axis: it rescales, so the histogram keeps its size while the values it covers shrink.
 2. **Change n to 2.** The means spread much more: **1.3828 Ω**, against σ/√n = **1.4142 Ω**. A mean of two resistors is still much like a single resistor.
-3. **Change n to 160**, four times 40. The spread halves again, to **0.1594 Ω** (σ/√n = **0.1581 Ω**). At every n the means stay centred on 100 Ω.
+3. **Change n to 160**, four times 40. The spread halves again, to **0.1594 Ω** (σ/√n = **0.1581 Ω**). At every n the means stay centered on 100 Ω.
 
 [[try: st.m6.resistors.try SampleSize=2..160 | MeanOfMeans SdOfMeans TheoreticalStandardError figure=1]]

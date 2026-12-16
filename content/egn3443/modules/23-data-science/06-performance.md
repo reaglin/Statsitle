@@ -73,7 +73,7 @@ ppois(12, 8, lower.tail = FALSE)
 - **One run** as the benchmark.
 - **Including warm-up runs.**
 - **The mean response time alone**: users notice the slow tail; report the 95th or 99th percentile too.
-- **Parallel components that fail together** (one power supply, one data centre) counted as independent.
+- **Parallel components that fail together** (one power supply, one data center) counted as independent.
 
 ## What to do next
 

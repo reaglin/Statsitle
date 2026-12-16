@@ -39,6 +39,7 @@ public sealed class CoursePage : UserControl
     private readonly Button _next = new() { Content = "Next ▸", Padding = new Thickness(10, 3, 10, 3) };
     private readonly Button _handIn = new() { Content = "Hand in a progress rep_ort…", Padding = new Thickness(10, 3, 10, 3), Margin = new Thickness(6, 0, 0, 0) };
     private readonly ReportsView _reports = new();
+    private readonly global::Learning.Wpf.Controls.ResourcesPanel _resources = new();
     private readonly TabControl _tabs = new() { Margin = new Thickness(0, 8, 0, 0) };
     private readonly TabItem _learnTab, _exampleTab, _exerciseTab, _referenceTab;
     private readonly MarkdownView _learn = new();
@@ -269,6 +270,9 @@ public sealed class CoursePage : UserControl
         _print.Render = md => MarkdownView.Build(md, null);
         _print.Status += (_, text) => Status?.Invoke(text);
         _tabs.Items.Add(_printTab);
+        _resources.LoadPackage(content.Package);
+        _tabs.Items.Add(Tab("Resources", _resources, "Explore related readings, data and tools in your browser (Ctrl+7)"));
+        InputBindings.Add(new KeyBinding(new RelayKey(() => _tabs.SelectedIndex = 6), Key.D7, ModifierKeys.Control));
         _tabs.SelectionChanged += (_, e) => { if (ReferenceEquals(e.OriginalSource, _tabs) && _tabs.SelectedItem == _printTab) ShowPrint(); };
         SetUpNotesAndGlossary();
 
@@ -1313,6 +1317,7 @@ public sealed class CoursePage : UserControl
         var ownTerms = item.Terms.Select(_content.Package.Glossary.Find).OfType<GlossaryEntry>().ToHashSet();
         foreach (var (view, _) in NotedPages) view.MarkOnly = ownTerms.Count == 0 ? null : ownTerms.Contains;
         _item = item;
+        _resources.ShowItem(item);
         Progress.Opened(_content.Package, item, DateTimeOffset.Now);
         Save();
         _path.Refresh(Progress);

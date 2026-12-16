@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 7
 title: Point Estimation and Confidence Intervals
 status: draft
-minutes: 330
+minutes: 345
 prerequisites: [st.m6]
 outcomes:
   - st.m7.o1: Distinguish between the properties of unbiasedness and efficiency when evaluating point estimators such as the sample mean and sample proportion.

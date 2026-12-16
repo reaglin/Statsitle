@@ -4,7 +4,7 @@ number: 24
 part: Part III · Additional Applications of Statistics
 title: "Sports"
 status: draft
-minutes: 300
+minutes: 310
 prerequisites: [st.m11]
 outcomes:
   - st.m24.o1: Compare batting statistics by how well they track run scoring, and explain regression to the mean in player performance

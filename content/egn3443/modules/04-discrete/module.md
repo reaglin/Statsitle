@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 4
 title: Discrete Probability Distributions
 status: draft
-minutes: 270
+minutes: 280
 prerequisites: [st.m3]
 outcomes:
   - st.m4.o1: Construct a valid discrete probability distribution by assigning probabilities to all possible outcomes that satisfy both the non-negativity and summation-to-one properties.

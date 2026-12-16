@@ -128,6 +128,6 @@ This is the Learn page's worked case: p = 0.05 defective, lots of n = 400. It st
 
 1. **Change n to 1600**, four times 400. The standard error halves to **0.0054**, the middle 95 % narrows to **0.0393 to 0.0607**, and a lot showing 7 % or more becomes very unlikely: **0.0001**.
 2. **Change n to 100.** The standard error is **0.0218** and P(p̂ ≥ 0.07) = **0.1794**. But np = 5 is under 10: the Condition line warns that the normal curve is a poor model here.
-3. **Change n back to 400 and p to 0.10.** The curve moves to centre on **0.10**, and its standard error grows to **0.0150**: √(p(1 − p)/n) is larger nearer 0.5.
+3. **Change n back to 400 and p to 0.10.** The curve moves to center on **0.10**, and its standard error grows to **0.0150**: √(p(1 − p)/n) is larger nearer 0.5.
 
 [[try: st.m7.connectors.try SampleSize=50..2000 PopulationProportion=0.01..0.5 Value=0.01..0.15 | StandardError AtLeast Lower95 Upper95 Condition figure=1]]

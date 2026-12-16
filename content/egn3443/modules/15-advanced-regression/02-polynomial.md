@@ -111,6 +111,6 @@ This is the Learn page's Example: ten batches, Yield = −167.04 + 6.0170·T −
 
 1. **Fit the straight line**: set Predictor columns to *Temperature*. Adjusted R² drops to **0.1404**, the cross-validated RMSE rises to **12.52 %**, and the residuals form an arch: negative at both ends, positive in the middle. No stationary point is given (a line has none).
 2. **Fit the cubic**: *Temperature, Temperature^2, Temperature^3*. Adjusted R² is **0.9890**, a little lower than the quadratic's, and the cross-validated RMSE is **1.75 %**, about twice the quadratic's: the third term fits noise.
-3. **Centre it**: *Tc, Tc^2*. Every fitted value, R² and σ̂ are as for *Temperature, Temperature^2*, but the largest VIF falls from 171 to **1.16**, and the stationary point is Tc = **1.03**, that is T = 85 + 1.03 = 86.0 °C.
+3. **Center it**: *Tc, Tc^2*. Every fitted value, R² and σ̂ are as for *Temperature, Temperature^2*, but the largest VIF falls from 171 to **1.16**, and the stationary point is Tc = **1.03**, that is T = 85 + 1.03 = 86.0 °C.
 
 [[try: st.m15.polynomial.try Predictors | Equation AdjustedRSquared CvRmse MaxVif StationaryPoint figure=2]]

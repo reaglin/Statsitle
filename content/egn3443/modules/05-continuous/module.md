@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 5
 title: Continuous Probability Distributions
 status: draft
-minutes: 285
+minutes: 315
 prerequisites: [st.m4]
 outcomes:
   - st.m5.o1: Distinguish between discrete and continuous random variables by identifying the role of the probability density function and the cumulative distribution function in describing continuous probability distributions.

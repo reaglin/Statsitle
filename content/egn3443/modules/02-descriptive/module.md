@@ -4,7 +4,7 @@ part: Part I · Fundamental Statistics for Engineers
 number: 2
 title: Descriptive Statistics
 status: draft
-minutes: 240
+minutes: 215
 prerequisites: [st.m1]
 outcomes:
   - st.m2.o1: Calculate measures of central tendency (mean, median, and mode) from a given dataset.
