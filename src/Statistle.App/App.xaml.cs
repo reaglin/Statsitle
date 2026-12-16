@@ -15,6 +15,9 @@ public partial class App : Application
     /// </summary>
     private const string WriteSamplesSwitch = "--write-samples";
 
+    /// <summary>The splash picture (W.15: Neon's painting, Ron 2026-12-16), a Resource of this assembly.</summary>
+    public const string SplashImage = "Images/splash.png";
+
     /// <summary>The project file the app was activated with, if any.</summary>
     public string? ActivationFilePath { get; private set; }
 
@@ -44,6 +47,11 @@ public partial class App : Application
             return;
         }
 
+        // W.15: the splash shows at once and goes when the window has drawn itself ("Who is learning?" is drawn inside this window,
+        // so it is covered too); a question or error box at start-up closes it first (WpfWorkspaceDialogs).
+        global::Learning.Wpf.Splash.Log("App.OnStartup");
+        global::Learning.Wpf.Splash.Show(typeof(App).Assembly, SplashImage);
+
         ActivationFilePath = args.FirstOrDefault(
             a => a.EndsWith(".statistle", StringComparison.OrdinalIgnoreCase));
 
@@ -68,6 +76,8 @@ public partial class App : Application
         global::Learning.Wpf.ScreenFit.Register();
         var window = new MainWindow();
         MainWindow = window;
+        window.ContentRendered += (_, _) => global::Learning.Wpf.Splash.Close();
+        window.Closed += (_, _) => global::Learning.Wpf.Splash.Close();
         window.Show();
         window.ShowLearnerScreen();
     }

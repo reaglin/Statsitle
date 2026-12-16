@@ -13,7 +13,7 @@ Partner Center → *Store listings → English (United States) → Store logos*.
 | `BoxArt-1080x1080.png` | 1:1 box art (1080 × 1080) | The logo, corners filled to its own navy |
 | `PosterArt-720x1080.png` | 2:3 poster art (720 × 1080) | The logo centred on that navy |
 | `SuperHeroArt-2400x1200.png` | Super hero art (2400 × 1200) | Logo left, tagline right |
-| `HeroImage-1920x1080.png` | 16:9 hero / featured image (1920 × 1080) | Same composition at 16:9 |
+| `HeroImage-1920x1080.png` | 16:9 hero / featured image (1920 × 1080) | From 3.5.0 Neon's painting, no words in it (Ron, 2026-12-16): copied from `..\Neon_Images\StatisticsPlus-splash-art.png` by the generator (the drawn composition only if that file is missing) |
 | `asset-contact-sheet.png` | — | Not for upload. A proof sheet of the MSIX tiles at their real pixel sizes, for eyeballing after a regeneration |
 
 **Screenshots are not generated here.** Partner Center wants .png, at least 1366 × 768, up to

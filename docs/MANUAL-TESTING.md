@@ -38,6 +38,7 @@ Open `manual-test\Statistle.exe` (already built: version 3.5.0, Learning Core 3.
 6. Open any item's **Review** tab (Ctrl+5): Statistics+ has no review pages of its own, so it sums the item up (the outcomes it serves, Check yourself, the module check that asks about it). Say whether that is worth keeping or whether you would rather have it say "–" (it cannot be skipped by Next: the core's flow always ends an item at Review).
 7. Open the **Workbench** (Ctrl+B) and run one analysis you know (Descriptive statistics on a data table): results, plots, report and the Python/R code exactly as before.
 8. Ctrl+9 is now **Print** (was Ctrl+6) and Ctrl+8 **My notes** (was Ctrl+5); Send feedback about this page moved from My notes to the new **Feedback** tab (Ctrl+Shift+F).
+9. The new splash, Neon's painting, shows at start and goes when the window has drawn (W.15, Ron 2026-12-16).
 
 ---
 

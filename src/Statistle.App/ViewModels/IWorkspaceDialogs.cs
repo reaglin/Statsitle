@@ -53,13 +53,16 @@ public sealed class WpfWorkspaceDialogs : IWorkspaceDialogs
 
     private static Window? Owner => Application.Current?.MainWindow is { IsLoaded: true } window ? window : null;
 
+    // W.15: the splash never covers a question or an error at start-up (the recovery question, a file that will not open); a no-op later.
+    private static Window? OwnerWithoutSplash() { global::Learning.Wpf.Splash.Close(); return Owner; }
+
     public UnsavedChoice AskToSave(string fileName, string beforeWhat)
     {
         string message =
             $"Save changes to {fileName} before {beforeWhat}?\n\n" +
             "Yes saves them, No discards them, Cancel goes back.";
 
-        MessageBoxResult answer = Owner is Window owner
+        MessageBoxResult answer = OwnerWithoutSplash() is Window owner
             ? MessageBox.Show(owner, message, SaveQuestionTitle, MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Yes)
             : MessageBox.Show(message, SaveQuestionTitle, MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Yes);
 
@@ -74,7 +77,7 @@ public sealed class WpfWorkspaceDialogs : IWorkspaceDialogs
     public bool Confirm(string title, string message) => Ask(Titled(title), message);
 
     private static bool Ask(string title, string message) =>
-        (Owner is Window owner
+        (OwnerWithoutSplash() is Window owner
             ? MessageBox.Show(owner, message, title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
             : MessageBox.Show(message, title, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No))
         == MessageBoxResult.Yes;
@@ -82,7 +85,7 @@ public sealed class WpfWorkspaceDialogs : IWorkspaceDialogs
     public void ShowError(string title, string message)
     {
         title = Titled(title);
-        if (Owner is Window owner)
+        if (OwnerWithoutSplash() is Window owner)
         {
             MessageBox.Show(owner, message, title, MessageBoxButton.OK, MessageBoxImage.Warning);
         }

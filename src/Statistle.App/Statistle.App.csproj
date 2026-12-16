@@ -17,6 +17,9 @@
   <ItemGroup>
     <!-- Help ▸ About: Ron's picture beside "Created by Dr. Ron Eaglin". -->
     <Resource Include="Images\dr-ron-eaglin.jpg" />
+    <!-- The splash screen (W.15; Neon's painting, Ron 2026-12-16). A Resource, not the SplashScreen build action: that one closes the
+         splash by itself when the window first appears, before the book has drawn; App closes it on the window's ContentRendered. -->
+    <Resource Include="Images/splash.png" />
   </ItemGroup>
 
   <ItemGroup>
