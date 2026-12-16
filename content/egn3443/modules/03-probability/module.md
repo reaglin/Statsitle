@@ -3,7 +3,7 @@ id: st.m3
 part: Part I · Fundamental Statistics for Engineers
 number: 3
 title: Probability Concepts
-status: draft
+status: ready
 minutes: 240
 prerequisites: [st.m2]
 outcomes:

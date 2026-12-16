@@ -3,7 +3,7 @@ id: st.m7
 part: Part I · Fundamental Statistics for Engineers
 number: 7
 title: Point Estimation and Confidence Intervals
-status: draft
+status: ready
 minutes: 345
 prerequisites: [st.m6]
 outcomes:

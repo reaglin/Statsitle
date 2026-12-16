@@ -18,6 +18,27 @@ Move-Item manual-test/Statistle.App.exe manual-test/Statistle.exe -Force
 `manual-test\` is gitignored. This copy is not installed from the Store, so Help ▸ Check for a new
 version says it cannot check and offers the Store page — that is expected.
 
+
+---
+
+## Round — 3.5.0 on Learning Core 3.5 (2026-12-16)
+
+Open `manual-test\Statistle.exe` (already built: version 3.5.0, Learning Core 3.6.1), sign in, and open item 2.2 in the Course.
+
+1. The tabs are in three colored groups and every word fits inside its tab: green **Learn, Example, Laboratory, Exercise,
+   Review**; blue **Reference, Resources**; amber **My notes, Feedback, Print** (Statistics+ has no Ask the AI). Hover a tab: the tooltip
+   starts with "For learning", "Course and references" or "Your notes and tools".
+2. On Learn press **Next: Example ▸** (or Alt+Page Down): it goes through the learning tabs, skipping any marked "–" (Laboratory), and on
+   Review reads **Next item: … ▸**. **◂ Previous** walks back. Open **My notes**: the Next button reads **Resume: …**.
+3. Under the Example and the Exercise, a line in italics: "Teach with this book? Add an example (an exercise) of your own for this
+   page: Feedback tab ▸ Contribute…". A "Laboratory –" tab says "No laboratory exercise for this item. You can contribute
+   laboratory or other exercises from the Feedback tab (Contribute…)."
+4. **Feedback ▸ Contribute…** opens softwareplus.ai/contribute/ saying "To Statistics+ 3.5.0, page …, <the title>." (Do not send it.)
+5. Help ▸ About and the window title say 3.5.0.
+6. Open any item's **Review** tab (Ctrl+5): Statistics+ has no review pages of its own, so it sums the item up (the outcomes it serves, Check yourself, the module check that asks about it). Say whether that is worth keeping or whether you would rather have it say "–" (it cannot be skipped by Next: the core's flow always ends an item at Review).
+7. Open the **Workbench** (Ctrl+B) and run one analysis you know (Descriptive statistics on a data table): results, plots, report and the Python/R code exactly as before.
+8. Ctrl+9 is now **Print** (was Ctrl+6) and Ctrl+8 **My notes** (was Ctrl+5); Send feedback about this page moved from My notes to the new **Feedback** tab (Ctrl+Shift+F).
+
 ---
 
 ## Round 2026-12-01b — Module 15, Part II's pilot: Advanced Regression and Experimental Design

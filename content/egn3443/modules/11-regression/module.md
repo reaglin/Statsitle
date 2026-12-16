@@ -3,7 +3,7 @@ id: st.m11
 part: Part I · Fundamental Statistics for Engineers
 number: 11
 title: Regression Analysis
-status: draft
+status: ready
 minutes: 300
 prerequisites: [st.m10]
 outcomes:

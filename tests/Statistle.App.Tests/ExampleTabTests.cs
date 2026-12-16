@@ -31,7 +31,7 @@ public sealed class ExampleTabTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             try
             {

@@ -3,7 +3,7 @@ id: st.m24
 number: 24
 part: Part III · Additional Applications of Statistics
 title: "Sports"
-status: draft
+status: ready
 minutes: 310
 prerequisites: [st.m11]
 outcomes:

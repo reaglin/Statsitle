@@ -3,7 +3,7 @@ id: st.m6
 part: Part I · Fundamental Statistics for Engineers
 number: 6
 title: Sampling Distributions
-status: draft
+status: ready
 minutes: 240
 prerequisites: [st.m5]
 outcomes:

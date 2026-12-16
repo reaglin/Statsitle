@@ -3,7 +3,7 @@ id: st.m21
 number: 21
 part: Part III · Additional Applications of Statistics
 title: "Environmental and Earth Sciences"
-status: draft
+status: ready
 minutes: 325
 prerequisites: [st.m11]
 outcomes:

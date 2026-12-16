@@ -27,7 +27,7 @@ public sealed class CourseDrawingTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             try
             {
@@ -79,13 +79,13 @@ public sealed class CourseDrawingTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             try
             {
                 page.Path.Select(item);
                 WpfHost.Pump();
-                page.ItemTabs.SelectedIndex = 2;
+                page.ItemTabs.SelectedIndex = 3;   // Exercise (3.5.0: after Laboratory)
                 window.UpdateLayout();
                 WpfHost.Pump();
                 var all = Descendants(page.QuizView).ToList();
@@ -117,7 +117,7 @@ public sealed class CourseDrawingTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             try
             {
@@ -150,14 +150,14 @@ public sealed class CourseDrawingTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             try
             {
                 var checks = 0;
                 page.ExerciseView.Checked += (_, _, _) => checks++;
                 page.Path.Select(item);
-                page.ItemTabs.SelectedIndex = 2;
+                page.ItemTabs.SelectedIndex = 3;   // Exercise (3.5.0: after Laboratory)
                 WpfHost.Pump();
                 var boxes = page.ExerciseView.AnswerBoxes;
                 boxes[0].Text = "1";
@@ -194,7 +194,7 @@ public sealed class CourseDrawingTests
                 var (ada, _) = store.Create("Ada Lovelace", null, "2468", DateTimeOffset.Now);
                 var (bob, _) = store.Create("Bob Boole", null, "1357", DateTimeOffset.Now);
                 var page = new CoursePage(content);
-                var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 window.Show();
                 try
                 {
@@ -247,7 +247,7 @@ public sealed class CourseShots
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             void Shot(string name)
             {

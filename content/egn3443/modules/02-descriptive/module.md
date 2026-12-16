@@ -3,7 +3,7 @@ id: st.m2
 part: Part I · Fundamental Statistics for Engineers
 number: 2
 title: Descriptive Statistics
-status: draft
+status: ready
 minutes: 215
 prerequisites: [st.m1]
 outcomes:

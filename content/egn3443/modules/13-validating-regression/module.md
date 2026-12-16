@@ -3,7 +3,7 @@ id: st.m13
 part: Part I · Fundamental Statistics for Engineers
 number: 13
 title: Validating Regression
-status: draft
+status: ready
 minutes: 315
 prerequisites: [st.m12]
 outcomes:

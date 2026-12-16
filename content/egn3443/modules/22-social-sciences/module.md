@@ -3,7 +3,7 @@ id: st.m22
 number: 22
 part: Part III · Additional Applications of Statistics
 title: "Social Sciences and Psychology"
-status: draft
+status: ready
 minutes: 325
 prerequisites: [st.m10]
 outcomes:

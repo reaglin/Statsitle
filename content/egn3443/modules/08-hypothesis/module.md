@@ -3,7 +3,7 @@ id: st.m8
 part: Part I · Fundamental Statistics for Engineers
 number: 8
 title: Hypothesis Testing
-status: draft
+status: ready
 minutes: 360
 prerequisites: [st.m7]
 outcomes:

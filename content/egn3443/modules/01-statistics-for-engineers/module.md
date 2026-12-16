@@ -3,7 +3,7 @@ id: st.m1
 part: Part I · Fundamental Statistics for Engineers
 number: 1
 title: Introduction to Statistics for Engineers
-status: draft
+status: ready
 minutes: 280
 prerequisites: [st.m0]
 outcomes:

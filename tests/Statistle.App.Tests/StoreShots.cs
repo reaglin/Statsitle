@@ -104,7 +104,7 @@ public sealed class StoreShots
             page.Path.Select(welch);
             page.ItemTabs.SelectedIndex = 0;
             Shot("02-learn");
-            page.ItemTabs.SelectedIndex = 2;
+            page.ItemTabs.SelectedIndex = 3;   // Exercise (3.5.0: after Laboratory)
             var built = page.ExerciseView.Built!;
             for (var i = 0; i < built.Expected.Count; i++)
             {
@@ -144,7 +144,7 @@ public sealed class StoreShots
             var check = content.Package.Modules.Single(m => m.Number == 8).Items.Single(i => i.Kind == ItemKind.Assess);
             page.Path.Select(check);
             WpfHost.Pump();
-            page.ItemTabs.SelectedIndex = 2;
+            page.ItemTabs.SelectedIndex = 3;   // Exercise (3.5.0: after Laboratory)
             Shot("04-module-check");
 
             page.ShowReports();

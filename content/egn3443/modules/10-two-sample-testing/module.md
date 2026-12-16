@@ -3,7 +3,7 @@ id: st.m10
 part: Part I · Fundamental Statistics for Engineers
 number: 10
 title: Two-Sample Hypothesis Testing
-status: draft
+status: ready
 minutes: 300
 prerequisites: [st.m9]
 outcomes:

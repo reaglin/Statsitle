@@ -3,7 +3,7 @@ id: st.m9
 part: Part I · Fundamental Statistics for Engineers
 number: 9
 title: Hypothesis Testing II
-status: draft
+status: ready
 minutes: 290
 prerequisites: [st.m8]
 outcomes:

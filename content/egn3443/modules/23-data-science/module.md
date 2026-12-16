@@ -3,7 +3,7 @@ id: st.m23
 number: 23
 part: Part III · Additional Applications of Statistics
 title: "Data Science and Computing"
-status: draft
+status: ready
 minutes: 310
 prerequisites: [st.m13]
 outcomes:

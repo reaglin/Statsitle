@@ -64,7 +64,7 @@
       "prompt": "A 95 % confidence interval for the mean thickness of a coating is 48.6 to 51.2 µm. The specification asks for a mean thickness between 45 and 55 µm. What is the best conclusion?",
       "options": [
         "The process mean meets the specification: the whole interval is inside 45 to 55 µm",
-        "95 % of coatings are between 48.6 and 51.2 µm",
+        "95 % of the individual coatings from this process will measure between 48.6 and 51.2 µm, so the coatings meet the specification",
         "The process fails, because the interval is not centered on 50 µm",
         "Nothing can be concluded without the p-value"
       ],
@@ -107,7 +107,7 @@
         "Positively (right) skewed; the median, 1.8 h",
         "Negatively (left) skewed; the mean, 2.9 h",
         "Symmetric; the mean, 2.9 h",
-        "Positively skewed; the mean, 2.9 h"
+        "Positively (right) skewed; the mean, 2.9 h, because it is the only measure that uses every repair time"
       ],
       "correct": [0],
       "explanation": "A long tail of large values, with the mean pulled above the median, is positive skew. The few long repairs pull the mean up, so the median is the better description of a typical repair."

@@ -3,7 +3,7 @@ id: st.m14
 part: Part I · Fundamental Statistics for Engineers
 number: 14
 title: ANOVA
-status: draft
+status: ready
 minutes: 330
 prerequisites: [st.m13]
 outcomes:

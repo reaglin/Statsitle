@@ -3,7 +3,7 @@ id: st.m12
 part: Part I · Fundamental Statistics for Engineers
 number: 12
 title: Multiple Regression
-status: draft
+status: ready
 minutes: 260
 prerequisites: [st.m11]
 outcomes:

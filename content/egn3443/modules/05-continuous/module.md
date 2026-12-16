@@ -3,7 +3,7 @@ id: st.m5
 part: Part I · Fundamental Statistics for Engineers
 number: 5
 title: Continuous Probability Distributions
-status: draft
+status: ready
 minutes: 315
 prerequisites: [st.m4]
 outcomes:

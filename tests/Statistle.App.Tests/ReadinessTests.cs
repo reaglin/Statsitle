@@ -63,7 +63,7 @@ public sealed class ReadinessTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+            var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
             window.Show();
             try
             {
@@ -139,7 +139,7 @@ public sealed class ReadinessTests
                 var store = new LearnerStore(folder, new LearnerFileOptions("Statistle", ".statprogress", "test", Environment.MachineName));
                 var (ada, _) = store.Create("Ada Lovelace", null, "2468", DateTimeOffset.Now);
                 var page = new CoursePage(content);
-                var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 window.Show();
                 try
                 {
@@ -173,24 +173,19 @@ public sealed class ReadinessTests
                     page.ToggleMenu();
                     Assert.True(page.IsMenuOpen);
 
-                    // W.10: feedback about the page on the item's My notes tab, with the page's number.
+                    // W.10, W.16 (3.5.0): feedback about the page on the item's Feedback tab, with the page's number.
                     var item = content.Package.Modules.Single(m => m.Number == 8).Items[2];
                     page.Path.Select(item);
                     WpfHost.Pump();
-                    Assert.Equal(item.Number, page.PageFeedbackPart.PageNumber);
-                    Assert.Equal($"Say which page: {item.Number} {item.Title}", page.PageFeedbackPart.AboutPage.Content);
-                    var url = PageFeedback.Url(page.PageFeedbackPart.PageNumber);
+                    var url = page.FeedbackView.CurrentUrl();
                     Assert.StartsWith("https://softwareplus.ai/feedback/?program=statistle&version=", url, StringComparison.Ordinal);
-                    Assert.EndsWith("&module=" + item.Number, url, StringComparison.Ordinal);
-                    page.PageFeedbackPart.AboutPage.IsChecked = false;   // the whole book
-                    Assert.Null(page.PageFeedbackPart.PageNumber);
-                    Assert.DoesNotContain("&module=", PageFeedback.Url(page.PageFeedbackPart.PageNumber), StringComparison.Ordinal);
-                    page.SignIn(null);           // not signed in: the feedback part is still there
+                    Assert.Contains("&module=" + item.Number, url, StringComparison.Ordinal);
+                    page.SignIn(null);           // not signed in: the Feedback tab is still there
                     page.Path.Select(item);
                     WpfHost.Pump();
-                    page.ItemTabs.SelectedItem = page.NotesTab;
+                    page.ItemTabs.SelectedItem = page.FeedbackTab;
                     WpfHost.Pump();
-                    Assert.True(page.PageFeedbackPart.IsVisible);
+                    Assert.True(page.FeedbackView.IsVisible);
                 }
                 finally { window.Close(); }
             });
@@ -213,7 +208,7 @@ public sealed class ReadinessTests
                 Environment.SetEnvironmentVariable("STATISTLE_CONTENT", Egn3443());
                 global::Learning.Wpf.ScreenFit.TestWorkArea = global::Learning.Wpf.ScreenFit.TargetWorkArea;
                 var workspace = new ViewModels.WorkspaceViewModel(new WorkspaceSafetyTests.FakeDialogs(), Path.Combine(folder, "autosave"));
-                var window = new MainWindow(workspace) { Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new MainWindow(workspace) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 try
                 {
                     // The first size fits the 1280 × 680 work area of a 1280 × 720 screen, and nothing asks for more.

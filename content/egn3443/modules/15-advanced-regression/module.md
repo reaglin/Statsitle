@@ -3,7 +3,7 @@ id: st.m15
 number: 15
 part: Part II · Advanced Statistics
 title: "Advanced Regression and Experimental Design"
-status: draft
+status: ready
 minutes: 385
 prerequisites: [st.m12, st.m14]
 outcomes:

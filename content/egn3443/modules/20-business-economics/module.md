@@ -3,7 +3,7 @@ id: st.m20
 number: 20
 part: Part III · Additional Applications of Statistics
 title: "Business and Economics"
-status: draft
+status: ready
 minutes: 320
 prerequisites: [st.m11]
 outcomes:

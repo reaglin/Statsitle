@@ -94,7 +94,7 @@ public sealed class ReportTests
             {
                 LearningApp.Name = "Statistics+";
                 var page = new CoursePage(Content);
-                var window = new Window { Content = page, Width = 1300, Height = 860, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new Window { Content = page, Width = 1300, Height = 860, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 window.Show();
 
                 page.ShowReports();   // nobody signed in: the page says to sign in, and makes nothing

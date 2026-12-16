@@ -119,7 +119,7 @@ public sealed class WindowRoomTests
                 var store = new LearnerStore(folder, new LearnerFileOptions("Statistle", ".statprogress", "test", Environment.MachineName));
                 var (ada, _) = store.Create("Ada Lovelace", null, "2468", DateTimeOffset.Now);
                 var page = new CoursePage(content);
-                var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 window.Show();
                 try
                 {
@@ -216,7 +216,7 @@ public sealed class WindowRoomTests
                 var store = new LearnerStore(folder, new LearnerFileOptions("Statistle", ".statprogress", "test", Environment.MachineName));
                 var (ada, _) = store.Create("Ada Lovelace", null, "2468", DateTimeOffset.Now);
                 var page = new CoursePage(content);
-                var window = new Window { Content = page, Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new Window { Content = page, Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 window.Show();
                 try
                 {
@@ -298,7 +298,7 @@ public sealed class WindowRoomTests
                 var (ada, _) = store.Create("Ada Lovelace", null, "2468", DateTimeOffset.Now);
                 var (bob, _) = store.Create("Bob Boole", null, "1357", DateTimeOffset.Now);
                 var workspace = new ViewModels.WorkspaceViewModel(new WorkspaceSafetyTests.FakeDialogs(), Path.Combine(folder, "autosave"));
-                var window = new MainWindow(workspace) { Width = 1440, Height = 900, Left = -10000, Top = -10000, ShowInTaskbar = false, ShowActivated = false };
+                var window = new MainWindow(workspace) { Width = 1440, Height = 900, WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 window.Show();
                 try
                 {

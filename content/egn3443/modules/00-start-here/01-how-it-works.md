@@ -45,20 +45,26 @@ A module's mark says the same for the whole module, and two more: **★** master
 
 ## The tabs of an item
 
-Every item has the same tabs. Use the first four in order; My notes and Print whenever you like.
+Every item has the same tabs, in three colors. The green ones are for learning: use them in order, and **Next ▸** (top right) takes you through them and on to the next item; **◂ Previous** goes back. A tab marked **–** has nothing on it for this item, and Next passes over it. The blue ones are to look things up, and the yellow ones are your own notes and tools, for whenever you like.
 
 | Tab | Keys | What it is for |
 |---|---|---|
 | **Learn** | Ctrl+1 | The lesson: the idea, the formula, a small case worked by hand, and the Python and R |
 | **Example** | Ctrl+2 | Examples to try, each with a figure, and a worked analysis on an engineering dataset: the data, every result, the figures and the code |
-| **Exercise** | Ctrl+3 | Your turn: a new dataset to work, or questions to answer |
-| **Reference** | Ctrl+4 | The formulas, the Python and R functions, and the sources, to look back at |
-| **My notes** | Ctrl+5 | Your own notes on the item (only you see them), and **Send feedback about this page** to the author |
-| **Print** | Ctrl+6 | The whole module as text, to print or save as a file: every lesson, each worked example and each exercise as it is set, the outcomes and the courses they meet. Never the module check or the answers |
+| **Laboratory** | Ctrl+3 | Work outside the book. Statistics+ has none of its own yet; instructors who teach with the book may contribute one |
+| **Exercise** | Ctrl+4 | Your turn: a new dataset to work, or questions to answer |
+| **Review** | Ctrl+5 | What the item helps you do, and how to check yourself before the module check |
+| **Reference** | Ctrl+6 | The formulas, the Python and R functions, and the sources, to look back at |
+| **Resources** | Ctrl+7 | Readings, data and tools on the web for the item |
+| **My notes** | Ctrl+8 | Your own notes on the item (only you see them) |
+| **Feedback** | Ctrl+Shift+F | **Send feedback…** about this page to the author; for instructors, **Contribute…** an example, an exercise or a lab of their own |
+| **Print** | Ctrl+9 | The whole module as text, to print or save as a file: every lesson, each worked example and each exercise as it is set, the outcomes and the courses they meet. Never the module check or the answers |
+
+Material that instructors have contributed shows on the tab it was written for, under **Contributed by instructors**.
 
 **Your own notes.** Right-click a paragraph of a lesson and choose **Add a note to this paragraph**: a ✎ after the paragraph shows it, and the My notes tab lists it. Notes are kept in your progress file and never put in a report. **My notes** in PlusBook Tools has them all, with a search box.
 
-**Feedback about a page.** Something wrong, unclear or missing? On the My notes tab, **Send feedback…** opens the feedback form in your browser, told which page you are on (untick **Say which page** for the whole book). Nothing from your progress file is sent.
+**Feedback about a page.** Something wrong, unclear or missing? On the Feedback tab, **Send feedback…** opens the feedback form in your browser, told which page you are on (untick **About this page** for the whole book). Nothing from your progress file is sent.
 
 **Key terms.** A key term has a dotted underline the first time a page uses it. Point at it to read what it means; click it to open the **Glossary**.
 
@@ -103,4 +109,4 @@ If you only want the calculator, **Just the Workbench**, in Course Tools on the 
 
 ## What to do next
 
-Answer the questions on the **Exercise** tab. They are about finding your way around, and you can try them as often as you like. Then press **Next ▸** for Python and R.
+Answer the questions on the **Exercise** tab. They are about finding your way around, and you can try them as often as you like. Then press **Next ▸** (top right) until it says **Next item**, for Python and R.

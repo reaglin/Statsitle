@@ -3,7 +3,7 @@ id: st.m19
 number: 19
 part: Part III · Additional Applications of Statistics
 title: "Biology and Medicine"
-status: draft
+status: ready
 minutes: 330
 prerequisites: [st.m10]
 outcomes:

@@ -3,7 +3,7 @@ id: st.m4
 part: Part I · Fundamental Statistics for Engineers
 number: 4
 title: Discrete Probability Distributions
-status: draft
+status: ready
 minutes: 280
 prerequisites: [st.m3]
 outcomes:

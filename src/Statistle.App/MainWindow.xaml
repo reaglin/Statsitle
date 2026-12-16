@@ -534,7 +534,7 @@
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
                     <RadioButton x:Name="CourseMode" GroupName="Mode" Content="Course" Style="{StaticResource {x:Type ToggleButton}}"
                                  Padding="16,4" Margin="0,0,4,0" Checked="Mode_Checked"
-                                 ToolTip="The course, topic by topic: Learn, Example, Exercise and Reference for each one, and your progress (Ctrl+L)"
+                                 ToolTip="The course, topic by topic: Learn, Example, Exercise, Review and more for each one, and your progress (Ctrl+L)"
                                  AutomationProperties.Name="Course" />
                     <RadioButton x:Name="WorkbenchMode" GroupName="Mode" Content="Workbench" Style="{StaticResource {x:Type ToggleButton}}"
                                  Padding="16,4" Checked="Mode_Checked"

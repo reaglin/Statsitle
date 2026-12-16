@@ -79,6 +79,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > `resources/images/store/screenshots-2.2/` (`StoreShots` adds Module 15 and the Print tab), the listing and notes for 2.2.0 in `resources/`,
 > softwareplus.ai/statistle says 2.2. Whole book free, no add-ons. The generated R is still not run (REVIEW-LIST 4a). ⚠️ Ron: WACK and
 > upload; then Claude the rest of the submission.
+> **3.5.0 on Learning Core 3.6.1 (2026-12-16, portfolio `docs/COLLEGE-35-PLAN.md`; plan W.21, W.22, C.35, L.1):** the Course takes the 3.5
+> parts in its own page (`Learning/CoursePage.Flow.cs`): tabs Learn, Example, Laboratory, Exercise, Review · Reference, Resources · My notes,
+> Feedback, Print in three colored groups; Next/Previous through an item's tabs to the next item; Ctrl+1–9 by name, Ctrl+Shift+F Feedback;
+> instructors' contributions (bundled `content/egn3443/contributions.json`, live from softwareplus.ai/statistle) on their tabs and in strips
+> under the Example and the Exercise; Contribute… on the Feedback tab. Modules marked `ready`; strict gate 0. Tests `FlowTests`; test
+> windows all off-screen (`Left/Top = -32000`, Manual). ⚠️ Ron: hand-test round 3.5.0 (`docs/MANUAL-TESTING.md`).
 
 **Statistle** — a Windows 10/11 desktop app that calculates the statistics of Ron's course
 EGN3443 *Probability and Statistics for Engineers* (`github.com/reaglin/egn3443`), explains
