@@ -19,7 +19,7 @@
 
 .EXAMPLE
     ./packaging/run-wack.ps1
-    Tests the newest .msixbundle in artifacts/.
+    Tests the newest .msixbundle in artifacts/store/ (else artifacts/).
 
 .EXAMPLE
     ./packaging/run-wack.ps1 -Package artifacts\Statistle_0.5.2.0_x64.msixbundle
@@ -36,10 +36,14 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 
 # --- resolve paths before elevating, while the working directory is still the repo -----------
 if (-not $Package) {
-    $Package = Get-ChildItem (Join-Path $repoRoot 'artifacts') -Filter *.msixbundle -ErrorAction SilentlyContinue |
-        Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+    # make-msixupload.ps1 writes to artifacts\store (the release command); older builds went to artifacts\
+    foreach ($dir in 'artifacts\store', 'artifacts') {
+        $Package = Get-ChildItem (Join-Path $repoRoot $dir) -Filter *.msixbundle -ErrorAction SilentlyContinue |
+            Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
+        if ($Package) { break }
+    }
     if (-not $Package) {
-        throw "No .msixbundle in artifacts\. Run packaging/make-msixupload.ps1 first."
+        throw "No .msixbundle in artifacts\store\ or artifacts\. Run packaging/make-msixupload.ps1 first."
     }
 }
 $Package = (Resolve-Path $Package).Path
