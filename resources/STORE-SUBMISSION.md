@@ -8,6 +8,33 @@ Everything Partner Center asks for that is not listing copy. Listing text is in
 Modelled on SMADA's `resources/STORE-SUBMISSION.md` — the two apps are the same kind of
 offline desktop calculator on the same Partner Center account, so most answers are identical.
 
+## Where each item stands — 3.6.0, an update on Learning Core 3.6.3 (2026-12-18)
+
+Ron, 2026-12-18: two PlusBook updates a day by download priority, Statistics+ first; a book's major.minor is its Learning Core's
+(core 3.6.x → book **3.6.0**, package **3.6.0.0**). 2.1.0 is live (2026-11-24); **2.2.0 was submitted 2026-12-02 — ⚠️ check in
+Partner Center whether it is live** (`RELEASES.md` still says in certification). 3.5.0 (2026-12-16, Learning Core 3.6.1) was never
+packaged or submitted, so 3.6.0 carries everything since 2.2.0. Same identity `DeanEaglin.statistle`; whole book free, **no add-ons**.
+
+| Item | Status |
+|---|---|
+| Version | ☑ 2026-12-18: **3.6.0** (`StatistleVersion`; `AppxManifest.xml` 3.6.0.0; content manifest version and minimumAppVersion 3.6.0) |
+| Learning Core | ☑ 2026-12-18: **3.6.3** (Core, Wpf, Reports.Pdf). 3.6.2–3.6.3 changed only the core's `QuizView` and `PlusBookWindow` (quiz figures); Statistics+ has its own window and quiz view, so nothing in the book had to change |
+| Tests and content checks | See plan T.2 (counts and date there) |
+| `.msixupload` | See plan T.3: `artifacts\store\Statistle_3.6.0.0_x64_bundle.msixupload` |
+| Listing copy | ☑ 2026-12-18: `STORE-LISTING.md` — What's new in 3.6, Every topic (the new tabs), two features, Privacy (the contributions read) |
+| Screenshots | See plan T.4 |
+| Privacy policy | ⚠️ `https://softwareplus.ai/statistle/privacy/` does not yet name the **contributions read** (the book reads `softwareplus.ai/statistle/contributions.json` when online; plan W.22 says "deployed with the release"). Add the section (as the other books') and deploy with the release |
+| Certification notes | ☑ 2026-12-18: below, updated for 3.6.0 (the new tabs, the contributions read, the PlusBook-family paragraph) |
+| WACK | ⚠️ **Ron**, elevated: `./packaging/run-wack.ps1 -Package artifacts\store\Statistle_3.6.0.0_x64.msixbundle` |
+| Upload | ⚠️ **Ron**: a new submission on Statistics+ (9MV608S7M9X6); Packages: remove the earlier package, upload 3.6.0.0's |
+| The rest of the submission | ⚠️ **Claude**, after the upload: What's new, description, features, screenshots, certification notes; submit only with Ron's word |
+
+**Testers' notes for 3.6.0:** as for 2.2.0 below (the generated R of the newer analyses has never been run; REVIEW-LIST 4a). New since
+2.2.0: Learn, Example, Laboratory, Exercise, Review in flow order with Next/Previous; the Laboratory is "–" in every item (the book has
+none of its own; instructors may contribute); Review sums the item up; Resources; Feedback with Contribute…; Ctrl+3 Laboratory and
+Ctrl+4 Exercise (swapped from 2.2's order), Ctrl+9 Print, Ctrl+Shift+F Feedback; Neon's splash. Ron's hand-test round "3.6.0" in
+`docs/MANUAL-TESTING.md`.
+
 ## Where each item stands — 2.2.0, an update of the live 2.1.0 (plan phase S, 2026-12-01)
 
 2.1.0 is live (tag `v2.1.0`). 2.2.0 is an ordinary update of the same product: same identity `DeanEaglin.statistle`, Product
@@ -139,15 +166,25 @@ Statistics+ is a statistics course and calculator. The expected answers, all neg
 **Notes for certification** (Partner Center's *Additional Testing Information* page):
 
 > Statistics+ (formerly Statistle) requires no account, sign-in with us, purchase or network connection.
-> (Check for a new version asks the Microsoft Store, and only when chosen.)
+> (Check for a new version asks the Microsoft Store, and only when chosen. When the computer is online, the Course reads the
+> list of instructors' contributions from `https://softwareplus.ai/statistle/contributions.json`; nothing is sent, and offline
+> it uses the copy bundled in the package.)
+>
+> **One of a family of textbooks, each a different course.** Statistics+ is one of the PlusBooks, a series of course
+> textbooks published as separate programs, one per college course. The books share one learning engine, so their windows
+> look alike, but each holds an entirely different course: its own lessons, questions, figures, tools and course guides.
+> Statistics+ is the probability and statistics book for engineers (EGN3443, STA2023, STA3032), with its own statistics
+> Workbench that calculates every analysis and writes the Python and R that reproduce it.
 >
 > **How to try it.** The first screen is in sections. Open **Who is learning?** (choose its name), press **New
 > learner**, type any name and a 4-digit PIN, and keep or skip the recovery code. The Course opens: PlusBook Tools and
-> the book's three parts on the left, help on the right. Open **Part I** and **Module 2**, and choose an item. Its tabs:
-> Learn (a lesson), Examples (change the values and the figure redraws), Exercise (type an answer and press Check my
-> answers; the program checks it against the value it calculates), Reference, and My notes. **Part III** holds
+> the book's three parts on the left, help on the right. Open **Part I** and **Module 2**, and choose an item. Its tabs,
+> in three colored groups: Learn (a lesson), Example (change the values and the figure redraws), Laboratory (empty unless
+> an instructor contributed one), Exercise (type an answer and press Check my answers; the program checks it against the
+> value it calculates), Review; Reference, Resources (links to free readings); My notes, Feedback, Print. **Next ▸** and
+> **◂ Previous** at the bottom walk through them. **Part III** holds
 > applications in six fields (for example Module 24 · Sports). **Part II** opens with Module 15 (advanced regression and
-> experimental design); its Modules 16–18 are marked "In development" and open to a notice. The **Print** tab (Ctrl+6) shows the
+> experimental design); its Modules 16–18 are marked "In development" and open to a notice. The **Print** tab (Ctrl+9) shows the
 > open item's whole module as text, with Print and Save buttons. The Workbench (the strip at the top, or "Just the
 > Workbench" in **Course Tools** on the first screen, no sign-in) is the statistics calculator: open a sample project from
 > File > Open, or add a Data table and an analysis from the left rail; every analysis has an Instructions tab and a Code
@@ -159,7 +196,7 @@ Statistics+ is a statistics course and calculator. The expected answers, all neg
 >
 > **Launching other programs.** Statistics+ calls ShellExecute only to open a page in the user's default browser
 > (a generated report or instructions page as HTML, from a file it has just written to the temporary folder, or
-> Help on the web, Help > Send feedback, which opens the feedback form on softwareplus.ai, and the About links), to open
+> Help on the web, Help > Send feedback and Feedback > Contribute…, which open forms on softwareplus.ai, and the About links), to open
 > the user's own e-mail program with a message when the learner
 > chooses Send to my instructor (the learner presses Send; the program sends nothing), and to show a saved report in
 > File Explorer. It launches no other process, installs no service or driver, and does not run the Python or R it
@@ -225,6 +262,18 @@ The rest of the run makes the substring behaviour plain: it also reports `CsI`, 
 
 WACK is not a gate on submission — Store certification runs its own equivalent — but a local
 pass avoids a failed round trip.
+
+## Submission order — 3.6.0
+
+1. ~~Version 3.6.0, Learning Core 3.6.3, tests and strict check, the package, listing~~ — Claude, 2026-12-18 (plan T).
+2. **Ron:** hand-test round "3.6.0" on `manual-test\Statistle.exe` 3.6.0.
+3. **Ron:** check in Partner Center whether 2.2.0 went live; WACK, elevated: `./packaging/run-wack.ps1 -Package artifacts\store\Statistle_3.6.0.0_x64.msixbundle`.
+4. **Ron, in Partner Center:** a new submission on Statistics+ (9MV608S7M9X6); Packages: remove the earlier package, upload
+   `artifacts\store\Statistle_3.6.0.0_x64_bundle.msixupload`.
+5. Privacy page: the contributions section added and deployed (`SoftwarePlus\deploy.ps1` only).
+6. **Claude:** Store listings → English: description, features and What's new from `STORE-LISTING.md`; screenshots; certification
+   notes above; submit with Ron's word. No add-ons. `RELEASES.md` In certification.
+7. Once live: tag `v3.6.0`; `RELEASES.md` Live; the site says 3.6.
 
 ## Submission order — 2.2.0
 

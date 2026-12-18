@@ -306,6 +306,24 @@ order.
 | R.5 | SoftwarePlus.ai: the Statistics+ page and help for 2.1 (`site/statistle/` only) | ⚠️ **Committed 2026-11-23, not deployed** (SoftwarePlus `e8f58a4`): `index.html` is the Statistics+ 2.1 page (three parts, Part III's six fields, the new window, eight new pictures; the 2.0 draft `index-next.html` removed); **help/course.html** *How to use the Course* (new); the Workbench help says Statistics+ and the help column. The coordinator deploys at submission. Outside `statistle/` and not changed here: the home tile still says Statistle (`site/index.html`, `apps.json`) — **Deployed 2026-11-23** with the submission (`deploy.ps1 -Only statistle`) |
 | R.6 | Ron: WACK, then submit (Partner Center draft 2: remove the 2.0.0 package, upload 2.1.0, the listing, screenshots, notes); once live, tag `v2.1.0` | ⚠️ **Ron: WACK (elevated), then submit** — **WACK PASS 23/24 (Ron) and submitted for certification 2026-11-23** (listing, 10 screenshots and certification notes entered by Claude). **Certified and live on the Microsoft Store 2026-11-24 (Ron)**; tagged `v2.1.0`; the softwareplus.ai home tile no longer says "On the Store today as Statistle" (deployed). ⚠️ Ron: try Help ▸ Check for a new version in the Store copy |
 
+## Phase T — Release 3.6.0 on Learning Core 3.6.3 (2026-12-18)
+
+Ron, 2026-12-18: two PlusBook updates a day by download priority, Statistics+ first; a book's major.minor is its Learning Core's
+(core 3.6.x → **3.6.0**, package 3.6.0.0). 3.5.0 (W.21, W.22, W.15, C.35; 2026-12-16) was never packaged, so 3.6.0 carries all of
+it. Live: 2.1.0; 2.2.0 submitted 2026-12-02 (⚠️ Ron: check in Partner Center whether it is live). Whole book free, no add-ons.
+
+| # | Task | Done when |
+|---|---|---|
+| T.1 | Version **3.6.0** everywhere it is pinned; Learning Core **3.6.1 → 3.6.3** | ⚠️ 2026-12-18 by Claude: `StatistleVersion` 3.6.0, `AppxManifest.xml` 3.6.0.0, content manifest version and minimumAppVersion 3.6.0, `FlowTests` (Contribute URL) and `ProgramNameTests` (manifest version, which still said 2.2.0.0) pinned to 3.6.0; Core, Wpf, Reports.Pdf 3.6.3. 3.6.2–3.6.3 changed only the core's `QuizView` and `PlusBookWindow` (figures in quiz questions, `RenderForQuiz`); this book has its own window and quiz view, so nothing had to change |
+| T.2 | Gates: every test, strict content check | ⚠️ 2026-12-18: **827 tests green** (App 63, Learning 54, Core 710 — one failed first, `ProgramNameTests` pinned to 2.2.0.0, re-pinned and rerun: 710/710); `Learning.Cli check --strict`: **0 problems** (egn3443 v3.6.0). The generated R still not run (REVIEW-LIST 4a) |
+| T.3 | The `.msixupload` (`make-msixupload.ps1 -IdentityName 'DeanEaglin.statistle' -Publisher 'CN=E88392BA-…' -OutputDirectory artifacts\store`), unpacked and checked | ⚠️ 2026-12-18: `artifacts\store\Statistle_3.6.0.0_x64_bundle.msixupload`, **94.2 MB** (98,768,851 bytes); inside: Identity `DeanEaglin.statistle`, `CN=E88392BA-…`, Version 3.6.0.0, Dean Eaglin; family name `DeanEaglin.statistle_xs303fgqvwdg8` ✔; packaged `content/egn3443/manifest.json` 3.6.0 / minimumAppVersion 3.6.0 (734 course files); Learning.Core/Wpf 3.6.3. The 2.2.0 packages moved to `artifacts\old-2.2.0\` (`run-wack.ps1` picks from `artifacts\`, so give it `-Package artifacts\store\Statistle_3.6.0.0_x64.msixbundle`) |
+| T.4 | Store screenshots from the 3.6.0 build | ⚠️ 2026-12-18: the twelve `StoreShots` remade in `resources/images/store/screenshots-3.6/` (the new tab groups, Next/Previous); captions in `STORE-LISTING.md` |
+| T.5 | Listing and notes: What's new in 3.6 (everything since 2.2.0), Every topic, features, Privacy; certification notes with the PlusBook-family paragraph and the contributions read | ⚠️ 2026-12-18: `resources/STORE-LISTING.md`, `resources/STORE-SUBMISSION.md` (§ 3.6.0, submission order 3.6.0) |
+| T.6 | Privacy page names the contributions read (`softwareplus.ai/statistle/contributions.json`, W.22) | ⚠️ **Not done**: `SoftwarePlus/site/statistle/privacy/` has no contributions section yet; add it and deploy with the release (`deploy.ps1` only) |
+| T.7 | `manual-test\Statistle.exe` at 3.6.0 | ⚠️ 2026-12-18 rebuilt (3.6.0.0). **Ron: hand-test round "3.6.0"** (and 3.5.0 if not done) in `docs/MANUAL-TESTING.md` |
+| T.8 | **Ron:** WACK (elevated) and upload in a new submission on Statistics+ (9MV608S7M9X6) | ⚠️ Ron |
+| T.9 | Claude: the rest of the submission (What's new, description, features, screenshots, certification notes); submit with Ron's word; `RELEASES.md` In certification; once live tag `v3.6.0` | ⚠️ after T.8 |
+
 ## Phase S — Release 2.2.0, the PlusBooks' 2.x package (2026-12-01)
 
 Ron, 2026-12-01 (`../PLUSBOOK-2.0-PACKAGE.md`): *"prepare a 2.0.0.0 version for every book with all the elements for the

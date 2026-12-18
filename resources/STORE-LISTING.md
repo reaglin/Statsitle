@@ -10,7 +10,11 @@ submitted; 2.1.0 replaces it). It renames the product Statistle → Statistics+ 
 **2.2.0 (prepared 2026-12-01)** is an update of the live 2.1.0, on the same product: Module 15 (Part II's first module) with
 Nonlinear regression and Two-level factorial design in the Workbench, the Print tab, the courses each module's outcomes meet
 (EGN3443, STA2023, STA3032), the path that hides to the left, feedback about a page, and every screen fitting 1280 × 720.
-The whole book stays free; there are no add-ons. The sections below are the 2.2.0 text.
+The whole book stays free; there are no add-ons.
+
+**3.6.0 (prepared 2026-12-18)** is the next update, on Learning Core 3.6.3 (3.5.0 was built on 2026-12-16 and never submitted, so
+3.6.0's What's new covers everything since 2.2.0): the tabs in flow order in three colored groups, Next and Previous, the Review,
+Resources and Feedback tabs, instructors' contributions, the new shortcuts and Neon's splash. The sections below are the 3.6.0 text.
 
 Images for the listing are in `resources/images/store/` — see the README there for which file
 goes in which slot. Screenshots: the list at the end.
@@ -91,16 +95,25 @@ Each module points back to the Part I topic that teaches a method, and stands on
 
 EVERY TOPIC
 
+Each item's tabs follow the way you learn, in three colored groups, and Next and Previous walk
+through them and on to the next item:
   - Learn: the idea in plain words, with figures, key terms underlined (point at one for its
     meaning, click it for the Glossary) and the Python and R
-  - Examples: examples to try, each with a figure that moves as you change the data, then the
+  - Example: examples to try, each with a figure that moves as you change the data, then the
     worked example with every result
+  - Laboratory: a place for laboratory work that instructors contribute
   - Exercise: a new case for you to work; type your answers and Statistics+ checks each one
     against the value the analysis calculates, and names the common mistake when you make it
+  - Review: what the item comes to, the outcomes it serves and the module check that asks
+    about it
   - Reference: the formulas, the Python and R, and where to read more
-  - My notes: your own notes on any paragraph, kept with your progress, and Send feedback
-    about this page
+  - Resources: free readings, open textbooks and tools that go with the book
+  - My notes: your own notes on any paragraph, kept with your progress
+  - Feedback: tell the author about this page; instructors can contribute an example, an
+    exercise or a laboratory of their own
   - Print: the whole module as text, to print or save (never the module check or the answers)
+
+Instructors' contributions appear on their tabs, credited to the instructor who wrote them.
 
 Every module ends with a module check. My progress shows what you have done, what is left,
 which outcomes you have mastered and what to review. Each module's page lists its outcomes and
@@ -160,9 +173,10 @@ Python or R installed.
 PRIVACY
 
 Statistics+ works offline, collects nothing and sends nothing. Learners' progress and notes stay
-on the computer; a report leaves it only as a file the learner saves and hands in. It goes
-online only when you ask: Check for a new version asks the Microsoft Store, and Help on the web
-and Send feedback open a page in your browser.
+on the computer; a report leaves it only as a file the learner saves and hands in. When the
+computer is online it reads the list of instructors' contributions from softwareplus.ai (nothing
+about you is sent); otherwise it goes online only when you ask: Check for a new version asks the
+Microsoft Store, and Help on the web, Send feedback and Contribute open a page in your browser.
 
 
 FREE
@@ -178,7 +192,7 @@ A PlusBook: a textbook for probability and statistics for engineers that is also
 Part I follows EGN3443 topic by topic: 14 modules, about 100 items
 Part II begins: advanced regression and the design of experiments (Module 15)
 Part III: statistics in medicine, business, the environment, social sciences, data science and sport
-Each topic has Learn, Examples, Exercise, Reference and My notes tabs
+Each topic's tabs in flow order, with Next and Previous: Learn, Example, Laboratory, Exercise, Review
 Examples to try: change the data and watch the figure and the results move
 Exercises checked against the value the analysis calculates, with the common mistakes named
 A module check at the end of every module, and mastery of each outcome
@@ -192,28 +206,32 @@ Tests, regression and ANOVA with assumption checks, diagnostics and rank-test al
 Nonlinear regression and two-level factorial designs with Lenth's method
 Writes the Python and R that reproduce every analysis
 Help beside every screen and every input; help and the path fold away, and every screen fits 1280 x 720
-Works offline: no account, no telemetry; online only when you ask
+Resources, Feedback and instructors' contributions on every item; no account, no telemetry
 Help > Send feedback: tell Dr. Ron Eaglin about a bug or an idea
 ```
 
 ## What's new in this version  [1500]
 
 ```
-Version 2.2:
-- Part II begins: Module 15, Advanced Regression and Experimental Design (interactions and the
-  partial F-test, polynomial and nonlinear regression, comparing models, two-level and
-  fractional factorial designs with Lenth's method, response surfaces). Modules 16-18 are in
-  development and come as free updates.
-- New in the Workbench: Nonlinear regression and Two-level factorial design; in Multiple
-  regression, squared and interaction terms, terms tested together and the stationary point.
-- A Print tab: the whole module as text, to print or save.
-- Each module's page shows the courses its outcomes meet: EGN3443, STA2023 and STA3032.
-- More room: the path hides to the left (F2) as help hides to the right (F1); Fold the parts;
-  a Go menu; every screen fits a 1280 x 720 display.
-- Send feedback about this page, on the My notes tab.
-- Still free, with no add-ons.
+Version 3.6:
+- Each item's tabs now follow the way you learn, in three colored groups: Learn, Example,
+  Laboratory, Exercise, Review; Reference, Resources; My notes, Feedback, Print.
+- Next and Previous (Alt+Page Down, Alt+Page Up) walk through an item's tabs and on to the
+  next item; Resume takes you back to where you were.
+- A Review tab sums up each item: its outcomes, Check yourself and the module check that asks
+  about it.
+- A Resources tab: free readings, open textbooks and tools that go with the book.
+- A Feedback tab: tell the author about the page you are on, or, if you teach with the book,
+  contribute an example, exercise or laboratory of your own. Instructors' contributions appear
+  on their tabs.
+- Shortcuts open the tabs by name, in their new order: Ctrl+3 Laboratory, Ctrl+4 Exercise,
+  Ctrl+5 Review, Ctrl+8 My notes, Ctrl+9 Print; Ctrl+Shift+F Feedback.
+- A new splash screen.
+- Built on Learning Core 3.6, the engine shared by the PlusBooks.
+- Modules 16-18 are still in development and come as free updates. Still free, no add-ons.
 ```
 
+The 2.2.0 text is in git history (commit `92e6107`).
 The 2.1.0 text (the first release as Statistics+) is in git history (`v2.1.0`).
 
 ## Search terms  [up to 7, 30 each]
@@ -273,14 +291,14 @@ audience.)
 Requirements: **.png**, at least **1366 × 768**, up to 10 (Microsoft recommends 4). Made by the tests
 (`STATISTLE_STORE_SHOTS=<folder> dotnet test tests/Statistle.App.Tests --filter StoreShots`), the window at 1600 × 1000
 drawn off-screen by WPF (no screen capture; the pictures are 1587 × 964), with a sample learner that the tool removes
-afterwards. **2.2.0 uses `resources/images/store/screenshots-2.2/`** (made 2026-12-01 from the 2.2.0 build: twelve pictures,
-ten listed); 2.1's set is in `screenshots-2.1/`, 2.0's in `screenshots-2.0/`, Ron's 1.0 Workbench set in `screenshots/`.
+afterwards. **3.6.0 uses `resources/images/store/screenshots-3.6/`** (made 2026-12-18 from the 3.6.0 build: the same twelve
+pictures, with the new tab groups and Next/Previous; ten listed). 2.2.0 used `screenshots-2.2/` (2026-12-01); 2.1's set is in `screenshots-2.1/`, 2.0's in `screenshots-2.0/`, Ron's 1.0 Workbench set in `screenshots/`.
 In listing order (the first is what appears in search results), with captions:
 
-1. **01-exercise** — Work the exercise; Statistics+ checks each answer against the value the analysis calculates.
-2. **11-module-15-factorial** — New in 2.2: Part II begins. An unreplicated 2⁴ read with Lenth's method, an example to try.
+1. **01-exercise** — Work the exercise; Statistics+ checks each answer against the value the analysis calculates. Next and Previous walk through the tabs.
+2. **11-module-15-factorial** — Part II: advanced regression and the design of experiments. An unreplicated 2⁴ read with Lenth's method, an example to try.
 3. **02-learn** — A lesson with its figure: the book on the left, help on the right.
-4. **12-print** — New in 2.2: the Print tab, the whole module as text, with the courses its outcomes meet.
+4. **12-print** — The Print tab: the whole module as text, with the courses its outcomes meet.
 5. **10-part-three-example** — Part III: statistics at work in six fields, here win probability in sport.
 6. **03-my-progress** — My progress: what is done, what is left, and the outcomes mastered.
 7. **05-workbench** — The Workbench: every analysis, with help beside every input and result.

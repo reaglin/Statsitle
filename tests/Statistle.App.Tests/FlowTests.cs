@@ -231,7 +231,7 @@ public sealed class FlowTests
                 page.ItemTabs.SelectedItem = page.FeedbackTab;
                 WpfHost.Pump();
                 var url = page.FeedbackView.ContributeUrl();
-                Assert.StartsWith("https://softwareplus.ai/contribute/?program=statistle&version=3.5.0", url, StringComparison.Ordinal);
+                Assert.StartsWith("https://softwareplus.ai/contribute/?program=statistle&version=3.6.0", url, StringComparison.Ordinal);
                 Assert.Contains("&item=" + Uri.EscapeDataString(item.Id), url, StringComparison.Ordinal);
                 Assert.Contains("&tab=example", url, StringComparison.Ordinal);
                 Assert.Contains("&module=" + item.Number, page.FeedbackView.CurrentUrl(), StringComparison.Ordinal);

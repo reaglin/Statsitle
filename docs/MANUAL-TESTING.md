@@ -21,6 +21,19 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
+## Round — 3.6.0, the Store update on Learning Core 3.6.3 (2026-12-18)
+
+3.6.0 is 3.5.0 on Learning Core 3.6.3 with the version raised (nothing else in the book changed). If round 3.5.0 below is not
+done yet, do it on this build instead (read 3.5.0 as 3.6.0); then these. Open `manual-test\Statistle.exe` (version 3.6.0).
+
+1. Help ▸ About and the window title say **3.6.0**.
+2. Feedback ▸ **Contribute…** opens softwareplus.ai/contribute/ saying "To Statistics+ **3.6.0**, page …". (Do not send it.)
+3. Open item 2.2: the tab groups, Next ▸ / ◂ Previous and Ctrl+3 Laboratory / Ctrl+4 Exercise behave as in round 3.5.0.
+4. Open a module check (Module 8's): answer one question and press Check: scored as before, figures in questions drawn.
+5. Open the Workbench (Ctrl+B), run Descriptive statistics on a sample table: results, plots and Code tab as before.
+
+---
+
 ## Round — 3.5.0 on Learning Core 3.5 (2026-12-16)
 
 Open `manual-test\Statistle.exe` (already built: version 3.5.0, Learning Core 3.6.1), sign in, and open item 2.2 in the Course.

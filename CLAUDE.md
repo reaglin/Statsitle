@@ -85,6 +85,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > instructors' contributions (bundled `content/egn3443/contributions.json`, live from softwareplus.ai/statistle) on their tabs and in strips
 > under the Example and the Exercise; Contribute… on the Feedback tab. Modules marked `ready`; strict gate 0. Tests `FlowTests`; test
 > windows all off-screen (`Left/Top = -32000`, Manual). ⚠️ Ron: hand-test round 3.5.0 (`docs/MANUAL-TESTING.md`).
+> **3.6.0 prepared for the Store (2026-12-18, plan phase T; Ron: book major.minor = Learning Core's):** Learning Core 3.6.3, version 3.6.0
+> (3.5.0 never packaged); 827 tests green, strict gate 0; `artifacts\store\Statistle_3.6.0.0_x64_bundle.msixupload` (94.2 MB, family name
+> `DeanEaglin.statistle_xs303fgqvwdg8` checked, packaged content 3.6.0); screenshots in `resources/images/store/screenshots-3.6/`; What's new
+> covers everything since 2.2.0. Build the package with `./packaging/make-msixupload.ps1 -IdentityName 'DeanEaglin.statistle' -Publisher
+> 'CN=E88392BA-A722-4B3A-8372-04403A55AA63' -OutputDirectory artifacts\store`. ⚠️ Ron: hand-test round 3.6.0, check 2.2.0 in Partner Center,
+> WACK and upload; the privacy page's contributions section still to add and deploy (plan T.6).
 
 **Statistle** — a Windows 10/11 desktop app that calculates the statistics of Ron's course
 EGN3443 *Probability and Statistics for Engineers* (`github.com/reaglin/egn3443`), explains
