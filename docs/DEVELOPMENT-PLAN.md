@@ -322,7 +322,7 @@ it. Live: 2.1.0; 2.2.0 submitted 2026-12-02 (⚠️ Ron: check in Partner Center
 | T.6 | Privacy page names the contributions read (`softwareplus.ai/statistle/contributions.json`, W.22) | ⚠️ **Not done**: `SoftwarePlus/site/statistle/privacy/` has no contributions section yet; add it and deploy with the release (`deploy.ps1` only) |
 | T.7 | `manual-test\Statistle.exe` at 3.6.0 | ⚠️ 2026-12-18 rebuilt (3.6.0.0). **Ron: hand-test round "3.6.0"** (and 3.5.0 if not done) in `docs/MANUAL-TESTING.md` |
 | T.8 | **Ron:** WACK (elevated) and upload in a new submission on Statistics+ (9MV608S7M9X6) | ⚠️ Ron |
-| T.9 | Claude: the rest of the submission (What's new, description, features, screenshots, certification notes); submit with Ron's word; `RELEASES.md` In certification; once live tag `v3.6.0` | ⚠️ after T.8 |
+| T.9 | Claude: the rest of the submission (What's new, description, features, screenshots, certification notes); submit with Ron's word; `RELEASES.md` In certification; once live tag `v3.6.0` | ⚠️ **Submitted for certification 2026-12-18** (submission 4) by Claude in Chrome on Ron's word, after his upload: listing, ten 3.6 screenshots, captions, testers' notes. Once live: tag `v3.6.0`, RELEASES Live, site says 3.6 |
 
 ## Phase S — Release 2.2.0, the PlusBooks' 2.x package (2026-12-01)
 

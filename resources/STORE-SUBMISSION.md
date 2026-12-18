@@ -26,8 +26,8 @@ packaged or submitted, so 3.6.0 carries everything since 2.2.0. Same identity `D
 | Privacy policy | ⚠️ `https://softwareplus.ai/statistle/privacy/` does not yet name the **contributions read** (the book reads `softwareplus.ai/statistle/contributions.json` when online; plan W.22 says "deployed with the release"). Add the section (as the other books') and deploy with the release |
 | Certification notes | ☑ 2026-12-18: below, updated for 3.6.0 (the new tabs, the contributions read, the PlusBook-family paragraph) |
 | WACK | ⚠️ **Ron**, elevated: `./packaging/run-wack.ps1 -Package artifacts\store\Statistle_3.6.0.0_x64.msixbundle` |
-| Upload | ⚠️ **Ron**: a new submission on Statistics+ (9MV608S7M9X6); Packages: remove the earlier package, upload 3.6.0.0's |
-| The rest of the submission | ⚠️ **Claude**, after the upload: What's new, description, features, screenshots, certification notes; submit only with Ron's word |
+| Upload | ☑ 2026-12-18 by Ron: submission 4 on Statistics+ (9MV608S7M9X6), 3.6.0.0 validated |
+| The rest of the submission | ☑ 2026-12-18 by Claude in Chrome on Ron's word: description, What's new, features 5 and 19, the ten screenshots replaced with `screenshots-3.6` (sizes checked) and captions 1, 2, 4 updated, Additional Testing Information replaced; **submitted for certification 2026-12-18** (submission 4) |
 
 **Testers' notes for 3.6.0:** as for 2.2.0 below (the generated R of the newer analyses has never been run; REVIEW-LIST 4a). New since
 2.2.0: Learn, Example, Laboratory, Exercise, Review in flow order with Next/Previous; the Laboratory is "–" in every item (the book has
