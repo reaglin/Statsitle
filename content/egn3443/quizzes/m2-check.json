@@ -124,12 +124,12 @@
       "kind": "choice",
       "objective": "st.m2.o5",
       "lookAgain": "st.m2.selecting",
-      "prompt": "A city engineer reports 28-day strengths of the concrete for a new bridge deck to the city council. The design strength is 30 MPa. Twenty cylinders gave: mean 32.3 MPa, standard deviation 1.6 MPa, minimum 28.8 MPa, about symmetric. Which statement is best for the council?",
+      "prompt": "A city engineer reports 28-day strengths of the concrete for a new bridge deck to the city council. The design strength is 30 MPa. Twenty cylinders gave: mean 32.3 MPa, standard deviation 1.6 MPa, minimum 28.8 MPa (two of the twenty below 30 MPa), about symmetric. Which statement is best for the council?",
       "options": [
-        "\"Twenty test cylinders averaged 32.3 MPa, above the 30 MPa design strength, and most were within about 1.6 MPa of that average. Two were slightly below 30 MPa; the lowest was 28.8 MPa. We are checking whether they meet the specification's limits for low tests.\"",
-        "\"x̄ = 32.255 MPa, s = 1.6401 MPa, g₁ = −0.277.\"",
-        "\"The concrete is strong enough, because the mean is above 30 MPa.\"",
-        "\"The concrete failed, because one cylinder was below 30 MPa.\""
+        "\"They averaged 32.3 MPa, above the 30 MPa design, most within 1.6 MPa. Two were a little low; we are checking them against the specification.\"",
+        "\"x̄ = 32.255 MPa, s = 1.6401 MPa, g₁ = −0.277, min = 28.8 MPa, n = 20; the sample is about symmetric and x̄ exceeds 30 MPa.\"",
+        "\"The concrete is strong enough: the twenty cylinders averaged 32.3 MPa, comfortably above the 30 MPa design strength, with little spread, so no further checks are needed.\"",
+        "\"The concrete failed: a cylinder broke at 28.8 MPa, below the 30 MPa design strength, so the deck should not be opened to traffic.\""
       ],
       "correct": [0],
       "explanation": "The first statement gives the center and the spread in plain words with units, compares them with the design strength the council cares about, and reports the low values honestly with what is being done about them. The second is correct but unreadable for this audience. The third hides the low cylinders, and the fourth draws a conclusion the data do not support."

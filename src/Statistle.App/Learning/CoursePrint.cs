@@ -41,7 +41,7 @@ public static class CoursePrint
             return ["", "*An example to try (on the Example tab in Statistics+" + (title is null ? "" : ", from " + title) +
                         "): change its values and watch the results and the figure change.*", ""];
         }
-        if (!StatsContent.WidgetNames.Contains(w.Name.ToLowerInvariant()) || w.Name is "example" or "see-example") return null;
+        if (!StatsContent.WidgetNames.Contains(w.Name.ToLowerInvariant()) || w.Name is "example" or "see-example" or "illustration") return null; // the core prints an illustration's "says"
         var (id, number) = StatsContent.WidgetArgument(w.Argument);
         if (built(id) is not { } b) return ["", "*A figure (drawn in Statistics+).*", ""];
         switch (w.Name.ToLowerInvariant())

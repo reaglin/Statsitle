@@ -483,6 +483,24 @@ uget-local` (Ron, 2026-11-11) → phase 8 |
 
 [Review and open findings](COLLEGE-REVIEW.md) · [Resources](RESOURCES.md). 25 resources cover 149 listed items. Recheck the tab and release diagnostics after Claude integrates LearningCore 3.5.x.x.
 
+## Astra review + Neon images (2026-12-19)
+
+From `CODEX_REVIEW\VISUALIZATION\Statsitle.md` and `CODEX_REVIEW\UI_UX\Statsitle.md` (written against `c86b9d8`). For the next
+version after 3.6.0 (in certification); no version change.
+
+| # | Item | State |
+|---|---|---|
+| Statsitle-VIS-001 | Neon's picture of two offices, two identical windows each, a thick wall between (`content/egn3443/images/paired-windows.png`, 1600 × 900), on 10.2 *Independent vs paired samples*, Learn, under the table in "Three kinds of pairing". New widget `[[illustration: name; says …]]` (`StatsContent.IllustrationName`/`IllustrationPath`, `CoursePage.Illustration`): the picture never wider than drawn (max 960), named for a screen reader by its "says" words, the words in italics if the file cannot be read; the validator reports a missing picture or missing "says"; Print shows the "says" words. Under it a caption, the labels (left Office 1, right Office 2) and a paragraph that makes the pairing concrete with the Example to try's films A and B. Tests: `IllustrationAndReturnTests`, `ContentTests.An_illustration_names_a_picture_that_is_in_the_package`. | ⚠️ Ron: hand test below |
+| Statsitle-UX-001 | Verify: after Open in the Workbench, the way back (Ctrl+L, to item N) was only in the status line, which the next action replaces. Real, small fix: the **Course** button at the top left now reads "◂ Course: back to 10.2" (tooltip and screen-reader name give the item's title and say the Workbench has a copy, so changes there do not change the Course's task) until the Course is shown again (`MainWindow.Course.cs`, `ShowReturnCue`). The replace prompt for an analysis that already has entries is unchanged. Test: `IllustrationAndReturnTests`. | ⚠️ Ron: hand test below |
+| Quiz | `quizzes/m2-check.json` q10: the right option was 261 characters against 47–66. "Two of the twenty below 30 MPa" moved into the question (the option had stated it without the question saying so); the right option tightened, the three wrong ones made as specific (now 142 / 124 / 171 / 131: the right one is no longer the longest). Same concept, same answer (first), same explanation. | ⚠️ Ron: read q10 |
+
+**Hand test (Ron).**
+1. Course ▸ Module 10 ▸ 10.2 *Independent vs paired samples*, Learn tab. Under the table "Three kinds of pairing" you should see the picture of two offices with two windows each, an italic caption, "Left: Office 1 … Right: Office 2 …" and a paragraph on films A and B. Make the window narrow: the picture shrinks with the page and never grows past its size.
+2. Print tab for Module 10: where the picture is, the text says *Figure: Two offices side by side…*.
+3. On 10.2, Example tab ▸ Open in the Workbench. The top-left button now reads **◂ Course: back to 10.2**; hover it for the explanation. Change a value in the Workbench (the status line changes): the button still says where you came from. Press Ctrl+L (or the button): 10.2 comes back and the button reads **Course** again.
+4. Open the same Example in the Workbench a second time: you are still asked before your entries are replaced.
+5. Module 2 ▸ the check, question 10: the four statements read as equally careful; the first is still the right one.
+
 ## References
 
 | Document | What it is for |

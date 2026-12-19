@@ -13,9 +13,10 @@ public sealed class StatsContent
     /// <summary>
     /// Widgets a page may use. Each takes a task id; <c>figure</c> also takes the figure's number (1 = first); <c>try</c> is an
     /// example to change (<see cref="TrySpec"/>). <c>example</c> starts an example on the Example tab and <c>see-example</c> is the
-    /// Learn page's button to one (<see cref="ExamplePages"/>; Learning Core plan 3.22).
+    /// Learn page's button to one (<see cref="ExamplePages"/>; Learning Core plan 3.22). <c>illustration</c> is a picture from the
+    /// package's <c>images</c> folder: <c>[[illustration: name; says what it shows]]</c> (<see cref="IllustrationName"/>; Astra review 2026-12-19).
     /// </summary>
-    public static readonly IReadOnlyList<string> WidgetNames = ["figure", "data", "code", "results", "try", "example", "see-example"];
+    public static readonly IReadOnlyList<string> WidgetNames = ["figure", "data", "code", "results", "try", "example", "see-example", "illustration"];
 
     /// <summary>The widgets that count as an example's figure: something to look at or to move (not the code).</summary>
     public static readonly IReadOnlyList<string> FigureWidgets = ["try", "figure", "data", "results"];
@@ -218,6 +219,14 @@ public sealed class StatsContent
             return $"[[{tag.Name}: …]] is not a widget. Use one of: {string.Join(", ", WidgetNames)}.";
         if (tag.Name.Equals("example", StringComparison.OrdinalIgnoreCase) || tag.Name.Equals("see-example", StringComparison.OrdinalIgnoreCase))
             return null; // checked with their item (CheckExamples)
+        if (tag.Name.Equals("illustration", StringComparison.OrdinalIgnoreCase))
+        {
+            if (IllustrationName(tag.Argument) is not { } name)
+                return $"[[illustration: {tag.Argument}]]: start with the picture's file name without .png (letters, digits, - or _), then \"; says\" and what it shows.";
+            if (ModulePrint.Says(tag.Argument) is null)
+                return $"[[illustration: {tag.Argument}]] has no \"says …\": write what the picture shows, for a screen reader and the printed module.";
+            return File.Exists(IllustrationPath(name)) ? null : $"[[illustration: {name}; …]]: images/{name}.png is not in the package.";
+        }
         if (tag.Name.Equals("try", StringComparison.OrdinalIgnoreCase))
             return TrySpec.Parse(tag.Argument, out var parseProblem) is not { } spec ? parseProblem
                 : spec.Problems(this).FirstOrDefault() is { } problem ? problem : null;
@@ -233,6 +242,19 @@ public sealed class StatsContent
         catch (ContentException) { /* reported with the task */ }
         return null;
     }
+
+    /// <summary>
+    /// The picture an <c>[[illustration: name; says …]]</c> names: its first part, a plain file stem (letters, digits, - or _; no path),
+    /// or null when that part is not one.
+    /// </summary>
+    public static string? IllustrationName(string argument)
+    {
+        var name = argument.Split(';')[0].Trim();
+        return name.Length is > 0 and <= 80 && name.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_') ? name : null;
+    }
+
+    /// <summary>Where an illustration's picture is: <c>images/&lt;name&gt;.png</c> in the package's folder.</summary>
+    public string IllustrationPath(string name) => Path.Combine(Package.Folder, "images", name + ".png");
 
     /// <summary>Splits a widget's argument into the task id and an optional number (default 1).</summary>
     public static (string Id, int Number) WidgetArgument(string argument)

@@ -145,6 +145,33 @@ public class ContentTests(ITestOutputHelper output)
         }
     }
 
+    /// <summary>Astra review 2026-12-19: [[illustration: name; says …]] names a picture in images/ by a plain file stem, with words.</summary>
+    [Fact]
+    public void An_illustration_names_a_picture_that_is_in_the_package()
+    {
+        Assert.Equal("paired-windows", StatsContent.IllustrationName("paired-windows; says Two offices."));
+        Assert.Null(StatsContent.IllustrationName("../paired-windows; says Two offices."));
+        Assert.Null(StatsContent.IllustrationName("images\\paired-windows; says Two offices."));
+        Assert.Null(StatsContent.IllustrationName("; says Two offices."));
+
+        var copy = Path.Combine(Path.GetTempPath(), "statistle-content-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            CopyFolder(Egn3443, copy);
+            Assert.DoesNotContain(StatsContent.Load(copy).Validate(), p => p.Contains("illustration", StringComparison.Ordinal));
+            File.Delete(Path.Combine(copy, "images", "paired-windows.png"));
+            var lesson = Path.Combine(copy, "modules", "10-two-sample-testing", "02-designs.md");
+            File.WriteAllText(lesson, File.ReadAllText(lesson) + "\n[[illustration: no-words]]\n");
+            var problems = StatsContent.Load(copy).Validate();
+            Assert.Contains(problems, p => p.Contains("images/paired-windows.png is not in the package", StringComparison.Ordinal));
+            Assert.Contains(problems, p => p.Contains("[[illustration: no-words]] has no \"says", StringComparison.Ordinal));
+        }
+        finally
+        {
+            if (Directory.Exists(copy)) Directory.Delete(copy, recursive: true);
+        }
+    }
+
     private static void CopyFolder(string from, string to)
     {
         foreach (var dir in Directory.GetDirectories(from, "*", SearchOption.AllDirectories))

@@ -28,6 +28,14 @@ reference: [independent-and-paired-designs, paired-t-test]
 | **Matched pairs** | two different units, matched on what else affects the outcome; a coin decides which one gets which treatment | houses matched on floor area, age and orientation; one of each pair is retrofitted (the Example) |
 | **Natural pairs** | two units that come as a pair: two halves, two sides, two neighbors | two identical windows side by side in each of 8 offices, one with each glazing film (item 9.2's two tires on one car) |
 
+[[illustration: paired-windows; says Two offices side by side, separated by a thick wall. Each office has two identical windows on its back wall. The left office has a floor lamp, and the right office has a low bookcase.]]
+
+*Which windows belong together? Two of the eight offices from the natural-pairs example, drawn the same except for the furniture.*
+
+Left: Office 1, its two windows form one pair. Right: Office 2, its two windows form another pair. The thick wall between them is the line no pair crosses.
+
+In each office, one window gets film A and the other gets film B, and you record one value per window (in the Example to try, the solar heat gain through it at noon). Office 1 might face the sun and Office 2 the shade, so all of Office 1's values can be higher than all of Office 2's. That difference between offices has nothing to do with the films. Subtract within each office, (film A window) − (film B window), and what the office adds to both of its windows cancels: 8 offices give 8 differences, and the test works on those. If you pulled the values apart into a "Film A" column and a "Film B" column and then shuffled one of them, you would lose which office each value came from, and the pairing would be gone. Keep each office's two values on one row.
+
 In every kind, the test works on the **differences** within the pairs, d = (group 1 value) − (group 2 value), and asks whether their mean μ_d is 0. With n pairs, that is a one-sample t-test on the n differences, with n − 1 degrees of freedom.
 
 A pair with a missing value cannot be used: drop the whole pair. Twenty "before" readings and eighteen "after" readings give 18 pairs, not 20.

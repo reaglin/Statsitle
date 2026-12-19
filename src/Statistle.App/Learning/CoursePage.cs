@@ -1,3 +1,4 @@
+using System.IO;
 using System.Text;
 using System.Windows;
 using System.Windows.Automation;
@@ -6,6 +7,7 @@ using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using Learning.Core;
 using Learning.Core.Content;
 using Learning.Core.Learners;
@@ -1684,6 +1686,9 @@ public sealed partial class CoursePage : UserControl
             try { return new TryAnalysis(task, spec); }
             catch (ContentException) { return null; }
         }
+        if (tag.Name.Equals("illustration", StringComparison.OrdinalIgnoreCase))
+            return StatsContent.IllustrationName(tag.Argument) is { } picture && ModulePrint.Says(tag.Argument) is { } says
+                ? Illustration(_content.IllustrationPath(picture), says) : null;
         var (id, number) = StatsContent.WidgetArgument(tag.Argument);
         if (Built(id) is not { } built) return null;
         switch (tag.Name.ToLowerInvariant())
@@ -1708,6 +1713,30 @@ public sealed partial class CoursePage : UserControl
                 return TaskWorkspace.CodeTabs(built);
             default:
                 return null;
+        }
+    }
+
+    /// <summary>
+    /// An [[illustration: name; says …]]: the picture at <paramref name="path"/>, never wider than it was drawn (at most 960), named for
+    /// a screen reader by what it shows; when it cannot be read, the words of what it shows instead (Astra review 2026-12-19).
+    /// </summary>
+    public static FrameworkElement Illustration(string path, string says)
+    {
+        try
+        {
+            using var stream = File.OpenRead(path);
+            var bitmap = BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
+            var image = new Image
+            {
+                Source = bitmap, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, MaxWidth = 960,
+                HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 6), ToolTip = says,
+            };
+            AutomationProperties.SetName(image, says);
+            return image;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FileFormatException or NotSupportedException)
+        {
+            return new TextBlock { Text = "Picture: " + says, TextWrapping = TextWrapping.Wrap, FontStyle = FontStyles.Italic, Margin = new Thickness(0, 6, 0, 6) };
         }
     }
 

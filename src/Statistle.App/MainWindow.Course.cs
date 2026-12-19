@@ -63,6 +63,29 @@ public partial class MainWindow
         bool course = ReferenceEquals(sender, CourseMode);
         CoursePane.Visibility = course ? Visibility.Visible : Visibility.Collapsed;
         WorkbenchPane.Visibility = course ? Visibility.Collapsed : Visibility.Visible;
+        if (course) ShowReturnCue(null);
+    }
+
+    private object? _courseModeTip;
+
+    /// <summary>
+    /// The Course button names the lesson a copied task came from, for as long as the Workbench shows it, so the way back is still
+    /// there after the status line has moved on (Astra review 2026-12-19, Statsitle-UX-001). Null puts the button back.
+    /// </summary>
+    private void ShowReturnCue(global::Learning.Core.Content.LearningItem? item)
+    {
+        _courseModeTip ??= CourseMode.ToolTip;
+        if (item is null)
+        {
+            CourseMode.Content = "Course";
+            CourseMode.ToolTip = _courseModeTip;
+            System.Windows.Automation.AutomationProperties.SetName(CourseMode, "Course");
+            return;
+        }
+        CourseMode.Content = $"◂ Course: back to {item.Number}";
+        CourseMode.ToolTip = $"Back to {item.Number} {item.Title} in the Course (Ctrl+L). The Workbench has a copy of its task: " +
+                             "what you change here does not change the Course's task or your answers there.";
+        System.Windows.Automation.AutomationProperties.SetName(CourseMode, $"Course, back to {item.Number} {item.Title}");
     }
 
     /// <summary>Copies a Course task into the Workbench and shows it there (TaskWorkspace's Open in the Workbench).</summary>
@@ -84,6 +107,7 @@ public partial class MainWindow
         }
 
         WorkbenchMode.IsChecked = true;
+        ShowReturnCue(_coursePage?.CurrentItem);
         _workspace.Status += _coursePage?.CurrentItem is { } item ? $" Course (Ctrl+L) takes you back to {item.Number}." : " Course (Ctrl+L) takes you back.";
     }
 }

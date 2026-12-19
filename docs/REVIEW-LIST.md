@@ -8,6 +8,7 @@ older ⚠️ rows of phases 6–17 were passed in Ron's rounds 2026-11-23, 23b a
 
 | # | Since | What | Plan |
 |---|---|---|---|
+| 5 | 2026-12-19 | **Astra review + Neon images**: the paired-windows picture on 10.2 with its films A/B paragraph, the Course button naming the lesson after Open in the Workbench, m2-check q10 rebalanced | plan "Astra review + Neon images (2026-12-19)" |
 | 1 | 2026-12-01 | **Hand-test round 2026-12-01** (`docs/MANUAL-TESTING.md`, parts BA–BF) on `manual-test\Statistle.exe` 2.2.0: the path hiding to the left, Fold the parts, the Go menu, feedback about a page, the Print tab, the courses table on each module page, 1280 × 720 | RR.6, W.8, W.10–W.14 |
 | 2 | 2026-12-01 | **The outcome mapping** (`docs/OUTCOMES.md`, *How the outcomes meet the statewide course guides*; written in `tools/outcome_guides.py`): EGN3443 and STA2023 mapped; is each judgment fair? The gaps (EGN3443 optional 3 advanced reliability, optional 5 Bayesian; thin: 4, 12, 13, 14) are left to the instructor and to Part II | W.13 |
 | 3 | 2026-12-01 | **Hand-test round 2026-12-01b: Module 15** (`docs/MANUAL-TESTING.md`, parts CA–CF) on `manual-test\Statistle.exe` 2.2.0: Part II's pilot, Advanced Regression and Experimental Design, and its Workbench analyses (Nonlinear regression, Two-level factorial design; terms, the partial F-test and the stationary point in Multiple regression). Then: does Module 15 ship with 2.2.0? | P.2 |
