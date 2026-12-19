@@ -30,7 +30,7 @@ reference: [independent-and-paired-designs, paired-t-test]
 
 [[illustration: paired-windows; says Two offices side by side, separated by a thick wall. Each office has two identical windows on its back wall. The left office has a floor lamp, and the right office has a low bookcase.]]
 
-*Which windows belong together? Two of the eight offices from the natural-pairs example, drawn the same except for the furniture.*
+*AI-generated illustration. Which windows belong together? Two of the eight offices from the natural-pairs example, drawn the same except for the furniture.*
 
 Left: Office 1, its two windows form one pair. Right: Office 2, its two windows form another pair. The thick wall between them is the line no pair crosses.
 

@@ -10,7 +10,7 @@
       "objective": "st.m7.o5",
       "prompt": "From 14 test cylinders, the 95 % confidence interval for the mean compressive strength of a concrete mix is 31.2 to 34.6 MPa. Which statement is correct?",
       "options": [
-        "We are 95 % confident that the mean strength of the mix is between 31.2 and 34.6 MPa",
+        "We are 95 % confident the mix's mean strength is 31.2 to 34.6 MPa",
         "There is a 95 % probability that the mean strength is between 31.2 and 34.6 MPa",
         "95 % of the cylinders made from this mix are between 31.2 and 34.6 MPa",
         "95 % of samples of 14 cylinders will have a mean between 31.2 and 34.6 MPa"
@@ -38,7 +38,7 @@
       "objective": "st.m7.o4",
       "prompt": "From the same sample, an engineer calculates a 95 % and a 99 % confidence interval for a mean. How do they compare?",
       "options": [
-        "The 99 % interval is wider: more confidence needs a larger critical value",
+        "The 99 % interval is wider: more confidence needs a larger critical value z or t",
         "The 99 % interval is narrower: more confidence means a more precise estimate",
         "They are the same width, because they come from the same sample",
         "The 99 % interval is centered higher, because it covers more of the values"
@@ -61,7 +61,7 @@
       "objective": "st.m7.o5",
       "prompt": "The Simulation drew samples from a population whose mean μ it knows, and built a 90 % interval from each. The figure shows the first 100; the vertical line is μ, and the red intervals miss it. What do the red intervals show?\n[[figure: st.m7.interpreting.ninety 2]]",
       "options": [
-        "Samples that by chance fell far from μ; correct calculations from unlucky samples",
+        "Correct calculations from samples that by chance fell far from μ",
         "Intervals calculated with a mistake, such as z used in place of t",
         "Samples taken from a different population, with a different mean",
         "Intervals that should be thrown away before the others are reported"
@@ -75,7 +75,7 @@
       "objective": "st.m7.o5",
       "prompt": "A pump manufacturer claims its seals last 250 hours on average under a test load. A lab tests a sample of seals, and the 95 % confidence interval for the mean life is 231 to 246 hours. What should the lab conclude?",
       "options": [
-        "The data argue against the claim: 250 h is above every plausible value of the mean at 95 % confidence",
+        "The data argue against the claim: 250 h is above the whole interval",
         "The claim is supported, because 250 h is close to the interval's upper end of 246 h",
         "Nothing, because a confidence interval cannot be compared with a claimed value",
         "The claim is proved false: the true mean is certainly below 246 h"
@@ -89,7 +89,7 @@
       "objective": "st.m7.o5",
       "prompt": "The city's target for a corridor is a mean morning travel time of **20 minutes or less**. A traffic engineer's 95 % confidence interval for the mean morning travel time is 18.4 to 21.0 minutes. Which sentence is the best one for the city's report?",
       "options": [
-        "\"The mean trip takes 18.4 to 21.0 minutes (95 % confidence), so we cannot yet tell if the 20-minute target is met.\"",
+        "\"The mean trip takes 18.4 to 21.0 minutes (95 % confidence): the target may or may not be met.\"",
         "\"The 95 % confidence interval is (18.4, 21.0), computed from the sample of morning trips on the corridor.\"",
         "\"There is a 95 % probability that the mean trip is under 21.0 minutes, so the 20-minute target is met.\"",
         "\"95 % of the morning trips take between 18.4 and 21.0 minutes, so the 20-minute target is met.\""

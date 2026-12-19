@@ -24,7 +24,7 @@
       "objective": "st.m13.o1",
       "prompt": "A water heater was run at 14 power settings and a line was fitted to the temperature rise against the power (R² = 0.84, slope p < 0.0001). Here are the residuals against the fitted values. What do they say?\n[[figure: st.m13.foundations.curve 2]]",
       "options": [
-        "The relation bends, so a straight line is the wrong form for these data",
+        "The relation bends, so a straight line is the wrong form",
         "The error spread grows along the plot, so the variances are unequal",
         "One observation is an outlier, and without it the line would fit well",
         "The residuals look random, so the line is a valid model for the heater"
@@ -40,7 +40,7 @@
       "options": [
         "The residuals curve upward, so a quadratic term is needed",
         "The residuals fan out, so the error grows with the deflection",
-        "The residuals form a band with no pattern, so no assumption is in doubt",
+        "The residuals show no pattern, so no assumption is in doubt",
         "The residuals are all within ±2 mm, so the model must be perfect"
       ],
       "correct": [2],

@@ -11,10 +11,10 @@
       "lookAgain": "st.m23.learning",
       "prompt": "A model predicting house prices has an RMSE of $12,000 on the 800 houses it was trained on and $31,000 on 200 houses held out. What does this suggest?",
       "options": [
-        "The model overfits: it fits the training houses' noise and predicts new houses much worse; expect errors near $31,000 in use",
-        "The model is excellent: report $12,000",
-        "The hold-out houses must be wrong",
-        "The two errors should be averaged"
+        "The model overfits: expect errors near $31,000 in use",
+        "The model is excellent: report $12,000 as its error",
+        "The hold-out houses must be wrong or unusual",
+        "The two errors should be averaged and reported as $21,500"
       ],
       "correct": [0],
       "explanation": "A large gap between training and test error is the mark of overfitting. The test error estimates the error on new data; a simpler model (fewer predictors, less flexibility) chosen by cross-validation would likely do better."
@@ -26,13 +26,13 @@
       "lookAgain": "st.m23.learning",
       "prompt": "A model predicting whether a customer will cancel uses, among its predictors, \"date the account was closed\". It scores 99 % on the test set. What is wrong?",
       "options": [
-        "Data leakage: the predictor is only known after the outcome, so the model cannot be used to predict cancellations in advance",
-        "Nothing: 99 % is excellent",
-        "The test set is too large",
-        "The model needs more predictors"
+        "Data leakage: the closing date is known only after a cancellation",
+        "Nothing: 99 % on a held-out test set is excellent",
+        "The test set is too large, which inflates the score",
+        "The model needs more predictors before it can be used"
       ],
       "correct": [0],
-      "explanation": "A closing date exists only for customers who have already cancelled: it gives the answer away. Every predictor must be known at the time the prediction is made."
+      "explanation": "A closing date exists only for customers who have already cancelled: the predictor is known only after the outcome, so it gives the answer away and the model cannot predict cancellations in advance. Every predictor must be known at the time the prediction is made."
     },
     {
       "id": "q3",

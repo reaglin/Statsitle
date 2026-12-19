@@ -78,7 +78,7 @@
       "lookAgain": "st.m1.inference",
       "prompt": "A test of whether a new heat treatment changes the mean hardness gives p = 0.012. The engineer set α = 0.05. What is the conclusion?",
       "options": [
-        "Reject H₀: the data show that the mean hardness changed",
+        "Reject H₀: the data show that the mean hardness has changed",
         "Do not reject H₀: there is no change",
         "The heat treatment is proven to be better",
         "The result is not significant, because p is not below 0.01"
@@ -119,7 +119,7 @@
       "lookAgain": "st.m1.quality",
       "prompt": "Filled bottles on a stable line vary by a few milliliters from one to the next. After a new batch of bottles arrives, one bottle in twenty is badly underfilled. Which is the better description?",
       "options": [
-        "The small bottle-to-bottle spread is common-cause variation; the underfills after the new batch point to a special cause",
+        "Common cause for the small spread; a special cause for the underfills after the new batch",
         "Both are common-cause variation: one bottle in twenty is part of the normal spread, so nothing should be done",
         "Both are special causes: any bottle that is not exactly on target points to something to be found and removed",
         "Neither is variation that matters, because the average fill of the line stays the same after the new batch"
@@ -134,7 +134,7 @@
       "lookAgain": "st.m1.quality",
       "prompt": "Two lathes turn shafts with a tolerance of 20.00 ± 0.06 mm. Both are centered on 20.00 mm. Lathe A's standard deviation is 0.01 mm and lathe B's 0.03 mm. What does this mean for quality?",
       "options": [
-        "Lathe B makes more shafts out of tolerance: its ±3s spread (±0.09 mm) is wider than the tolerance, while A's (±0.03 mm) fits well inside it",
+        "Lathe B makes more out of tolerance: its ±3s spread (±0.09 mm) exceeds the ±0.06 mm tolerance",
         "Both make the same share of good shafts: both are centered on 20.00 mm, and the centering decides conformance",
         "Lathe A makes more shafts out of tolerance: its smaller spread (±0.03 mm) leaves it less room to stay inside the limits",
         "Neither makes any shaft out of tolerance: both are centered, so their shafts average 20.00 mm, inside 20.00 ± 0.06 mm"

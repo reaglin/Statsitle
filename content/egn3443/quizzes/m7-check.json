@@ -11,7 +11,7 @@
       "lookAgain": "st.m7.introduction",
       "prompt": "Why is the sample variance calculated by dividing by n − 1 rather than by n?",
       "options": [
-        "Dividing by n − 1 makes it unbiased: on average it equals σ², while dividing by n averages a little less",
+        "Dividing by n − 1 makes it unbiased: on average it equals σ²",
         "Dividing by n − 1 makes it efficient: it has a smaller variance than the estimator that divides by n",
         "Dividing by n − 1 makes it resistant: one outlier cannot move it as far as it moves the n version",
         "Dividing by n − 1 makes it match the population variance σ², which also divides by n − 1"
@@ -26,7 +26,7 @@
       "lookAgain": "st.m7.introduction",
       "prompt": "For a normal population, the sample mean and the sample median are both unbiased estimators of μ, and the median's variance is about 1.57 times the mean's. What does this say?",
       "options": [
-        "The mean is the more efficient estimator: from the same n it lands closer to μ, on average",
+        "The mean is the more efficient estimator: from the same n it lands closer to μ, on average, than the median",
         "The median is the more efficient estimator, because its larger variance covers more values",
         "The median is biased, because its variance is larger than the mean's variance",
         "The two are equally good, because both of them are unbiased estimators of μ"
@@ -52,7 +52,7 @@
       "lookAgain": "st.m7.sampling-clt",
       "prompt": "Times between failures of a pump are strongly skewed to the right. An engineer has n = 60 of them and builds a t interval for the mean. Why is that reasonable?",
       "options": [
-        "By the central limit theorem the mean of 60 values is close to normal, even though single times are skewed",
+        "By the CLT, the mean of 60 values is close to normal, even if single times are skewed",
         "The central limit theorem makes the 60 failure times themselves normal once n is above 30",
         "A t interval does not need the sample mean to have any particular distribution",
         "It is not reasonable: an interval for a mean needs the data to be normal at every sample size"
@@ -103,7 +103,7 @@
       "lookAgain": "st.m7.precision",
       "prompt": "An engineer's 95 % interval for a mean is too wide to be useful. She can afford **four times** as many measurements as she took. If s stays about the same, what happens to the margin of error?",
       "options": [
-        "It is about halved, because the standard error falls with √n and √4 = 2",
+        "It is about halved, because the standard error falls with √n, and √4 is 2",
         "It falls to about a quarter, because the standard error falls with n",
         "It stays about the same, because s and the confidence level do not change",
         "It doubles, because more measurements bring in more of the variability"
@@ -128,13 +128,13 @@
       "lookAgain": "st.m7.interpreting",
       "prompt": "A 95 % confidence interval for the mean service life of a bridge bearing type is 41.5 to 47.0 years. Which statement interprets it correctly?",
       "options": [
-        "We are 95 % confident that the mean life of this type is 41.5 to 47.0 years: 95 % of intervals made this way contain μ",
+        "We are 95 % confident the mean life of this type is 41.5 to 47.0 years",
         "Now that it is calculated, there is a 95 % probability that the mean life of this type is 41.5 to 47.0 years",
         "95 % of bearings of this type will last 41.5 to 47.0 years, so a bearing can be planned to last 41.5 years",
         "The mean life of this type is 44.25 years, the center of the interval, with an error of at most 5 %"
       ],
       "correct": [0],
-      "explanation": "The confidence describes the method's long-run success rate; the calculated interval either contains μ or not. The interval is for the mean, not single bearings, which vary much more. And the center is only the estimate x̄."
+      "explanation": "We are 95 % confident because 95 % of intervals made this way contain μ: the confidence describes the method's long-run success rate; the calculated interval either contains μ or not. The interval is for the mean, not single bearings, which vary much more. And the center is only the estimate x̄."
     }
   ]
 }

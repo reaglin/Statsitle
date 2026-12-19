@@ -28,10 +28,10 @@
       "objective": "st.m22.o2",
       "prompt": "A new job-satisfaction scale has Cronbach's alpha 0.88, but its scores do not correlate at all with how often employees later quit. What does that suggest?",
       "options": [
-        "The scale is reliable but may not be valid: its items hang together, yet it does not predict what job satisfaction should predict",
-        "The scale is valid because alpha is high",
-        "The scale is unreliable",
-        "Alpha must have been miscalculated"
+        "Reliable but perhaps not valid: it does not predict quitting",
+        "The scale is valid, because an alpha of 0.88 shows it measures satisfaction",
+        "The scale is unreliable, despite its high alpha",
+        "Alpha must have been miscalculated from the items"
       ],
       "correct": [0],
       "explanation": "Alpha measures internal consistency (reliability). Criterion validity asks whether the score relates to outcomes it should predict. A scale can measure something consistently and still not be measuring job satisfaction."
@@ -41,7 +41,7 @@
       "kind": "choice",
       "objective": "st.m22.o2",
       "prompt": "An anxiety questionnaire is given to the same 50 people twice, two weeks apart, and the two sets of scores correlate r = 0.85. Which property does this show?",
-      "options": ["Content validity", "Test–retest reliability", "Criterion validity", "A ceiling effect"],
+      "options": ["Content validity", "Test–retest reliability", "Criterion validity", "A ceiling effect in the scores"],
       "correct": [1],
       "explanation": "The same people measured twice should score alike if the trait is stable and the measure consistent. A test–retest correlation of 0.85 is good reliability."
     },
@@ -51,13 +51,13 @@
       "objective": "st.m22.o2",
       "prompt": "On a 10-item reading test, 40 % of the pupils got every question right. What is the problem for a study of a new reading program?",
       "options": [
-        "A ceiling effect: those pupils cannot score higher, so any improvement among them is hidden",
-        "A floor effect",
-        "Low reliability",
+        "A ceiling effect at the top score",
+        "A floor effect among the weaker pupils",
+        "Low reliability of the test",
         "Nothing: a high score is good"
       ],
       "correct": [0],
-      "explanation": "When many people are at the top of the scale, the measure cannot show further gains. The test needs harder items to measure the program's effect."
+      "explanation": "When many people are at the top of the scale (a ceiling effect), those pupils cannot score higher, so any improvement among them is hidden. The test needs harder items to measure the program's effect."
     }
   ]
 }

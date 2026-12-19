@@ -36,7 +36,7 @@
       "lookAgain": "st.m14.assumptions",
       "prompt": "Before a one-way ANOVA on four groups (sizes 5, 8, 6 and 12), an engineer finds: standard deviations 2.1, 2.4, 6.8 and 2.2; Levene p = 0.004; Shapiro–Wilk of the residuals p = 0.38; the residuals' Q–Q plot is nearly straight. What should she conclude?",
       "options": [
-        "Normality holds but the variances differ: use Welch's ANOVA or a transformation",
+        "Normality holds but the variances differ: use Welch's ANOVA or a log transformation",
         "The variances are equal but normality fails: use the Kruskal–Wallis test instead",
         "Both assumptions hold, so the ordinary F test can be used and trusted as it is",
         "Both assumptions fail, so the data cannot be compared by any test at all"
@@ -90,7 +90,7 @@
       "lookAgain": "st.m14.multi-factor",
       "prompt": "Tool life (min) in a 2 × 2 study, as cell means: tool material 1 lasts 40 at low speed and 30 at high speed; tool material 2 lasts 35 at low speed and 36 at high speed. Drawn as an interaction plot (speed on the axis, one line per material), what do these means suggest?",
       "options": [
-        "An interaction: the speed shortens tool life for material 1 but hardly for material 2",
+        "An interaction: the speed shortens tool life for material 1 but hardly at all for material 2",
         "No interaction: both materials last longer at low speed than they do at high speed",
         "Only a main effect of material: material 2 lasts longer at both speeds than material 1",
         "Only a main effect of speed: life falls by about the same amount for both materials"
@@ -135,7 +135,7 @@
       "lookAgain": "st.m14.post-hoc",
       "prompt": "A plant tests three new bearing greases against the grease it uses now, and wants to know only which new greases differ from the current one. The ANOVA rejects equal means. Which follow-up procedure fits best?",
       "options": [
-        "Dunnett's test: each new grease against the current one as the control",
+        "Dunnett's test: each new grease compared with the current one as the control",
         "Tukey's HSD: all six pairs of the four greases at one family-wide level",
         "Scheffé's method: every pair and every contrast of the four greases",
         "Plain two-sample t-tests at α = 0.05 for each pair, with no correction"

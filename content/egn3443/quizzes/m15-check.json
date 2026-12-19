@@ -32,13 +32,13 @@
       "lookAgain": "st.m15.interactions",
       "prompt": "In a model with Speed, Coolant (0/1) and Speed·Coolant, the Coolant coefficient has p = 0.42 and the interaction has p = 0.001. What should be done with the Coolant term?",
       "options": [
-        "Keep it: the interaction is in the model, and a product term needs its parts (the hierarchy principle)",
-        "Drop it: its p-value is above 0.05",
+        "Keep it: a product term needs its parts in the model",
+        "Drop it: its p-value of 0.42 is far above 0.05",
         "Drop the interaction too, since one of its parts is not significant",
         "Replace Coolant by 1, 2 coding to make it significant"
       ],
       "correct": [0],
-      "explanation": "With Speed·Coolant in the model, the Coolant coefficient is the difference between the categories at Speed = 0, often outside the data, so its p-value says little. Keep the parts of every product in the model."
+      "explanation": "With Speed·Coolant in the model, the Coolant coefficient is the difference between the categories at Speed = 0, often outside the data, so its p-value says little. Keep the parts of every product in the model (the hierarchy principle)."
     },
     {
       "id": "q4",
@@ -84,8 +84,8 @@
       "lookAgain": "st.m15.comparing",
       "prompt": "Three two-parameter curves fitted to the same settlement data leave σ̂ = 4.1, 2.2 and 2.3 mm. The residuals of the second show a clear arch against time; those of the third show no pattern. Which model should be used?",
       "options": [
-        "The third: its σ̂ is almost as small and it is adequate, while the second leaves a pattern",
-        "The second: it has the smallest σ̂",
+        "The third: it is adequate and its σ̂ is almost as small",
+        "The second: it has the smallest σ̂, 2.2 mm",
         "The first: the largest σ̂ means the most cautious predictions",
         "None: models with different σ̂ cannot be compared"
       ],
@@ -109,13 +109,13 @@
       "lookAgain": "st.m15.fractional",
       "prompt": "A 2⁵⁻² screening design has generators D = AB and E = AC. Which statement about it is true?",
       "options": [
-        "Its defining relation is I = ABD = ACE = BCDE, so it is resolution III: main effects are aliased with two-factor interactions",
+        "It is resolution III: I = ABD = ACE = BCDE",
         "Its defining relation is I = ABCDE, so it is resolution V",
         "It has 16 runs, like a half fraction of five factors",
         "Every main effect is estimated free of every interaction"
       ],
       "correct": [0],
-      "explanation": "D = AB gives I = ABD, E = AC gives I = ACE, and their product ABD × ACE = A²BCDE = BCDE. The shortest word, ABD, has three letters: resolution III. For example D = AB, so the D estimate is D + AB + …. It has 2⁵⁻² = 8 runs."
+      "explanation": "D = AB gives I = ABD, E = AC gives I = ACE, and their product ABD × ACE = A²BCDE = BCDE. The shortest word, ABD, has three letters: resolution III, so main effects are aliased with two-factor interactions. For example D = AB, so the D estimate is D + AB + …. It has 2⁵⁻² = 8 runs."
     },
     {
       "id": "q10",

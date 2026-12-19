@@ -43,12 +43,12 @@
       "prompt": "A regression of a river's annual flow on the year gives a trend with p = 0.03. The residuals run in long wet and dry spells of several years (the Durbin–Watson statistic is 0.9). What does that mean for the p-value?",
       "options": [
         "Nothing: the p-value does not depend on the residuals",
-        "The residuals are autocorrelated, so the years are not independent; the real evidence for a trend is weaker than p = 0.03 says",
-        "The trend is stronger than it looks",
-        "The slope must be zero"
+        "The years are not independent, so the real evidence is weaker",
+        "The trend is stronger than p = 0.03 says, since the spells add to it",
+        "The slope must be zero, since the residuals are not random"
       ],
       "correct": [1],
-      "explanation": "Positively autocorrelated residuals (Durbin–Watson well below 2) mean each year carries less new information than an independent one, so the ordinary standard error is too small and the p-value too small. A method that allows for autocorrelation (Part II) is needed."
+      "explanation": "Positively autocorrelated residuals (Durbin–Watson well below 2) mean each year carries less new information than an independent one, so the ordinary standard error is too small and the p-value too small: the real evidence for a trend is weaker than p = 0.03 says. A method that allows for autocorrelation (Part II) is needed."
     },
     {
       "id": "q5",

@@ -55,7 +55,7 @@
         "0.5: the coin does not remember the earlier flips",
         "More than 0.5: heads is due, to even things out",
         "Less than 0.5: the coin is on a run of tails",
-        "It cannot be known"
+        "It cannot be known without flipping the coin many more times"
       ],
       "correct": [0],
       "explanation": "The flips are independent, so the next one is heads with probability 0.5 whatever came before. Expecting heads to be \"due\" is the gambler's fallacy. The Law of Large Numbers does not work by correcting past runs; it works by swamping them with many more flips."
@@ -66,10 +66,10 @@
       "objective": "st.m3.o4",
       "prompt": "A reliability study gives P = 0.02 that a pressure-relief valve sticks during a year of service. Which sentence says this best to a plant manager?",
       "options": [
-        "\"About 2 valves in every 100 will stick at some time during a year, so with our 150 valves, expect about 3 to stick each year.\"",
-        "\"Each valve sticks 2 % of the time.\"",
-        "\"The valves will stick 0.02 times.\"",
-        "\"Valve sticking is very unlikely, so we can ignore it.\""
+        "\"About 2 valves in 100 stick in a year: with our 150, expect about 3 a year.\"",
+        "\"Each valve sticks 2 % of the time, so about 3 of our 150 are stuck at any moment.\"",
+        "\"The valves will stick 0.02 times each year on average.\"",
+        "\"Valve sticking is very unlikely, so we can ignore it in maintenance planning.\""
       ],
       "correct": [0],
       "explanation": "The first names the event (sticks during a year), turns 0.02 into a rate the manager can picture, and scales it to the plant: 150 × 0.02 = 3. The second confuses the chance of sticking in a year with the share of time stuck. The third is not a sentence about a probability. The fourth ignores the consequence: a relief valve that sticks can be dangerous, and 3 a year is not negligible."

@@ -42,7 +42,7 @@
       "objective": "st.m15.o4",
       "prompt": "A half fraction of three factors uses C = AB, so I = ABC (4 runs). The estimate labelled A comes out large. What can be said?",
       "options": [
-        "The estimate is A + BC: the large value could be the main effect of A or the BC interaction, and this design cannot tell which",
+        "It estimates A + BC: either could be large, and this design cannot tell",
         "The main effect of A is large; the BC interaction cannot affect it",
         "A is aliased with ABC, a three-factor interaction, so it is almost surely A",
         "Nothing, because a design with 4 runs estimates no effects"

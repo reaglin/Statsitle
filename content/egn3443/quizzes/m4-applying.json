@@ -64,13 +64,13 @@
       "objective": "st.m4.o3",
       "prompt": "A shipment of **5,000** bolts is 2 % defective. An inspector samples **20** without replacement. Which statement is right?",
       "options": [
-        "The exact model is hypergeometric, but the binomial with n = 20 and p = 0.02 is a close approximation, because 20 is far less than a tenth of 5,000",
-        "Only the Poisson can be used, because the lot is large",
-        "The binomial cannot be used, because the sampling is without replacement",
-        "It is geometric, because the inspector is looking for defects"
+        "It is hypergeometric, but Binomial(20, 0.02) is very close",
+        "Only the Poisson can be used, because the lot of 5,000 is large",
+        "The binomial cannot be used at all, because the sampling is without replacement",
+        "It is geometric, because the inspector is looking for the first defect"
       ],
       "correct": [0],
-      "explanation": "Without replacement makes it hypergeometric. But taking 20 of 5,000 bolts hardly changes the share of defectives, so p stays almost 0.02 and the binomial is very close. The rule of thumb is n under about a tenth of N."
+      "explanation": "Without replacement makes it hypergeometric. But taking 20 of 5,000 bolts hardly changes the share of defectives, so p stays almost 0.02 and the binomial with n = 20 and p = 0.02 is very close. The rule of thumb is n under about a tenth of N."
     },
     {
       "id": "q8",
@@ -100,13 +100,13 @@
       "objective": "st.m4.o5",
       "prompt": "An acceptance plan takes 10 parts from a lot of 50 and accepts the lot if none is defective. For a lot with 5 defective parts, P(accept) = 0.31. Which statement is the best conclusion for the quality manager?",
       "options": [
-        "\"Lots that are 10 % defective would be accepted about 3 times in 10. The plan does not protect us well enough; we should inspect more parts per lot.\"",
+        "\"Lots 10 % defective would be accepted about 3 times in 10: the plan does not protect us well enough.\"",
         "\"The plan works: it rejects almost every lot that is 10 % defective, so we can keep inspecting 10 parts per lot.\"",
         "\"P(X = 0) = 0.3106 for Hypergeometric(50, 5, 10).\"",
         "\"31 % of the parts in the lots we accept are defective, so we should inspect more parts per lot.\""
       ],
       "correct": [0],
-      "explanation": "The first statement puts the probability in the manager's terms and draws the conclusion it supports. The second is wrong: the plan rejects such lots only 69 % of the time, letting about 3 in 10 through. The third is correct but says nothing about the decision. The fourth confuses the chance of accepting a lot with the share of defective parts."
+      "explanation": "The first statement puts the probability in the manager's terms and draws the conclusion it supports (inspect more parts per lot). The second is wrong: the plan rejects such lots only 69 % of the time, letting about 3 in 10 through. The third is correct but says nothing about the decision. The fourth confuses the chance of accepting a lot with the share of defective parts."
     }
   ]
 }

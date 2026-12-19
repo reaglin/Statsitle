@@ -1,0 +1,31 @@
+{
+  "book": "Statistics+",
+  "folder": "statistle",
+  "color": "#142E4F",
+  "icon": "../../images/icons/statistle.png",
+  "updated": "2026-12-19",
+  "about": "Statistics+ is a textbook you work in for probability and statistics for engineers (EGN3443 and its Florida equivalents): each item teaches an idea, works an engineering dataset in the Workbench, which runs the analysis and writes the Python and R for it, and checks it with an exercise and a quiz. Instructors are reviewing it as it grows; the questions below are the ones open now.",
+  "questions": [
+    {
+      "n": 1,
+      "title": "Is the picture in 10.2 accurate?",
+      "since": "2026-12-19",
+      "where": "10.2 Independent vs paired samples, Learn tab (under \"Three kinds of pairing\")",
+      "page": "10.2",
+      "question": "This AI-generated picture shows two offices side by side, separated by a thick wall; each office has two identical windows on its back wall, and the offices differ only in their furniture (a floor lamp on the left, a low bookcase on the right). Is it accurate for what it teaches (natural pairs: the two windows in one office form a pair, one with each glazing film, and no pair crosses the wall), and is anything in it misleading?",
+      "background": [
+        "It is drawn without labels; the book names the parts in the text under it: Left: Office 1, its two windows form one pair. Right: Office 2, its two windows form another pair. The thick wall between them is the line no pair crosses. AI-made pictures are marked as AI-generated in the book and are checked by reviewers."
+      ],
+      "choices": [
+        {"text": "Accurate as drawn: keep it.", "now": true},
+        {"text": "Mostly right, but change something (say what)."},
+        {"text": "Misleading: replace or remove it (say why)."}
+      ],
+      "image": {
+        "file": "../content/egn3443/images/paired-windows.png",
+        "alt": "Two offices side by side, separated by a thick wall. Each office has two identical windows on its back wall. The left office has a floor lamp, and the right office has a low bookcase.",
+        "note": "AI-generated illustration"
+      }
+    }
+  ]
+}

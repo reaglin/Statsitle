@@ -11,8 +11,8 @@
       "prompt": "A quality inspector takes 25 transistors from a line that makes 3 % defective, and counts the defective ones. Which distribution models the count?",
       "options": [
         "Binomial, with n = 25 and p = 0.03",
-        "Poisson, with λ = 3",
-        "Normal, with μ = 25 and σ = 3",
+        "Poisson, with λ = 3 defective per 100",
+        "Normal, with μ = 25 and σ = 3 transistors",
         "None: the count cannot be modeled"
       ],
       "correct": [0],
@@ -25,9 +25,9 @@
       "prompt": "A water utility records the number of main breaks per month in a district. Breaks happen at random, at an average of 2.5 a month. Which distribution models the number of breaks in a month?",
       "options": [
         "Poisson, with λ = 2.5 per month",
-        "Binomial, with n = 2.5",
-        "Normal, with μ = 2.5",
-        "Uniform between 0 and 5"
+        "Binomial, with n = 2.5 and p = 0.5",
+        "Normal, with μ = 2.5 and σ = 1",
+        "Uniform, between 0 and 5 breaks a month"
       ],
       "correct": [0],
       "explanation": "Random events counted in a fixed interval (a month) at a mean rate, with no fixed number of trials: Poisson with λ = 2.5."

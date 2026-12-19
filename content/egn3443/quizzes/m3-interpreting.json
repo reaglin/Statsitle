@@ -10,7 +10,7 @@
       "objective": "st.m3.o4",
       "prompt": "A pipeline's leak detector sounds its alarm for 98 % of real leaks. Which statement says what that number means?",
       "options": [
-        "P(alarm | leak) = 0.98: when there is a leak, the alarm sounds 98 times in 100",
+        "P(alarm | leak) = 0.98: when there is a leak, the alarm sounds 98 times in every 100",
         "P(leak | alarm) = 0.98: when the alarm sounds, there is a leak 98 times in 100",
         "P(leak) = 0.98",
         "The alarm is right 98 % of the time"
@@ -42,7 +42,7 @@
       "objective": "st.m3.o4",
       "prompt": "Which is the best way to report the result of question 3 to the operations manager?",
       "options": [
-        "\"About 2 alarms in 3 are real leaks, and 1 in 3 is a false alarm. Every alarm should still be answered, but a quick check before shutting the line would avoid most needless shutdowns.\"",
+        "\"About 2 alarms in 3 are real leaks, 1 in 3 false. Answer every alarm, but check quickly before shutting the line to avoid most needless shutdowns.\"",
         "\"The detector is 98 % accurate, so an alarm almost certainly means a real leak. Every alarm should be treated as a leak, and the line shut down at once to be safe.\"",
         "\"P(leak | alarm) = 0.6323.\"",
         "\"About 1 alarm in 3 is false, so the detector is wrong a third of the time. It should be replaced with a better one before it causes more needless shutdowns.\""
@@ -65,7 +65,7 @@
       "objective": "st.m3.o4",
       "prompt": "A homeowner says: \"The 100-year flood happened last year, so we're safe for another 99 years.\" What should the engineer say?",
       "options": [
-        "\"The chance is still 1 in 100 every year, whatever happened last year. Over a 30-year mortgage there is about a 1 in 4 chance of at least one such flood.\"",
+        "\"The chance is still 1 in 100 every year. Over a 30-year mortgage there is about a 1 in 4 chance of at least one.\"",
         "\"You are right in a way: a 100-year flood comes about once a century, so the next one is most likely decades away, near the end of those 99 years.\"",
         "\"A second flood is now less likely, because floods even out over time. Over a 30-year mortgage the chance is well under 1 in 100.\"",
         "\"A second flood is now more likely, because floods come in runs. Over a 30-year mortgage the chance is about 1 in 2.\""
@@ -79,7 +79,7 @@
       "objective": "st.m3.o4",
       "prompt": "A pump station can use seal design A, which costs nothing extra and fails in its life with probability **0.03**, or seal design B, which costs **$4 000** more and fails with probability **0.01**. A seal failure costs **$300 000**. Which conclusion is right?",
       "options": [
-        "B: its expected cost, $4 000 + 0.01 × $300 000 = $7 000, is less than A's 0.03 × $300 000 = $9 000",
+        "B: its expected cost, $4 000 + 0.01 × $300 000 = $7 000, is less than A's expected 0.03 × $300 000 = $9 000",
         "A: its expected cost is lower, because it saves the $4 000 and 0.03 is already a small probability",
         "B: always choose the lower failure probability, whatever it costs",
         "They are the same, because both probabilities are small"

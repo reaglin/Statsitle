@@ -25,10 +25,10 @@
       "objective": "st.m4.o5",
       "prompt": "An inspector will check a batch of 10 valves. Let X be the number of valves that leak. Which statement is right?",
       "options": [
-        "X is a random variable; before the inspection its value can be any whole number from 0 to 10",
+        "X is a random variable, a whole number from 0 to 10",
         "X is a fixed number, the leak rate of the factory",
         "X can be any number between 0 and 10, such as 2.5",
-        "X is the probability that a valve leaks"
+        "X is the probability that any one valve leaks"
       ],
       "correct": [0],
       "explanation": "X is decided by chance when the batch is inspected, so it is a random variable. It counts valves, so its values are the whole numbers 0, 1, …, 10. The probability that one valve leaks is a parameter of its distribution, not X itself."
@@ -57,13 +57,13 @@
       "objective": "st.m4.o1",
       "prompt": "A CDF has F(2) = 0.70. What does that mean?",
       "options": [
-        "P(X ≤ 2) = 0.70: the chance that X is 2 or less is 70 %",
+        "P(X ≤ 2) = 0.70",
         "P(X = 2) = 0.70",
         "P(X > 2) = 0.70",
         "70 % of the values of X are equal to 2"
       ],
       "correct": [0],
-      "explanation": "The cumulative distribution function F(x) is P(X ≤ x), the sum of the PMF up to and including x. P(X > 2) is then 1 − 0.70 = 0.30."
+      "explanation": "The cumulative distribution function F(x) is P(X ≤ x), the sum of the PMF up to and including x: the chance that X is 2 or less is 70 %. P(X > 2) is then 1 − 0.70 = 0.30."
     }
   ]
 }

@@ -11,7 +11,7 @@
       "lookAgain": "st.m13.foundations",
       "prompt": "A centrifugal pump was run at 15 flow rates and a straight line fitted to its head against the flow: R² = 0.952, slope p < 0.0001. Here are the residuals against the fitted values. What do they say about the line?\n[[figure: st.m13.check.pump 2]]",
       "options": [
-        "The residuals arch, so the head falls along a curve that the line cuts across",
+        "The residuals arch, so the head follows a curve the line misses",
         "The residuals fan out, so the error spread grows with the head",
         "The residuals form a random band, so the line is a valid model of the pump",
         "The residuals are small next to the head, so the high R² settles the matter"
@@ -27,7 +27,7 @@
       "prompt": "The outlet temperature of a heat exchanger was logged every hour for 30 hours and fitted against the inlet flow. The residuals against the fitted values show no curve and no funnel, Shapiro–Wilk of the residuals gives p = 0.47, and with the rows in time order the Durbin–Watson statistic is 0.84. What should the engineer conclude?",
       "options": [
         "The residuals are not normal, so the slope's p-value cannot be trusted",
-        "Successive hourly errors are related, so the standard errors are too small",
+        "Successive errors are related, so the standard errors are too small",
         "The variances are unequal, so the prediction intervals are too narrow",
         "All the assumptions hold, since the residual plot shows no pattern at all"
       ],
@@ -122,7 +122,7 @@
       "prompt": "A fatigue specimen's crack length was measured every 5 000 load cycles, and a straight line fitted to length against cycles (R² = 0.85). The crack grows faster and faster. Here are the residuals. Which refinement fits the finding best?\n[[figure: st.m13.check.crack 2]]",
       "options": [
         "Remove the first and last points, whose residuals are the largest of all",
-        "Fit ln(length) against cycles, the form of growth at a constant percentage rate",
+        "Fit ln(length) against cycles, the form of steady percentage growth",
         "Fit length against 1/cycles, the form of a fall towards a floor",
         "Keep the line and report R², since 0.85 is high for test data"
       ],

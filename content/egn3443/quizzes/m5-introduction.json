@@ -47,7 +47,7 @@
       "objective": "st.m5.o1",
       "prompt": "An engineer proposes the density f(x) = 0.5 for 0 ≤ x ≤ 3 (and 0 elsewhere). Is it a valid probability density?",
       "options": [
-        "No. The area under it is 0.5 × 3 = 1.5, and it must be 1",
+        "No: its area is 0.5 × 3 = 1.5, not 1",
         "Yes. f(x) is never negative, and 0.5 is below 1",
         "No. A density must be a curve, and this one is flat",
         "Yes. Every value between 0 and 3 is equally likely"
@@ -70,7 +70,7 @@
       "objective": "st.m5.o1",
       "prompt": "The picture shows the reflow times' density with an area shaded. What does the shaded area tell you?\n[[figure: st.m5.introduction.eg 1]]",
       "options": [
-        "The probability that a board takes between 84 and 96 s",
+        "The probability that a board takes from 84 to 96 s",
         "The number of boards that take between 84 and 96 s",
         "The probability that a board takes exactly 90 s",
         "The density of the boards between 84 and 96 s"

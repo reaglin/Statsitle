@@ -8,6 +8,7 @@ older ⚠️ rows of phases 6–17 were passed in Ron's rounds 2026-11-23, 23b a
 
 | # | Since | What | Plan |
 |---|---|---|---|
+| 5b | 2026-12-19 | In active review: picture paired-windows, website question 1 (`docs/review-questions.json`). **Fair quiz answers**: 146 questions rebalanced so the longest option no longer gives the answer away (longest 130 → 52, glaring 57 → 0); read a module check if you wish | Quiz-fair, VIS-001-review |
 | 5 | 2026-12-19 | **Astra review + Neon images**: the paired-windows picture on 10.2 with its films A/B paragraph, the Course button naming the lesson after Open in the Workbench, m2-check q10 rebalanced | plan "Astra review + Neon images (2026-12-19)" |
 | 1 | 2026-12-01 | **Hand-test round 2026-12-01** (`docs/MANUAL-TESTING.md`, parts BA–BF) on `manual-test\Statistle.exe` 2.2.0: the path hiding to the left, Fold the parts, the Go menu, feedback about a page, the Print tab, the courses table on each module page, 1280 × 720 | RR.6, W.8, W.10–W.14 |
 | 2 | 2026-12-01 | **The outcome mapping** (`docs/OUTCOMES.md`, *How the outcomes meet the statewide course guides*; written in `tools/outcome_guides.py`): EGN3443 and STA2023 mapped; is each judgment fair? The gaps (EGN3443 optional 3 advanced reliability, optional 5 Bayesian; thin: 4, 12, 13, 14) are left to the instructor and to Part II | W.13 |

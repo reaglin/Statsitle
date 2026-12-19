@@ -21,10 +21,10 @@
       "lookAgain": "st.m24.sabermetrics",
       "prompt": "The ten best hitters of the first half of a season, as a group, hit worse in the second half. What is the most likely explanation?",
       "options": [
-        "Regression to the mean: their first halves were talent plus good luck, and the luck does not carry over",
-        "They all got injured",
-        "Pitchers learned to get them out",
-        "The second half is always harder"
+        "Regression to the mean: luck does not carry over",
+        "They all got injured or tired late in the season",
+        "Pitchers studied them and learned how to get them out",
+        "The second half of a season is always harder"
       ],
       "correct": [0],
       "explanation": "Being at the top of a list selects players who were good and lucky. Their talent stays; their luck averages out, so they move back toward the mean. The same happens to the worst hitters, who tend to improve."
@@ -46,10 +46,10 @@
       "lookAgain": "st.m24.pythagorean",
       "prompt": "A team won 95 games, but its runs scored and allowed give a Pythagorean expectation of 85. What should its front office expect next season, other things equal?",
       "options": [
-        "About 85-win quality: the extra 10 wins were mostly luck in close games and are unlikely to repeat",
+        "About 85 wins: the extra 10 were mostly luck",
         "At least 95 wins, since the team knows how to win close games",
-        "Exactly 95 wins",
-        "Fewer than 75 wins"
+        "Exactly 95 wins again",
+        "Fewer than 75 wins, after a collapse"
       ],
       "correct": [0],
       "explanation": "The residual from the Pythagorean line is mostly luck. Teams that outperform their run differential tend to regress toward it the next season, so the expected record is the better guide to the team's quality."
@@ -91,10 +91,10 @@
       "lookAgain": "st.m24.hothand",
       "prompt": "In short sequences of shots by a player with no hot hand, the share of makes that follow a make is, on average, a little below the player's make rate. What does that mean for a study that finds the after-make and after-miss rates equal?",
       "options": [
-        "Since chance alone would make the after-make rate lower, finding them equal is evidence of a modest hot hand",
-        "It proves there is no hot hand",
-        "It means the shots were not independent",
-        "Nothing: the bias is too small to matter"
+        "Chance alone would make it lower, so equal rates hint at a modest hot hand",
+        "It proves there is no hot hand: makes do not follow makes more often",
+        "It means the shots were not independent of each other",
+        "Nothing: the bias is too small to matter in practice"
       ],
       "correct": [0],
       "explanation": "This is Miller and Sanjurjo's 2018 point. The naive comparison is biased against the hot hand; corrected for the bias, equal rates mean shooters do slightly better after makes."

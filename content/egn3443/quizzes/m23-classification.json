@@ -37,9 +37,9 @@
       "objective": "st.m23.o2",
       "prompt": "Only 1 % of a factory's parts are defective. A model that labels every part \"good\" has what accuracy, and is it useful?",
       "options": [
-        "99 % accuracy, but useless: it never finds a defect (recall 0)",
-        "1 % accuracy",
-        "50 % accuracy",
+        "99 %, but useless: it finds no defects",
+        "1 % accuracy, since it misses every defect",
+        "50 % accuracy, since there are two labels",
         "99 % accuracy, so it is an excellent model"
       ],
       "correct": [0],
@@ -51,10 +51,10 @@
       "objective": "st.m23.o2",
       "prompt": "A fraud model's threshold is lowered from 0.5 to 0.2 (cases with a predicted probability above 0.2 are now flagged). What usually happens?",
       "options": [
-        "Recall rises and precision falls: more frauds are caught, but more genuine cases are flagged too",
-        "Both precision and recall rise",
+        "Recall rises and precision falls",
+        "Both precision and recall rise together",
         "Precision rises and recall falls",
-        "Nothing changes: the model is the same"
+        "Nothing changes: the model itself is the same"
       ],
       "correct": [0],
       "explanation": "A lower threshold flags more cases. More of the real positives are among them (recall up), and more false alarms too (precision down). The threshold is chosen by what each kind of error costs."

@@ -21,10 +21,10 @@
       "lookAgain": "st.m4.pmf",
       "prompt": "An engineer proposes this distribution for the number of failed fans X in a server rack: P(0) = 0.6, P(1) = 0.3, P(2) = 0.2, P(3) = −0.1. Why is it not a valid PMF?",
       "options": [
-        "P(3) is negative. A probability cannot be below 0, even though the four values add to 1",
-        "The values do not add to 1",
-        "P(0) is larger than the others",
-        "It is valid: the values add to 1"
+        "P(3) = −0.1 is negative",
+        "The four values do not add up to 1",
+        "P(0) is larger than the other three together",
+        "It is valid: the four values add up to exactly 1"
       ],
       "correct": [0],
       "explanation": "0.6 + 0.3 + 0.2 − 0.1 = 1.0, so the sum is right, but a valid PMF also needs every probability to be non-negative. P(3) = −0.1 breaks that condition."
@@ -58,10 +58,10 @@
       "lookAgain": "st.m4.binomial",
       "prompt": "A pharmaceutical line fills **50** vials per tray. Each vial, independently, is under-filled with probability 0.03. X is the number of under-filled vials on a tray. Which model fits, and why?",
       "options": [
-        "Binomial(50, 0.03): a fixed number of independent trials with the same probability",
-        "Poisson: under-fills are rare events",
+        "Binomial(50, 0.03): fixed n, independent vials, same p",
+        "Poisson: under-fills are rare events on a line",
         "Geometric: we are looking for under-filled vials",
-        "Hypergeometric: the vials are on a tray"
+        "Hypergeometric: the 50 vials share one tray"
       ],
       "correct": [0],
       "explanation": "There is a fixed n = 50, each vial is under-filled or not, independently, with the same p = 0.03. That is binomial. Because n is large and p small, the Poisson with λ = np = 1.5 would be a close approximation, but the binomial is the model the situation describes."
@@ -108,7 +108,7 @@
       "lookAgain": "st.m4.expected-value",
       "prompt": "The expected number of change orders on a contract is E[X] = 1.3. What does that mean?",
       "options": [
-        "Over many similar contracts, the average number of change orders is 1.3",
+        "Over many similar contracts, the average is 1.3",
         "Every contract will have 1.3 change orders",
         "The most likely number of change orders is 1.3",
         "There is a 1.3 % chance of a change order"
@@ -123,7 +123,7 @@
       "lookAgain": "st.m4.applying",
       "prompt": "Each tray holds 30 machined housings, and each housing is out of tolerance with probability 0.03, independently. A customer rejects a tray with more than 2 out-of-tolerance housings, and the calculation gives P(X > 2) = 0.0601. The contract requires at least 95 % of trays to be accepted. What should the engineer report?",
       "options": [
-        "\"About 94 % of trays would be accepted, just short of the 95 % required. The out-of-tolerance rate must come down to meet the contract.\"",
+        "\"About 94 % of trays would be accepted, short of the 95 % required: the out-of-tolerance rate must come down.\"",
         "\"The contract is met: only about 6 % of the housings are out of tolerance, so about 94 % of each tray is good.\"",
         "\"The contract is met: the expected number out of tolerance per tray, 0.9, is below the limit of 2, so a typical tray passes.\"",
         "\"P(X > 2) = 0.0601 for Binomial(30, 0.03), so P(X ≤ 2) = 0.9399 for each tray.\""

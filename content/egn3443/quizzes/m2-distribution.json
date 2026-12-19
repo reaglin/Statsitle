@@ -68,7 +68,7 @@
       "options": [
         "Positively (right) skewed: the long tail is on the right",
         "Negatively (left) skewed: the peak is on the left",
-        "About symmetric",
+        "About symmetric around the middle bar",
         "It has no skew, because rainfall cannot be negative"
       ],
       "correct": [0],
@@ -119,7 +119,7 @@
       "options": [
         "Positively (right) skewed",
         "Negatively (left) skewed",
-        "About symmetric",
+        "About symmetric around the tallest bar",
         "Bimodal (two peaks)"
       ],
       "correct": [0],

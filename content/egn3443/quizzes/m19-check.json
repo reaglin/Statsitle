@@ -21,10 +21,10 @@
       "lookAgain": "st.m19.trials",
       "prompt": "Why does a clinical trial assign patients to the new treatment or the control **at random**, rather than letting doctors choose?",
       "options": [
-        "To make the trial cheaper",
-        "So that the groups differ only by chance in everything else, measured or not, and a difference in outcome can be credited to the treatment",
+        "To make the trial cheaper to run than one where doctors choose",
+        "So the groups differ only by chance, apart from the treatment",
         "So that the patients do not know which treatment they get",
-        "To make the sample size larger"
+        "To make the sample size larger than doctors' choices would allow"
       ],
       "correct": [
         1
@@ -69,9 +69,9 @@
       "prompt": "A blood marker's ROC curve has an area under the curve (AUC) of 0.52. What does that say about the marker as a diagnostic test?",
       "options": [
         "It is an excellent test: 52 % sensitivity is high",
-        "It is almost no better than chance at telling sick from healthy people, whatever cut-off is chosen",
-        "It has a 52 % positive predictive value",
-        "It needs a larger sample size"
+        "It is barely better than chance at any cut-off",
+        "It has a positive predictive value of 52 % at its best cut-off",
+        "It needs a larger sample size before it can be judged"
       ],
       "correct": [
         1

@@ -23,10 +23,10 @@
       "objective": "st.m0.o1",
       "prompt": "In the list on the left, item 1.3 has the mark ◐. What does it mean?",
       "options": [
-        "You have started it, but it is not complete yet",
-        "It is complete",
-        "You have not opened it",
-        "It is locked until Module 0 is complete"
+        "Started, not complete yet",
+        "It is complete and checked off",
+        "You have not opened it yet",
+        "It is locked until Module 0 is done"
       ],
       "correct": [0],
       "explanation": "✓ is complete, ◐ is started, ○ is not started. Nothing in the Course is locked: modules recommend what to do first, but you can open any item."
@@ -37,10 +37,10 @@
       "objective": "st.m0.o1",
       "prompt": "You are on an Example and want to change one of its values to see what happens to the mean. What do you do?",
       "options": [
-        "Press Open in the Workbench, change the value there, and press Ctrl+L to come back",
-        "Type the new value into the Example's table",
-        "Start the Exercise again",
-        "Sign out and sign in again"
+        "Press Open in the Workbench and change it there",
+        "Type the new value into the Example's table and press Enter",
+        "Start the Exercise again with the new value typed in",
+        "Copy the Example's table into the Exercise and edit it there"
       ],
       "correct": [0],
       "explanation": "The Course shows the Example as it was worked. Open in the Workbench copies it to the calculator, where every input can be changed. Course (Ctrl+L) takes you back to the item."
@@ -51,9 +51,9 @@
       "objective": "st.m0.o1",
       "prompt": "You typed a mean of 52.3 in an Exercise and pressed Check my answers. It says \"too high\". What is the best next step?",
       "options": [
-        "Check the formula on the Learn tab and your arithmetic, or press Show a hint",
+        "Check the formula and your arithmetic again, or press Show a hint",
         "Keep typing numbers a little lower until it is accepted",
-        "Open the Reference tab, which has the answer",
+        "Open the Reference tab, which has the exercise's answer",
         "Skip the item: it can never be completed after a wrong answer"
       ],
       "correct": [0],

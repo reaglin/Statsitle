@@ -10,10 +10,10 @@
       "objective": "st.m1.o3",
       "prompt": "From 20 test specimens, a 95 % confidence interval for the mean yield strength of a steel heat is 412 to 431 MPa. Which statement is correct?",
       "options": [
-        "We are 95 % confident that the mean yield strength of the whole heat is between 412 and 431 MPa",
+        "We are 95 % confident the heat's mean yield strength is 412 to 431 MPa",
         "95 % of the bars in the heat have yield strengths between 412 and 431 MPa",
         "95 % of the 20 specimens had strengths between 412 and 431 MPa",
-        "The mean of the heat is exactly 421.5 MPa"
+        "The heat's mean is exactly 421.5 MPa, the middle of the interval"
       ],
       "correct": [0],
       "explanation": "A confidence interval for a mean is about the mean of the population (the heat), not about individual bars or specimens. Individual strengths spread much wider than the interval. 421.5 MPa, the middle, is the point estimate, not the exact mean."
@@ -24,10 +24,10 @@
       "objective": "st.m1.o3",
       "prompt": "The specification for that steel requires a mean yield strength of at least 400 MPa. With the 95 % interval of 412 to 431 MPa, what can the engineer conclude?",
       "options": [
-        "The heat meets the requirement: even the lower end of the interval, 412 MPa, is above 400 MPa",
-        "Nothing, because the interval is 19 MPa wide",
+        "It meets the requirement: the whole interval is above 400 MPa",
+        "Nothing yet, because the interval is 19 MPa wide, too wide to use",
         "The heat fails, because some bars may be below 412 MPa",
-        "The heat meets it only if every bar is above 431 MPa"
+        "It meets it only if every bar in the heat is above 431 MPa"
       ],
       "correct": [0],
       "explanation": "Every plausible value of the mean, from 412 to 431 MPa, is above 400 MPa, so the data support the requirement on the mean. (A requirement on individual bars would need a different check.)"
@@ -38,10 +38,10 @@
       "objective": "st.m1.o3",
       "prompt": "A test of H₀: μ = 25.000 mm against H₁: μ ≠ 25.000 mm gives p = 0.0639. The engineer chose α = 0.05. What is the correct conclusion?",
       "options": [
-        "Do not reject H₀: the data do not show that the mean differs from 25.000 mm",
-        "Accept H₀: the test proves that the mean is 25.000 mm",
-        "Reject H₀: the mean is not 25.000 mm",
-        "The test failed, because p is not exactly 0.05"
+        "Do not reject H₀: no evidence that the mean differs from 25.000 mm",
+        "Accept H₀: the test proves that the mean is exactly 25.000 mm",
+        "Reject H₀: the data show that the mean is not 25.000 mm",
+        "The test failed, because p is not exactly equal to α = 0.05"
       ],
       "correct": [0],
       "explanation": "p = 0.0639 is larger than α = 0.05, so H₀ is not rejected. That means the evidence is not strong enough, not that H₀ has been proved. A larger sample might detect a small difference."
@@ -52,10 +52,10 @@
       "objective": "st.m1.o3",
       "prompt": "An automated gauge measured 10,000 pistons. Their mean diameter is 0.002 mm above the 80.000 mm target, and a test gives p = 0.0001. The tolerance is ±0.050 mm. What should the engineer conclude?",
       "options": [
-        "The offset is statistically significant but too small to matter in practice; no adjustment is needed for the mean",
-        "The machine must be stopped, because p is very small",
-        "The test is wrong, because the offset is tiny",
-        "Most pistons are out of tolerance"
+        "Significant but too small to matter: no adjustment of the mean is needed",
+        "The machine must be stopped and reset, because p is very small",
+        "The test must be wrong, because the offset is so tiny",
+        "Most pistons must be out of tolerance after this offset"
       ],
       "correct": [0],
       "explanation": "With a very large sample, even a tiny real difference gives a small p-value. Whether it matters is an engineering question: 0.002 mm is 4 % of the 0.050 mm tolerance, far too small to matter. Statistical significance is not practical significance."
@@ -92,7 +92,7 @@
       "options": [
         "The interval from 64 parts is about half as wide",
         "The interval from 64 parts is a quarter as wide",
-        "They are the same width",
+        "They are the same width, because s is the same",
         "The interval from 64 parts is wider"
       ],
       "correct": [0],

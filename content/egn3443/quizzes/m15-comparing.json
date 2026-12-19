@@ -10,7 +10,7 @@
       "objective": "st.m15.o3",
       "prompt": "A straight line was fitted to the deflection of a beam against load. The residuals plotted against load are positive at low loads, negative in the middle and positive again at high loads. What do they say?",
       "options": [
-        "The relation is curved; a straight line is the wrong shape for these data",
+        "The relation is curved; a straight line is the wrong shape",
         "The errors are not normal, so only the p-values are in doubt",
         "The spread of the errors grows with load, so ln y should be modelled",
         "Nothing: residuals always alternate in sign around a fitted line"
@@ -24,7 +24,7 @@
       "objective": "st.m15.o3",
       "prompt": "Two models of the same tensile strength data: model 1 has 3 terms and R² = 0.912; model 2 has the same 3 terms plus 4 more and R² = 0.921. The partial F-test of the 4 extra terms has p = 0.47. Which model should be reported, and why?",
       "options": [
-        "Model 1: the four extra terms together add nothing beyond chance, and the simpler model is as good",
+        "Model 1: the four extra terms add nothing beyond chance",
         "Model 2: it has the higher R², so it explains more of the variation",
         "Model 2: more terms always predict new data better",
         "Neither: R² below 0.95 means both are inadequate"
@@ -38,10 +38,10 @@
       "objective": "st.m15.o3",
       "prompt": "An engineer fits y = a·e^(b·x) to corrosion data in two ways: (A) nonlinear least squares on y, and (B) a straight line through (x, ln y), transformed back. The residual plot of fit A shows a funnel: the spread grows with y. Which fit suits these data better?",
       "options": [
-        "Fit B: an error that grows in proportion to y is constant on the log scale, which is what the line through ln y assumes",
+        "Fit B: an error proportional to y is constant on the log scale",
         "Fit A: nonlinear least squares is always more accurate than a transformation",
         "Fit A: it minimizes the squared errors of y, which is what is measured",
-        "Both are the same fit, so it does not matter"
+        "Both are the same fit, so it does not matter which"
       ],
       "correct": [0],
       "explanation": "The two fits make different assumptions about the error. Least squares on y assumes the same spread everywhere; the line through ln y assumes a spread proportional to y. A funnel in fit A's residuals says the spread grows with y, so the log fit's assumption suits these data. They are not the same fit: they weight the points differently."
@@ -75,9 +75,9 @@
       "objective": "st.m15.o3",
       "prompt": "Two curves fit fatigue data from 10⁴ to 10⁶ cycles equally well (the same σ̂, no pattern in either's residuals). They disagree by 20 % about the strength at 10⁸ cycles. What does that disagreement say?",
       "options": [
-        "The data cannot decide beyond 10⁶ cycles; the prediction at 10⁸ rests on the model's assumed shape, so it needs data there or a physical reason for one shape",
+        "The data cannot decide beyond 10⁶; the answer rests on the assumed shape",
         "The model with the smaller p-value for its exponent should be used at 10⁸ cycles",
-        "Average the two predictions; the error cancels",
+        "Average the two predictions; the errors will cancel out",
         "Both models are inadequate, because adequate models never disagree"
       ],
       "correct": [0],
@@ -89,10 +89,10 @@
       "objective": "st.m15.o3",
       "prompt": "Look at the residuals of the rise-to-a-limit curve fitted to the concrete of the Learn page.\n[[figure: st.m15.comparing.try 2]]\nWhat do they show?",
       "options": [
-        "A pattern: positive at the youngest and oldest ages, a run of negatives between, so the curve's shape does not suit the data",
-        "A random band around zero, so the model is adequate",
-        "A funnel, so the spread of strength grows with age",
-        "One outlier, and otherwise no pattern"
+        "A pattern in the signs: the curve's shape does not suit these data at all",
+        "A random band around zero, so the rise-to-a-limit model is adequate",
+        "A funnel, so the spread of strength grows as the concrete ages",
+        "One outlier at the oldest age, and otherwise no pattern"
       ],
       "correct": [0],
       "explanation": "The residuals run positive, positive, then negative four times, then positive three times: a systematic shape, not scatter. The rise to a limit levels off too sharply for this concrete. The saturation curve leaves no such pattern, and its σ̂ is less than half as large."

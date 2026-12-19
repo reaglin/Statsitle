@@ -10,7 +10,7 @@
       "objective": "st.m10.o1",
       "prompt": "A water utility compares two leak-detection methods. On 180 pipe segments checked by method A and 160 other segments checked by method B, each segment is recorded as *leak found* or *no leak found*. Which parameter does the test compare?",
       "options": [
-        "The mean number of segments, μ₁ − μ₂",
+        "The mean number of leaks per segment, μ₁ − μ₂",
         "The proportions with a leak found, p₁ − p₂",
         "The mean difference within pairs, μ_d",
         "The variances of the two methods, σ₁²/σ₂²"
@@ -49,7 +49,7 @@
       "options": [
         "Nothing: design 1 was cooler, so the one-sided test is the more natural one",
         "The one-sided p-value should be 0.16, double the two-sided one",
-        "The direction was chosen after seeing the data, so the stated α is not the real one",
+        "The tail was picked after seeing the data, so α is really 0.10",
         "A one-sided test can only be used with the z-test, never with a t-test"
       ],
       "correct": [2],

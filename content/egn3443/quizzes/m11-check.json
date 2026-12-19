@@ -23,7 +23,7 @@
       "prompt": "A line ŷ = 4.2 + 0.85x was fitted to the deflection y (mm) of beams under loads x from 10 to 40 kN. A designer asks for the deflection at 25 kN and at 90 kN. What should you give?",
       "options": [
         "Both: 25.45 mm and 80.70 mm, since the line holds for any load",
-        "25.45 mm at 25 kN; 90 kN is outside the data, so no prediction",
+        "25.45 mm at 25 kN only; 90 kN is outside the data, so no prediction",
         "Neither, because a regression line cannot be used to predict",
         "80.7 mm at 90 kN only, since 25 kN is too close to the mean"
       ],
@@ -50,7 +50,7 @@
       "prompt": "A regression of a pump's vibration (mm/s) on its running hours (thousands) gives: slope 0.42, standard error 0.12, p = 0.003, 95 % CI 0.16 to 0.68, R² = 0.52, n = 14. Which reading is right?",
       "options": [
         "Running hours explain 42 % of its variation, and the relation is weak",
-        "Vibration rises 0.16 to 0.68 mm/s per 1,000 h; hours explain 52 % of its variation",
+        "Vibration rises 0.16 to 0.68 mm/s per 1,000 h, and hours explain 52 % of it",
         "The chance that vibration does not depend on hours is 0.003, or 0.3 %",
         "Each 1,000 h adds exactly 0.42 mm/s to every pump's vibration level"
       ],
@@ -100,7 +100,7 @@
       "lookAgain": "st.m11.evaluating",
       "prompt": "A straight line was fitted to a fan's power draw (W) at speeds from 600 to 2400 rpm. R² = 0.905. Here are the residuals against the fitted values. What do they show?\n[[figure: st.m11.check.fan 2]]",
       "options": [
-        "A U-shaped curve: the relation is not linear, though R² is high",
+        "A U-shape: the relation is curved, despite the high R²",
         "A funnel: the spread grows, so the variance is not constant",
         "A shapeless band around 0: all four assumptions look fine",
         "One outlier far from the others, and otherwise a good fit"
@@ -118,7 +118,7 @@
       "prompt": "A line was fitted to fourteen delivery times (min) against distance (km). Here are the residuals against the fitted values. Which assumption is in doubt?\n[[figure: st.m11.check.delivery 2]]",
       "options": [
         "Linearity, since the residuals follow a curve",
-        "Equal variance, since the spread grows to the right",
+        "Equal variance: the spread grows to the right",
         "Normality, since the residuals are not all zero",
         "None, since the residuals average out to zero"
       ],
@@ -154,7 +154,7 @@
         "Age is highly significant (p < 0.001), with a slope of 410 and R² = 0.61, so the regression model is a strong fit of repair cost on pump age.",
         "Aging causes pump repairs: each year adds exactly $410 to every pump's cost, at any age, so replacing old pumps will save $410 a year.",
         "Older pumps cost more to repair: about $410 more per year of age (likely $300 to $520). Age accounts for about 61 % of the differences, for ages 3 to 18.",
-        "Age explains 61 % of the repair cost of each pump, and a 30-year-old pump will cost about $12,300 more a year to repair than a new one."
+        "Age explains 61 % of the repair cost of each single pump, and a 30-year-old pump will cost about $12,300 more a year to repair than a brand-new one."
       ],
       "correct": [
         2

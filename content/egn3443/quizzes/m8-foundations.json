@@ -24,7 +24,7 @@
       "objective": "st.m8.o4",
       "prompt": "A test on a bearing's mean diameter gives a p-value of 0.03. Which sentence says what 0.03 means?",
       "options": [
-        "If the mean really were on target, a sample this far off would happen about 3 % of the time",
+        "If the mean were on target, a sample this far off would occur 3 % of the time",
         "There is a 3 % probability that the mean diameter of the bearings is on target",
         "There is a 97 % probability that the mean diameter of the bearings is off target",
         "About 3 % of the bearings in the population have a diameter that is off target"
@@ -38,7 +38,7 @@
       "objective": "st.m8.o4",
       "prompt": "At α = 0.05 a test of H₀: μ = 12.0 mm gives p = 0.21. What should the report say?",
       "options": [
-        "Do not reject H₀: the data do not show that the mean differs from 12.0 mm",
+        "Do not reject H₀: no evidence the mean differs from 12.0 mm",
         "Accept H₀: the data prove that the mean is exactly 12.0 mm",
         "Reject H₀: the data show that the mean differs from 12.0 mm",
         "The test failed: a p-value above α means the test cannot be used"

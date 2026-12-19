@@ -44,7 +44,7 @@
       "options": [
         "Model B, because its R² of 0.712 is the higher of the two R² values",
         "Model B, because a model with more predictors is always more accurate",
-        "Model A, because adjusted R² fell when the second predictor was added",
+        "Model A, because its adjusted R² fell when the second predictor was added",
         "Model A, because a model's R² must be below 0.71 to avoid overfitting"
       ],
       "correct": [

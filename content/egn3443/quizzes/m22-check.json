@@ -22,13 +22,13 @@
       "lookAgain": "st.m22.polling",
       "prompt": "A phone poll reports \"55 % support, margin of error ±3 points\". Only 8 % of the people called agreed to answer. Which statement is right?",
       "options": [
-        "The true support is certainly between 52 % and 58 %",
-        "The margin of error covers sampling error only; if the 8 % who answered differ from those who did not, the poll can be off by more than 3 points",
+        "The true support is certainly between 52 % and 58 %, as stated",
+        "The ±3-point margin covers sampling error only; nonresponse can add more",
         "A low response rate makes the margin of error smaller",
-        "The poll is wrong and should be ignored"
+        "The poll is wrong and should be ignored entirely"
       ],
       "correct": [1],
-      "explanation": "The margin of error measures the chance variation of a random sample. Nonresponse bias, coverage and wording are not in it, and no larger sample removes them."
+      "explanation": "The margin of error measures the chance variation of a random sample. If the 8 % who answered differ from those who did not, the poll can be off by more than 3 points: nonresponse bias, coverage and wording are not in the margin, and no larger sample removes them."
     },
     {
       "id": "q3",
@@ -68,7 +68,7 @@
       "prompt": "Across the months of the year, ice-cream sales and drownings are strongly correlated. What is the best explanation?",
       "options": [
         "Eating ice cream causes drowning",
-        "A confounder: warm weather increases both ice-cream sales and swimming",
+        "A confounder: hot weather drives both",
         "Drownings cause ice-cream sales",
         "The correlation must be chance"
       ],
@@ -82,9 +82,9 @@
       "lookAgain": "st.m22.correlation",
       "prompt": "Hospital A has a lower survival rate than hospital B overall, but a higher survival rate both for patients admitted in good condition and for patients admitted in poor condition. How can that be?",
       "options": [
-        "It cannot: the overall rate is an average of the two groups",
-        "Simpson's paradox: hospital A treats far more patients in poor condition, who survive less often, so its overall rate is pulled down",
-        "Hospital B's data must be wrong",
+        "It cannot: the overall rate is an average of the two groups' rates",
+        "Simpson's paradox: A treats far more patients in poor condition",
+        "Hospital B's data must be wrong, or counted twice",
         "Survival rates cannot be compared between hospitals"
       ],
       "correct": [1],
@@ -117,10 +117,10 @@
       "lookAgain": "st.m22.replication",
       "prompt": "A researcher measures six outcomes, tries the analysis with and without outliers, and with and without two covariates. One combination gives p = .03, and the paper reports only that one. What is the problem, and what would have prevented it?",
       "options": [
-        "Nothing: p < .05 is significant",
-        "p-hacking: with many analyses tried, a false positive below .05 is likely; preregistering one outcome and analysis would have prevented it",
-        "The sample was too large",
-        "The p-value should have been rounded to .05"
+        "Nothing: p < .05 is significant, whatever else was tried",
+        "p-hacking; preregistering one analysis would have prevented it",
+        "The sample was too large, so tiny effects became significant",
+        "The p-value should have been rounded to .05 and reported as such"
       ],
       "correct": [1],
       "explanation": "Each choice is another chance for noise to cross .05, so the real false-positive rate is far above 5 %. Preregistration fixes the outcome and the analysis before the data are seen, and a replication would test the finding."

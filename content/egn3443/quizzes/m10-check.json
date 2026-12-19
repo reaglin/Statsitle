@@ -27,7 +27,7 @@
       "prompt": "The fatigue life of 12 shot-peened springs is compared with that of 15 unpeened springs from a separate production lot. Which description of the design is right?",
       "options": [
         "Paired: drop 3 unpeened springs to make 12 pairs",
-        "Independent samples: no spring has a partner in the other group",
+        "Independent: no spring has a partner in the other group",
         "Paired: sort both groups by life and pair them in that order",
         "Matched pairs: the springs share the same design drawing"
       ],
@@ -113,7 +113,7 @@
       "options": [
         "The new line's reject rate is 1.2 % to 5.8 %, so it is acceptable",
         "There is a 95 % chance that the new line is better than the old one",
-        "The new line rejects 1.2 to 5.8 percentage points fewer parts than the old",
+        "The new line's reject rate is 1.2 to 5.8 points lower",
         "The lines do not differ, because the interval is narrower than 0.05"
       ],
       "correct": [2],

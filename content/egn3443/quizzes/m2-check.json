@@ -68,8 +68,8 @@
       "options": [
         "Positively (right) skewed",
         "Negatively (left) skewed",
-        "About symmetric",
-        "Uniform"
+        "About symmetric, with a few outliers",
+        "Uniform, with every length equally common"
       ],
       "correct": [0],
       "explanation": "A few very long stops make a tail of large values that pulls the mean above the median. A long right tail is positive skew."
@@ -81,7 +81,7 @@
       "lookAgain": "st.m2.distribution",
       "prompt": "A sample of fatigue lives of a part has skewness −1.4. In its box plot, which is true?",
       "options": [
-        "The whisker toward the small values is longer: the long tail is on the low side",
+        "The whisker toward the small values is longer: the long tail is on the low side of the box",
         "The whisker toward the large values is longer: the long tail is on the high side",
         "Both whiskers are the same length, and the median is in the middle of the box",
         "The mean must be above the median"
@@ -111,10 +111,10 @@
       "lookAgain": "st.m2.selecting",
       "prompt": "The repair costs of 50 warranty claims range from $40 to $9,800. Most are under $300, and the histogram has a long right tail. Which measure of center best describes a typical claim?",
       "options": [
-        "The median, because it is not pulled by the few very expensive claims",
-        "The mean, because it uses every value",
-        "The mode, because costs are categories",
-        "The midrange, ($40 + $9,800) / 2"
+        "The median, which the few very costly claims do not pull up",
+        "The mean, because it uses every one of the 50 values",
+        "The mode, because the costs fall into categories",
+        "The midrange, ($40 + $9,800) / 2 = $4,920"
       ],
       "correct": [0],
       "explanation": "For strongly right-skewed data, a few large values pull the mean far above most of the claims. The median is the typical claim. (If the question were the total cost of all claims, the mean would be the right number, because the total is n × x̄.)"

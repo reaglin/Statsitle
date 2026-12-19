@@ -61,7 +61,7 @@
       "objective": "st.m5.o1",
       "prompt": "Gauge blocks are made to a length that is normal with μ = 10.000 mm and σ = 0.001 mm. The Workbench shows the density at 10.000 mm as 398.9. What does that number say?",
       "options": [
-        "It is a height in probability per mm. It is large because the values lie in a very narrow range; it is not a probability",
+        "It is a height in probability per mm: large because the range is narrow",
         "It is the probability that a block is exactly 10.000 mm long, which rounds to certain",
         "It is the number of blocks per thousand that are exactly 10.000 mm long",
         "It is an error. A density can never be larger than 1, so σ must be wrong"
@@ -75,7 +75,7 @@
       "objective": "st.m5.o4",
       "prompt": "A concrete supplier finds P(X < 25 MPa) = 0.03, where X is the 28-day strength of a test cylinder and 25 MPa is the specified strength. Which statement interprets this best?",
       "options": [
-        "About 3 of every 100 cylinders would test below the specified 25 MPa",
+        "About 3 cylinders in 100 would test below 25 MPa",
         "About 3 % of the concrete is weaker than 25 MPa by 3 MPa",
         "A cylinder has a 3 % chance of testing at exactly 25 MPa",
         "The mean strength of the cylinders is 3 % below 25 MPa"
@@ -89,7 +89,7 @@
       "objective": "st.m5.o4",
       "prompt": "A designer needs the cable strength that **95 % of cables exceed**. In the Workbench, which **Probability for the quantile (q)** gives it?",
       "options": [
-        "q = 0.05, because 5 % of cables are below that strength",
+        "q = 0.05, since 5 % fall below it",
         "q = 0.95, because 95 % of cables exceed that strength",
         "q = 0.975, because the two tails share the other 5 %",
         "q = 0.50, because the median splits the cables evenly"

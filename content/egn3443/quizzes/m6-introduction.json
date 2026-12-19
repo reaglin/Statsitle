@@ -10,7 +10,7 @@
       "objective": "st.m6.o1",
       "prompt": "What is the sampling distribution of the sample mean?",
       "options": [
-        "The distribution of x̄ over all possible samples of the same size from the population",
+        "How x̄ varies over all possible samples of the same size",
         "The distribution of the individual values inside one sample from the population",
         "The distribution of the individual values in the whole population being studied",
         "The list of the sample sizes that could be used to estimate the population mean"

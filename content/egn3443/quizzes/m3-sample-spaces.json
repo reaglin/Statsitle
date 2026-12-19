@@ -37,9 +37,9 @@
       "objective": "st.m3.o1",
       "prompt": "A student writes: \"Two dice can sum to 2, 3, …, 12. That is 11 outcomes, so P(sum = 7) = 1/11.\" What is wrong?",
       "options": [
-        "The 11 sums are not equally likely; counting must use the 36 equally likely ordered pairs, which gives 6/36",
-        "There are 12 sums, not 11",
-        "Nothing: 1/11 is right",
+        "The 11 sums are not equally likely; the 36 ordered pairs give P = 6/36",
+        "There are 12 sums, not 11, so it should be 1/12",
+        "Nothing: 1/11 is right, since each sum is one outcome",
         "The dice should be counted as one outcome, so there are 6 outcomes"
       ],
       "correct": [0],

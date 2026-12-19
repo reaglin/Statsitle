@@ -12,8 +12,8 @@
       "options": [
         "The mean of the 20 cylinders, 32.3 MPa",
         "The statement about the whole pour",
-        "Both parts",
-        "Neither part"
+        "Both parts, since each uses the 20 cylinders",
+        "Neither part: both are inferential statements"
       ],
       "correct": [0],
       "explanation": "Descriptive statistics summarize the data in hand: the 20 cylinders. A statement about the whole pour, which was not all tested, is inferential statistics (Module 7)."

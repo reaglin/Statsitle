@@ -37,7 +37,7 @@
       "lookAgain": "st.m12.coefficients",
       "prompt": "A fitted model for the efflux time of a paint through a viscosity cup is Flow time (s) = 31.0 − 0.62·Temperature (°C) + 41·Solids fraction. Which sentence interprets the coefficient −0.62 correctly?",
       "options": [
-        "Each 1 °C warmer, at the same solids fraction, lowers mean flow time by 0.62 s",
+        "Each 1 °C warmer, at the same solids fraction, lowers the mean flow time by 0.62 s",
         "Each 1 °C warmer, whatever the solids fraction does, lowers flow time by 0.62 s",
         "Temperature explains 62 % of the variation in flow time, after solids fraction",
         "Each 1 s more flow time, at the same solids fraction, means 0.62 °C cooler paint"
@@ -52,7 +52,7 @@
       "lookAgain": "st.m12.simple-to-multiple",
       "prompt": "In a survey of 30 houses, the simple regression of annual heating energy on window area has slope +5.1 kWh per m². In a multiple regression on window area and wall insulation thickness, the window-area coefficient is +11.8 kWh per m². The houses with large windows were mostly the newer, better-insulated ones. Why do the two slopes differ?",
       "options": [
-        "The predictors are correlated, so the simple slope also carries insulation's effect",
+        "Window area and insulation are correlated, so the simple slope mixes in both effects",
         "Least squares gives a different answer for the same data each time it is run",
         "The multiple regression uses fewer of the 30 houses than the simple regression",
         "The simple slope is wrong, because a regression always needs two predictors"
@@ -77,7 +77,7 @@
       "lookAgain": "st.m12.fit",
       "prompt": "Two models of the compressive strength of 28 brick batches. Model A (kiln temperature, firing time, clay moisture): R² = 0.811, adjusted R² = 0.787. Model B (A plus the humidity on the day of firing): R² = 0.814, adjusted R² = 0.782. Which conclusion is right?",
       "options": [
-        "B's higher R² is expected for any added predictor; by adjusted R², A is the better model",
+        "R² always rises with a predictor; by adjusted R², A is better",
         "B is the better model, because its R² is higher than A's for the same 28 batches",
         "A and B fit equally well, because both were fitted to the same 28 brick batches",
         "Neither can be compared, because R² can only be read for a model with one predictor"

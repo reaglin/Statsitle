@@ -26,10 +26,10 @@
       "lookAgain": "st.m9.two-sample",
       "prompt": "Thirty bricks from kiln 1 and thirty different bricks from kiln 2 are tested for compressive strength. The sample standard deviations are 2.1 and 4.8 MPa; the population σ's are not known. Which test, with which degrees of freedom?",
       "options": [
-        "Pooled t-test, with n₁ + n₂ − 2 = 58 df",
-        "Welch t-test, with ν from the Welch–Satterthwaite formula",
-        "Paired t-test, with n − 1 = 29 df",
-        "Two-sample z-test, with no degrees of freedom"
+        "Pooled t-test, with n₁ + n₂ − 2 = 58 degrees of freedom",
+        "Welch t-test, with the Welch–Satterthwaite ν",
+        "Paired t-test, with n − 1 = 29 degrees of freedom",
+        "Two-sample z-test, which needs no degrees of freedom"
       ],
       "correct": [1],
       "explanation": "Independent samples (different bricks), σ unknown, and a variance ratio of 4.8²/2.1² = 5.2, far above the course's 2 to 3, so equal variances cannot be assumed. Welch's t-test does not pool; its degrees of freedom come from ν = (a + b)²/[a²/(n₁ − 1) + b²/(n₂ − 1)] with a = s₁²/n₁ and b = s₂²/n₂."
@@ -64,7 +64,7 @@
         "Neither sample is normal: use the Mann–Whitney U test, not a t-test",
         "Both samples look normal and the variances are equal: use the pooled t",
         "Levene's p is small, so the means differ: no further test is needed",
-        "Both samples look normal, but the variances differ: use Welch, not the pooled t"
+        "Both look normal, but the variances differ: use Welch"
       ],
       "correct": [3],
       "explanation": "Shapiro–Wilk p-values of 0.41 and 0.63 give no evidence against normality. Levene's p = 0.003 is evidence that the variances differ (and s₂ is more than three times s₁). So a t-test is fine, but not the pooled one: use Welch. Levene tests the spreads, not the means."
@@ -93,7 +93,7 @@
       "options": [
         "Reject H₀, because most of the interval is above 0",
         "Reject H₀, because the interval is wider than 3",
-        "Do not reject H₀, because the interval contains 0",
+        "Do not reject H₀, because the interval contains the value 0",
         "No decision is possible without the p-value"
       ],
       "correct": [2],

@@ -26,7 +26,7 @@
       "lookAgain": "st.m8.formulating",
       "prompt": "Which of these questions calls for a **two-tailed** alternative?",
       "options": [
-        "Has the mean diameter of the shafts moved away from 20.00 mm?",
+        "Has the mean shaft diameter moved away from 20.00 mm?",
         "Does the new insulation lower the mean heat loss below 85 W?",
         "Is the share of late deliveries now above the target of 5 %?",
         "Do the cables break at less than the rated mean of 12 kN?"
@@ -55,7 +55,7 @@
       "lookAgain": "st.m8.applying",
       "prompt": "A maintenance log records which of four pumps failed in each of 120 failures. The engineer wants to know whether the pumps fail equally often. Which test fits?",
       "options": [
-        "Chi-square goodness of fit, with equal expected proportions",
+        "Chi-square goodness of fit, with ¼ expected for each pump",
         "Chi-square test of independence on a 4 × 4 table",
         "One-sample t-test on the mean number of failures",
         "One-way ANOVA comparing the four pumps' failures"
@@ -115,7 +115,7 @@
       "lookAgain": "st.m8.interpreting",
       "prompt": "Bolts are made to 25.00 ± 0.50 mm. A test on **5000** bolts finds a mean of 25.01 mm, with p = 0.0004 against H₀: μ = 25.00. Which conclusion is best?",
       "options": [
-        "The 0.01 mm offset is statistically significant but too small to matter against a ±0.50 mm tolerance",
+        "Significant, but too small to matter against ±0.50 mm",
         "The offset is significant, so the machine must be stopped and reset at once to remove it",
         "p is so small that the offset must be large, so many bolts are out of tolerance",
         "With 5000 bolts the test is unreliable, so the p-value should be ignored altogether"
@@ -130,7 +130,7 @@
       "lookAgain": "st.m8.errors",
       "prompt": "A crane's cable lot is tested with H₀: the mean breaking strength meets the rating, against H₁: it is below the rating. What is a **Type II error** here, and its consequence?",
       "options": [
-        "Not rejecting H₀ when the cables are weak, so weak cables go into service",
+        "Not rejecting H₀ when the cables are weak, so the weak cables go into service",
         "Rejecting H₀ when the cables are fine, so a good lot is scrapped",
         "Rejecting H₀ when the cables are weak, so a weak lot is scrapped",
         "Not rejecting H₀ when the cables are fine, so a good lot goes into service"

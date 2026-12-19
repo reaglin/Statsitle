@@ -74,7 +74,7 @@
       "objective": "st.m12.o5",
       "prompt": "Which statement about the error term ε of a multiple regression model is part of the usual assumptions?",
       "options": [
-        "Its standard deviation is the same at every combination of predictors",
+        "Its standard deviation is the same for all predictor values",
         "Its standard deviation grows in proportion to the fitted value ŷ",
         "Its errors are correlated from one observation to the next",
         "Its values follow a uniform distribution centered on zero"

@@ -76,7 +76,7 @@
       "lookAgain": "st.m3.theoretical-experimental",
       "prompt": "Counting every possible hand, 2012 of the C(52, 3) = 22 100 three-card hands total 21, so the theoretical probability is 2012/22 100 = 0.0910. The simulation gave 0.093. Which statement is right?",
       "options": [
-        "They agree: the difference, 0.002, is well inside the band of question 6, and more hands would bring the two closer (the Law of Large Numbers)",
+        "They agree: 0.002 is well inside question 6's band, and more hands would bring them closer",
         "The simulation is wrong: a fair simulation of 1000 hands should match the theory, 0.0910, to the third decimal",
         "The theory is wrong: the simulation is what really happened, so 0.093 should replace the counted 0.0910",
         "They agree for now, but running more hands would make the next ones come out below 0.0910, to balance the excess"
@@ -91,13 +91,13 @@
       "lookAgain": "st.m3.interpreting",
       "prompt": "Field data give P = 0.04 that a traffic-signal controller fails in its first year. The city is installing 250 controllers. Which statement is the best plain-language summary for the city's maintenance chief?",
       "options": [
-        "\"About 4 controllers in 100 fail in their first year, so plan spares and crew time for about 10 of the 250 in the first year; the other 240 or so should run without a failure.\"",
+        "\"About 4 controllers in 100 fail in their first year: plan spares and crew time for about 10 of the 250.\"",
         "\"Each controller is out of service 4 % of the time, so plan for about 10 of the 250 to be down on any given day.\"",
         "\"P(failure) = 0.04 is a small probability, so failures will be rare, and no spares or crew time need to be planned.\"",
         "\"Exactly 10 of the 250 controllers will fail in their first year, so order exactly 10 spares and plan crew time for 10.\""
       ],
       "correct": [0],
-      "explanation": "The first names the event and time frame, gives both sides, and scales to the decision: 250 × 0.04 = 10. The second confuses failing in a year with time out of service. The third ignores the consequence and the number installed. The fourth treats an expected count as certain: it will be about 10, not exactly 10."
+      "explanation": "The first names the event and time frame and scales to the decision: 250 × 0.04 = 10 (and so about 240 run without a failure). The second confuses failing in a year with time out of service. The third ignores the consequence and the number installed. The fourth treats an expected count as certain: it will be about 10, not exactly 10."
     },
     {
       "id": "q9",
@@ -106,10 +106,10 @@
       "lookAgain": "st.m3.rules",
       "prompt": "A building has 12 emergency lights, each failing a monthly test with probability 0.03, independently. Which approach finds the probability that **at least one** light fails this month most directly?",
       "options": [
-        "The complement and the multiplication rule for independent events: 1 − 0.97¹²",
-        "The addition rule: 12 × 0.03",
+        "The complement rule with independence: P = 1 − 0.97¹²",
+        "The addition rule for the 12 lights: 12 × 0.03",
         "The multiplication rule alone: 0.03¹²",
-        "Bayes' theorem"
+        "Bayes' theorem, with the failure rate as the prior"
       ],
       "correct": [0],
       "explanation": "\"At least one\" has one simple complement, \"none fail\", whose probability is 0.97¹² by independence; 1 − 0.97¹² = 0.306. 12 × 0.03 = 0.36 adds events that are not mutually exclusive, and 0.03¹² is the chance that all twelve fail."

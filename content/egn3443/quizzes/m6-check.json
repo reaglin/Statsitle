@@ -11,7 +11,7 @@
       "lookAgain": "st.m6.parameters-statistics",
       "prompt": "A water utility wants the mean daily use of **all** 48 000 homes it serves. It installs smart meters in 200 homes chosen at random and finds a mean of 412 liters a day. In this study, which is the parameter?",
       "options": [
-        "The mean daily use of all 48 000 homes, which is unknown",
+        "The mean daily use of all 48 000 homes, which is not known",
         "The mean daily use of the 200 metered homes, 412 liters",
         "The number of homes with smart meters, which is 200",
         "The standard deviation of the 200 metered homes' daily use"
@@ -26,7 +26,7 @@
       "lookAgain": "st.m6.parameters-statistics",
       "prompt": "For the same utility, a second random sample of 200 homes gives a mean of 405 liters a day. What does the difference between 412 and 405 show?",
       "options": [
-        "Sampling variability: each random sample gives a different statistic",
+        "Sampling variability: each sample gives a different x̄",
         "The population mean changed between the first and second samples",
         "One of the two samples was taken or calculated with a mistake",
         "The population mean must be exactly halfway, at 408.5 liters"
@@ -99,7 +99,7 @@
       "lookAgain": "st.m6.clt",
       "prompt": "A shuttle leaves every 10 minutes and riders arrive at random, so a rider's wait is uniform from 0 to 10 minutes: flat and symmetric, not skewed. The histogram shows 5000 sample means, each of **n = 5** waits, with the normal curve of mean μ and standard error σ/√n.\n[[figure: st.m6.check.uniform 1]]\nShould a normal distribution be used for probabilities about x̄ at this sample size?",
       "options": [
-        "Yes: the population is symmetric, so x̄ is already close to normal at n = 5",
+        "Yes: with a symmetric population, x̄ is near normal at n = 5",
         "No: the CLT needs n of 30 or more for every population that is not normal",
         "No: a uniform population gives uniform sample means at any sample size n",
         "Yes: the CLT makes x̄ normal for any population at any sample size n"

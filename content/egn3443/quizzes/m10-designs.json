@@ -38,7 +38,7 @@
       "objective": "st.m10.o1",
       "prompt": "On each of nine hillsides, two adjacent test plots are laid out. One gets a straw erosion blanket and the other a coir blanket, and the soil lost in a season is weighed. Which design is this?",
       "options": [
-        "Natural pairs: the two plots on one hillside",
+        "Natural pairs: the two plots that share one hillside",
         "Independent samples of 9 straw and 9 coir plots",
         "Repeated measures on 9 plots",
         "Independent samples of 18 plots"
@@ -77,7 +77,7 @@
       "options": [
         "The p-value is too small, so a difference may be claimed that is not real",
         "The p-value is unchanged, because the two tests use the same means",
-        "The compressor-to-compressor variation stays in the SE, so a real effect may be missed",
+        "The SE stays large, so a real effect may be missed",
         "The test cannot be run, because Welch needs different sample sizes"
       ],
       "correct": [2],
@@ -90,7 +90,7 @@
       "prompt": "An analyst has the strengths of 12 beams from plant A and 12 different beams from plant B. She sorts both columns from smallest to largest and runs a paired t-test on the 12 differences. What is wrong?",
       "options": [
         "Nothing, as long as the two columns have the same length",
-        "The pairs are invented: sorted, unrelated beams are not partners, so the p-value is wrong",
+        "The pairs are invented: unrelated beams are not partners",
         "She should have sorted only one column and kept the other in its original order",
         "The paired test needs at least 30 pairs, so she should use Welch instead"
       ],
@@ -103,7 +103,7 @@
       "objective": "st.m10.o1",
       "prompt": "To compare two tire tread patterns on stopping distance, an engineer pairs test cars by the **last digit of their license plate**, one car of each pair with each pattern. Why is this pairing of little use?",
       "options": [
-        "The plate number does not affect stopping distance, so it removes no variation",
+        "The plate digit has nothing to do with stopping distance",
         "Matched pairs are allowed only when the same unit is measured twice",
         "Pairs must be chosen at random, not by any feature of the units",
         "A plate digit is a label, and pairs need a measured variable instead"

@@ -50,10 +50,10 @@
       "objective": "st.m1.o1",
       "prompt": "\"From tests on 30 bolts, we are 95 % confident that the mean strength of the whole shipment is between 812 and 828 MPa.\" Which branch of statistics is this?",
       "options": [
-        "Inferential statistics: it draws a conclusion about the shipment from a sample",
-        "Descriptive statistics: it describes the 30 bolts",
+        "Inferential: it concludes about the shipment from a sample",
+        "Descriptive: it describes the strengths of the 30 bolts tested",
         "Probability: it assumes the shipment's mean is known",
-        "None: it is a specification"
+        "None: it is a specification written for the shipment"
       ],
       "correct": [0],
       "explanation": "The statement is about the whole shipment, which was not all tested, and says how sure it is. That is inference (a confidence interval, Module 7). A description of the 30 bolts alone would be descriptive."
@@ -77,10 +77,10 @@
       "objective": "st.m1.o5",
       "prompt": "Two machines fill bags of cement. Both have a mean fill of 25.0 kg. Machine A's fills vary between 24.8 and 25.2 kg; machine B's between 23.5 and 26.5 kg. The bags must hold at least 24.5 kg. What does this show?",
       "options": [
-        "Variability matters as much as the mean: B will underfill some bags although its mean is on target",
+        "The mean is not enough: B will underfill some bags",
         "The machines are equally good, because their means are equal",
-        "Machine B is better, because it sometimes overfills",
-        "Nothing can be said without more decimals"
+        "Machine B is better, because it sometimes overfills the bags",
+        "Nothing can be said without the fills to more decimals"
       ],
       "correct": [0],
       "explanation": "The mean alone hides the difference. Machine B's spread takes some fills below 24.5 kg, so it makes out-of-specification bags while machine A, with the same mean, does not."

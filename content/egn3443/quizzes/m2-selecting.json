@@ -23,10 +23,10 @@
       "objective": "st.m2.o4",
       "prompt": "In a spreadsheet of parts, the supplier is entered as a code: 1 for supplier A, 2 for supplier B, 3 for supplier C. The program reports a mean supplier of 1.4. What does 1.4 tell you?",
       "options": [
-        "Nothing useful: the codes are names, not quantities, so their mean has no meaning",
+        "Nothing: codes are names, and their mean has no meaning",
         "That the typical part comes from a supplier between A and B",
-        "That 40 % of parts come from supplier B",
-        "That supplier A makes the best parts"
+        "That 40 % of the parts come from supplier B",
+        "That supplier A makes the best parts on average"
       ],
       "correct": [0],
       "explanation": "Supplier is nominal (categorical) data. Numbers used as codes cannot be averaged. Report the mode (the most common supplier) or the share of parts from each."
@@ -37,10 +37,10 @@
       "objective": "st.m2.o4",
       "prompt": "The daily energy use of a plant is right-skewed (a few very high days). The manager wants to estimate the energy bill for the next 30 days. Which measure of center should the estimate use?",
       "options": [
-        "The mean, because 30 × mean estimates the total",
+        "The mean, because 30 × the mean estimates the 30-day total",
         "The median, because the data are skewed",
         "The mode, because it is the most common value",
-        "The minimum, to be safe"
+        "The minimum, to be safe if the next days are quiet"
       ],
       "correct": [0],
       "explanation": "When a total matters, use the mean, even for skewed data: the total of n days is n × x̄. The median would leave out the high days that are part of the bill."
@@ -51,10 +51,10 @@
       "objective": "st.m2.o5",
       "prompt": "Twenty sensor replies had a median of 188.5 ms, Q1 = 178.5 ms, Q3 = 202.75 ms, and two outliers at 410 and 1240 ms. Which statement is best for the plant's operations manager?",
       "options": [
-        "\"A typical reply takes about 190 ms, and half of them take between 180 and 200 ms. Two of 20 took much longer (0.4 s and 1.2 s); those slow replies should set the alarm timeout.\"",
-        "\"The mean response time was 252.7000 ms with a standard deviation of 238.0652 ms.\"",
-        "\"The skewness is 4.16 and the excess kurtosis is 17.85, so the data are not normal.\"",
-        "\"Response times are fine: the median is under 200 ms.\""
+        "\"About 190 ms is typical, and half take 180 to 200 ms. Two of 20 took 0.4 s and 1.2 s; those should set the alarm timeout.\"",
+        "\"The mean response time was 252.7000 ms with a standard deviation of 238.0652 ms, over the twenty replies polled.\"",
+        "\"The skewness is 4.16 and the excess kurtosis is 17.85, so the data are not normal and need a transformation.\"",
+        "\"Response times are fine: the median is under 200 ms, and half of the replies take between 180 and 200 ms.\""
       ],
       "correct": [0],
       "explanation": "The first statement gives a typical value and a spread in plain words and units, names the unusual values, and says what they mean for the reader. The second uses measures that do not suit skewed data, with too many digits. The third is for a statistician. The fourth hides the slow replies, which matter most."
@@ -75,7 +75,7 @@
       "objective": "st.m2.o5",
       "prompt": "Bolt lengths have a CV of 1.0 %, and concrete strengths have a CV of 5.0 %. What can you say?",
       "options": [
-        "Relative to their size, the concrete strengths vary about five times as much as the bolt lengths",
+        "Relative to their size, the concrete strengths vary about five times as much as the bolt lengths do",
         "The concrete has a larger standard deviation in MPa than the bolts have in mm, so it varies more",
         "Nothing: lengths and strengths cannot be compared at all",
         "The bolts are five times stronger"

@@ -10,7 +10,7 @@
       "objective": "st.m7.o1",
       "prompt": "A lab measures the yield strength of 15 steel bars and reports x̄ = 412 MPa. Which statement uses the words correctly?",
       "options": [
-        "The sample mean is the estimator; 412 MPa is the estimate of μ",
+        "The sample mean is the estimator; 412 MPa is the resulting estimate of μ",
         "412 MPa is the estimator; the sample mean is the estimate of μ",
         "412 MPa is the parameter μ, because it was measured",
         "The sample mean is the parameter; 412 MPa is the statistic"
@@ -24,7 +24,7 @@
       "objective": "st.m7.o1",
       "prompt": "What does it mean that the sample mean is an **unbiased** estimator of μ?",
       "options": [
-        "Averaged over all possible samples, x̄ equals μ: it leans neither high nor low",
+        "Averaged over all possible samples, x̄ equals μ: no lean either way",
         "Every sample gives an x̄ exactly equal to μ, whatever its size",
         "Its variance is the smallest of all the possible estimators",
         "It is not affected by outliers, so a bad value cannot move it"
@@ -38,7 +38,7 @@
       "objective": "st.m7.o1",
       "prompt": "Two estimators of a pipe's mean wall thickness are both unbiased. Estimator A has variance 0.8 mm², estimator B has variance 2.5 mm². Which should the engineer use, and why?",
       "options": [
-        "A: both are centered on μ, and A's estimates spread less, so it is more efficient",
+        "A: both are centered on μ, and A's spread is smaller",
         "B: a larger variance means it covers more of the possible values of μ",
         "Either one: unbiased estimators are equally good, whatever their variance",
         "Neither: an unbiased estimator must have a variance of zero to be used"
