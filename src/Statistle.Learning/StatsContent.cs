@@ -219,14 +219,10 @@ public sealed class StatsContent
             return $"[[{tag.Name}: …]] is not a widget. Use one of: {string.Join(", ", WidgetNames)}.";
         if (tag.Name.Equals("example", StringComparison.OrdinalIgnoreCase) || tag.Name.Equals("see-example", StringComparison.OrdinalIgnoreCase))
             return null; // checked with their item (CheckExamples)
-        if (tag.Name.Equals("illustration", StringComparison.OrdinalIgnoreCase))
-        {
-            if (IllustrationName(tag.Argument) is not { } name)
-                return $"[[illustration: {tag.Argument}]]: start with the picture's file name without .png (letters, digits, - or _), then \"; says\" and what it shows.";
-            if (ModulePrint.Says(tag.Argument) is null)
-                return $"[[illustration: {tag.Argument}]] has no \"says …\": write what the picture shows, for a screen reader and the printed module.";
-            return File.Exists(IllustrationPath(name)) ? null : $"[[illustration: {name}; …]]: images/{name}.png is not in the package.";
-        }
+        // Learning Core 3.6.4+ checks [[illustration: …]] in Learn, Reference and Laboratory pages itself; a question's prompt or
+        // explanation (checked here) gets the same check and wording.
+        if (Illustration.Is(tag))
+            return Illustration.Check(tag, Package.Folder);
         if (tag.Name.Equals("try", StringComparison.OrdinalIgnoreCase))
             return TrySpec.Parse(tag.Argument, out var parseProblem) is not { } spec ? parseProblem
                 : spec.Problems(this).FirstOrDefault() is { } problem ? problem : null;

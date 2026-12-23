@@ -91,6 +91,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > covers everything since 2.2.0. Build the package with `./packaging/make-msixupload.ps1 -IdentityName 'DeanEaglin.statistle' -Publisher
 > 'CN=E88392BA-A722-4B3A-8372-04403A55AA63' -OutputDirectory artifacts\store`. ⚠️ Ron: hand-test round 3.6.0, check 2.2.0 in Partner Center,
 > WACK and upload; the privacy page's contributions section still to add and deploy (plan T.6).
+> **3.6.1 on Learning Core 3.6.6 (2026-12-22; 3.6.0 in certification):** Learning Core 3.6.3 → 3.6.6, version 3.6.1; the Astra/Neon round
+> of 2026-12-19 included. Statistics+ keeps its own `MarkdownView`/`QuizView`, so it keeps its own picture code and the hand-written AI note
+> (LearningCore `docs/MIGRATING-TO-NEXT-CORE.md`, Exceptions); the core checks `[[illustration: …]]`, quiz tags too. Strict gate 0, fair
+> quizzes, 0 warnings, 830 tests. ⚠️ Ron: hand-test round 3.6.1 (`manual-test\Statistle.exe`); the msixupload waits for his review (plan
+> "3.6.1 on Learning Core 3.6.6"; U.3 asks whether to move to the core's view).
 
 **Statistle** — a Windows 10/11 desktop app that calculates the statistics of Ron's course
 EGN3443 *Probability and Statistics for Engineers* (`github.com/reaglin/egn3443`), explains

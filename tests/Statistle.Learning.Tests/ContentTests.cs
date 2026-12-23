@@ -163,8 +163,8 @@ public class ContentTests(ITestOutputHelper output)
             var lesson = Path.Combine(copy, "modules", "10-two-sample-testing", "02-designs.md");
             File.WriteAllText(lesson, File.ReadAllText(lesson) + "\n[[illustration: no-words]]\n");
             var problems = StatsContent.Load(copy).Validate();
-            Assert.Contains(problems, p => p.Contains("images/paired-windows.png is not in the package", StringComparison.Ordinal));
-            Assert.Contains(problems, p => p.Contains("[[illustration: no-words]] has no \"says", StringComparison.Ordinal));
+            Assert.Contains(problems, p => p.Contains("images/paired-windows.png is not in the content package", StringComparison.Ordinal));
+            Assert.Contains(problems, p => p.Contains("the illustration no-words needs \"; says\"", StringComparison.Ordinal));
         }
         finally
         {

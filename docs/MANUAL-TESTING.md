@@ -21,6 +21,24 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
+## Round — 3.6.1 (Learning Core 3.6.6), 2026-12-22
+
+Open `manual-test\Statistle.exe` (built 2026-12-22 19:47, version 3.6.1). New since 3.6.0: the Astra/Neon round of 2026-12-19 and the
+move to Learning Core 3.6.6.
+
+1. Help ▸ About and the window title say **3.6.1**; Feedback ▸ **Contribute…** says "To Statistics+ **3.6.1**, …" (do not send it).
+2. **The picture:** Course ▸ Module 10 ▸ 10.2 (designs) ▸ Learn. The paired-windows picture (two offices, two windows each) shows under
+   its paragraph, fitted to the column (make the window narrow: it shrinks), with the italic caption "*AI-generated illustration.* Which
+   windows belong together? …" under it. (Statistics+ draws its own pages, so the AI note is still the caption's, not the core's grey line.)
+3. 🔊 Read aloud on that page reads the picture's description in its turn.
+4. **The Course button's name:** open any Example in the Workbench (Open in the Workbench): the button back to the Course names the lesson.
+5. **Quizzes:** take any module check: no right answer stands out by being longest or by a note in brackets.
+6. **Report totals:** File ▸ Hand in a report ▸ everything: the PDF labels the totals ("… required items", "Overall score: …",
+   "Score on what you tried: …").
+7. Dark reading theme: the Course pages and the quiz stay readable (nothing new expected; it is the book's own view).
+
+---
+
 ## Round — 3.6.0, the Store update on Learning Core 3.6.3 (2026-12-18)
 
 3.6.0 is 3.5.0 on Learning Core 3.6.3 with the version raised (nothing else in the book changed). If round 3.5.0 below is not

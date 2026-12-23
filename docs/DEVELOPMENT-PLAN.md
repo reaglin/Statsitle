@@ -306,6 +306,22 @@ order.
 | R.5 | SoftwarePlus.ai: the Statistics+ page and help for 2.1 (`site/statistle/` only) | ⚠️ **Committed 2026-11-23, not deployed** (SoftwarePlus `e8f58a4`): `index.html` is the Statistics+ 2.1 page (three parts, Part III's six fields, the new window, eight new pictures; the 2.0 draft `index-next.html` removed); **help/course.html** *How to use the Course* (new); the Workbench help says Statistics+ and the help column. The coordinator deploys at submission. Outside `statistle/` and not changed here: the home tile still says Statistle (`site/index.html`, `apps.json`) — **Deployed 2026-11-23** with the submission (`deploy.ps1 -Only statistle`) |
 | R.6 | Ron: WACK, then submit (Partner Center draft 2: remove the 2.0.0 package, upload 2.1.0, the listing, screenshots, notes); once live, tag `v2.1.0` | ⚠️ **Ron: WACK (elevated), then submit** — **WACK PASS 23/24 (Ron) and submitted for certification 2026-11-23** (listing, 10 screenshots and certification notes entered by Claude). **Certified and live on the Microsoft Store 2026-11-24 (Ron)**; tagged `v2.1.0`; the softwareplus.ai home tile no longer says "On the Store today as Statistle" (deployed). ⚠️ Ron: try Help ▸ Check for a new version in the Store copy |
 
+## 3.6.1 on Learning Core 3.6.6 (2026-12-22)
+
+Ron, 2026-12-22: *"Go through and bring all the completed books to the 3.6.6 Learning Core. Create a manual-test for them, but wait
+for my review before creating the msixupload for each."* 3.6.0 is in certification, so this release is **3.6.1**. It carries the
+Astra/Neon round of 2026-12-19 (the paired-windows picture, the Course button's name, fair quiz answers, quiz marks) and the core move.
+
+| # | What | State |
+|---|---|---|
+| U.1 | **Learning Core 3.6.3 → 3.6.6** (the three csproj references); version **3.6.1** in `StatistleVersion`, `packaging/AppxManifest.xml` (3.6.1.0), the content manifest's `version`/`minimumAppVersion`, `FlowTests` (Contribute URL) and `ProgramNameTests` (manifest version) | ⚠️ done 2026-12-22 |
+| U.2 | **Pictures** (LearningCore `docs/MIGRATING-TO-NEXT-CORE.md`, Exceptions): Statistics+ draws its pages with **its own `MarkdownView`/`QuizView`**, so it keeps its own picture code (`CoursePage.Illustration`, `StatsContent.IllustrationName/Path`) and the hand-written "*AI-generated illustration.*" caption on 10.2 (the core's note is drawn only by the core's view). The core now checks `[[illustration: …]]` in Learn, Reference and Laboratory pages itself; the book's own validator case is replaced by the core's `Illustration.Check` for tags in quiz prompts and explanations (one wording); `ContentTests` expects the core's words | ⚠️ done 2026-12-22 |
+| U.3 | ⚠️ **Ron, a decision for later**: move the Course to the core's `MarkdownView` (then the core draws the picture and its AI note, flashcard/theme fixes apply, and the book's copies go)? Not a mechanical step, so not done here | ⚠️ Ron |
+| U.4 | **What 3.6.4–3.6.6 bring without code**: the report PDF labels its totals (core `ReportPdf`); the strict gate's fairness and optional-outcome rules. Flashcard ink and the Learn footer are in the core's views, which Statistics+ does not use (no change) | ⚠️ Ron: hand-test round "3.6.1" |
+| U.5 | **Gates**: strict gate `0 problems` (egn3443 v3.6.1); `quiz_fairness.py` fair (231 questions, longest 52/50.4, shortest 60/47.6, glaring 0); build 0 warnings; **830 tests** (Core 710, Learning 55, App 65 a class at a time) | ⚠️ done 2026-12-22 |
+| U.6 | **Hand-test copy** `manual-test\Statistle.exe` 3.6.1.0 (2026-12-22 19:47) | ⚠️ Ron: review the hand-test copy; the msixupload waits for his review (and Neon's artwork) |
+| U.7 | The 3.6.1.0 package, screenshots if needed, What's new, submission (the `plusbook-release` skill), after Ron's review and once 3.6.0 is through certification; T.6 (privacy page's contributions section) still open | after U.6 |
+
 ## Phase T — Release 3.6.0 on Learning Core 3.6.3 (2026-12-18)
 
 Ron, 2026-12-18: two PlusBook updates a day by download priority, Statistics+ first; a book's major.minor is its Learning Core's
