@@ -16,6 +16,9 @@ public partial class FigurePanel : UserControl
     public FigurePanel()
     {
         InitializeComponent();
+        // A lesson is in pages: its figures are taken off the page and put back as the pages turn. The plot was last painted while it
+        // was off the page, which leaves it blank, and nothing asks it to paint again, so it is asked here each time it is put back.
+        Loaded += (_, _) => Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () => PlotView.Refresh());
     }
 
     public void Show(PlotSpec figure)

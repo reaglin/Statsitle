@@ -31,7 +31,8 @@ Open `manual-test\Statistle.exe`. Ron answered round "4.0.0" below on 2026-12-31
 3. Under Module 19, press **Glossary**: each term has an example.
 4. Open **9.3**, Laboratory: write a sentence, go to 9.4 and back. It is still there.
 5. In a question with a **Hint** (Module 10 or 12), press it: it takes one answer away and says why.
-6. Open **12.4** (the pump), Exercise: the flow is now in m³/h; the numbers and answers are as before. Is that the right unit for this pump?
+6. Open **9.1**, Learn, and go to page 5 with Next: the box plots are drawn. Go on and back: the figures are always there.
+7. Open **12.4** (the pump), Exercise: the flow is now in m³/h; the numbers and answers are as before. Is that the right unit for this pump?
 
 ---
 

@@ -103,6 +103,9 @@ public sealed class StoreShots
             var welch = content.Package.Modules.Single(m => m.Number == 9).Items.First(i => i.Exercise is not null);
             page.Path.Select(welch);
             page.ItemTabs.SelectedIndex = 0;
+            // the lesson is in pages (4.0.0): on to the page with the figure of The Example
+            WpfHost.Pump();
+            for (var k = 0; k < 4; k++) { page.NextButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent)); WpfHost.Pump(); }
             Shot("02-learn");
             page.ItemTabs.SelectedIndex = 2;   // Exercise (4.0.0: before Laboratory)
             var built = page.ExerciseView.Built!;

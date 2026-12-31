@@ -316,11 +316,11 @@ audience.)
 Requirements: **.png**, at least **1366 × 768**, up to 10 (Microsoft recommends 4). Made by the tests
 (`STATISTLE_STORE_SHOTS=<folder> dotnet test tests/Statistle.App.Tests --filter StoreShots`), the window at 1600 × 1000
 drawn off-screen by WPF (no screen capture; the pictures are 1587 × 964), with a sample learner that the tool removes
-afterwards. **3.6.0 uses `resources/images/store/screenshots-3.6/`** (made 2026-12-18 from the 3.6.0 build: the same twelve
-pictures, with the new tab groups and Next/Previous; ten listed). 2.2.0 used `screenshots-2.2/` (2026-12-01); 2.1's set is in `screenshots-2.1/`, 2.0's in `screenshots-2.0/`, Ron's 1.0 Workbench set in `screenshots/`.
+afterwards. **4.0.0 uses `resources/images/store/screenshots-4.0/`** (2026-12-31). 3.6.0 used `resources/images/store/screenshots-3.6/` (made 2026-12-18 from the 3.6.0 build: the same twelve
+pictures, with the then new tab groups and Next/Previous; ten listed). 2.2.0 used `screenshots-2.2/` (2026-12-01); 2.1's set is in `screenshots-2.1/`, 2.0's in `screenshots-2.0/`, Ron's 1.0 Workbench set in `screenshots/`.
 In listing order (the first is what appears in search results), with captions:
 
-1. **01-exercise** — Work the exercise; Statistics+ checks each answer against the value the analysis calculates. Next and Previous walk through the tabs.
+1. **01-exercise** — Work the exercise; Statistics+ checks each answer against the value the analysis calculates. Next and Previous take you through everything, like a book.
 2. **11-module-15-factorial** — Part II: advanced regression and the design of experiments. An unreplicated 2⁴ read with Lenth's method, an example to try.
 3. **02-learn** — A lesson with its figure: the book on the left, help on the right.
 4. **12-print** — The Print tab: the whole module as text, with the courses its outcomes meet.
