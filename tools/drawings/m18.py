@@ -127,8 +127,8 @@ def load_strength():
     ax.hist(strength, bins, density=True, color=BLUE, alpha=0.6)
     ax.text(190, 0.0128, "Load", color="#8A5200")
     ax.text(428, 0.0128, "Strength", color=BLUE)
-    ax.annotate("overlap:\nsome loads exceed\nsome strengths", (358, 0.0015), (424, 0.0058), color=RED, arrowprops=dict(arrowstyle="->", color=RED, lw=2.5))
-    ax.set(xlabel="stress (MPa)", ylabel="density", xlim=(180, 510))
+    ax.annotate("overlap:\nsome loads exceed\nsome strengths", (358, 0.0015), (455, 0.0045), color=RED, arrowprops=dict(arrowstyle="->", color=RED, lw=2.5))
+    ax.set(xlabel="stress (MPa)", ylabel="density", xlim=(180, 580))
     save(fig, "m18-load-strength")
 
 
