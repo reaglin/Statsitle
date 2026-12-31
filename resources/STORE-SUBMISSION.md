@@ -19,7 +19,7 @@ An update of the live 3.6.0 (Ron, 2026-12-31: Day 1 of the version 4 releases). 
 | Accuracy audit (Neon, Astra; every finding checked by Claude) | ☑ 2026-12-31: Modules 1–15 and 19–24 |
 | Listing copy and notes for certification | ☑ `STORE-LISTING.md`, and below |
 | Screenshots | ☑ 2026-12-31: `resources/images/store/screenshots-4.0/` |
-| `.msixupload` | ☑ 2026-12-31: `artifacts\store\Statistle_4.0.0.0_x64_bundle.msixupload` (96.3 MB) built; read back: identity, version, all 798 content files the same as the book's |
+| `.msixupload` | ☑ 2026-12-31: `artifacts\store\Statistle_4.0.0.0_x64_bundle.msixupload` (96.3 MB), built again from `d265b80` with the Glossary's button and window corrected (Ron); read back: identity, version, all 798 content files the same as the book's. 834 tests pass |
 | WACK, upload, the word to submit | ⚠️ **Ron** |
 | The rest of the submission | ☐ Claude, with Ron's word |
 
