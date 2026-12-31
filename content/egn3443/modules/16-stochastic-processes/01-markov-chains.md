@@ -181,7 +181,7 @@ print(np.round(P, 3))
 k = len(P)
 A = np.vstack([P.T - np.eye(k), np.ones(k)])
 pi = np.linalg.lstsq(A, np.append(np.zeros(k), 1.0), rcond=None)[0]
-print("Long-run shares:", np.round(pi, 3))
+print("Long-run shares:", np.round(pi, 4))
 print("Blocked days in a year of 365:", round(365 * pi[2], 1))
 print("Mean days from one blocked day to the next:", round(1 / pi[2], 1))
 
@@ -197,7 +197,7 @@ It prints:
 [[0.846 0.141 0.012]
  [0.099 0.702 0.198]
  [0.658 0.053 0.289]]
-Long-run shares: [0.602 0.302 0.095]
+Long-run shares: [0.6025 0.3025 0.095 ]
 Blocked days in a year of 365: 34.7
 Mean days from one blocked day to the next: 10.5
 P(blocked in 1 days) = 0.012
@@ -213,7 +213,7 @@ P <- counts / rowSums(counts)  # each row divided by its own total
 round(P, 3)
 k <- nrow(P)
 steady <- qr.solve(rbind(t(P) - diag(k), rep(1, k)), c(rep(0, k), 1))
-round(steady, 3)                              # 0.602 0.302 0.095
+round(steady, 4)                              # 0.6025 0.3025 0.0950
 p <- c(1, 0, 0)
 for (day in 1:7) p <- p %*% P
 round(p, 3)  # the third is P(blocked in 7 days), 0.093
