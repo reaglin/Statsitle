@@ -81,7 +81,7 @@ def censored():
     def nll(q):
         X = stats.weibull_min(np.exp(q[0]), scale=np.exp(q[1]))
         return -(X.logpdf(failed).sum() + X.logsf(running).sum())
-    b, e = np.exp(minimize(nll, np.log([1, 1500]), method="Nelder-Mead", options=dict(xatol=1e-9, fatol=1e-9)).x)
+    b, e = np.exp(minimize(nll, np.log([1, 1500]), method="Nelder-Mead", options=dict(xatol=1e-9, fatol=1e-9, maxiter=1000)).x)
     wb, _, we = stats.weibull_min.fit(failed, floc=0)
     fig, (left, right) = plt.subplots(1, 2, figsize=(14, 8), gridspec_kw={"width_ratios": [1, 1.15]})
     for i, t in enumerate([*failed, *running]):

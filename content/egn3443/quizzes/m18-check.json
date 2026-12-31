@@ -19,15 +19,15 @@
       "kind": "choice",
       "objective": "st.m18.o1",
       "lookAgain": "st.m18.bayesian",
-      "prompt": "The same data are used with a weak prior and with a strong prior that have the same mean. The sample share is far from that mean. Which statement is right?",
+      "prompt": "Two beta priors for a proportion have the same mean, but one is weak and the other strong. Both are updated with the same data, and the sample share is far from the prior mean. Which statement is right?",
       "options": [
         "Both posteriors have the same mean, because the priors do",
-        "The weak prior gives the narrower credible interval",
+        "The weak prior always gives the narrower credible interval",
         "The strong prior keeps the posterior mean closer to the prior mean",
         "The strong prior moves the posterior mean closer to the sample share"
       ],
       "correct": [2],
-      "explanation": "A strong prior acts like many earlier observations, so it weighs more against the same data and the posterior stays nearer to the prior mean. It also gives the narrower interval."
+      "explanation": "A strong prior acts like many earlier observations, so it weighs more against the same data and the posterior stays nearer to the prior mean. The width of the credible interval also depends on where the posterior lies, so no rule about the width holds in every case."
     },
     {
       "id": "q3",

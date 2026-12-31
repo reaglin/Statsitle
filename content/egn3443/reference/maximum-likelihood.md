@@ -32,7 +32,9 @@ title: Maximum likelihood
 |---|---|---|
 | Complete data | `stats.weibull_min.fit(x, floc=0)`, `stats.norm.fit(x)` | `MASS::fitdistr(x, "weibull")` |
 | Any model | `optimize.minimize(nll, start)` on minus the log-likelihood | `optim(start, nll, hessian = TRUE)` |
-| Right-censored | `stats.weibull_min.fit(stats.CensoredData(failed, right=running), floc=0)` | `survival::survreg(Surv(time, failed) ~ 1)`: scale η = e^intercept, shape β = 1/scale |
+| Right-censored | `stats.weibull_min.fit(stats.CensoredData(failed, right=running), floc=0)` | `survival::survreg(survival::Surv(time, failed) ~ 1)`: scale η = e^intercept, shape β = 1/scale |
+
+MASS and survival are packages that normally come with R.
 
 ## Read more
 

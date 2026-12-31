@@ -1519,7 +1519,7 @@ Picture: m18-pump-trips; says The prior curve is wide and the posterior curve is
 
 ## Maximum likelihood
 Also: maximum-likelihood
-A way to estimate parameters: take the values under which the observed data are most probable.
+A way to estimate parameters: take the values that make the likelihood of the observed data largest.
 
 Example: Four lamps last 900, 1100, 1300 and 700 hours; for an exponential life, maximum likelihood gives a failure rate of 4/4000 = 0.001 per hour.
 

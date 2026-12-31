@@ -11,7 +11,7 @@ terms: [Maximum likelihood, Log-likelihood, Observed information, Likelihood fun
 
 # Maximum likelihood
 
-Module 5 fitted a Weibull distribution to the lives of pump seals, and said that the program chose the parameters by **maximum likelihood**: the values under which the observed data are most probable. This page shows how that works. It also shows what the method can do that an average cannot: use parts that were still running when a test ended.
+Module 5 fitted a Weibull distribution to the lives of pump seals, and said that the program chose the parameters by **maximum likelihood**: the values that make the likelihood of the observed data largest. This page shows how that works. It also shows what the method can do that an average cannot: use parts that were still running when a test ended.
 
 ## The likelihood
 
@@ -38,7 +38,7 @@ The same three steps give other familiar estimates:
 - **Poisson** counts: λ̂ = x̄. Counts of 2, 0, 3, 1 and 4 flaws give λ̂ = 10/5 = 2.0.
 - **Normal** data: μ̂ = x̄ and σ̂ = √(Σ(xᵢ − x̄)²/**n**).
 
-**Why n and not n − 1?** Maximum likelihood asks only which σ makes the data most probable, and the answer divides by n. The sample standard deviation s divides by n − 1, because the deviations are taken from x̄, which sits in the middle of the data, and not from the true μ. This makes them a little too small. So σ̂² is too low on average, by the factor (n − 1)/n. For 9.8, 10.0, 10.1, 10.3 and 10.3 mm, Σ(xᵢ − x̄)² = 0.18, so σ̂ = √(0.18/5) = 0.190 and s = √(0.18/4) = 0.212. With 100 values the difference is only 0.5 %.
+**Why n and not n − 1?** Maximum likelihood asks only which σ makes the likelihood largest, and the answer divides by n. The sample standard deviation s divides by n − 1, because the deviations are taken from x̄, which sits in the middle of the data, and not from the true μ. This makes them a little too small. So σ̂² is too low on average, by the factor (n − 1)/n. For 9.8, 10.0, 10.1, 10.3 and 10.3 mm, Σ(xᵢ − x̄)² = 0.18, so σ̂ = √(0.18/5) = 0.190 and s = √(0.18/4) = 0.212. With 100 values the difference is only 0.5 %.
 
 ## A standard error from the curve
 
@@ -110,11 +110,11 @@ The search and the formula agree. That check is worth making whenever a formula 
 
 ## Common mistakes
 
-- **Reading the likelihood as the probability of the parameter.** It is the probability of the data at each parameter value. Turning it into a statement about θ needs a prior (item 18.1).
+- **Reading the likelihood as the probability of the parameter.** It is the probability (or density) of the data at each parameter value. Turning it into a statement about θ needs a prior (item 18.1).
 - **Dropping or "failing" the censored parts.**
 - **Trusting the peak without checking the model.** The method finds the best Weibull even if the data are not Weibull. Draw the Q–Q plot (item 5.6).
 - **Comparing σ̂ from a fit with s** and calling the difference an error. One divides by n, the other by n − 1.
-- **One start for a hard search.** Try a second start and see that the peak is the same.
+- **One start for a hard search.** Check that the program says the search finished. Then try a second start and see that the peak is the same.
 
 ## What to do next
 
@@ -140,7 +140,9 @@ def nll(q):
     shape, scale = np.exp(q)
     X = stats.weibull_min(shape, scale=scale)
     return -(X.logpdf(failed).sum() + X.logsf(running).sum())
-fit = minimize(nll, np.log([1, 1500]), method="Nelder-Mead", options={"xatol": 1e-8, "fatol": 1e-8})
+fit = minimize(nll, np.log([1, 1500]), method="Nelder-Mead",
+               options={"xatol": 1e-8, "fatol": 1e-8, "maxiter": 1000})
+print("search finished:", fit.success)
 shape, scale = np.exp(fit.x)
 X = stats.weibull_min(shape, scale=scale)
 print("shape", round(shape, 3), " scale", round(scale))
@@ -151,6 +153,7 @@ print("left out: R(2000)", round(stats.weibull_min(wrong[0], scale=wrong[2]).sf(
 ```
 
 ```text
+search finished: True
 shape 1.621  scale 1823
 R(1000) 0.685  R(2000) 0.313
 left out: shape 2.354  scale 1133
@@ -178,6 +181,6 @@ exp(fit$par[1] + c(-1.96, 1.96) * se[1])  # shape: about 0.88 to 2.97
 The five relays of the Learn page, all failed. **Continuous distribution** fits the exponential by maximum likelihood, λ̂ = 1/x̄. It starts at λ̂ = **0.004167 per hour** and P(X > 500) = **0.1245**.
 
 1. **Change 460 to 960.** One long life raises the mean to 340 h. λ̂ falls to **0.002941**, and P(X > 500) rises to **0.2298**.
-2. **Type 500 for a relay that is still running.** Add three rows of 500 below the five times. The program reads them as failures: 1/λ̂ = 337.5 h, the second wrong answer in the Learn page's table. The Workbench cannot tell a running relay from a failed one, and this is why the censored fit is done in Python or R.
+2. **Type 500 for a relay that is still running.** First change 960 back to 460. Then add three rows of 500 below the five times. The program reads them as failures: 1/λ̂ = 337.5 h, the second wrong answer in the Learn page's table. The Workbench cannot tell a running relay from a failed one, and this is why the censored fit is done in Python or R.
 
 [[try: st.m18.relays.try "@Relays/Hours" X=100..1500 | FitRate Mean MoreThan figure=3]]

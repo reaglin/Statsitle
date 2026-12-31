@@ -17,7 +17,7 @@ A new batch of 60 castings has one defective part. The sample proportion is 1/60
 Item 3.5 used Bayes' rule for an event: a **prior** probability, evidence, and a **posterior** probability. Now the unknown is a **parameter**, such as the defect rate p. Three pieces go together:
 
 - The **prior distribution** says which values of the parameter are plausible *before* the data.
-- The **likelihood function** is the probability of the data you observed, seen as a function of the parameter.
+- The **likelihood function** is the probability (for a continuous measurement, the density) of the data you observed, seen as a function of the parameter.
 - The **posterior distribution** says which values are plausible *after* the data.
 
 posterior = prior × likelihood / total, or in short, posterior ∝ prior × likelihood.
@@ -34,6 +34,8 @@ Suppose p can have only three values. From past batches, the prior probabilities
 | 0.05 | 0.3 | 0.1887 | 0.0566 | **0.404** |
 | 0.10 | 0.2 | 0.2852 | 0.0570 | **0.407** |
 | Total | 1 | | 0.1401 | 1 |
+
+The table shows rounded numbers, but the totals and posteriors are worked out before rounding. Your calculator gives 0.188 from the rounded ones.
 
 Before the sample, p = 0.02 was the most plausible value. Two defectives in 20 would be unusual at 2 %, so its probability falls from 0.5 to 0.19.
 
@@ -57,13 +59,13 @@ The estimate lies between the prior's 0.05 and the data's 0.017, nearer to the d
 
 [[illustration: m18-bayes-update; says Three curves over the defect rate p. The prior is wide, with its peak at 0.026. The likelihood of 1 in 60 peaks at 0.017. The posterior is the narrowest, with its peak between them at 0.020 and its middle 95 % shaded from 0.006 to 0.071.; credit Drawn by Claude in Python]]
 
-**A mean.** The *precision* is 1/variance. For a normal mean with known σ, precisions add, and the posterior mean is the average of m₀ and x̄ weighted by them. The prior for a shaft diameter offset is m₀ = 50 µm with s₀ = 0.5 µm: precision 1/0.5² = 4. Nine readings with σ = 1.2 µm average 51.0 µm: precision 9/1.2² = 6.25. The posterior mean is (4 × 50 + 6.25 × 51)/10.25 = **50.61 µm**, with standard deviation 1/√10.25 = **0.31 µm**.
+**A mean.** The *precision* is 1/variance. For independent normal readings with known σ, the mean x̄ has precision n/σ². The precisions of the prior and the data add, and the posterior mean is the average of m₀ and x̄ weighted by them. The prior for a shaft diameter offset is m₀ = 50 µm with s₀ = 0.5 µm: precision 1/0.5² = 4. Nine readings with σ = 1.2 µm average 51.0 µm: precision 9/1.2² = 6.25. The posterior mean is (4 × 50 + 6.25 × 51)/10.25 = **50.61 µm**, with standard deviation 1/√10.25 = **0.31 µm**.
 
 ## The credible interval
 
 A 95 % **credible interval** holds 95 % of the posterior probability. The usual one leaves 2.5 % on each side. For the castings it is 0.006 to 0.071. You may say: "Given this prior and these data, the probability that p is between 0.6 % and 7.1 % is 95 %."
 
-A 95 % **confidence interval** (Module 7) makes a different statement: the *method* catches the true value in 95 % of repeated samples. It uses no prior. For 1 in 60 the exact binomial interval is 0.0004 to 0.089, wider, because it does not use the foundry's experience.
+A 95 % **confidence interval** (Module 7) makes a different statement: the *method* catches the true value in 95 % of repeated samples. It uses no prior. For 1 in 60 the exact binomial interval, whose method catches the true value *at least* 95 % of the time, is 0.0004 to 0.089. It is wider, because it does not use the foundry's experience.
 
 ## How much the prior matters
 

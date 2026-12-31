@@ -15,7 +15,7 @@ title: The bootstrap
 
 **For the mean:** the bootstrap standard error approaches √((n − 1)/n)·s/√n as B grows, a little below s/√n.
 
-**Chance that a resample holds the largest value:** 1 − (1 − 1/n)ⁿ, close to 1 − 1/e = 0.63 for large n.
+**Chance that a resample holds the largest value**, when it occurs once in the sample: 1 − (1 − 1/n)ⁿ, close to 1 − 1/e = 0.63 for large n.
 
 **Coverage in small samples** (exponential population, 95 % percentile interval for the mean, 4000 samples, 1000 resamples each, seed 18): n = 5: 78 %; n = 10: 85 %; n = 20: 89 %; n = 50: 93 %.
 
@@ -28,9 +28,9 @@ title: The bootstrap
 | Resamples | `rng.choice(x, size=(B, n), replace=True)` | `sample(x, replace = TRUE)` inside `replicate(B, …)` |
 | Standard error | `np.std(values, ddof=1)` | `sd(values)` |
 | Percentile interval | `np.percentile(values, [2.5, 97.5])` | `quantile(values, c(0.025, 0.975))` |
-| Ready-made | `stats.bootstrap((x,), np.median, method="percentile")` | `boot::boot(x, function(d, i) median(d[i]), R = 10000)`, then `boot::boot.ci(…, type = "perc")` |
+| Ready-made | `stats.bootstrap((x,), np.median, method="percentile")` | `b <- boot::boot(x, function(d, i) median(d[i]), R = 10000)`, then `boot::boot.ci(b, type = "perc")` |
 
-scipy's `bootstrap` uses another interval, BCa, unless you ask for the percentile one. BCa corrects for bias and skewness.
+scipy's `bootstrap` uses another interval, BCa, unless you ask for the percentile one. BCa corrects for bias and skewness. In R, boot is a package that normally comes with R.
 
 ## Read more
 

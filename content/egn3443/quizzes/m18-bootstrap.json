@@ -68,7 +68,7 @@
       "id": "q6",
       "kind": "choice",
       "objective": "st.m18.o4",
-      "prompt": "A bootstrap with 10 000 resamples of 20 values gives a standard error of 0.50. The engineer wants it to be about half as large. What should be done?",
+      "prompt": "A bootstrap of a **mean**, with 10 000 resamples of 20 independent values, gives a standard error of 0.50. The engineer wants it to be about half as large. What should be done?",
       "options": [
         "Use 40 000 resamples of the same 20 values",
         "Collect about 80 values and bootstrap them",
@@ -77,7 +77,7 @@
       ],
       "correct": [1],
       "hints": ["More resamples remove the randomness of the method itself. The information in the 20 values stays the same.", "", "", "The 0.50 is already the standard deviation of the resampled statistics, and that is the standard error."],
-      "explanation": "The standard error of the statistic falls as 1/√n, where n is the number of data, so half the error needs about four times the data. More resamples only make the answer 0.50 more exact. Larger resamples pretend that there are more data than there are."
+      "explanation": "The standard error of a mean falls as 1/√n, where n is the number of data, so half the error needs about four times the data. More resamples only make the answer 0.50 more exact. Larger resamples pretend that there are more data than there are."
     }
   ]
 }

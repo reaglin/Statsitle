@@ -44,13 +44,13 @@ A first run of 1000 draws has 10 failures: p̂ = 0.010, and SE = √(0.010 × 0.
 
 N = 1.96² × 0.010 × 0.990/0.001² = **38 032** draws. Use 40 000 or more.
 
-Small probabilities need many draws, because only the failures carry the information. A useful rule is that the relative error SE/p̂ is about 1/√(number of failures): 100 failures give about 10 %.
+Small probabilities need many draws, because failures are rare. When p is small, the relative error SE/p̂ is about 1/√(number of failures): 100 failures give about 10 %.
 
 ## The example: a tolerance stack
 
 A **tolerance stack** adds up the variation of parts that sit side by side. Three spacers have thickness 10.00 mm with standard deviation 0.03 mm. The slot is 30.15 mm wide with standard deviation 0.04 mm. All are normal and independent. An assembly fails when its clearance is below zero.
 
-**The known answer first.** Clearance has mean 30.15 − 30.00 = 0.15 mm and variance 3 × 0.03² + 0.04² = 0.0043, so its standard deviation is 0.0656 mm (variances of independent parts add). It is normal, so P(clearance < 0) = P(Z < −0.15/0.0656) = P(Z < −2.29) = **0.0111**.
+**The known answer first.** Clearance has mean 30.15 − 30.00 = 0.15 mm and variance 3 × 0.03² + 0.04² = 0.0043, so its standard deviation is 0.0656 mm (variances of independent parts add). It is normal, so P(clearance < 0) = P(Z < −0.15/0.0656) = P(Z < −2.287) = **0.0111**.
 
 ## In Python and R
 
@@ -104,7 +104,7 @@ The standard error covers only the randomness of the draws. It says nothing abou
 - **Reporting the answer without its standard error**, or with six digits when only two are known.
 - **Too few draws for a rare event.** With 0 failures in 1000 draws, p could still be 0.3 %.
 - **Drawing once and using the value for every trial.** Each trial needs its own draw of every input.
-- **Putting the mean inputs into the function** and calling the result the mean output. For a curved function the two differ (Exercise, question 6).
+- **Putting the mean inputs into the function** and calling the result the mean output. For a curved function the two usually differ (Exercise, question 6).
 - **No check against a case with a known answer.**
 
 ## What to do next

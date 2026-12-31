@@ -20,7 +20,7 @@ topics:
 
 Part I estimated a mean or a proportion with a formula, and put an interval around it with another formula. Real problems do not always have a formula. An engineer may have earlier knowledge that should count, a life test that ended before every part failed, a design with six uncertain dimensions, or a small, skewed sample and a question about its median. This module has four general tools for such problems.
 
-**Two ways to learn from data.** *Bayesian inference* starts from what is known before the data, a *prior distribution*, and updates it with Bayes' rule (item 3.5). *Maximum likelihood* uses the data alone: it takes the parameter values under which the observed data are most probable. Module 5 used it to fit a distribution. Here you see how it works, how to get a standard error from it, and how it uses parts that have not failed yet.
+**Two ways to learn from data.** *Bayesian inference* starts from what is known before the data, a *prior distribution*, and updates it with Bayes' rule (item 3.5). *Maximum likelihood* uses the data alone: it takes the parameter values that make the likelihood of the observed data largest. Module 5 used it to fit a distribution. Here you see how it works, how to get a standard error from it, and how it uses parts that have not failed yet.
 
 **Two ways to let the computer do the work.** *Monte Carlo simulation* draws random inputs many times and counts what happens. *Bootstrapping* draws new samples from your own sample, to see how much an estimate would change from one sample to the next.
 
@@ -31,7 +31,7 @@ This module has four topics and a module check. Each topic has these lesson tabs
 - **Exercise** gives you new data and questions. Run Python or R, type the numbers, and press **Check my answers**. The item is complete when you pass.
 - **Reference** has the formulas, the functions and where to read more.
 
-**This module's analyses are done in Python or R, not in the Workbench.** Item 0.2 shows how to run both. In Python you need numpy and scipy, which Google Colab already has; every R program here uses base R. The Workbench still helps with the ideas: its **Discrete distribution**, **Continuous distribution** and **Simulation** are used in the examples to try.
+**This module's analyses are done in Python or R, not in the Workbench.** Item 0.2 shows how to run both. In Python you need numpy and scipy, which Google Colab already has; the R programs in the lessons need no extra package. The Workbench still helps with the ideas: its **Discrete distribution**, **Continuous distribution** and **Simulation** are used in the examples to try.
 
 **Random numbers.** Programs that use random draws set a *seed*, 18 on these pages, so that you get the same output when you run them again. R draws different random numbers from Python, so its answers differ a little. The pages say how much to expect.
 

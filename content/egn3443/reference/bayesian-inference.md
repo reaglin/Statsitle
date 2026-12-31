@@ -22,7 +22,7 @@ For the normal mean: w₀ = 1/s₀², w = n/σ², m₁ = (w₀m₀ + w·x̄)/(w�
 
 **Credible interval (95 %, equal tails):** the 0.025 and 0.975 quantiles of the posterior. It holds the parameter with probability 0.95, given the model, the prior and the data. A confidence interval is a statement about the method in repeated samples.
 
-**Conditions:** the data model is right (independent trials with one p; a constant rate; normal readings with a known σ), and the prior comes from information other than these data. Report the prior and its source, and the result under another reasonable prior.
+**Conditions:** the data model is right (independent trials with one p; a constant rate; independent normal readings with a known σ), and the prior comes from information other than these data. Report the prior and its source, and the result under another reasonable prior.
 
 ## Python and R
 

@@ -84,16 +84,16 @@ The two standard errors agree: 1.01 against 1.04. (The bootstrap's is a little s
 
 [[illustration: m18-bootstrap-means; says A histogram of 10 000 bootstrap means of the repair times. It is centered near 5.5 hours, leans slightly to the right, and has dashed lines at 3.7 and 7.6 hours for the percentile interval.; credit Drawn by Claude in Python]]
 
-Now replace `mean` by `median`, or by any function of the sample. The rest of the program stays the same. That is what the bootstrap is for.
+Now use another function of the sample. For the median, the line becomes `medians = np.median(resamples, axis=1)` in Python, and `median` replaces `mean` inside `replicate` in R. The standard deviation and the percentiles are found in the same way. The formula and the t interval are for the mean only, so leave them out. That is what the bootstrap is for: it needs no formula.
 
 ## When it fails
 
 - **Very small samples.** A few values are a poor picture of a population. In a simulation with an exponential population (4000 samples of each size, 1000 resamples each, seed 18), the 95 % percentile interval for the mean caught the true mean in only 78 % of samples of 5, 85 % of samples of 10, 89 % of samples of 20 and 93 % of samples of 50.
-- **Extremes.** No resample can hold a value larger than the largest in the sample. For the maximum, the bootstrap gives the sample maximum again in 1 − (1 − 1/n)ⁿ of the resamples, 64 % for n = 20. This says nothing about larger values in the population. Use an extreme-value model (item 21.1).
+- **Extremes.** No resample can hold a value larger than the largest in the sample. For the maximum, the bootstrap gives the sample maximum again in 1 − (1 − 1/n)ⁿ of the resamples, 64 % for n = 20 (when the largest value occurs once). This says nothing about larger values in the population. Use an extreme-value model (item 21.1).
 - **Dependent data.** Resampling single values shuffles the order. If neighbors in time or place are alike, the true standard error is often much larger than the bootstrap's. Resample blocks of neighbors, or use a model for the dependence.
 - **A biased sample.** The bootstrap copies the sample, with every fault in how it was collected.
 
-More resamples do not help with any of these. A larger B removes the randomness of the bootstrap itself. Only more data make the standard error of the statistic smaller.
+More resamples do not help with any of these. A larger B removes the randomness of the bootstrap itself. To make the standard error of a mean or a median smaller, collect more data.
 
 ## Common mistakes
 
