@@ -23,7 +23,7 @@ m17-uncertainty q3
 - The voltmeter, because V is much the larger number of the two :: The size of a reading does not matter by itself. Compare its uncertainty with the reading, in percent.
 - Either one, because both enter R to the first power :: The powers are equal in size, but the two relative uncertainties, 0.5 % and 0.8 %, are not.
 m17-uncertainty q6
-- 200,000 draws are too few for a standard deviation :: With that many draws, chance changes the standard deviation by well under 1 %. The gap here is 25 %.
+- 200,000 draws are too few for a standard deviation :: A second run gave nearly the same value, so chance does not explain a gap of 25 %.
 - The Monte Carlo method needs the partial derivatives as well :: It only calculates the result for each draw. The other method is the one with derivatives.
 m17-uncertainty q7
 - It makes the stated uncertainty too large :: That happens for a difference, where shared errors work against each other. Here the readings are added.

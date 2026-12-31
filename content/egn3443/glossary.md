@@ -1262,7 +1262,7 @@ Example: For the speed, the current and the temperature of a motor, the covarian
 Also: bivariate normal
 A model for two measurements together, with two means, two standard deviations and a correlation. Pairs of equal density lie on ellipses, and each measurement on its own is normal.
 
-Example: The left and right wheel loads of many trucks can follow a bivariate normal distribution, because a heavy truck usually loads both wheels more.
+Example: The left and right wheel loads of trucks of one type may follow a bivariate normal distribution with a positive correlation: each load is about normal, and a heavy truck usually loads both wheels more.
 
 ## Mahalanobis distance
 Also: Mahalanobis distances
@@ -1274,7 +1274,7 @@ Example: A person 190 cm tall who weighs 55 kg has a large Mahalanobis distance 
 Also: principal components, first principal component
 A weighted sum of several variables, uncorrelated with the other components. The first one is chosen to have the largest variance possible for weights whose squares add to 1.
 
-Example: For twelve temperatures in one furnace, the first principal component may be close to their average, since the whole furnace warms and cools together.
+Example: For twelve temperatures in one furnace, the first principal component may rise and fall with their average, since the whole furnace warms and cools together.
 
 ## Control chart
 Also: control charts, X-bar chart, R chart, p chart, individuals chart

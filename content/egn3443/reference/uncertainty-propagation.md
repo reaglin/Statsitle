@@ -23,7 +23,7 @@ y = f(x₁, …, x_k); u(xᵢ) the standard uncertainty of xᵢ; cᵢ = ∂f/∂
 | | Python | R |
 |---|---|---|
 | First order | `np.sqrt(c @ V @ c)` | `sqrt(t(c) %*% V %*% c)` |
-| Independent draws | `rng.normal(x, u, N)` | `rnorm(N, x, u)` |
+| Independent draws, one row a trial | `rng.normal(x, u, (N, k))` | `sapply(1:k, function(i) rnorm(N, x[i], u[i]))` |
 | Correlated draws | `rng.multivariate_normal(x, V, N)` | `matrix(rnorm(N * k), N) %*% chol(V)`, then add the means |
 | Interval | `np.percentile(y, [2.5, 97.5])` | `quantile(y, c(0.025, 0.975))` |
 
@@ -31,4 +31,4 @@ y = f(x₁, …, x_k); u(xᵢ) the standard uncertainty of xᵢ; cᵢ = ∂f/∂
 
 - JCGM 100:2008, *Evaluation of measurement data: Guide to the expression of uncertainty in measurement* (the GUM), and JCGM 101:2008, its supplement on the Monte Carlo method; both free from the BIPM: https://www.bipm.org/en/committees/jc/jcgm/publications
 - Taylor, B. N. and Kuyatt, C. E., NIST Technical Note 1297, *Guidelines for Evaluating and Expressing the Uncertainty of NIST Measurement Results*, 1994.
-- Montgomery, D. C. and Runger, G. C., *Applied Statistics and Probability for Engineers*, 7th ed., Wiley, 2018, Chapter 3 (functions of random variables) and Chapter 5.
+- Montgomery, D. C. and Runger, G. C., *Applied Statistics and Probability for Engineers*, 7th ed., Wiley, 2018, Chapter 5 (functions of random variables).

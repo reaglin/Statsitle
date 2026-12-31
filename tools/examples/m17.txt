@@ -1,8 +1,8 @@
 Covariance :: For a set of pipes, the covariance of length and mass is 0.8 kg·m; in centimeters and kilograms it is 80 kg·cm, although the pipes are the same.
 Covariance matrix :: For the speed, the current and the temperature of a motor, the covariance matrix has 3 rows and 3 columns: three variances and three different covariances, each written twice.
-Bivariate normal distribution :: The left and right wheel loads of many trucks can follow a bivariate normal distribution, because a heavy truck usually loads both wheels more.
+Bivariate normal distribution :: The left and right wheel loads of trucks of one type may follow a bivariate normal distribution with a positive correlation: each load is about normal, and a heavy truck usually loads both wheels more.
 Mahalanobis distance :: A person 190 cm tall who weighs 55 kg has a large Mahalanobis distance from a group of adults, although each number alone is found in the group.
-Principal component :: For twelve temperatures in one furnace, the first principal component may be close to their average, since the whole furnace warms and cools together.
+Principal component :: For twelve temperatures in one furnace, the first principal component may rise and fall with their average, since the whole furnace warms and cools together.
 Control chart :: A bakery plots the mean mass of five loaves every half hour on a control chart, and checks the oven only when the chart signals.
 Common-cause variation :: On a day with no accidents and no rain, a bus still takes between 24 and 28 minutes; that is common-cause variation.
 Special-cause variation :: A bus that takes 55 minutes because a bridge is closed shows special-cause variation.

@@ -136,7 +136,7 @@ p <- 0.03; n <- 200
 pmax(0, p + c(-3, 3) * sqrt(p * (1 - p) / n))        # p chart
 ```
 
-**In the Workbench**, the third figure of *Descriptive statistics* is an individuals chart with the limits x̄ ± 3s. That s includes any drift between the values, so when the process has moved, its limits are wider than those from the moving range. *Continuous distribution* gives the share of parts between two specification limits (the second example).
+**In the Workbench**, the third figure of *Descriptive statistics* is an individuals chart with the limits x̄ ± 3s. That s includes any drift between the values, so when the process has moved, its limits are often wider than those from the moving range. *Continuous distribution* gives the share of parts between two specification limits (the second example).
 
 ## Common mistakes
 
@@ -148,7 +148,7 @@ pmax(0, p + c(-3, 3) * sqrt(p * (1 - p) / n))        # p chart
 
 ## What to do next
 
-On the **Exercise** tab, a filling line's ten subgroups of n = 4: limits, capability, and a signal to recognize. Copy this into Python or R:
+On the **Exercise** tab, a filling line's ten subgroups of n = 4: limits, capability, and a signal to recognize. Copy this into Python. For R, change each `[` to `c(` and each `]` to `)`:
 
 ```python
 # both in grams
@@ -230,10 +230,10 @@ sigma: 9.37  Cp: 1.07  Cpk: 1.07
 
 **The reading.**
 
-- **R chart:** every range is below 46.1 µm, so the spread within subgroups has not changed.
+- **R chart:** every range is below 46.1 µm, so there is no sign that the spread within subgroups has grown.
 - **X-bar chart, stable period:** the 20 means stay within 1.91 standard errors of the center line. The limits are fit for use.
-- **X-bar chart, next shift:** subgroups 21 and 22 are both beyond 2σ on the high side, so rule 2 signals at subgroup **22**. Subgroup **23** is above the upper limit, and rule 1 signals too. The holes have become larger: look for a special cause, such as a new tool or a changed offset.
-- **Capability of the stable process:** Cp = Cpk = **1.07**, because the process is centered. It just fits. This value does not describe the next shift: that process is not in control.
+- **X-bar chart, next shift:** subgroups 21 and 22 are both beyond 2σ on the high side, so rule 2 signals at subgroup **22**. Subgroup **23** is above the upper limit, and rule 1 signals too. The holes have become larger: look for a special cause, such as a new tool or a changed offset. The program checks rules 1 and 2 only. By rules 3 and 4, the chart also signals from subgroups 23 and 24 on.
+- **Capability of the stable process:** Cp and Cpk are both **1.07**, because the process is very nearly centered. It just fits. This value does not describe the next shift: that process is not in control.
 
 **The same in R.** With the values in a matrix `x`, `means <- rowMeans(x)` and `ranges <- apply(x, 1, function(v) max(v) - min(v))`; the rest is the same arithmetic.
 

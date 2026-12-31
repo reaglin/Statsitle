@@ -78,7 +78,7 @@
       "id": "q8",
       "kind": "choice",
       "objective": "st.m17.o3",
-      "prompt": "In the last question, which change lowers the probability that both supplies fail the most?",
+      "prompt": "In the last question, the causes that disable both supplies are all faults of the one circuit that feeds them. Which change lowers the probability that both fail the most?",
       "options": [
         "Adding a third supply of the same kind on the same circuit",
         "Testing for the mission with a longer list of parts",
@@ -87,7 +87,7 @@
       ],
       "correct": [3],
       "hints": ["Ask which causes the third supply would share with the first two.", "", "A label may help a repair crew, but it changes neither of the two terms in the formula.", ""],
-      "explanation": "Most of the 0.0023 is the common-cause part, 0.0020. Separate circuits attack that part. A third supply of the same kind on the same circuit is disabled by the same causes."
+      "explanation": "Most of the 0.0023 is the common-cause part, 0.0020. Separate circuits remove it. A third supply of the same kind on the same circuit is disabled by the same causes."
     }
   ]
 }

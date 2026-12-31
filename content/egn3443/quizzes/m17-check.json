@@ -56,7 +56,7 @@
       "kind": "choice",
       "objective": "st.m17.o2",
       "lookAgain": "st.m17.control-charts",
-      "prompt": "All the points on a plant's X-bar and R charts are inside the control limits, and 4 % of the parts are outside the specification. Which statement fits?",
+      "prompt": "For months, a plant's X-bar and R charts have shown no signal by any of the rules, and 4 % of the parts are outside the specification. Which statement fits?",
       "options": [
         "The charts are wrong, because stable processes make no bad parts at all",
         "The process is stable, but not capable of meeting the specification",

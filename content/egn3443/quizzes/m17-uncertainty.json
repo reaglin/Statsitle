@@ -63,7 +63,7 @@
       "id": "q6",
       "kind": "choice",
       "objective": "st.m17.o4",
-      "prompt": "The first-order formula gives u = 60, and a Monte Carlo run of 200,000 draws gives a skewed histogram with a standard deviation of 75. Both used the same inputs. What is the likely reason?",
+      "prompt": "The first-order formula gives u = 60, and a Monte Carlo run of 200,000 draws gives a skewed histogram with a standard deviation of 75. A second run gives nearly the same. Both methods used the same inputs. What is the likely reason?",
       "options": [
         "200,000 draws are too few for a standard deviation",
         "The Monte Carlo method needs the partial derivatives as well",
@@ -71,8 +71,8 @@
         "The first-order formula is only for correlated inputs"
       ],
       "correct": [2],
-      "hints": ["With that many draws, chance changes the standard deviation by well under 1 %. The gap here is 25 %.", "It only calculates the result for each draw. The other method is the one with derivatives.", "", ""],
-      "explanation": "The formula replaces the function by its tangent. When the function bends over the range of the inputs, the result is skewed and the formula is off. With 200,000 draws, the simulated standard deviation is good to about 1 %."
+      "hints": ["A second run gave nearly the same value, so chance does not explain a gap of 25 %.", "It only calculates the result for each draw. The other method is the one with derivatives.", "", ""],
+      "explanation": "The formula replaces the function by its tangent. When the function bends over the range of the inputs, the result is skewed and the formula is off. The second run shows that chance is not the reason."
     },
     {
       "id": "q7",

@@ -12,7 +12,7 @@ terms: [Standard uncertainty, Uncertainty propagation, Uncertainty budget]
 
 # Uncertainty propagation
 
-You cannot measure a density directly. You measure a mass, a diameter and a height, and calculate. Each measurement is a little uncertain, so the density is too. How uncertain, and which measurement is to blame? This item answers both, and then checks the answer by simulation.
+To find the density of a metal bar, you measure its mass, diameter and height, and calculate. Each measurement is a little uncertain, so the density is too. How uncertain, and which measurement is to blame? This item answers both, and then checks the answer by simulation.
 
 ## The first-order formula
 
@@ -38,7 +38,7 @@ A square counts double. A division counts the same as a multiplication, because 
 
 ρ = 4m/(π·d²·h) = 4 × 0.2650/(π × 0.02500² × 0.2000) = **2699 kg/m³**.
 
-| Input | u(x)/x | Power | Power × u(x)/x | Squared | Share |
+| Input | u(x)/x | Power | Power × u(x)/x, without its sign | Squared | Share |
 |---|---|---|---|---|---|
 | m | 0.189 % | 1 | 0.189 % | 0.0356 | 18 % |
 | d | 0.200 % | −2 | 0.400 % | 0.1600 | 81 % |
@@ -66,7 +66,7 @@ For a difference, a shared error partly cancels. For a sum it builds up. So igno
 
 The **Monte Carlo method** needs no derivatives. Draw each input at random from its distribution, calculate y, and repeat many times. The standard deviation of the y values is u(y), and their percentiles give an interval. It needs a distribution for each input, not only a u.
 
-The two methods agree when f is nearly straight over the uncertainties. When it is not, trust the simulation. Take y = x² with x = 10 and u(x) = 3, normal. The first-order formula gives y = 100 and u = 2 × 10 × 3 = 60. The exact mean is 10² + 3² = **109**, and the exact standard deviation is **61.3**; the distribution is skewed, so ±2u is not a 95 % interval. With u(x) = 0.3, the difference is far too small to matter.
+The two methods agree when f is nearly straight over the uncertainties. When it is not, trust the simulation, if it has many draws and the right distributions for the inputs. Take y = x² with x = 10 and u(x) = 3, normal. The first-order formula gives y = 100 and u = 2 × 10 × 3 = 60. The exact mean is 10² + 3² = **109**, and the exact standard deviation is **61.3**; the distribution is skewed, so ±2u is not a 95 % interval. With u(x) = 0.3, the difference is far too small to matter.
 
 Neither method finds an error that you left out. A wrong formula or a forgotten input gives a small, wrong uncertainty.
 
@@ -191,13 +191,13 @@ r = 0.9  first-order u: 138.6  Monte Carlo u: 138.4 W
 
 [[figure: st.m17.uncertainty.eg 1]]
 
-**The same in R:** `sqrt(t(sens) %*% V %*% sens)` is the first-order line.
+**The same in R:** with the same `sens` and `corr`, `V <- corr * outer(u, u)`, and `sqrt(t(sens) %*% V %*% sens)` is the first-order line.
 
 [[example: Is the density inside the supplier's limits?]]
 
 The cylinder's density is 2699 kg/m³ with a standard uncertainty of 12 kg/m³. A supplier states that this alloy lies between 2680 and 2720 kg/m³. Describe what is known about the density by a normal distribution. The shaded area is the chance that the true value lies inside the limits: **0.9033**.
 
-1. **A better micrometer.** Halving the uncertainty of the diameter brings the standard uncertainty to about *5.9* kg/m³. The chance rises to **0.9992**.
+1. **A better micrometer.** Halving the uncertainty of the diameter brings the standard uncertainty to about *7.5* kg/m³. The chance rises to **0.9918**.
 2. **A result near a limit.** Move the mean to *2715* with σ back at 12. The chance is only **0.6598**, although the measured value is inside the limits.
 3. **A result on the limit.** Move the mean to *2720*. The chance is **0.4996**: a value on the limit says almost nothing about which side the truth is on.
 

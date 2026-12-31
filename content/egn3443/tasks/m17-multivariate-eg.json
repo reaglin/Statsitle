@@ -2,7 +2,7 @@
   "id": "st.m17.multivariate.eg",
   "title": "Mass, length and width of 24 molded covers",
   "analysis": "SimpleRegression",
-  "intro": "Twenty-four good covers from one mold (illustrative data). The Workbench takes them two at a time: this is length on mass, with the scatter plot and the correlation. The mean vector, the covariance matrix and the Mahalanobis distance of all of them together are worked in Python and R in Example 1.",
+  "intro": "Twenty-four good covers from one mold (illustrative data). The Workbench takes them two at a time: this is length on mass, with the scatter plot and the correlation. Example 1 works in Python and R with the three together (mean vector, correlations, first principal component), and finds the Mahalanobis distance from mass and length.",
   "tables": [
     {
       "name": "Covers",

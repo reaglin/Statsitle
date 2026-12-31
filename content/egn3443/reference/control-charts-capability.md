@@ -10,7 +10,7 @@ title: Control charts and capability
 | R | R̄ | D₃R̄ and D₄R̄ |
 | Individuals | x̄ | x̄ ± 2.66·MR̄ |
 | Moving range | MR̄ | 0 and 3.267·MR̄ |
-| p (n items each time) | p̄ | p̄ ± 3√(p̄(1 − p̄)/n), not below 0 |
+| p (n items each time) | p̄ | p̄ ± 3√(p̄(1 − p̄)/n), not below 0 or above 1 |
 | c (defects in a unit of fixed size, Poisson) | c̄ | c̄ ± 3√c̄, not below 0 |
 
 | n | A₂ | D₃ | D₄ | d₂ |

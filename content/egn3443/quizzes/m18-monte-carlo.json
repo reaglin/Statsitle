@@ -18,7 +18,7 @@
       "kind": "numeric",
       "objective": "st.m18.o3",
       "prompt": "A first run gives a failure probability of about 0.02. How many draws are needed to know it **within ±0.001 with 95 % confidence** (use 1.96)? Give the number of draws; within 100 is close enough.",
-      "answer": 75295,
+      "answer": 75296,
       "tolerance": 100,
       "explanation": "N = 1.96² × p(1 − p)/E² = 3.8416 × 0.02 × 0.98/0.001² = 75 295.4, so 75 296 draws or more."
     },

@@ -15,7 +15,7 @@ n items (rows), p variables (columns); x̄ the mean vector, S the covariance mat
 | The same for two z-scores | D² = (z₁² − 2ρz₁z₂ + z₂²)/(1 − ρ²) |
 | Limit, μ and Σ known (multivariate normal) | the χ² quantile on p degrees of freedom; p = 2: 5.99 (95 %), 11.83 (99.73 %) |
 | Limit, a new item against n reference items | p(n + 1)(n − 1)/(n(n − p)) × the F quantile on p and n − p |
-| Principal components | eigenvectors (weights) and eigenvalues (variances) of R; share of the first = λ₁/p |
+| Principal components | eigenvectors (weights) and eigenvalues (variances) of R, or of S without standardizing; share of the first = λ₁/(sum of the eigenvalues), which is λ₁/p for R |
 
 **Conditions:** covariance and correlation measure straight-line relationships. The limits for D² assume a multivariate normal population and, for the second one, reference items that do not include the new one.
 

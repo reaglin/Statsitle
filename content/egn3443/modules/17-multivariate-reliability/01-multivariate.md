@@ -79,7 +79,7 @@ When the mean and the covariance are estimated from n items and a new item is ju
 
 ## The first principal component
 
-With ten correlated measurements, are there really ten things that vary? The **first principal component** is the weighted sum of the variables (standardized first when their units differ) that has the largest possible variance, with the squares of the weights adding to 1. The second has the largest variance left among those uncorrelated with the first, and so on. The weights are the eigenvectors of the correlation matrix, and the variances are its eigenvalues.
+With ten correlated measurements, are there really ten things that vary? The **first principal component** is the weighted sum of the variables (standardized first when their units differ) that has the largest possible variance, with the squares of the weights adding to 1. The second has the largest variance left among those uncorrelated with the first, and so on. For standardized variables, the weights are the eigenvectors of the correlation matrix, and the variances are its eigenvalues. Without standardizing, use the covariance matrix.
 
 If one component carries most of the variance, one cause may drive most of the variation. The method finds a direction, not the cause: naming it takes knowledge of the process. The sign of a component is arbitrary, so two programs may give opposite signs.
 
@@ -222,7 +222,7 @@ Its weights: [0.58 0.58 0.57]
 - Together they are far out: D² = **32.2**, above the chi-square limit of 11.83 and above the limit of 17.06 that allows for estimating from 24 covers. Heavy covers in this set are long ones; this one is heavy and short. Something is different about it, and an engineer would look, for example, for a short shot at one end or for the wrong material.
 - The first principal component carries **86 %** of the variance of the three standardized measurements, with nearly equal weights (`np.abs` removes the arbitrary sign; all three have the same sign). It is a "size" direction: when more material goes in, mass, length and width rise together.
 
-**The same in R.** With `X <- cbind(mass, length, width)` from the same numbers, `colMeans(X)`, `cor(X)`, `mahalanobis(new, colMeans(X[, 1:2]), cov(X[, 1:2]))` and `eigen(cor(X))` give them.
+**The same in R.** With `X <- cbind(mass, length, width)` from the same numbers and `new <- c(53.1, 119.86)`, `colMeans(X)`, `cor(X)`, `mahalanobis(new, colMeans(X[, 1:2]), cov(X[, 1:2]))` and `eigen(cor(X))` give them.
 
 [[example: What one odd pair does to the correlation]]
 

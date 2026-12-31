@@ -202,7 +202,19 @@ Simulated mean life: 6783 h
 
 The bar chart above is the pump group at the end of one month in the Workbench: with p = 0.90, the bars at 2 and 3 add to 0.972.
 
-**The same in R:** `integrate(station, 0, Inf)` gives the mean time to failure, and `rexp(N, 1/10000)` draws the lives of a pump.
+**The same in R:**
+
+```r
+station <- function(t) {
+  pump <- exp(-t / 10000); valve <- exp(-t / 20000)
+  pumps <- 3 * pump^2 * (1 - pump) + pump^3
+  exp(-t / 50000) * pumps * (1 - (1 - valve)^2)
+}
+station(c(1000, 5000, 10000))               # 0.953, 0.566, 0.212
+integrate(station, 0, Inf)                  # mean life, about 6798 h
+```
+
+For the simulation, `rexp(200000, 1/10000)` draws the lives of 200 000 pumps.
 
 [[example: How many pumps, and how many are needed?]]
 
