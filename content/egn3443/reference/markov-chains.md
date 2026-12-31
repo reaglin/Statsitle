@@ -12,7 +12,7 @@ title: Markov chains
 | After n steps | pₙ = p₀Pⁿ (p₀ and pₙ are row vectors); the entries of Pⁿ are the n-step probabilities |
 | Steady state π | πP = π and Σπ_j = 1 |
 | Two states, a = P(1 to 2), b = P(2 to 1) | π₁ = b/(a + b), π₂ = a/(a + b) |
-| Mean return time to state j | 1/π_j steps |
+| Mean return time to state j, when every state can be reached from every other | 1/π_j steps |
 | Steps until the chain leaves state j | geometric with probability 1 − p_jj; mean 1/(1 − p_jj) |
 | P estimated from counts of moves | p̂_ij = (moves from i to j)/(all moves from i) |
 

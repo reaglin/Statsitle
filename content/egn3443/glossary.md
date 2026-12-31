@@ -1373,7 +1373,7 @@ Example: The number of trucks waiting at a gate at each minute of a day is a sto
 Also: Markov chains
 A system that moves among a set of states in steps, where the probability of the next state depends only on the present state and not on how the system got there.
 
-Example: A traffic light camera that is on or off each hour is a Markov chain if a camera that is off now has the same chance of being on next hour, however long it has been off.
+Example: A traffic light camera that is on or off each hour is a Markov chain if its chance of being on next hour depends only on whether it is on or off now, and not on how long it has been so.
 
 ## Transition matrix
 Also: transition matrices
@@ -1394,7 +1394,7 @@ A state of a Markov chain that is never left once it is entered.
 Example: For a light bulb that is not replaced, burned out is an absorbing state.
 
 ## Mean return time
-The average number of steps from one visit to a state to the next one. In the steady state it is 1 divided by the long-run share of the steps spent in that state.
+The average number of steps from one visit to a state to the next one. When every state can be reached from every other, it is 1 divided by the long-run share of the steps spent in that state.
 
 Example: A machine that is under repair on 4 % of the days in the long run has a mean return time of 1/0.04 = 25 days to the state under repair.
 
@@ -1412,15 +1412,15 @@ Example: If calls come at random every 10 minutes on average and none has come f
 
 ## Thinning
 Also: thinned
-Keeping each event of a stream with the same probability, independently of the others. A thinned Poisson process is a Poisson process with its rate multiplied by that probability.
+Keeping each event of a stream with the same probability, independently of the other events and of when they happen. A thinned Poisson process is a Poisson process with its rate multiplied by that probability.
 
-Example: If 12 cars an hour pass a gate at random and each is an electric car with probability 0.25, thinning gives electric cars at 3 an hour.
+Example: If 12 cars an hour pass a gate as a Poisson process and each is electric with probability 0.25, whatever the time and the other cars, thinning gives electric cars as a Poisson process at 3 an hour.
 
 ## Random walk
 Also: random walks
-The running sum of independent random steps. With steps of mean 0, its standard deviation grows with the square root of the number of steps.
+The running sum of independent random steps. When all the steps have the same standard deviation, that of the sum grows with the square root of the number of steps.
 
-Example: A surveyor's rounding errors of +1 mm or −1 mm add up to a random walk: after 25 readings the standard deviation of the total is 5 mm.
+Example: A surveyor's rounding errors are +1 mm or −1 mm with equal chance, independent of each other. They add up to a random walk: after 25 readings the standard deviation of the total is 5 mm.
 
 ## Wiener process
 Also: Wiener processes, Brownian motion
@@ -1432,7 +1432,7 @@ Example: A Wiener process has standard deviation 1 at time 1 and 3 at time 9.
 Also: independent increment
 The property of a process that its changes over time intervals that do not overlap are independent of each other.
 
-Example: If the rain that falls on Monday says nothing about the rain on Tuesday, the total rainfall of the week has independent increments from day to day.
+Example: If the rain on each day says nothing about the rain on the other days, the total rainfall since the start of the week has independent increments from day to day.
 
 ## Drift rate
 The mean change of a process in a unit of time: the trend that is left when the noise averages out.

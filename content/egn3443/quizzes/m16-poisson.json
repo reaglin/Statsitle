@@ -70,7 +70,7 @@
       ],
       "correct": [0],
       "hints": ["", "With this rule, a part that was just kept means that the next nine are not. Are the kept parts independent?", "", "This rule uses the clock. It can never keep two parts in one hour."],
-      "explanation": "Thinning keeps each event with the same probability, independently of the others. The other three rules make the kept parts depend on each other or on the clock."
+      "explanation": "Thinning keeps each event with the same probability, independently of the other events and of the time. The other three rules make the kept parts depend on each other or on the clock."
     },
     {
       "id": "q7",
@@ -85,7 +85,7 @@
       ],
       "correct": [3],
       "hints": ["The mean counts add. The Poisson process needs one more condition on the two streams.", "Equal rates are not needed. Ask how the two streams affect each other.", "", ""],
-      "explanation": "The mean number of alarms still adds. But the merged stream is a Poisson process only when the two streams are independent, and here one cause gives two alarms at almost the same moment."
+      "explanation": "The mean number of alarms still adds. But the rule for merging needs independent streams, and a Poisson process has its events one at a time. Here one cause gives two alarms at almost the same moment."
     }
   ]
 }

@@ -81,7 +81,7 @@ In the continuous model the same thing happens. ln X(t) is a Wiener process with
 - mean of X(t) = x₀e^(μt)
 - **median** of X(t) = x₀e^((μ − σ²/2)t)
 
-The median is the typical path: half of the paths are above it and half below. The term σ²/2 is the cost of the noise. If σ²/2 is larger than μ, the mean grows while the typical path falls.
+The median stands for the typical path: at any one time, half of the paths are above it and half below. The term σ²/2 is the cost of the noise. If μ is above 0 but smaller than σ²/2, the mean grows while the typical path falls.
 
 [[see-example: 1]]
 

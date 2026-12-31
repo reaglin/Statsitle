@@ -29,7 +29,7 @@
       "kind": "choice",
       "objective": "st.m16.o1",
       "lookAgain": "st.m16.markov",
-      "prompt": "A pump is checked once a day. Its Markov chain has a steady state with π = 0.04 for failed. What does this mean?",
+      "prompt": "A pump is checked once a day. In its Markov chain every state can be reached from every other, and the steady state has π = 0.04 for failed. What does this mean?",
       "options": [
         "A pump that works today fails tomorrow with probability 0.04",
         "A pump that has failed stays failed for 0.04 of a day",
@@ -91,7 +91,7 @@
       "kind": "numeric",
       "objective": "st.m16.o3",
       "lookAgain": "st.m16.brownian",
-      "prompt": "A robot's position error is a random walk with independent steps of mean 0. After 100 steps its standard deviation is 5 mm. What is it after **400 steps**? Give one decimal.",
+      "prompt": "A robot's position error is a random walk with independent steps of mean 0, all with the same standard deviation. After 100 steps its standard deviation is 5 mm. What is it after **400 steps**? Give one decimal.",
       "answer": 10.0,
       "tolerance": 0.05,
       "unit": "mm",

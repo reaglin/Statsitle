@@ -1,15 +1,15 @@
 Stochastic process :: The number of trucks waiting at a gate at each minute of a day is a stochastic process: chance changes it from minute to minute.
-Markov chain :: A traffic light camera that is on or off each hour is a Markov chain if a camera that is off now has the same chance of being on next hour, however long it has been off.
+Markov chain :: A traffic light camera that is on or off each hour is a Markov chain if its chance of being on next hour depends only on whether it is on or off now, and not on how long it has been so.
 Transition matrix :: A printer that jams with probability 0.05 and is cleared with probability 0.45 in an hour has the transition matrix with rows 0.95, 0.05 and 0.45, 0.55.
 Steady state :: A printer that jams with probability 0.05 and is cleared with probability 0.45 in an hour has the steady state 0.90 ready and 0.10 jammed.
 Absorbing state :: For a light bulb that is not replaced, burned out is an absorbing state.
 Mean return time :: A machine that is under repair on 4 % of the days in the long run has a mean return time of 1/0.04 = 25 days to the state under repair.
 Poisson process :: Cosmic-ray hits on a detector at 2 per minute are close to a Poisson process: a 5-minute count is Poisson with mean 10, and the mean gap is half a minute.
 Memoryless property :: If calls come at random every 10 minutes on average and none has come for 25 minutes, the memoryless property says that the mean time still to wait is 10 minutes.
-Thinning :: If 12 cars an hour pass a gate at random and each is an electric car with probability 0.25, thinning gives electric cars at 3 an hour.
-Random walk :: A surveyor's rounding errors of +1 mm or −1 mm add up to a random walk: after 25 readings the standard deviation of the total is 5 mm.
+Thinning :: If 12 cars an hour pass a gate as a Poisson process and each is electric with probability 0.25, whatever the time and the other cars, thinning gives electric cars as a Poisson process at 3 an hour.
+Random walk :: A surveyor's rounding errors are +1 mm or −1 mm with equal chance, independent of each other. They add up to a random walk: after 25 readings the standard deviation of the total is 5 mm.
 Wiener process :: A Wiener process has standard deviation 1 at time 1 and 3 at time 9.
-Independent increments :: If the rain that falls on Monday says nothing about the rain on Tuesday, the total rainfall of the week has independent increments from day to day.
+Independent increments :: If the rain on each day says nothing about the rain on the other days, the total rainfall since the start of the week has independent increments from day to day.
 Drift rate :: If scales read 0.3 g more each month on average, the drift rate of their error is 0.3 g per month.
 Stochastic differential equation :: dV = 2(5 − V) dt + 0.1 dW is a stochastic differential equation for a voltage that is pulled toward 5 V while noise moves it.
 Euler–Maruyama method :: With drift 3 per hour, noise 2 per √hour, Δt = 0.01 hour and the normal number 0.5, one step of the Euler–Maruyama method adds 0.03 + 2 × 0.1 × 0.5 = 0.13.

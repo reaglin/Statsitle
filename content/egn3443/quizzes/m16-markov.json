@@ -28,9 +28,9 @@
       "objective": "st.m16.o1",
       "prompt": "For the same compressor, what is the **mean return time** to fault: the mean number of hours from one hour in fault to the next hour in fault? Give one decimal.",
       "answer": 17.25,
-      "tolerance": 0.35,
+      "tolerance": 0.06,
       "unit": "hours",
-      "explanation": "The mean return time is 1/π_fault. With π_fault = 0.05797 it is 17.25 hours. (With the rounded 0.058 you get 17.24.) It includes the times when the fault simply lasts another hour."
+      "explanation": "The mean return time is 1/π_fault. With π_fault = 0.05797 it is 17.25 hours. (With the rounded 0.058 you get 17.24, so 17.2 and 17.3 are both accepted.) It includes the times when the fault simply lasts another hour."
     },
     {
       "id": "q4",

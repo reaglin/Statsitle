@@ -14,7 +14,7 @@ title: The Poisson process
 | No event in time t | e^(−λt) = P(the next gap is longer than t) |
 | No memory | P(T > s + t, given T > s) = P(T > t) |
 | Merging independent streams | rate λ₁ + λ₂ |
-| Thinning, each event kept with probability p | rate pλ; the events left out have rate (1 − p)λ and are independent of the kept ones |
+| Thinning, each event kept with probability p, independently of the others and of the times | rate pλ; the events left out have rate (1 − p)λ and are independent of the kept ones |
 
 **Signs that it does not fit:** a variance of the counts well above their mean (events in groups, or a rate that changes); a rate that rises with age (wear); events that cause others.
 

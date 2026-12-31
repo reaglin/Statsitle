@@ -48,7 +48,7 @@ A second station gives alarms at 0.3 per hour, independent of the first. One ope
 
 λ = λ₁ + λ₂ = 0.5 + 0.3 = **0.8 per hour**.
 
-In a shift the operator expects 0.8 × 8 = 6.4 alarms. The two streams must be **independent** for this. If one power failure sets off both stations, they are not.
+In a shift the operator expects 0.8 × 8 = 6.4 alarms. The means always add. For the merged stream to be a Poisson process, the rule needs two **independent** streams. If one power failure sets off both stations, they are not independent, and two alarms come at the same moment.
 
 ## Splitting a stream: thinning
 

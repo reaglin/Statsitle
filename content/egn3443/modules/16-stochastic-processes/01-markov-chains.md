@@ -11,7 +11,7 @@ terms: [Stochastic process, Markov chain, Transition matrix, Steady state, Absor
 
 # Markov chains
 
-A pump station has one duty pump. Each morning an inspector writes down its **state**: *working*, *worn* (it runs, but it vibrates) or *failed*. The manager asks two questions. A pump works today: what is the chance that it has failed a week from now? And in the long run, on what share of the days is the pump out of order? A Markov chain answers both.
+A pump station has one duty pump. Each morning an inspector writes down its **state**: *working*, *worn* (it runs, but it vibrates) or *failed*. The manager asks two questions. A pump works today: what is the chance that it is in the state *failed* a week from now? And in the long run, on what share of the days is the pump out of order? A Markov chain answers both.
 
 ## States, steps and the Markov property
 
@@ -39,7 +39,7 @@ Read it by rows. A pump that is worn today is worn tomorrow with probability 0.8
 
 ## Two steps ahead, by hand
 
-The pump works today. What is the probability that it has failed the day after tomorrow? Add up the three ways to get there:
+The pump works today. What is the probability that it is in the state *failed* the day after tomorrow? Add up the three ways to get there:
 
 - working, then working, then failed: 0.90 × 0.02 = 0.018
 - working, then worn, then failed: 0.08 × 0.20 = 0.016
@@ -120,7 +120,7 @@ Worn: long-run share 0.2593, mean return time 3.86 days
 Failed: long-run share 0.0926, mean return time 10.80 days
 ```
 
-- **After 7 days** the pump that works today has failed with probability **0.084**.
+- **After 7 days** the pump that works today is in the state *failed* with probability **0.084**. This is not the chance of a failure at some time in the week. That is higher, 0.307, because a pump can fail and be repaired within the week.
 - **In the long run** it is working 64.8 % of the days, worn 25.9 % and failed **9.3 %**, which is about 34 days in a year.
 - It is seen failed once in **10.8 days** on average.
 
