@@ -186,7 +186,7 @@
 #### Interactive Simulations & Online Tools
 
 - **[Seeing Theory on Bayesian inference](https://seeing-theory.brown.edu/bayesian-inference/)** (`stats-seeing-theory-on-bayesian-inference`)
-  - *Publisher: Brown University · Cost: Free · Items: `st.m23.bayes`, `st.m23.check`*
+  - *Publisher: Brown University · Cost: Free · Items: `st.m18.bayesian`, `st.m23.bayes`, `st.m18.check`, `st.m23.check`*
   - Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.
 
 #### Free Software, Libraries & Public Datasets
@@ -220,7 +220,7 @@
 #### Interactive Simulations & Online Tools
 
 - **[Seeing Theory on Bayesian inference](https://seeing-theory.brown.edu/bayesian-inference/)** (`stats-seeing-theory-on-bayesian-inference`)
-  - *Publisher: Brown University · Cost: Free · Items: `st.m23.bayes`, `st.m23.check`*
+  - *Publisher: Brown University · Cost: Free · Items: `st.m18.bayesian`, `st.m23.bayes`, `st.m18.check`, `st.m23.check`*
   - Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.
 
 #### Free Software, Libraries & Public Datasets
@@ -251,7 +251,7 @@
 #### Interactive Simulations & Online Tools
 
 - **[Seeing Theory on Bayesian inference](https://seeing-theory.brown.edu/bayesian-inference/)** (`stats-seeing-theory-on-bayesian-inference`)
-  - *Publisher: Brown University · Cost: Free · Items: `st.m23.bayes`, `st.m23.check`*
+  - *Publisher: Brown University · Cost: Free · Items: `st.m18.bayesian`, `st.m23.bayes`, `st.m18.check`, `st.m23.check`*
   - Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.
 
 #### Free Software, Libraries & Public Datasets
@@ -594,7 +594,7 @@
 #### Interactive Simulations & Online Tools
 
 - **[Seeing Theory on Bayesian inference](https://seeing-theory.brown.edu/bayesian-inference/)** (`stats-seeing-theory-on-bayesian-inference`)
-  - *Publisher: Brown University · Cost: Free · Items: `st.m23.bayes`, `st.m23.check`*
+  - *Publisher: Brown University · Cost: Free · Items: `st.m18.bayesian`, `st.m23.bayes`, `st.m18.check`, `st.m23.check`*
   - Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.
 
 #### Free Software, Libraries & Public Datasets
@@ -647,7 +647,7 @@
 #### Interactive Simulations & Online Tools
 
 - **[Seeing Theory on Bayesian inference](https://seeing-theory.brown.edu/bayesian-inference/)** (`stats-seeing-theory-on-bayesian-inference`)
-  - *Publisher: Brown University · Cost: Free · Items: `st.m23.bayes`, `st.m23.check`*
+  - *Publisher: Brown University · Cost: Free · Items: `st.m18.bayesian`, `st.m23.bayes`, `st.m18.check`, `st.m23.check`*
   - Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.
 
 #### Free Software, Libraries & Public Datasets
@@ -811,7 +811,7 @@
 #### Interactive Simulations & Online Tools
 
 - **[Seeing Theory on Bayesian inference](https://seeing-theory.brown.edu/bayesian-inference/)** (`stats-seeing-theory-on-bayesian-inference`)
-  - *Publisher: Brown University · Cost: Free · Items: `st.m23.bayes`, `st.m23.check`*
+  - *Publisher: Brown University · Cost: Free · Items: `st.m18.bayesian`, `st.m23.bayes`, `st.m18.check`, `st.m23.check`*
   - Change the prior and evidence in the visual demonstration. Compare the resulting distribution with your initial belief.
 
 #### Free Software, Libraries & Public Datasets

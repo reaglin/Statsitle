@@ -1,0 +1,18 @@
+Bayesian inference :: A lab knows from earlier meters that the drift is usually small; Bayesian inference combines that knowledge with five readings of a new meter.
+Prior distribution :: Before any test of a new pump, records of similar pumps suggest about 2 failures a year; Gamma(4, 2) is a prior distribution that says so.
+Posterior distribution :: With a Beta(1, 9) prior and 2 faulty sensors in 10, the posterior distribution is Beta(3, 17), with mean 0.15.
+Likelihood function :: For 3 heads in 10 flips, the likelihood function is 120p³(1 − p)⁷; it is 0.117 at p = 0.5 and highest, 0.267, at p = 0.3.
+Conjugate prior :: A Beta(2, 8) prior and 1 success in 5 trials give Beta(3, 12) by adding counts; no integral is needed, because the beta is a conjugate prior for a proportion.
+Beta distribution :: The beta distribution Beta(8, 2) has mean 0.8 and puts most of its probability between 0.5 and 1; it could describe a success rate that is probably high.
+Gamma distribution :: The gamma distribution with shape 9 and rate 3 has mean 3 and standard deviation 1; it could describe a rate of about 3 calls an hour.
+Credible interval :: If the posterior for a mean length is normal with mean 40.0 mm and standard deviation 0.1 mm, the 95 % credible interval is 39.8 to 40.2 mm.
+Maximum likelihood :: Four lamps last 900, 1100, 1300 and 700 hours; for an exponential life, maximum likelihood gives a failure rate of 4/4000 = 0.001 per hour.
+Log-likelihood :: Three independent readings with densities 0.1, 0.2 and 0.05 have likelihood 0.001 and log-likelihood ln 0.001 = −6.91.
+Observed information :: If the log-likelihood of a mean has second derivative −25 at its peak, the observed information is 25 and the standard error is 1/√25 = 0.2.
+Monte Carlo simulation :: To find how often a bus misses a train, a Monte Carlo simulation draws a random travel time and a random departure 10 000 times and counts the misses.
+Random seed :: Two students start their simulations with the random seed 7 in the same program and get the same 1000 numbers.
+Tolerance stack :: Five washers of 2.00 mm, each with standard deviation 0.02 mm and independent, make a tolerance stack of 10.00 mm with standard deviation 0.02 × √5 = 0.045 mm.
+Bootstrap :: A lab has 15 corrosion depths and wants an error for their median; the bootstrap draws thousands of new samples of 15 from those same depths.
+Resample :: From the readings 4, 7 and 9, one resample is 7, 7, 4: three values, with the 7 drawn twice and the 9 not at all.
+Bootstrap standard error :: If the medians of 2000 resamples have a standard deviation of 0.6 mm, the bootstrap standard error of the median is 0.6 mm.
+Percentile interval :: Of 1000 bootstrap means in order, about 25 lie below 11.8 and 25 above 13.1, so the 95 % percentile interval is 11.8 to 13.1.

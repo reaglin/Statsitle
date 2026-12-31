@@ -1,0 +1,15 @@
+{
+  "id": "st.m18.resample.try",
+  "title": "A resample by hand",
+  "analysis": "DescriptiveStatistics",
+  "intro": "Illustrative data, made up for this book. Four repair times, in hours. Type a resample in their place.",
+  "settings": {
+    "Name": "Four repair times",
+    "Sample": [
+      2,
+      3,
+      5,
+      10
+    ]
+  }
+}

@@ -81,11 +81,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -148,11 +148,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -169,7 +169,7 @@
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      },
      {
       "course": "STA3032",
@@ -188,11 +188,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -205,11 +205,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -222,11 +222,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -239,11 +239,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -260,11 +260,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    }
@@ -571,7 +571,7 @@
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -1427,6 +1427,43 @@
     ]
    }
   ],
+  "st.m18": [
+   {
+    "outcome": "st.m18.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 5: Bayesian statistics"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m18.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "6: Point estimation"
+     },
+     {
+      "course": "STA3032",
+      "what": "6: Confidence intervals"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m18.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 4: Monte Carlo simulation"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m18.o4",
+    "meets": []
+   }
+  ],
   "st.m19": [
    {
     "outcome": "st.m19.o1",
@@ -1906,7 +1943,7 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",

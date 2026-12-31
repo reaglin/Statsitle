@@ -1,0 +1,31 @@
+{
+  "id": "st.m18.repairs.eg",
+  "title": "Twenty repair times",
+  "analysis": "DescriptiveStatistics",
+  "intro": "Illustrative data, made up for this book. Repair times of a packaging machine, in hours.",
+  "settings": {
+    "Name": "Repair time (h)",
+    "Sample": [
+      1.2,
+      1.5,
+      1.8,
+      2.1,
+      2.2,
+      2.6,
+      2.9,
+      3.1,
+      3.4,
+      3.8,
+      4.1,
+      4.4,
+      5.0,
+      5.6,
+      6.3,
+      7.2,
+      8.5,
+      10.4,
+      13.9,
+      19.6
+    ]
+  }
+}

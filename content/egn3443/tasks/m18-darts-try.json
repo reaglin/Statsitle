@@ -1,0 +1,12 @@
+{
+  "id": "st.m18.darts.try",
+  "title": "The error of a Monte Carlo estimate of π",
+  "analysis": "Simulation",
+  "intro": "Darts thrown at random at a 2 × 2 square with a circle of radius 1 inside. Four times the share inside estimates π.",
+  "settings": {
+    "Name": "Darts",
+    "Experiment": "Darts",
+    "Trials": 400,
+    "Seed": 18
+  }
+}

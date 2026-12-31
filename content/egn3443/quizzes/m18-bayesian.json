@@ -1,0 +1,75 @@
+{
+  "id": "st.m18.bayesian.quiz",
+  "title": "Updating a proportion, a rate and a mean",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m18.o1",
+      "prompt": "Past records on a type of circuit board are worth a Beta(3, 57) prior for its defect rate p. A new batch of 140 boards has 2 defective. What is the **mean of the posterior** for p? Give three decimals.",
+      "answer": 0.025,
+      "tolerance": 0.0005,
+      "explanation": "The posterior is Beta(3 + 2, 57 + 138) = Beta(5, 195), and its mean is 5/(5 + 195) = 0.025. It lies between the prior mean 3/60 = 0.050 and the sample share 2/140 = 0.014."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m18.o1",
+      "prompt": "Use Python or R with the same boards: prior Beta(3, 57), 2 defective in 140. What is the **upper end of the 95 % credible interval** for p, with 2.5 % of the posterior above it? Give four decimals.",
+      "answer": 0.0507,
+      "tolerance": 0.0002,
+      "explanation": "The posterior is Beta(5, 195). In Python, stats.beta.ppf(0.975, 5, 195); in R, qbeta(0.975, 5, 195). Both give 0.0507. The interval is 0.0082 to 0.0507."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m18.o1",
+      "prompt": "A compressor of a known type has a Gamma(6, 3) prior for its breakdown rate: like 6 breakdowns in 3 years. The new one breaks down 9 times in its first 5 years. What is the posterior mean of its rate, in breakdowns a year? Give three decimals.",
+      "answer": 1.875,
+      "tolerance": 0.002,
+      "unit": "breakdowns a year",
+      "explanation": "Events add to the first number and time to the second: Gamma(6 + 9, 3 + 5) = Gamma(15, 8), with mean 15/8 = 1.875 a year. The data alone give 9/5 = 1.8, and the prior mean is 2."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m18.o1",
+      "prompt": "The prior for the mean hardness μ of a casting is normal with mean 70 and standard deviation 2. The hardness test has a known σ = 4, and 16 readings average 73.5. What is the posterior mean of μ? Give one decimal.",
+      "answer": 72.8,
+      "tolerance": 0.05,
+      "explanation": "The precisions are 1/2² = 0.25 for the prior and 16/4² = 1 for the data. The posterior mean is (0.25 × 70 + 1 × 73.5)/1.25 = 91/1.25 = 72.8. The data weigh four times as much as the prior."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m18.o1",
+      "prompt": "A posterior for a valve's leak rate gives a 95 % credible interval of 0.01 to 0.04. What does the interval say?",
+      "options": [
+        "In repeated samples, 95 % of intervals made this way hold the true rate",
+        "95 % of the valves in the plant leak at a rate between 0.01 and 0.04",
+        "The rate is between 0.01 and 0.04 with probability 0.95, given the prior and data",
+        "The prior and the data agree with each other at the 95 % level"
+      ],
+      "correct": [2],
+      "hints": ["This describes a method used again and again. That is how a confidence interval is read.", "The interval is about one unknown rate. It does not count valves.", "", ""],
+      "explanation": "A credible interval is a statement about the parameter itself: it holds 95 % of the posterior probability, given the model, the prior and the data. The statement about repeated samples belongs to a confidence interval."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m18.o1",
+      "prompt": "Two engineers use the same 30 test results. One has a Beta(1, 1) prior, the other Beta(50, 950). Their posteriors differ a lot. What should the report do?",
+      "options": [
+        "Give both results, with the source of each prior, and ask for more data",
+        "Give the average of the two posterior means as the final estimate",
+        "Use the Beta(50, 950) result, because its interval is the narrower one",
+        "Use the Beta(1, 1) result, because a flat prior is free of any choice"
+      ],
+      "correct": [0],
+      "hints": ["", "An average hides the disagreement, and nothing says that the truth is in the middle.", "Its interval is narrow because the prior acts like 1000 earlier parts. That helps only if those parts are a fair guide.", ""],
+      "explanation": "The strong prior acts like 1000 earlier parts, so 30 results hardly move it. When the answer depends on the prior, the data have not settled the question. The honest report shows both, says where the priors come from, and says that more data are needed."
+    }
+  ]
+}

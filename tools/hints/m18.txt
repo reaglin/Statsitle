@@ -1,0 +1,27 @@
+m18-bayesian q5
+- In repeated samples, 95 % of intervals made this way hold the true rate :: This describes a method used again and again. That is how a confidence interval is read.
+- 95 % of the valves in the plant leak at a rate between 0.01 and 0.04 :: The interval is about one unknown rate. It does not count valves.
+m18-bayesian q6
+- Give the average of the two posterior means as the final estimate :: An average hides the disagreement, and nothing says that the truth is in the middle.
+- Use the Beta(50, 950) result, because its interval is the narrower one :: Its interval is narrow because the prior acts like 1000 earlier parts. That helps only if those parts are a fair guide.
+m18-likelihood q5
+- The logarithm removes the effect of any outliers from the data :: Every reading still adds its own term, so an unusual one still counts.
+- The logarithm turns the likelihood into a probability of the parameter :: A statement about the probability of a parameter needs a prior. Taking a logarithm does not supply one.
+m18-likelihood q6
+- It is too long, because the five specimens add more time on test :: Look at the count as well as the time. The five also add five failures that did not happen.
+- It does not change, because the running times are in the data either way :: The times are the same, but what is said about them is different. Compare 5 failures more with none.
+m18-monte-carlo q4
+- 0.00006, a hundredth of it :: The error does not fall in step with the number of draws. Look at how N enters the formula for the standard error.
+- 0.006, because the model is the same :: The model is the same, but the standard error also depends on the number of draws.
+m18-monte-carlo q5
+- They make the two loads independent of each other in the long run :: The program draws them as it was told to. More draws do not change how the real wind acts.
+- They correct the answer, because errors in the inputs average out :: Only random errors average out. This error has the same effect in every draw.
+m18-bootstrap q1
+- 3, 6, 7, 9 :: Count the values and compare with the sample.
+- 5, 6, 7, 9, 12 :: Look for each of these values in the original sample.
+m18-bootstrap q5
+- Water levels are not normal, and the bootstrap needs normal data :: The method was made for data whose distribution is not known. It does not ask for a normal one.
+- Fifteen years need at least 15 000 resamples to be reliable :: The number of resamples is not the difficulty. Think about which values a resample can contain.
+m18-bootstrap q6
+- Use 40 000 resamples of the same 20 values :: More resamples remove the randomness of the method itself. The information in the 20 values stays the same.
+- Divide the 0.50 by the root of 10 000 :: The 0.50 is already the standard deviation of the resampled statistics, and that is the standard error.

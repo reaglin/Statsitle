@@ -1,0 +1,75 @@
+{
+  "id": "st.m18.monte-carlo.quiz",
+  "title": "Monte Carlo answers and their errors",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m18.o3",
+      "prompt": "A simulation of 5000 assemblies has 40 that fail. What is the **standard error** of the estimated failure probability? Give five decimals.",
+      "answer": 0.00126,
+      "tolerance": 2e-05,
+      "explanation": "p̂ = 40/5000 = 0.008. SE = √(0.008 × 0.992/5000) = 0.00126. The estimate is 0.008 give or take about 0.0025 at 95 % confidence."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m18.o3",
+      "prompt": "A first run gives a failure probability of about 0.02. How many draws are needed to know it **within ±0.001 with 95 % confidence** (use 1.96)? Give the number of draws; within 100 is close enough.",
+      "answer": 75295,
+      "tolerance": 100,
+      "explanation": "N = 1.96² × p(1 − p)/E² = 3.8416 × 0.02 × 0.98/0.001² = 75 295 draws."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m18.o3",
+      "prompt": "Use Python or R with at least 1 000 000 draws. A hole has diameter 25.020 mm with standard deviation 0.006 mm, and a shaft 25.005 mm with standard deviation 0.005 mm. Both are normal and independent. What is the probability that the shaft is **larger than the hole**? Give three decimals or more.",
+      "answer": 0.0274,
+      "tolerance": 0.0008,
+      "explanation": "The clearance is normal with mean 0.015 mm and standard deviation √(0.006² + 0.005²) = 0.00781 mm, so P(clearance < 0) = P(Z < −1.92) = 0.0274. With 1 000 000 draws the standard error is 0.00016, so your answer should be within about 0.0005 of it."
+    },
+    {
+      "id": "q4",
+      "kind": "choice",
+      "objective": "st.m18.o3",
+      "prompt": "A simulation with 10 000 draws has a standard error of 0.006. About what standard error would 1 000 000 draws give?",
+      "options": [
+        "0.00006, a hundredth of it",
+        "0.0006, a tenth of it",
+        "0.003, half of it",
+        "0.006, because the model is the same"
+      ],
+      "correct": [1],
+      "hints": ["The error does not fall in step with the number of draws. Look at how N enters the formula for the standard error.", "", "", "The model is the same, but the standard error also depends on the number of draws."],
+      "explanation": "The standard error falls as 1/√N. A hundred times as many draws divide it by √100 = 10, so it becomes 0.0006."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m18.o3",
+      "prompt": "A simulation of a beam treats its two loads as independent. In fact both come from the same wind and rise together. What do more draws do about this?",
+      "options": [
+        "They make the two loads independent of each other in the long run",
+        "They widen the interval until it holds the true failure probability",
+        "They correct the answer, because errors in the inputs average out",
+        "They give the answer of the wrong model with a smaller standard error"
+      ],
+      "correct": [3],
+      "hints": ["The program draws them as it was told to. More draws do not change how the real wind acts.", "", "Only random errors average out. This error has the same effect in every draw.", ""],
+      "explanation": "The standard error measures only the randomness of the draws. A wrong assumption about the inputs stays wrong at any N. The model must be changed: draw the wind first, and work out both loads from it."
+    },
+    {
+      "id": "q6",
+      "kind": "numeric",
+      "objective": "st.m18.o3",
+      "prompt": "Use Python or R with at least 100 000 draws. The pressure drop in a pipe is ΔP = k·Q² kPa. The flow Q is normal with mean 10 and standard deviation 1. The factor k is uniform from 0.9 to 1.1, independent of Q. What is the **mean of ΔP**, in kPa? Give one decimal.",
+      "answer": 101.0,
+      "tolerance": 0.4,
+      "unit": "kPa",
+      "explanation": "The simulation gives about 101.0 kPa (standard deviation about 21, so the standard error at 100 000 draws is 0.07). Exactly, the mean is 1.0 × (10² + 1²) = 101. Putting the mean inputs into the function gives 1.0 × 10² = 100, which is too low, because Q² is curved."
+    }
+  ]
+}
