@@ -30,6 +30,7 @@ public partial class LearnerScreen : UserControl
     {
         LearningTheme.Apply(this);
         InitializeComponent();
+        global::Learning.Wpf.Controls.GlossaryLook.Paint(GlossaryButton, global::Learning.Wpf.GlossaryWindow.ToolId);   // purple, as in every PlusBook
         Settings = LearnerSettings.Load();
         Store = new LearnerStore(Settings.Folder, LearnerPlaces.Options);
         _waitTimer.Tick += (_, _) => ShowWait();

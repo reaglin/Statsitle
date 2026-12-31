@@ -129,6 +129,7 @@ public sealed partial class CoursePage
     {
         if (_latest is null || !_latest.TryGetTarget(out var course)) throw new InvalidOperationException("The Glossary needs the Course.");
         var w = new GlossaryWindow("Statistics+", () => course._content.Package, course.OpenFromGlossary);
+        LearningTheme.Apply(w);   // without the course's colors its page is black (Ron, 2026-12-31: "too dark")
         if (Window.GetWindow(course) is { IsLoaded: true } book)
         {
             w.Icon = book.Icon;
