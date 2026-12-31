@@ -229,14 +229,14 @@ change it to introduction to Statistics for Engineers. The next part is "Advance
 "Additional Applications of Statistics" that will cover how Statistics is used in other fields (Biology, Business, etc..)"*
 (he wrote "2 parts" and described three; three are built). Each part has a page in `content/egn3443/parts/`; a module names
 its part in its front matter (`part:`). Start here (Module 0) stays above the parts. Part II: **Module 15 is written** (its pilot,
-2026-12-01, below); Modules 16–18 are **in development**, each `module.md` (status `coming-later`) listing its outcomes and topics,
+2026-12-01, below); Modules 16–18 were written 2026-12-31 (4.0.0); before that each `module.md` (status `coming-later`) listing its outcomes and topics,
 with no items yet (plan phase P). **Part III is
 written** (2026-11-23, Modules 19–24).
 
 | Part | Modules | Status |
 |---|---|---|
 | **Part I · Fundamental Statistics for Engineers** | 1 Introduction to Statistics for Engineers (was Statistics for Engineers) … 14 ANOVA, above | written |
-| **Part II · Advanced Statistics** | 15–18, below | Module 15 written 2026-12-01 (the pilot; ⚠️ Ron: hand-test round 2026-12-01b); 16–18 in development |
+| **Part II · Advanced Statistics** | 15–18, below | Module 15 written 2026-12-01 (the pilot; ⚠️ Ron: hand-test round 2026-12-01b); 16–18 written 2026-12-31 |
 | **Part III · Additional Applications of Statistics** | 19–24, below | written 2026-11-23 (⚠️ Ron: hand-test round 2026-11-23c) |
 
 ### Part II · Advanced Statistics (one module per bullet of Ron's)
@@ -277,5 +277,5 @@ Reference, a module check, outcomes in `docs/OUTCOMES.md`, and its answers calcu
 
 ## Counts
 
-Start here + 14 modules in Part I, about **100 items**: 82 topics, 14 module checks, 3 start items. Part III: 6 modules, **42 items** (36 topics, 6 module checks). Part II: Module 15, **8 items** (7 topics and its check), written 2026-12-01; Modules 16–18 in development.
+Start here + 14 modules in Part I, about **100 items**: 82 topics, 14 module checks, 3 start items. Part III: 6 modules, **42 items** (36 topics, 6 module checks). Part II: Module 15, **8 items** (7 topics and its check), written 2026-12-01; Modules 16–18 written 2026-12-31.
 New engine pieces: Simulation, Chi-square tests, Weibull + distribution fit, hold-out split, control limits; for Module 15 nonlinear regression, the two-level factorial, and built terms / partial F / stationary point in multiple regression.

@@ -52,7 +52,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > 24 Sports: six items and a check each, applications that point back to Part I; data illustrative unless cited
 > (`docs/METHODS-AND-SOURCES.md`, Part III). No new analysis. Print a module's results while writing:
 > `STATISTLE_PRINT_TASKS=st.m24. STATISTLE_PRINT_FILE=<file> dotnet test tests/Statistle.Learning.Tests --filter Print_tasks_when_asked`.
-> Part II (15–18) still in development. Ron passed rounds 2026-11-23, 23b and 23c (*"Excellent work, tests well."*).
+> Part II (15–18) complete since 2026-12-31 (Modules 16–18 written for 4.0.0; their programs run in the lessons, not on the Workbench: Ron). Ron passed rounds 2026-11-23, 23b and 23c (*"Excellent work, tests well."*).
 > **Release 2.1.0 prepared (2026-11-23, plan phase R; the first as Statistics+, 2.0.0 never submitted):** `artifacts\Statistle_2.1.0.0_x64_bundle.msixupload`
 > (78.1 MB, family name `DeanEaglin.statistle_xs303fgqvwdg8`), 10 screenshots in `resources/images/store/screenshots-2.1/`, listing and
 > notes in `resources/`. WACK PASS 23/24; submitted 2026-11-23; **live on the Microsoft Store 2026-11-24** (tagged `v2.1.0`).
@@ -62,11 +62,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > core's `PrintPanel`), **W.13** the courses each module's outcomes meet (`tools/outcome_guides.py`, run `python tools/make-outcomes.py`;
 > EGN3443 and STA2023 guides in `docs/sources/guides/`, STA3032 requested), **W.14** `ScreenFit` (help steps aside below 1420 px). W.8–W.10
 > had been marked built in the plan without being in the code (corrected); W.9 does not apply (no AI). Tests in `ReadinessTests.cs`;
-> `docs/REVIEW-LIST.md` is what waits for Ron. Part II stays "in development"; **Module 15 is its pilot** (D7), written next.
+> `docs/REVIEW-LIST.md` is what waits for Ron. Part II began with **Module 15 as its pilot** (D7).
 > ⚠️ Ron: hand-test round 2026-12-01 (parts BA–BF), then the Store package.
 > **Module 15 written (2026-12-01, plan P.2–P.2d; Part II's pilot, D7):** Advanced Regression and Experimental Design, eight items
 > (interactions and the partial F-test, polynomial, nonlinear, checking and comparing models, two-level factorials with Lenth's method,
-> fractional factorials, response surfaces, the check); 16–18 stay in development. New in the core: **Nonlinear regression**
+> fractional factorials, response surfaces, the check); 16–18 followed on 2026-12-31. New in the core: **Nonlinear regression**
 > (`Methods/Regression/NonlinearLeastSquares.cs`, Levenberg–Marquardt, tested against NIST StRD certified values) and **Two-level
 > factorial design** (`Methods/Inference/Factorial.cs`, against statsmodels and Montgomery's published effects); in **Multiple
 > regression** built terms (`x^2`, `x*z`, `x:z`, `x²`), Terms to test together (partial F) and the stationary point; tests in

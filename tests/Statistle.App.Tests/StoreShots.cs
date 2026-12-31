@@ -138,6 +138,27 @@ public sealed class StoreShots
             page.ShowExamplePart(1);
             WpfHost.Pump();
             Shot("11-module-15-factorial");
+            // 4.0.0 (2026-12-31): Modules 16 to 18, whose analyses are programs in the lessons.
+            foreach (var (id, name) in new[] { ("st.m16.markov", "look-16"), ("st.m17.multivariate", "look-17"), ("st.m18.bayesian", "13-module-18") })
+            {
+                var item = content.Package.Modules.Where(m => m.Number is >= 16 and <= 18).SelectMany(m => m.Items).FirstOrDefault(i => i.Id == id) ?? content.Package.Modules.Single(m => m.Number == int.Parse(id.AsSpan(4, 2), CultureInfo.InvariantCulture)).Items[0];
+                page.Path.Select(item);
+                WpfHost.Pump();
+                page.ItemTabs.SelectedIndex = 0;
+                WpfHost.Pump();
+                for (var k = 0; k < 5; k++)
+                {
+                    page.NextButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                    WpfHost.Pump();
+                    Shot($"{name}-page-{k + 2}");
+                }
+                page.ItemTabs.SelectedIndex = 1;
+                page.ShowExamplePart(0);
+                WpfHost.Pump();
+                Shot(name + "-example");
+            }
+            page.Path.Select(factorial);
+            WpfHost.Pump();
             page.ItemTabs.SelectedItem = page.PrintTab;
             page.ShowPrint();
             WpfHost.Pump();

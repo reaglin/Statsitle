@@ -3,6 +3,18 @@ global using QuizView = Learning.Wpf.Controls.QuizView;
 
 namespace Statistle.App.Tests
 {
+    /// <summary>
+    /// The learners' data folder is read once, at its first use, so it is set before any test: whatever the order, no test reads or writes the
+    /// folder of this computer's real learners.
+    /// </summary>
+    internal static class TestData
+    {
+        public static string Folder { get; } = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "statistle-learners-" + Guid.NewGuid().ToString("N"));
+
+        [System.Runtime.CompilerServices.ModuleInitializer]
+        internal static void Start() => Environment.SetEnvironmentVariable(Statistle.App.Learning.LearnerPlaces.DataVariable, Folder);
+    }
+
     /// <summary>What a lesson's page has on it.</summary>
     internal static class PageMarks
     {

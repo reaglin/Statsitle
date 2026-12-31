@@ -15,11 +15,11 @@ An update of the live 3.6.0 (Ron, 2026-12-31: Day 1 of the version 4 releases). 
 | Item | Status |
 |---|---|
 | Version | ☑ 4.0.0 (`StatistleVersion`; `AppxManifest.xml` 4.0.0.0; content manifest) |
-| Every module in the v4 writing; `--v4` and strict 0 problems; fair quizzes; 833 tests pass | ☑ 2026-12-31 |
-| Accuracy audit (Neon, Astra; every finding checked by Claude) | ☑ 2026-12-31: Modules 1–15 and 19–24 |
+| Every module in the v4 writing; `--v4` and strict 0 problems; fair quizzes; 834 tests pass | ☑ 2026-12-31 |
+| Accuracy audit (Neon, Astra; every finding checked by Claude) | ☑ 2026-12-31: all 24 modules (16–18 after they were written the same day) |
 | Listing copy and notes for certification | ☑ `STORE-LISTING.md`, and below |
 | Screenshots | ☑ 2026-12-31: `resources/images/store/screenshots-4.0/` |
-| `.msixupload` | ☑ 2026-12-31: `artifacts\store\Statistle_4.0.0.0_x64_bundle.msixupload` (96.3 MB), built again from `d265b80` with the Glossary's button and window corrected (Ron); read back: identity, version, all 798 content files the same as the book's. 834 tests pass |
+| `.msixupload` | ☑ 2026-12-31: `artifacts\store-4.0.0\Statistle_4.0.0.0_x64_bundle.msixupload`, with Modules 16–18. 834 tests pass. **The older one in `artifacts\store\` (09:21) has no Modules 16–18: do not upload it** |
 | WACK, upload, the word to submit | ⚠️ **Ron** |
 | The rest of the submission | ☐ Claude, with Ron's word |
 

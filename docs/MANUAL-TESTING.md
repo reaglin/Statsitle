@@ -33,6 +33,8 @@ Open `manual-test\Statistle.exe`. Ron answered round "4.0.0" below on 2026-12-31
 5. In a question with a **Hint** (Module 10 or 12), press it: it takes one answer away and says why.
 6. Open **9.1**, Learn, and go to page 5 with Next: the box plots are drawn. Go on and back: the figures are always there.
 7. Open **12.4** (the pump), Exercise: the flow is now in m³/h; the numbers and answers are as before. Is that the right unit for this pump?
+8. **New: Modules 16, 17 and 18** (Part II is complete). Open **16.1**, Learn, and press Next through the pages, the examples and the exercise. The work is
+   done with Python or R in the lesson, not on the Workbench. Then open **17.4** and **18.1** the same way. Is it clear what to type and what to answer?
 
 ---
 

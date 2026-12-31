@@ -20,8 +20,8 @@ Comparing groups: the log-rank test; a predictor's effect on the hazard: Cox reg
 
 | Task | Python | R |
 |---|---|---|
-| Kaplan–Meier | `lifelines.KaplanMeierFitter().fit(times, events)` | `survival::survfit(Surv(times, events) ~ 1)` |
-| Log-rank test | `lifelines.statistics.logrank_test(...)` | `survival::survdiff(Surv(times, events) ~ group)` |
-| Weibull fit | `lifelines.WeibullFitter().fit(times, events)` | `survival::survreg(Surv(times, events) ~ 1, dist = "weibull")` |
+| Kaplan–Meier | `lifelines.KaplanMeierFitter().fit(times, events)` | `survival::survfit(survival::Surv(times, events) ~ 1)` |
+| Log-rank test | `lifelines.statistics.logrank_test(...)` | `survival::survdiff(survival::Surv(times, events) ~ group)` |
+| Weibull fit | `lifelines.WeibullFitter().fit(times, events)` | `survival::survreg(survival::Surv(times, events) ~ 1, dist = "weibull")` |
 
 **Read more:** Kleinbaum and Klein, *Survival Analysis: A Self-Learning Text* (Springer).

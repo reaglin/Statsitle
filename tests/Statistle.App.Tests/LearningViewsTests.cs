@@ -79,8 +79,7 @@ public class LearningViewsTests
     [Fact]
     public void Start_screen_lists_a_learner_and_offers_the_workbench()
     {
-        string data = Path.Combine(Path.GetTempPath(), "statistle-learners-" + Guid.NewGuid().ToString("N"));
-        Environment.SetEnvironmentVariable(LearnerPlaces.DataVariable, data);
+        string data = TestData.Folder;   // set before any test (GlobalUsings.cs)
         try
         {
             WpfHost.Run(() =>
@@ -117,7 +116,6 @@ public class LearningViewsTests
         }
         finally
         {
-            Environment.SetEnvironmentVariable(LearnerPlaces.DataVariable, null);
             try { Directory.Delete(data, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
     }

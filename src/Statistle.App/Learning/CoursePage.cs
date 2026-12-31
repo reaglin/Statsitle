@@ -1338,9 +1338,10 @@ public sealed partial class CoursePage : UserControl
                 WidgetFactory = w => w.Name == "back-to-lesson" ? BackToLessonButton() : Widget(w),
             };
             AutomationProperties.SetName(view, Heading(k));
-            view.Markdown = $"[[back-to-lesson: ]]\n\n# {Heading(k)}\n\n*An example to try: change the values and watch. Nothing here counts toward your progress.*\n\n{page.Markdown}";
+            view.Markdown = $"[[back-to-lesson: ]]\n\n# {Heading(k)}\n\n*{(Tries(page.Markdown) ? "An example to try: change the values and watch." : "An example to follow: read it, or run its program in Python or R.")} Nothing here counts toward your progress.*\n\n{page.Markdown}";
             _exampleHost.Children.Add(view);
             _examplePages.Add(view);
+            view.Tag = Tries(page.Markdown);
         }
         // last, a finished answer to a question like the writing lab's (4.0.0)
         _writingPart = writing is null ? null : new MarkdownView { Markdown = writing, Visibility = Visibility.Collapsed };
@@ -1504,6 +1505,9 @@ public sealed partial class CoursePage : UserControl
         if (_right.Content == _itemPage) _flow.Update();
     }
 
+    /// <summary>Whether an example has values to change on its page; Modules 16 to 18 have programs to read and run instead.</summary>
+    private static bool Tries(string markdown) => markdown.Contains("[[try:", StringComparison.Ordinal);
+
     private void ExampleParts_SelectionChanged(object sender, SelectionChangedEventArgs e)
     {
         if (!ReferenceEquals(e.OriginalSource, _exampleParts)) return;
@@ -1514,7 +1518,7 @@ public sealed partial class CoursePage : UserControl
         Status?.Invoke(_writingPart?.Visibility == Visibility.Visible
             ? "A finished answer to a question like the ones on the Laboratory tab. Read it before you write your own."
             : k < _examplePages.Count
-            ? $"Example {k + 1}: {_exampleTitles[k]}. Try it: change the values and watch the figure and the results. Nothing here counts toward your progress."
+            ? $"Example {k + 1}: {_exampleTitles[k]}. " + (_examplePages[k].Tag is true ? "Try it: change the values and watch the figure and the results." : "Read it, or run its program in Python or R.") + " Nothing here counts toward your progress."
             : $"Example {k + 1}: {_exampleTitles[k]}, worked: the data, every result, the figures and the Python and R. Open in the Workbench to change it.");
     }
 
