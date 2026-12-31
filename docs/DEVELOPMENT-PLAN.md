@@ -310,7 +310,8 @@ order.
 
 Ron, 2026-12-30: *"You can start now, the feature set implemented will not change much"* and *"start work on the next priority items"*
 (PythonProgramming+ and Statistics+). Next/Previous *"acts like a book taking the student through everything"*. This replaces 3.6.1, whose
-hand test is skipped (Ron, 2026-12-30). Not packaged or submitted: that waits for Ron's day 1.
+hand test is skipped (Ron, 2026-12-30). Day 1 is 2026-12-31 (Ron, that morning);
+packaged when every module has the new writing.
 
 | # | What | State |
 |---|---|---|

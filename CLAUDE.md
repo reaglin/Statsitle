@@ -98,7 +98,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > "3.6.1 on Learning Core 3.6.6"; U.3 asks whether to move to the core's view).
 > **4.0.0 on Learning Core 4.0.3 (2026-12-30, branch `core-4`; replaces 3.6.1):** the core's lesson, quiz and Glossary in the Course; Next and
 > Previous go through everything (`CoursePage.Stops.cs`); Exercise before Laboratory; Module 1 has the new writing as the pilot. ⚠️ Ron:
-> round 4.0.0 in `docs/MANUAL-TESTING.md`; the other modules' writing follows his answer (plan X.1–X.10). Not submitted: waits for his day 1.
+> round 4.0.0 in `docs/MANUAL-TESTING.md`; the other modules' writing follows his answer (plan X.1–X.10). Every module gets
+> the new writing before it is packaged; day 1 is 2026-12-31 (Ron, that morning).
 
 **Statistle** — a Windows 10/11 desktop app that calculates the statistics of Ron's course
 EGN3443 *Probability and Statistics for Engineers* (`github.com/reaglin/egn3443`), explains
