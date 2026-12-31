@@ -7,6 +7,7 @@ builds-on: st.m6.clt
 example: st.m6.sample-size.eg
 exercise: st.m6.sample-size.ex
 reference: [sampling-distribution-of-the-mean]
+terms: [Standard error]
 ---
 
 # The effect of sample size on variability

@@ -6,6 +6,7 @@ objectives: [st.m24.o5]
 example: st.m24.odds.eg
 exercise: st.m24.odds.ex
 reference: [odds-probability]
+terms: [Expected value, Decimal odds, Implied probability, Bookmaker's margin]
 ---
 
 # Odds as probability

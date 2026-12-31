@@ -28,7 +28,7 @@ This module shows **how statistics is used in sport**: which numbers predict win
 
 **The data in this module are illustrative**: made up for this book, with the sizes and patterns of real leagues, but the teams and players are not real. Each page names where real data can be found (box scores and season records are public). The page on odds treats them **as probability only**: it gives no betting advice, and it shows why the expected value of a bet is negative.
 
-This module has six topics and a module check. Each topic is an item with four lesson tabs (and My notes, for your own notes):
+This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 
 - **Learn** explains how sport uses the method, works a small case, and shows the Python and R.
 - **Example** has an example to try, with a figure that moves as you change the data, and the worked example with every result and the code.

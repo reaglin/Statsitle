@@ -7,6 +7,7 @@ builds-on: st.m5.uniform
 example: st.m5.normal.eg
 exercise: st.m5.normal.ex
 reference: [normal-distribution, probability-density-function]
+terms: [Normal distribution, Percentile, Standard deviation, Variance, z-score]
 ---
 
 # The normal distribution

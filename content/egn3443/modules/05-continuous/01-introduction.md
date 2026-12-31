@@ -6,6 +6,7 @@ objectives: [st.m5.o1]
 example: st.m5.introduction.eg
 quiz: quizzes/m5-introduction.json
 reference: [probability-density-function]
+terms: [Continuous distribution, Cumulative distribution function, Probability density function, ROC curve]
 ---
 
 # Introduction to continuous distributions

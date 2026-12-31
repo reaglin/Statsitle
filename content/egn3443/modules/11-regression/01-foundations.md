@@ -6,6 +6,7 @@ objectives: [st.m11.o1, st.m11.o3]
 example: st.m11.foundations.eg
 exercise: st.m11.foundations.ex
 reference: [correlation, simple-linear-regression]
+terms: [Coefficient of determination, Correlation, p-value]
 ---
 
 # Foundations of regression

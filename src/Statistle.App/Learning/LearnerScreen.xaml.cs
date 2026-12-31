@@ -177,6 +177,8 @@ public partial class LearnerScreen : UserControl
 
     private void PinBox_PasswordChanged(object sender, RoutedEventArgs e) => UpdateButtons();
 
+    private void Glossary_Click(object sender, RoutedEventArgs e) => global::Learning.Wpf.ToolShelf.Open(global::Learning.Wpf.GlossaryWindow.ToolId);
+
     private void Workbench_Click(object sender, RoutedEventArgs e)
     {
         PinBox.Clear();

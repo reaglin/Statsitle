@@ -6,6 +6,7 @@ objectives: [st.m12.o1, st.m12.o2]
 example: st.m12.simple-to-multiple.eg
 exercise: st.m12.simple-to-multiple.ex
 reference: [multiple-regression]
+terms: [Least squares, Multiple regression, Residual]
 ---
 
 # From simple to multiple regression

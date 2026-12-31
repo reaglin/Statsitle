@@ -54,7 +54,7 @@ public sealed class LearningPath
             IsGlossary = true, Weight = FontWeights.SemiBold, Header = "Glossary", Mark = "Aa", Parent = Common,
             Detail = $"{package.Glossary.Entries.Count} key terms, A to Z",
             SpokenName = $"Glossary: {package.Glossary.Entries.Count} key terms",
-            Tip = "The book's key terms and what they mean, with the items that use them",
+            Tip = "The book's key terms and what they mean, with examples, flashcards and the items that use them. It opens in its own window",
         };
         Common.Children.Add(Glossary);
         Workbench = new PathNode
@@ -73,6 +73,19 @@ public sealed class LearningPath
             if (package.StartsPart(m)) Roots.Add(part = PartHeading(package, m));
             else if (package.PartOf(m) is null) part = null;
             var node = new PathNode { Module = m, Parent = part, Weight = FontWeights.SemiBold, Header = $"{m.Number}. {m.Title}" };
+            // 4.0.0: a module's own Glossary (over the page) and Outcomes, before its items
+            if (m.Items.Any(i => i.Terms.Count > 0))
+                node.Children.Add(new PathNode
+                {
+                    Module = m, Parent = node, IsModuleGlossary = true, Header = "Glossary", Mark = "Aa",
+                    SpokenName = $"Glossary: Module {m.Number}'s key terms", Tip = $"Module {m.Number}'s key terms: what each means, with examples and flashcards. It opens over this page",
+                });
+            if (m.Outcomes.Count > 0 && m.Items.Count > 0)
+                node.Children.Add(new PathNode
+                {
+                    Module = m, Parent = node, IsModuleOutcomes = true, Header = "Outcomes", Mark = "◎",
+                    SpokenName = $"Outcomes: what you will be able to do after Module {m.Number}", Tip = $"What you will be able to do after Module {m.Number}, and the items that teach each outcome",
+                });
             foreach (var i in m.Items) node.Children.Add(new PathNode { Module = m, Item = i, Parent = node, Header = $"{i.Number} {i.Title}" });
             if (part is null) Roots.Add(node); else part.Children.Add(node);
         }

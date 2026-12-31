@@ -6,6 +6,7 @@ objectives: [st.m20.o1]
 example: st.m20.econometrics.eg
 exercise: st.m20.econometrics.ex
 reference: [econometrics-elasticity]
+terms: [Econometrics, Price elasticity of demand, Omitted-variable bias]
 ---
 
 # Econometrics

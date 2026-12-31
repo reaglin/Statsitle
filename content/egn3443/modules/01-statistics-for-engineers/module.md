@@ -33,6 +33,6 @@ This module is a tour of the whole course. It shows each of the big ideas once, 
 
 Items 1.4 and 1.5 are previews. They show what a distribution, a confidence interval and a hypothesis test give you and how to read them, and their exercises are questions on reading and choosing. The later modules teach how each is calculated.
 
-Each item has four lesson tabs, **Learn**, **Example**, **Exercise** and **Reference**, and **My notes** for your own notes. The module check, the last item, asks ten questions over all five outcomes. You need 80 % to pass, and you can try again.
+Each item goes from **Learn** to **Example**, **Exercise**, **Laboratory** (questions to answer in writing) and **Review**; **Reference** has the formulas to look back at, and **My notes** your own notes. The module check, the last item, asks ten questions over all five outcomes. You need 80 % to pass, and you can try again.
 
 In the course, this module's assignment is a short report showing that you can run Python or R (Start here, items 0.2 and 0.3).

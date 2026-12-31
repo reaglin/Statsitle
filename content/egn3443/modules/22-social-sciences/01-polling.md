@@ -6,6 +6,7 @@ objectives: [st.m22.o1]
 example: st.m22.polling.eg
 exercise: st.m22.polling.ex
 reference: [survey-sampling]
+terms: [Margin of error, Nonresponse bias, Stratified sample, Weighting]
 ---
 
 # Survey design and polling

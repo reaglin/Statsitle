@@ -6,6 +6,7 @@ objectives: [st.m22.o6]
 example: st.m22.replication.eg
 exercise: st.m22.replication.ex
 reference: [replication-power]
+terms: [Replication crisis, p-hacking, Preregistration, Publication bias]
 ---
 
 # The replication crisis

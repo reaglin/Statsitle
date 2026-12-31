@@ -7,6 +7,7 @@ builds-on: st.m15.polynomial
 example: st.m15.nonlinear.eg
 exercise: st.m15.nonlinear.ex
 reference: [nonlinear-regression]
+terms: [Least squares, Standard error, Nonlinear regression]
 ---
 
 # Nonlinear regression

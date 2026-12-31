@@ -7,6 +7,7 @@ builds-on: st.m14.one-way
 example: st.m14.multi-factor.eg
 exercise: st.m14.multi-factor.ex
 reference: [two-way-anova]
+terms: [Analysis of variance, Main effect]
 ---
 
 # Multi-factor designs

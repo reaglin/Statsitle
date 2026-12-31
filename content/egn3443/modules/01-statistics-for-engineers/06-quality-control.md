@@ -7,6 +7,7 @@ builds-on: st.m1.inference
 example: st.m1.quality.eg
 exercise: st.m1.quality.ex
 reference: [quality-control, quartiles-and-outliers, sources-of-variability]
+terms: [Outlier]
 ---
 
 # Applications in engineering analysis and quality control

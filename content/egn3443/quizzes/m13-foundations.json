@@ -8,7 +8,8 @@
       "id": "q1",
       "kind": "choice",
       "objective": "st.m13.o1",
-      "prompt": "Twenty welds were made on plates 2 to 21 mm thick, and a line was fitted to the weld time against the thickness (R² = 0.92). Here are its residuals against the fitted values. Which assumption does the plot call into question?\n[[figure: st.m13.foundations.funnel 2]]",
+      "prompt": "Twenty welds were made on plates 2 to 21 mm thick, and a line was fitted to the weld time against the thickness (R² = 0.92). Here are its residuals against the fitted values. Which assumption does the plot call into question?",
+      "figure": "figure: st.m13.foundations.funnel 2",
       "options": [
         "Linearity: the residuals follow a curve, so the line is the wrong shape",
         "Equal variance: the residuals spread wider as the fitted time grows",
@@ -22,7 +23,8 @@
       "id": "q2",
       "kind": "choice",
       "objective": "st.m13.o1",
-      "prompt": "A water heater was run at 14 power settings and a line was fitted to the temperature rise against the power (R² = 0.84, slope p < 0.0001). Here are the residuals against the fitted values. What do they say?\n[[figure: st.m13.foundations.curve 2]]",
+      "prompt": "A water heater was run at 14 power settings and a line was fitted to the temperature rise against the power (R² = 0.84, slope p < 0.0001). Here are the residuals against the fitted values. What do they say?",
+      "figure": "figure: st.m13.foundations.curve 2",
       "options": [
         "The relation bends, so a straight line is the wrong form",
         "The error spread grows along the plot, so the variances are unequal",
@@ -36,7 +38,8 @@
       "id": "q3",
       "kind": "choice",
       "objective": "st.m13.o1",
-      "prompt": "Sixteen loads were applied to a test beam and a line was fitted to the deflection against the load (R² = 0.97). Here are the residuals against the fitted values. What do they say?\n[[figure: st.m13.foundations.random 2]]",
+      "prompt": "Sixteen loads were applied to a test beam and a line was fitted to the deflection against the load (R² = 0.97). Here are the residuals against the fitted values. What do they say?",
+      "figure": "figure: st.m13.foundations.random 2",
       "options": [
         "The residuals curve upward, so a quadratic term is needed",
         "The residuals fan out, so the error grows with the deflection",

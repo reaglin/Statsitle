@@ -7,6 +7,7 @@ builds-on: st.m8.test-statistics
 example: st.m8.p-values.eg
 exercise: st.m8.p-values.ex
 reference: [hypothesis-testing-steps, test-statistics]
+terms: [Critical value, Level of significance, p-value]
 ---
 
 # P-values and significance levels

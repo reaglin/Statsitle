@@ -7,6 +7,7 @@ builds-on: st.m11.evaluating
 example: st.m11.interpreting.eg
 exercise: st.m11.interpreting.ex
 reference: [reading-regression-output, simple-linear-regression]
+terms: [Confidence interval, Prediction interval, Standard error, Practical significance]
 ---
 
 # Interpreting regression results

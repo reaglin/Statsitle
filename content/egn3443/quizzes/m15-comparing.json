@@ -87,7 +87,8 @@
       "id": "q7",
       "kind": "choice",
       "objective": "st.m15.o3",
-      "prompt": "Look at the residuals of the rise-to-a-limit curve fitted to the concrete of the Learn page.\n[[figure: st.m15.comparing.try 2]]\nWhat do they show?",
+      "prompt": "Look at the residuals of the rise-to-a-limit curve fitted to the concrete of the Learn page, below. What do they show?",
+      "figure": "figure: st.m15.comparing.try 2",
       "options": [
         "A pattern in the signs: the curve's shape does not suit these data at all",
         "A random band around zero, so the rise-to-a-limit model is adequate",

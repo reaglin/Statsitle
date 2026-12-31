@@ -6,6 +6,7 @@ objectives: [st.m19.o5]
 example: st.m19.genetics.eg
 exercise: st.m19.genetics.ex
 reference: [genetics-hardy-weinberg-fdr]
+terms: [Hardy–Weinberg equilibrium, False discovery rate]
 ---
 
 # Genetics and genomics

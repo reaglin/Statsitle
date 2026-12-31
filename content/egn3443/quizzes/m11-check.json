@@ -98,7 +98,8 @@
       "kind": "choice",
       "objective": "st.m11.o4",
       "lookAgain": "st.m11.evaluating",
-      "prompt": "A straight line was fitted to a fan's power draw (W) at speeds from 600 to 2400 rpm. R² = 0.905. Here are the residuals against the fitted values. What do they show?\n[[figure: st.m11.check.fan 2]]",
+      "prompt": "A straight line was fitted to a fan's power draw (W) at speeds from 600 to 2400 rpm. R² = 0.905. Here are the residuals against the fitted values. What do they show?",
+      "figure": "figure: st.m11.check.fan 2",
       "options": [
         "A U-shape: the relation is curved, despite the high R²",
         "A funnel: the spread grows, so the variance is not constant",
@@ -115,7 +116,8 @@
       "kind": "choice",
       "objective": "st.m11.o4",
       "lookAgain": "st.m11.evaluating",
-      "prompt": "A line was fitted to fourteen delivery times (min) against distance (km). Here are the residuals against the fitted values. Which assumption is in doubt?\n[[figure: st.m11.check.delivery 2]]",
+      "prompt": "A line was fitted to fourteen delivery times (min) against distance (km). Here are the residuals against the fitted values. Which assumption is in doubt?",
+      "figure": "figure: st.m11.check.delivery 2",
       "options": [
         "Linearity, since the residuals follow a curve",
         "Equal variance: the spread grows to the right",

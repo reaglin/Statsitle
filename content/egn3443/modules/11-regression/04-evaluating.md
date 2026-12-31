@@ -7,6 +7,7 @@ builds-on: st.m11.simple
 example: st.m11.evaluating.eg
 exercise: st.m11.evaluating.ex
 reference: [regression-fit-and-residuals, simple-linear-regression]
+terms: [F-test, Residual, Root mean squared error]
 ---
 
 # Evaluating model performance

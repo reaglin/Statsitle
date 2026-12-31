@@ -6,6 +6,7 @@ objectives: [st.m21.o3]
 example: st.m21.quality.eg
 exercise: st.m21.quality.ex
 reference: [environmental-monitoring]
+terms: [Median, Censoring, Lognormal distribution, Geometric mean, Detection limit]
 ---
 
 # Water and air quality monitoring

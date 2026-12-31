@@ -7,6 +7,7 @@ builds-on: st.m2.introduction
 example: st.m2.central-tendency.eg
 exercise: st.m2.central-tendency.ex
 reference: [mean-median-mode]
+terms: [Sample mean, Median, Mode]
 ---
 
 # Measures of central tendency

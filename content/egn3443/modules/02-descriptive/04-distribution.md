@@ -7,6 +7,7 @@ builds-on: st.m2.variability
 example: st.m2.distribution.eg
 quiz: quizzes/m2-distribution.json
 reference: [skewness-and-shape, quartiles-and-outliers]
+terms: [Box plot, Histogram, Kurtosis, Skewness]
 ---
 
 # Data distribution: symmetry and skewness

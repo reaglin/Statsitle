@@ -7,6 +7,7 @@ builds-on: st.m15.interactions
 example: st.m15.polynomial.eg
 exercise: st.m15.polynomial.ex
 reference: [advanced-regression]
+terms: [Cross-validation, Polynomial regression, Stationary point]
 ---
 
 # Polynomial regression

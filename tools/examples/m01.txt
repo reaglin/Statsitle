@@ -1,0 +1,28 @@
+Population :: To judge a shipment of 10,000 bolts, the population is all 10,000, not only the ones that were tested.
+Sample :: Twenty cylinders cast while a bridge deck is poured are a sample of the concrete in the whole deck.
+Parameter :: The mean strength of all the concrete in a deck, μ, is a parameter: nobody can test every cubic meter, so it is estimated.
+Statistic :: The mean of 20 tested cylinders, x̄ = 32.3 MPa, is a statistic; another 20 cylinders would give a slightly different one.
+Median :: For repair times of 2, 3, 3, 4 and 28 hours the median is 3 hours, while the mean is 8 hours.
+Mode :: If a shift records 14 scratches, 6 dents and 3 cracks, the mode of the defect types is "scratch".
+Standard deviation :: Slumps of 75, 80, 85, 90 and 95 mm have a mean of 85 mm and a standard deviation of 7.91 mm.
+Variance :: Slumps of 75, 80, 85, 90 and 95 mm have a variance of 62.5 mm²; its square root, 7.91 mm, is the standard deviation.
+Coefficient of variation :: A standard deviation of 5 mm is a coefficient of variation of 5 % for a 100 mm bolt, but only 0.05 % for a 10 m beam.
+Interquartile range :: If the first quartile is 80 mm and the third is 90 mm, the interquartile range is 10 mm.
+Percentile :: If the 95th percentile of the response times is 1.8 seconds, 95 of every 100 requests are answered faster than that.
+Skewness :: Repair times usually have positive skewness: most repairs are quick, and a few take very long.
+Bimodal :: Shaft diameters from two machines with different settings can be bimodal, with one peak at 24.96 mm and one at 25.04 mm.
+Box plot :: Three box plots side by side show at a glance which of three machines has the widest spread.
+Histogram :: A histogram of 20 cycle times, with a bar for every 2 seconds, shows that most cycles take between 42 and 46 seconds.
+Outlier :: Among wheel nuts tightened to about 120 N·m, one at 104.5 N·m is an outlier, and someone should look at that wheel.
+Random variable :: The number of faulty chips in a sample of 20 is a random variable: it can be 0, 1, 2 and so on, and chance decides which.
+Binomial distribution :: The number of faulty chips among 20, when each has a 5 % chance of being faulty, follows a binomial distribution with a mean of 1.
+Poisson distribution :: Calls to a help desk that come at random, 3 an hour on average, follow a Poisson distribution; an hour with no call has probability 0.0498.
+Normal distribution :: Fill volumes with a mean of 500 mL and a standard deviation of 4 mL follow a normal distribution, so about 95 % of the bottles hold 492 to 508 mL.
+z-score :: When the mean is 500 mL and the standard deviation is 4 mL, a bottle with 492 mL has a z-score of −2.
+Confidence interval :: From 16 housings, the 95 % confidence interval for the day's mean bore is 24.9997 to 25.0083 mm.
+Hypothesis test :: To check whether a machine is still centered on 25.000 mm, an engineer measures 16 parts and does a hypothesis test on their mean.
+Null hypothesis :: For a machine set to 25.000 mm, the null hypothesis is that the mean is still 25.000 mm.
+Alternative hypothesis :: For a machine set to 25.000 mm, the alternative hypothesis is that the mean is no longer 25.000 mm.
+Test statistic :: A mean 0.004 mm above target with a standard error of 0.002 mm gives a test statistic of t = 2.00.
+p-value :: A p-value of 0.0639 means that, if the machine were on target, a result at least this far off would still come up about 6 times in 100.
+Level of significance :: With a level of significance of 0.05, a p-value of 0.0639 is not small enough to reject the null hypothesis.

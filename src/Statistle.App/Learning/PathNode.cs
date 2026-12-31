@@ -33,6 +33,12 @@ public sealed class PathNode : INotifyPropertyChanged
     /// <summary>The "Glossary" row in PlusBook Tools (Learning Core plan 3.13; Q17).</summary>
     public bool IsGlossary { get; init; }
 
+    /// <summary>A module's "Glossary" row (4.0.0): its key terms, in the Glossary's window.</summary>
+    public bool IsModuleGlossary { get; init; }
+
+    /// <summary>A module's "Outcomes" row (4.0.0): what the student will be able to do, and the items that teach it.</summary>
+    public bool IsModuleOutcomes { get; init; }
+
     /// <summary>A part of the book (Learning Core 1.8.0's <c>part:</c>; plan W.1): its modules are its children; choosing it shows its page.</summary>
     public bool IsPart { get; init; }
 

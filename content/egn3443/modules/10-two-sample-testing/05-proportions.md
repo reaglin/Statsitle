@@ -7,6 +7,7 @@ builds-on: st.m10.two-means
 example: st.m10.proportions.eg
 exercise: st.m10.proportions.ex
 reference: [two-proportion-z-test, confidence-interval-proportion]
+terms: [Confidence interval, p-value, Standard error, Statistic, Test statistic]
 ---
 
 # Comparing two proportions

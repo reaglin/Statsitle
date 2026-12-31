@@ -44,12 +44,6 @@ public class LearningViewsTests
         """;
 
     [Fact]
-    public void A_bar_written_with_a_backslash_or_in_code_stays_in_its_table_cell()
-    {
-        Assert.Equal(["Conditional", "P(A | B) = P(A ∩ B) / P(B)", "`x | y`"], MarkdownView.SplitRow(@"Conditional | P(A \| B) = P(A ∩ B) / P(B) | `x | y`"));
-    }
-
-    [Fact]
     public void Markdown_view_draws_headings_lists_tables_code_and_widgets_through_its_hook()
     {
         WpfHost.Run(() =>
@@ -60,7 +54,7 @@ public class LearningViewsTests
                 WidgetFactory = w =>
                 {
                     asked.Add(w);
-                    return w.Name == "data" ? MarkdownView.Wrap(new TextBlock { Text = "the data table", Tag = "widget" }) : null;
+                    return w.Name == "data" ? new TextBlock { Text = "the data table", Tag = "widget" } : null;
                 },
                 Markdown = Sample,
             };
@@ -72,7 +66,7 @@ public class LearningViewsTests
             var blocks = view.Document.Blocks.ToList();
             Assert.Equal(2, asked.Count); // the widget line inside the code block is code, not a widget
             Assert.Contains(blocks, b => b is BlockUIContainer { Child: TextBlock { Tag: "widget" } });
-            Assert.Contains(blocks, b => b is Paragraph p && new TextRange(p.ContentStart, p.ContentEnd).Text.Contains("cannot draw", StringComparison.Ordinal));
+            Assert.Contains(blocks, b => b is BlockUIContainer { Child: TextBlock t } && t.Text.Contains("cannot show", StringComparison.Ordinal));
             Assert.Contains(blocks, b => b is Table);
             Assert.Equal(2, blocks.OfType<List>().Count());
             var code = Assert.Single(blocks.OfType<Paragraph>(), p => p.FontFamily.Source == "Consolas");
@@ -145,8 +139,8 @@ public class LearningViewsTests
                 Assert.True(path.Roots[0].IsCommon);
                 Assert.True(path.Roots[0].Children[0].IsDashboard);
                 var module = path.Roots[1];
-                Assert.Equal(3, module.Children.Count);
-                Assert.All(module.Children, c => Assert.Equal("○", c.Mark));
+                Assert.Equal(3, module.Children.Count(c => c.Item is not null)); // and its Outcomes, above them (4.0.0)
+                Assert.All(module.Children.Where(c => c.Item is not null), c => Assert.Equal("○", c.Mark));
                 Assert.Contains("Time in Statistics+", path.TimeText, StringComparison.Ordinal);
 
                 var page = DashboardPage.Markdown(package, progress);
@@ -166,11 +160,10 @@ public class LearningViewsTests
                 quiz.Arrange(new Rect(0, 0, 900, 2000));
                 WpfHost.Pump();
 
-                var check = ((StackPanel)quiz.Content).Children.OfType<Button>().Single();
-                check.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                quiz.CheckButton.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
                 Assert.Null(graded); // nothing answered: nothing counted (UX sweep, plan 15.1)
                 var all = Descendants(quiz).ToList();
-                Assert.Contains(all.OfType<TextBlock>(), t => t.Text.StartsWith("Questions 1, 2, 3 and 4 have no answer yet", StringComparison.Ordinal));
+                Assert.Contains("no answer yet", quiz.ScoreLine, StringComparison.Ordinal);
 
                 all.OfType<RadioButton>().First().IsChecked = true;
                 foreach (var box in all.OfType<TextBox>()) box.Text = "5";

@@ -6,6 +6,7 @@ objectives: [st.m21.o2]
 example: st.m21.trends.eg
 exercise: st.m21.trends.ex
 reference: [trend-tests]
+terms: [Median, Mann–Kendall test, Sen's slope, Stationarity, Anomaly detection]
 ---
 
 # Extreme values and climate trends

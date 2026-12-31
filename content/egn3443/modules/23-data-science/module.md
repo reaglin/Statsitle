@@ -28,7 +28,7 @@ This module shows **how statistics is used in data science and computing**: judg
 
 **The data in this module are illustrative**: made up for this book, with realistic sizes and patterns, and labelled as such. They are not data from real companies or systems.
 
-This module has six topics and a module check. Each topic is an item with four lesson tabs (and My notes, for your own notes):
+This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 
 - **Learn** explains how the field uses the method, works a small case, and shows the Python and R.
 - **Example** has an example to try, with a figure that moves as you change the data, and the worked example with every result and the code.

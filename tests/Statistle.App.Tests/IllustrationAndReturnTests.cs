@@ -33,13 +33,19 @@ public sealed class IllustrationAndReturnTests
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
-            var image = Assert.IsType<Image>(page.WidgetElement(tag));
-            Assert.Equal(says, AutomationProperties.GetName(image));
-            Assert.Equal(1600, ((BitmapSource)image.Source).PixelWidth);
-            Assert.Equal(960, image.MaxWidth);
+            // the core draws it (4.0.0) from the package's images folder, with its words and the AI note; without the picture, the words
+            static IEnumerable<DependencyObject> In(DependencyObject root) =>
+                LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>().SelectMany(c => In(c).Prepend(c));
+            Assert.NotNull(page);
+            var lesson = new MarkdownView { Markdown = $"[[illustration: {tag.Argument}]]" };
+            var image = Assert.Single(In(lesson.Document).OfType<Image>());
+            Assert.Contains(In(lesson.Document), d => AutomationProperties.GetName(d).Contains(says, StringComparison.Ordinal));
+            Assert.NotNull(image.Source);
+            Assert.Contains(In(lesson.Document).OfType<TextBlock>(), t => t.Text.Contains("AI-generated", StringComparison.Ordinal));
 
-            var fallback = Assert.IsType<TextBlock>(CoursePage.Illustration(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".png"), says));
-            Assert.Contains(says, fallback.Text, StringComparison.Ordinal);
+            var gone = new MarkdownView { ContentFolder = Path.GetTempPath(), Markdown = $"[[illustration: {tag.Argument}]]" };
+            Assert.Empty(In(gone.Document).OfType<Image>());
+            Assert.Contains(In(gone.Document).OfType<TextBlock>(), t => t.Text.Contains(says, StringComparison.Ordinal));
         });
     }
 

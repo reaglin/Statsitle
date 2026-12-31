@@ -7,6 +7,7 @@ builds-on: st.m1.distributions
 example: st.m1.inference.eg
 quiz: quizzes/m1-inference.json
 reference: [inference-preview]
+terms: [Alternative hypothesis, Confidence interval, Hypothesis test, Level of significance, Null hypothesis, p-value, Test statistic]
 ---
 
 # Statistical inference and interpretation

@@ -6,6 +6,7 @@ objectives: [st.m10.o1, st.m10.o5]
 builds-on: st.m9.interpreting
 quiz: quizzes/m10-foundations.json
 reference: [hypothesis-testing-steps, independent-and-paired-designs, choosing-a-two-sample-test]
+terms: [Standard error]
 ---
 
 # Foundations of two-sample testing

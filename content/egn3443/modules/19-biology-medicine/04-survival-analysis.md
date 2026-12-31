@@ -6,6 +6,7 @@ objectives: [st.m19.o4]
 example: st.m19.survival.eg
 exercise: st.m19.survival.ex
 reference: [survival-analysis]
+terms: [Survival function, Hazard, Censoring, Kaplan–Meier estimate]
 ---
 
 # Survival analysis

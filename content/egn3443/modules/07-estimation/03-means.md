@@ -7,6 +7,7 @@ builds-on: st.m7.sampling-clt
 example: st.m7.means.eg
 exercise: st.m7.means.ex
 reference: [confidence-interval-mean, clt-for-inference]
+terms: [Confidence interval, Confidence level, Critical value, Degrees of freedom, Margin of error, Standard error, t-distribution]
 ---
 
 # Confidence intervals for means

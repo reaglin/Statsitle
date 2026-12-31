@@ -6,6 +6,7 @@ objectives: [st.m14.o1]
 example: st.m14.introduction.eg
 exercise: st.m14.introduction.ex
 reference: [familywise-error, one-way-anova]
+terms: [Analysis of variance, Level of significance, t-test]
 ---
 
 # Introduction to ANOVA

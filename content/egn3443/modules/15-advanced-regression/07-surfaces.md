@@ -7,6 +7,7 @@ builds-on: st.m15.fractional
 example: st.m15.surface.eg
 exercise: st.m15.surface.ex
 reference: [response-surfaces]
+terms: [Stationarity, Response surface, Stationary point, Central composite design]
 ---
 
 # Response surfaces

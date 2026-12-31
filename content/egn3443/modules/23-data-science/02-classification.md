@@ -6,6 +6,7 @@ objectives: [st.m23.o2]
 example: st.m23.classification.eg
 quiz: quizzes/m23-classification.json
 reference: [classification-measures]
+terms: [ROC curve, Confusion matrix, Precision (classification), Recall (classification), F1 score, Class imbalance, Logistic regression]
 ---
 
 # Classification and its measures

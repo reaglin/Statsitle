@@ -29,6 +29,7 @@
         "n"
       ],
       "correct": [0],
+      "hints": ["", "This is worked out from the measurements in a sample. A bar over a Latin letter is the clue.", "This is the spread of the values in a sample, and it is worked out from them.", ""],
       "explanation": "Parameters, which describe the population, are written with Greek letters: μ for the mean, σ for the standard deviation. x̄ and s are calculated from a sample, and n is the sample size."
     },
     {
@@ -56,6 +57,7 @@
         "None: it is a specification written for the shipment"
       ],
       "correct": [0],
+      "hints": ["", "Read who the sentence is about: it says something about more than the 30 bolts.", "Probability starts from a known population. Here the mean of the shipment is what they want to find out.", ""],
       "explanation": "The statement is about the whole shipment, which was not all tested, and says how sure it is. That is inference (a confidence interval, Module 7). A description of the 30 bolts alone would be descriptive."
     },
     {
@@ -83,6 +85,7 @@
         "Nothing can be said without the fills to more decimals"
       ],
       "correct": [0],
+      "hints": ["", "Look at the lowest fill of each machine, not only at the mean.", "Some of machine B's bags are over 25 kg, but look at what happens at its other end.", ""],
       "explanation": "The mean alone hides the difference. Machine B's spread takes some fills below 24.5 kg, so it makes out-of-specification bags while machine A, with the same mean, does not."
     }
   ]

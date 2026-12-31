@@ -6,6 +6,7 @@ objectives: [st.m13.o1, st.m13.o2]
 example: st.m13.foundations.eg
 quiz: quizzes/m13-foundations.json
 reference: [validation-residual-plots, validation-assumptions]
+terms: [Regression, Residual]
 ---
 
 # Foundations of regression validation

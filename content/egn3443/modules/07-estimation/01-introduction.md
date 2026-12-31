@@ -6,6 +6,7 @@ objectives: [st.m7.o1]
 example: st.m7.introduction.eg
 quiz: quizzes/m7-introduction.json
 reference: [point-estimators, variance-standard-deviation]
+terms: [Sample mean, Parameter, Sampling distribution, Standard deviation, Standard error, Statistic, Variance]
 ---
 
 # Introduction to point estimation

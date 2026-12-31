@@ -21,6 +21,26 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
+## Round — 4.0.0 (Learning Core 4.0.3), 2026-12-30: the new window, and Module 1 as the pilot
+
+Open `manual-test\Statistle.exe`. This replaces round 3.6.1 below, which is skipped (Ron, 2026-12-30). Only Module 1 has the new writing
+so far. Plan rows X.1–X.6. About 15 minutes.
+
+1. Sign in and open **1.4 Probability distributions**. The lesson is in pages. Press **Next** at the top right again and again: every page, the
+   examples, a finished writing answer, each question, the Laboratory, the Review, then 1.5. **Previous** comes back the same way.
+2. The **Exercise tab now stands before the Laboratory** (Ctrl+3 and Ctrl+4).
+3. In 1.4's questions, press **Hint** on question 1: it takes one answer away and says why. The module check (1.7) has no hints.
+4. On the **Laboratory** tab of 1.4, write a sentence for question 1. A term gets a ✓ when you use it. Go to 1.5 and back: your sentence is still there.
+5. On the left, under Module 1, press **Glossary**. It opens in its own window with Module 1's terms, each with an example sentence. Close it: you are
+   where you were in 1.4. Press a key term in the lesson: the Glossary opens at that term.
+6. Under Module 1, press **Outcomes**. Choose each of the five. Is the level right, and is the example answer one you would accept from a student?
+7. Open **5.7** (the check) and find the question about a process controller's restarts: it shows two plots, the exponential first.
+8. Change a figure's values on an Example tab, use **Open in the Workbench**, and check an exercise (1.2): they work as before.
+9. **The question for you: is the Module 1 writing right for this book** (the writing labs, the outcomes, the term examples, the hints)? The other
+   modules follow it.
+
+---
+
 ## Round — 3.6.1 (Learning Core 3.6.6), 2026-12-22
 
 Open `manual-test\Statistle.exe` (built 2026-12-22 19:47, version 3.6.1). New since 3.6.0: the Astra/Neon round of 2026-12-19 and the

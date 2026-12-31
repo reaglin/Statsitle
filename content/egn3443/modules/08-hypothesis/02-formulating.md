@@ -7,6 +7,7 @@ builds-on: st.m8.foundations
 example: st.m8.formulating.eg
 quiz: quizzes/m8-formulating.json
 reference: [hypothesis-testing-steps]
+terms: [Alternative hypothesis]
 ---
 
 # Formulating the null and alternative hypotheses

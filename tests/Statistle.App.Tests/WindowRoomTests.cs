@@ -233,11 +233,11 @@ public sealed class WindowRoomTests
                     page.Path.Select(item);
                     WpfHost.Pump();
                     // Key terms are marked on the Learn page (a dotted underline, the first use of each).
-                    Assert.True(page.LearnView.TermCount > 0);
+                    Assert.True(page.LearnView.Terms(content.Package.Glossary) > 0);
                     // A note on a paragraph: a ✎ after it, a count on the tab and in the path, and on the My notes page.
                     page.AddNoteOnLearn(1, "Ask about the trimmed mean in class.");
                     WpfHost.Pump();
-                    Assert.Equal(1, page.LearnView.NoteMarkCount);
+                    Assert.Equal(1, page.LearnView.Notes());
                     Assert.Equal("My notes (1)", page.NotesTab.Header);
                     Assert.Contains("✎ 1 note", page.Path.NodeOf(item)!.Detail, StringComparison.Ordinal);
                     Assert.Contains("1 note on 1 item", page.Path.Notes.Detail, StringComparison.Ordinal);
@@ -246,14 +246,18 @@ public sealed class WindowRoomTests
                     WpfHost.Pump();
                     Assert.Contains("This screen: My notes", page.HelpMarkdownShown, StringComparison.Ordinal);
 
-                    // The Glossary page, at a term, with the way back to the item.
+                    // The Glossary, at a term, in its own window: the lesson stays where it was.
                     page.Path.Select(item);
                     WpfHost.Pump();
                     var mean = content.Package.Glossary.Find("sample mean")!;
-                    page.ShowGlossaryPage(mean);
+                    App.SetUpLearning();
+                    CoursePage.PlaceTool = t => { t.WindowStartupLocation = WindowStartupLocation.Manual; t.Left = t.Top = -32000; t.ShowInTaskbar = t.ShowActivated = false; };
+                    page.ShowGlossary(mean);
                     WpfHost.Pump();
-                    Assert.Same(mean, page.GlossaryTermShown);
-                    Assert.Contains("This screen: Glossary", page.HelpMarkdownShown, StringComparison.Ordinal);
+                    Assert.IsType<global::Learning.Wpf.GlossaryWindow>(global::Learning.Wpf.ToolShelf.OpenWindow("glossary"));
+                    Assert.Same(item, page.CurrentItem);
+                    global::Learning.Wpf.ToolShelf.CloseAll();
+                    CoursePage.PlaceTool = null;
 
                     // A part's page: what it is, its modules; Part II is in development.
                     var part2 = page.Path.Parts.ElementAt(1);

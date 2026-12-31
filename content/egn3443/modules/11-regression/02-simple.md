@@ -7,6 +7,7 @@ builds-on: st.m11.foundations
 example: st.m11.simple.eg
 exercise: st.m11.simple.ex
 reference: [simple-linear-regression, correlation]
+terms: [Residual]
 ---
 
 # Simple linear regression

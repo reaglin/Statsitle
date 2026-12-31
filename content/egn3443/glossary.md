@@ -10,6 +10,8 @@ uses it: point at it to read its meaning.
 Also: alternative hypotheses, H1
 The claim a test looks for evidence of, such as "the mean strength is above 50 MPa". The data support it only when they lead us to reject the null hypothesis.
 
+Example: For a machine set to 25.000 mm, the alternative hypothesis is that the mean is no longer 25.000 mm.
+
 ## Analysis of variance
 Also: ANOVA
 A test of whether the means of three or more groups differ, made by comparing the variation between the groups with the variation within them.
@@ -17,9 +19,13 @@ A test of whether the means of three or more groups differ, made by comparing th
 ## Bimodal
 A distribution with two peaks, often a sign that the data come from two different sources mixed together.
 
+Example: Shaft diameters from two machines with different settings can be bimodal, with one peak at 24.96 mm and one at 25.04 mm.
+
 ## Box plot
 Also: box plots, boxplot, boxplots
 A picture of the five-number summary: a box from the first to the third quartile with a line at the median, whiskers to the data within 1.5 IQR, and points beyond them as outliers.
+
+Example: Three box plots side by side show at a glance which of three machines has the widest spread.
 
 ## Central limit theorem
 The rule that the sampling distribution of the sample mean is close to normal for a large enough sample, whatever the shape of the population (as long as its variance is finite), with standard error σ/√n.
@@ -36,9 +42,13 @@ The share of the variation in the response that a regression explains, from 0 (n
 Also: CV
 The standard deviation divided by the mean, often as a percent: spread compared with size, so two scales can be compared.
 
+Example: A standard deviation of 5 mm is a coefficient of variation of 5 % for a 100 mm bolt, but only 0.05 % for a 10 m beam.
+
 ## Confidence interval
 Also: confidence intervals
 An interval calculated from a sample by a method that gives intervals containing the true value in a stated share of repeated samples, such as 95 %.
+
+Example: From 16 housings, the 95 % confidence interval for the day's mean bore is 24.9997 to 25.0083 mm.
 
 ## Confidence level
 Also: confidence levels
@@ -90,9 +100,13 @@ An experiment that runs every combination of the levels of two or more factors, 
 Also: histograms
 A bar chart of how many values fall in each of a row of equal bins: the shape of the data.
 
+Example: A histogram of 20 cycle times, with a bar for every 2 seconds, shows that most cycles take between 42 and 46 seconds.
+
 ## Hypothesis test
 Also: hypothesis tests, hypothesis testing, significance test
 A rule for deciding, from a sample, whether the data are strong enough evidence against a null hypothesis.
+
+Example: To check whether a machine is still centered on 25.000 mm, an engineer measures 16 parts and does a hypothesis test on their mean.
 
 ## Independent events
 Two events where knowing one happened does not change the probability of the other: P(A and B) = P(A)·P(B).
@@ -100,6 +114,8 @@ Two events where knowing one happened does not change the probability of the oth
 ## Interquartile range
 Also: IQR
 The spread of the middle half of the data: the third quartile minus the first.
+
+Example: If the first quartile is 80 mm and the third is 90 mm, the interquartile range is 10 mm.
 
 ## Kurtosis
 How heavy the tails of a distribution are compared with a normal distribution.
@@ -112,6 +128,8 @@ The way regression chooses its line: the one that makes the sum of the squared r
 Also: significance level
 The probability of a Type I error that a test allows, often 0.05; reject the null hypothesis when the p-value is below it.
 
+Example: With a level of significance of 0.05, a p-value of 0.0639 is not small enough to reject the null hypothesis.
+
 ## Margin of error
 The half-width of a confidence interval: how far the estimate may be from the true value at the stated confidence.
 
@@ -123,8 +141,12 @@ The sum of the values divided by how many there are; the balance point of the da
 Also: medians
 The middle value when the data are in order (the average of the two middle values for an even count); half the data lie on each side.
 
+Example: For repair times of 2, 3, 3, 4 and 28 hours the median is 3 hours, while the mean is 8 hours.
+
 ## Mode
 The value, or the bin, that occurs most often.
+
+Example: If a shift records 14 scratches, 6 dents and 3 cracks, the mode of the defect types is "scratch".
 
 ## Multiple regression
 Also: multiple linear regression
@@ -138,17 +160,25 @@ A test that does not assume a normal distribution, usually working with ranks (M
 Also: normal distributions, Gaussian distribution, bell curve
 The symmetric, bell-shaped continuous distribution set by its mean μ and standard deviation σ; about 95 % of its values lie within 2σ of μ.
 
+Example: Fill volumes with a mean of 500 mL and a standard deviation of 4 mL follow a normal distribution, so about 95 % of the bottles hold 492 to 508 mL.
+
 ## Null hypothesis
 Also: null hypotheses, H0
 The claim of no effect or no difference that a test assumes and tries to find evidence against.
+
+Example: For a machine set to 25.000 mm, the null hypothesis is that the mean is still 25.000 mm.
 
 ## Outlier
 Also: outliers
 A value far from the rest of the data, often taken as one beyond 1.5 IQR outside the quartiles. Check it before you remove it.
 
+Example: Among wheel nuts tightened to about 120 N·m, one at 104.5 N·m is an outlier, and someone should look at that wheel.
+
 ## p-value
 Also: p-values, p value, p values
 The probability, if the null hypothesis were true, of a result at least as extreme as the one observed. A small p-value says the data would be unusual if the null hypothesis were true.
+
+Example: A p-value of 0.0639 means that, if the machine were on target, a result at least this far off would still come up about 6 times in 100.
 
 ## Paired samples
 Also: paired data, paired t-test, paired t test
@@ -158,19 +188,29 @@ Two measurements on the same units (before and after, two gauges on each part); 
 Also: parameters
 A number that describes a whole population, such as μ or σ; it is estimated from a sample by a statistic.
 
+Example: The mean strength of all the concrete in a deck, μ, is a parameter: nobody can test every cubic meter, so it is estimated.
+
 ## Percentile
 Also: percentiles, quantile, quantiles
 The value below which a stated share of the data lie: the 90th percentile has 90 % of the data below it.
 
+Example: If the 95th percentile of the response times is 1.8 seconds, 95 of every 100 requests are answered faster than that.
+
 ## Poisson distribution
 The discrete distribution of the number of events in a fixed interval when they happen independently at a steady rate λ; its mean and variance are both λ.
+
+Example: Calls to a help desk that come at random, 3 an hour on average, follow a Poisson distribution; an hour with no call has probability 0.0498.
 
 ## Binomial distribution
 The discrete distribution of the number of successes in n independent trials, each with the same probability p.
 
+Example: The number of faulty chips among 20, when each has a 5 % chance of being faulty, follows a binomial distribution with a mean of 1.
+
 ## Population
 Also: populations
 Every unit the question is about, such as every bolt a machine will make; usually too many to measure, so a sample is taken.
+
+Example: To judge a shipment of 10,000 bolts, the population is all 10,000, not only the ones that were tested.
 
 ## Power of a test
 Also: statistical power
@@ -188,6 +228,8 @@ The curve of a continuous distribution; the probability of a range is the area u
 Also: random variables
 A quantity whose value is set by chance, such as the number of defects or a lifetime.
 
+Example: The number of faulty chips in a sample of 20 is a random variable: it can be 0, 1, 2 and so on, and chance decides which.
+
 ## Regression
 Also: linear regression, simple linear regression, regression line
 A model that predicts a response from one or more predictors, fitted by least squares.
@@ -200,6 +242,8 @@ An observed value minus the value the model predicts for it. Their pattern shows
 Also: samples
 The units actually measured, chosen from the population; a statistic from it estimates the population's parameter.
 
+Example: Twenty cylinders cast while a bridge deck is poured are a sample of the concrete in the whole deck.
+
 ## Sampling distribution
 Also: sampling distributions
 The distribution of a statistic, such as the sample mean, over all the samples that could be taken.
@@ -208,9 +252,13 @@ The distribution of a statistic, such as the sample mean, over all the samples t
 Also: skew, skewed
 How lopsided a distribution is; it is named by its long tail (right-skewed has the long tail to the right).
 
+Example: Repair times usually have positive skewness: most repairs are quick, and a few take very long.
+
 ## Standard deviation
 Also: standard deviations, sample standard deviation, SD
 The typical distance of the values from their mean, in the data's own units: the square root of the variance.
+
+Example: Slumps of 75, 80, 85, 90 and 95 mm have a mean of 85 mm and a standard deviation of 7.91 mm.
 
 ## Standard error
 Also: standard errors, SE
@@ -219,6 +267,8 @@ The standard deviation of a statistic over repeated samples, such as σ/√n for
 ## Statistic
 Also: sample statistic
 A number calculated from a sample, such as x̄ or s, used to estimate a population parameter.
+
+Example: The mean of 20 tested cylinders, x̄ = 32.3 MPa, is a statistic; another 20 cylinders would give a slightly different one.
 
 ## t-distribution
 Also: t distribution, Student's t
@@ -231,6 +281,8 @@ A test of means that uses the t-distribution because σ is estimated from the da
 ## Test statistic
 Also: test statistics
 The number a test calculates from the sample (z, t, χ², F) and compares with its distribution.
+
+Example: A mean 0.004 mm above target with a standard error of 0.002 mm gives a test statistic of t = 2.00.
 
 ## Type I error
 Also: Type I errors
@@ -247,12 +299,16 @@ A distribution where every value in a range is equally likely.
 Also: variances, sample variance
 The average squared distance of the values from their mean (dividing by n − 1 for a sample): the square of the standard deviation.
 
+Example: Slumps of 75, 80, 85, 90 and 95 mm have a variance of 62.5 mm²; its square root, 7.91 mm, is the standard deviation.
+
 ## Weibull distribution
 The flexible continuous distribution of lifetimes and strengths, set by a shape β and a scale η; used in reliability.
 
 ## z-score
 Also: z-scores, z score, standardized value
 How many standard deviations a value is from the mean: (x − μ)/σ.
+
+Example: When the mean is 500 mL and the standard deviation is 4 mL, a bottle with 492 mL has a z-score of −2.
 
 ## Econometrics
 Regression and the other methods of statistics applied to economic data, which are usually observational rather than from experiments.

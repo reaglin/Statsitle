@@ -7,6 +7,7 @@ builds-on: st.m12.fit
 example: st.m12.building.eg
 exercise: st.m12.building.ex
 reference: [model-building, multiple-regression]
+terms: [Multiple regression]
 ---
 
 # Building and evaluating multiple regression models

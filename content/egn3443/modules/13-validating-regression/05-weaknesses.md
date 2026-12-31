@@ -7,6 +7,7 @@ builds-on: st.m13.cross-validation
 example: st.m13.weaknesses.eg
 exercise: st.m13.weaknesses.ex
 reference: [validation-diagnostics]
+terms: [Multiple regression, Outlier, Regression]
 ---
 
 # Diagnosing model weaknesses

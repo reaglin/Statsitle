@@ -28,7 +28,7 @@ Part I fitted straight lines and planes (Modules 11–13) and compared group mea
 
 **Experiments that are planned.** A *two-level factorial* runs every combination of the factors' low and high settings and estimates each factor's effect and every interaction from the same runs. A *fractional factorial* runs only a planned part of them, and pays for it with aliases. A *response surface* fits a curved model near the best settings and finds where the response peaks.
 
-This module has seven topics and a module check. Each topic has four lesson tabs (and My notes, for your own notes):
+This module has seven topics and a module check. Each topic has these lesson tabs (and My notes, for your own notes):
 
 - **Learn** explains the idea, gives the formulas with their sources, works a case from its numbers, and shows the Python and R.
 - **Example** has an example to try: the Workbench's analysis on data, worked out again as you change a setting, with its figure. The last example is the item's worked example, with its data, every result and the program's own Python and R.

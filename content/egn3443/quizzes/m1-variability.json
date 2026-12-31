@@ -46,6 +46,7 @@
         "Bimodal, with a second peak at the high end"
       ],
       "correct": [0],
+      "hints": ["", "The long whisker and the separate points are on the right, among the large values.", "The two points are on the same side, and one whisker is much longer than the other.", ""],
       "explanation": "The values above the median are spread over a long distance (long right whisker, outliers on the right), while those below are bunched up. A long tail of large values is positive skew. Repair times are often right-skewed: most are quick, a few take very long."
     },
     {
@@ -60,6 +61,7 @@
         "The measuring gauge is perfect, so it shows every detail"
       ],
       "correct": [0],
+      "hints": ["", "A normal distribution has one peak, in the middle. These diameters are rare at 25.00 mm.", "Too few classes would hide peaks, not make more of them.", ""],
       "explanation": "Two peaks usually mean two groups mixed together: two machines or two shifts with different settings. Split the data by machine, shift or material and look at each group's histogram; each is likely to have one peak."
     },
     {
@@ -74,6 +76,7 @@
         "No variation: the mean is still within the tolerance"
       ],
       "correct": [0],
+      "hints": ["", "Common-cause variation is there all the time. This change came at one moment.", "A measurement error would go up and down. This change came once and stayed.", ""],
       "explanation": "A sudden shift that stays is the sign of a specific, assignable event (a changed drill, a new setting): a special cause. It is found and removed. Common-cause variation is the steady random spread present all the time."
     },
     {
@@ -88,6 +91,7 @@
         "Neither delivers any outside the tolerance, because the mean is 100.0 Ω"
       ],
       "correct": [0],
+      "hints": ["", "The means are equal, but the share outside also depends on how far the values spread.", "Compare the standard deviations: the resistors of one supplier stay much closer to 100 Ω.", ""],
       "explanation": "For A, 2 Ω is 4 standard deviations, so almost no resistor is outside the tolerance. For B, 2 Ω is only 1.33 standard deviations, so a noticeable share (about 18 % for a normal distribution, Module 5) falls outside. The spread, not the mean, decides it here."
     }
   ]

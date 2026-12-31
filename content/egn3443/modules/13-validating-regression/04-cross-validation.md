@@ -7,6 +7,7 @@ builds-on: st.m13.residuals
 example: st.m13.cross-validation.eg
 exercise: st.m13.cross-validation.ex
 reference: [validation-cross-validation]
+terms: [Multiple regression, Training set, Cross-validation]
 ---
 
 # Cross-validation techniques

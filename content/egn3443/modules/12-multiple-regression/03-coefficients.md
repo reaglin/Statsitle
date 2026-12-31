@@ -7,6 +7,7 @@ builds-on: st.m12.specification
 example: st.m12.coefficients.eg
 exercise: st.m12.coefficients.ex
 reference: [multiple-regression]
+terms: [Standard error, t-test]
 ---
 
 # Interpreting regression coefficients

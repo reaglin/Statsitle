@@ -7,6 +7,7 @@ builds-on: st.m5.introduction
 example: st.m5.uniform.eg
 exercise: st.m5.uniform.ex
 reference: [uniform-distribution, probability-density-function]
+terms: [Uniform distribution, Variance]
 ---
 
 # The uniform distribution

@@ -7,6 +7,7 @@ builds-on: st.m10.designs
 example: st.m10.assumptions.eg
 exercise: st.m10.assumptions.ex
 reference: [checking-assumptions, two-proportion-z-test, rank-tests]
+terms: [Median, Variance]
 ---
 
 # Assumptions and conditions

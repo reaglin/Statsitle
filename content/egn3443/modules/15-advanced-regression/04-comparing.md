@@ -7,6 +7,7 @@ builds-on: st.m15.nonlinear
 example: st.m15.comparing.eg
 quiz: quizzes/m15-comparing.json
 reference: [advanced-regression, nonlinear-regression]
+terms: [Residual]
 ---
 
 # Checking and comparing models

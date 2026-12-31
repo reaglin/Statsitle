@@ -6,6 +6,7 @@ objectives: [st.m19.o2]
 example: st.m19.epidemiology.eg
 exercise: st.m19.epidemiology.ex
 reference: [epidemiology-measures]
+terms: [Prevalence, Incidence, Relative risk, Odds ratio, Cohort study, Case-control study, Confounder]
 ---
 
 # Epidemiology

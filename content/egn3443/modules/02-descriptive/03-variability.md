@@ -7,6 +7,7 @@ builds-on: st.m2.central-tendency
 example: st.m2.variability.eg
 exercise: st.m2.variability.ex
 reference: [variance-standard-deviation, quartiles-and-outliers]
+terms: [Coefficient of variation, Degrees of freedom, Interquartile range, Sample mean, Standard deviation, Variance]
 ---
 
 # Measures of variability

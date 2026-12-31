@@ -7,6 +7,7 @@ builds-on: st.m7.introduction
 example: st.m7.sampling-clt.eg
 exercise: st.m7.sampling-clt.ex
 reference: [clt-for-inference]
+terms: [Central limit theorem, Population, Sampling distribution, Skewness, Standard error]
 ---
 
 # Sampling distributions and the central limit theorem

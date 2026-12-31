@@ -6,6 +6,7 @@ objectives: [st.m22.o4]
 example: st.m22.correlation.eg
 exercise: st.m22.correlation.ex
 reference: [correlation-causation]
+terms: [Correlation, Confounder, Reverse causation, Simpson's paradox]
 ---
 
 # Correlation, causation and confounding

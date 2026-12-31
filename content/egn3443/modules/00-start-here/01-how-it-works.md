@@ -5,6 +5,7 @@ minutes: 20
 objectives: [st.m0.o1]
 quiz: quizzes/m0-how-it-works.json
 reference: [using-statistics-plus]
+terms: [F1 score]
 ---
 
 # How Statistics+ works
@@ -51,8 +52,8 @@ Every item has the same tabs, in three colors. The green ones are for learning: 
 |---|---|---|
 | **Learn** | Ctrl+1 | The lesson: the idea, the formula, a small case worked by hand, and the Python and R |
 | **Example** | Ctrl+2 | Examples to try, each with a figure, and a worked analysis on an engineering dataset: the data, every result, the figures and the code |
-| **Laboratory** | Ctrl+3 | Work outside the book. Statistics+ has none of its own yet; instructors who teach with the book may contribute one |
-| **Exercise** | Ctrl+4 | Your turn: a new dataset to work, or questions to answer |
+| **Exercise** | Ctrl+3 | Your turn: a new dataset to work, or questions to answer one at a time |
+| **Laboratory** | Ctrl+4 | Questions to answer in writing with the item's key terms. What you write is kept; it is not graded. Instructors who teach with the book may add work of their own |
 | **Review** | Ctrl+5 | What the item helps you do, and how to check yourself before the module check |
 | **Reference** | Ctrl+6 | The formulas, the Python and R functions, and the sources, to look back at |
 | **Resources** | Ctrl+7 | Readings, data and tools on the web for the item |
@@ -66,7 +67,7 @@ Material that instructors have contributed shows on the tab it was written for, 
 
 **Feedback about a page.** Something wrong, unclear or missing? On the Feedback tab, **Send feedback…** opens the feedback form in your browser, told which page you are on (untick **About this page** for the whole book). Nothing from your progress file is sent.
 
-**Key terms.** A key term has a dotted underline the first time a page uses it. Point at it to read what it means; click it to open the **Glossary**.
+**Key terms.** A key term has a dotted underline the first time a page uses it. Point at it to read what it means; click it to open the **Glossary** in its own window, with examples and flashcards. Each module also has its own **Glossary** and **Outcomes**, above its items on the left.
 
 **Course links.** If your instructor gives you the course website and the course's address in your LMS (Canvas, Brightspace …), **Course Links…** under PlusBook Learning keeps them, with buttons that open them.
 

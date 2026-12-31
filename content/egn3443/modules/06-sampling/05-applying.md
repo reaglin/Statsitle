@@ -7,6 +7,7 @@ builds-on: st.m6.sample-size
 example: st.m6.applying.eg
 exercise: st.m6.applying.ex
 reference: [sampling-distribution-of-the-mean]
+terms: [Hypothesis test, Sampling distribution, Standard error]
 ---
 
 # Interpreting and applying sampling distributions

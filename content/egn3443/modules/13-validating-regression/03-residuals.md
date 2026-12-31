@@ -7,6 +7,7 @@ builds-on: st.m13.assumptions
 example: st.m13.residuals.eg
 exercise: st.m13.residuals.ex
 reference: [validation-residual-plots]
+terms: [Outlier, Residual]
 ---
 
 # Residual analysis

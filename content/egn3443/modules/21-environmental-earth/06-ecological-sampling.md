@@ -6,6 +6,7 @@ objectives: [st.m21.o6]
 example: st.m21.ecology.eg
 exercise: st.m21.ecology.ex
 reference: [ecological-sampling]
+terms: [Mark–recapture, Shannon index]
 ---
 
 # Ecological sampling

@@ -7,6 +7,7 @@ builds-on: st.m4.pmf
 example: st.m4.expected-value.eg
 exercise: st.m4.expected-value.ex
 reference: [expected-value-variance, probability-mass-function]
+terms: [Expected value, Sample mean, Standard deviation, Variance]
 ---
 
 # Expected value and variance

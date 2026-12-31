@@ -7,6 +7,7 @@ builds-on: st.m6.introduction
 example: st.m6.parameters-statistics.eg
 quiz: quizzes/m6-parameters.json
 reference: [parameters-and-statistics, mean-median-mode, variance-standard-deviation]
+terms: [Parameter, Population, Sample, Standard deviation, Statistic]
 ---
 
 # Population parameters vs sample statistics

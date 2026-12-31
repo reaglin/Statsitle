@@ -115,7 +115,8 @@
       "id": "q9",
       "kind": "choice",
       "objective": "st.m2.o3",
-      "prompt": "A plant's sensor network was polled twenty times, and the time for each reply was logged in milliseconds (ms). Look at the histogram of the twenty reply times. How is this distribution shaped?\n[[figure: st.m2.selecting.eg 1]]",
+      "prompt": "A plant's sensor network was polled twenty times, and the time for each reply was logged in milliseconds (ms). Look at the histogram of the twenty reply times. How is this distribution shaped?",
+      "figure": "figure: st.m2.selecting.eg 1",
       "options": [
         "Positively (right) skewed",
         "Negatively (left) skewed",

@@ -28,7 +28,7 @@ This module shows **how statistics is used in biology and medicine**. It does no
 
 **The data in this module are illustrative** (made up for this book, and labelled as such), except the beetle data of item 19.6, which are a classic published data set (Bliss, 1935). None of the illustrative numbers describe a real drug, disease or population.
 
-This module has six topics and a module check. Each topic is an item with four lesson tabs (and My notes, for your own notes):
+This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 
 - **Learn** explains how the field uses the method, works a small case, and shows the Python and R.
 - **Example** has an example to try, with a figure that moves as you change the data, and the worked example with every result and the code.

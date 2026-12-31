@@ -6,6 +6,7 @@ objectives: [st.m21.o5]
 example: st.m21.quakes.eg
 exercise: st.m21.quakes.ex
 reference: [earthquake-statistics]
+terms: [Hazard, Gutenberg–Richter law]
 ---
 
 # Earthquakes and natural hazards

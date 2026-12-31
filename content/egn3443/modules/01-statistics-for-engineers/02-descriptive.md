@@ -7,6 +7,7 @@ builds-on: st.m1.introduction
 example: st.m1.descriptive.eg
 exercise: st.m1.descriptive.ex
 reference: [descriptive-statistics, mean-median-mode, variance-standard-deviation, quartiles-and-outliers]
+terms: [Coefficient of variation, Interquartile range, Median, Mode, Percentile, Skewness, Standard deviation, Variance]
 ---
 
 # Descriptive statistics

@@ -6,6 +6,7 @@ objectives: [st.m22.o5]
 example: st.m22.psychometrics.eg
 exercise: st.m22.psychometrics.ex
 reference: [psychometrics-norms]
+terms: [Percentile, z-score, Norm group, Standard score, Standard error of measurement, Factor analysis]
 ---
 
 # Psychometrics: scores, norms and percentiles

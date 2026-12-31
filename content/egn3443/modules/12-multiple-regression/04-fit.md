@@ -7,6 +7,7 @@ builds-on: st.m12.coefficients
 example: st.m12.fit.eg
 exercise: st.m12.fit.ex
 reference: [multiple-regression, model-building]
+terms: [Coefficient of determination, F-test]
 ---
 
 # Assessing model fit

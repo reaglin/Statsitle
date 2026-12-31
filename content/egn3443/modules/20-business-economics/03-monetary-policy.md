@@ -6,6 +6,7 @@ objectives: [st.m20.o3]
 example: st.m20.monetary.eg
 exercise: st.m20.monetary.ex
 reference: [monetary-policy-taylor-rule]
+terms: [Multiple regression, Price index, Inflation, Taylor rule, Output gap]
 ---
 
 # Monetary policy

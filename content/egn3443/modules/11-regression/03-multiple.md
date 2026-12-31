@@ -7,6 +7,7 @@ builds-on: st.m11.simple
 example: st.m11.multiple.eg
 quiz: quizzes/m11-multiple.json
 reference: [multiple-regression-preview, simple-linear-regression]
+terms: [Multiple regression]
 ---
 
 # Multiple regression models (a preview)

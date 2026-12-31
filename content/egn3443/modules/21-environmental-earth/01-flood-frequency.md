@@ -6,6 +6,7 @@ objectives: [st.m21.o1]
 example: st.m21.floods.eg
 exercise: st.m21.floods.ex
 reference: [flood-frequency-analysis]
+terms: [Skewness, Annual maximum, Exceedance probability, Return period, Frequency factor, Gumbel distribution, Log-Pearson Type III, Lognormal distribution]
 ---
 
 # Frequency analysis of floods and rainfall

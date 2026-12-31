@@ -7,6 +7,7 @@ builds-on: st.m10.proportions
 example: st.m10.interpreting.eg
 exercise: st.m10.interpreting.ex
 reference: [two-sample-decisions, type-i-ii-errors-power, two-sample-t-tests]
+terms: [Type I error, Type II error]
 ---
 
 # Interpreting results and making decisions

@@ -142,8 +142,11 @@ public partial class MainWindow
             ShowWorkbench();
             _workspace.Status = "The Workbench, the calculator (it is in PlusBook Tools too). Course (Ctrl+L) takes you back.";
         };
+        _coursePage.CanOpenItems = () => !IsLearnerScreenShown;
+        _coursePage.CourseRequested += ShowCourse;
         CoursePane.Content = _coursePage;
         Closing += (_, _) => EndSession();
+        Closed += (_, _) => global::Learning.Wpf.ToolShelf.CloseAll();
         UpdateLearnerUi();
     }
 
@@ -173,6 +176,7 @@ public partial class MainWindow
             StartIdleLock();
         }
 
+        global::Learning.Wpf.ToolShelf.CloseAll();   // the Glossary goes with the learner who opened it
         _learnerScreen.Show(banner, selectProfileId);
         SetLearnerOverlay(true);
     }

@@ -8,7 +8,7 @@ namespace Statistle.App.Learning;
 /// <summary>
 /// Learning Core 3.5's parts in the Course (3.5.0 on Learning Core 3.6.1, Ron 2026-12-16; LearningCore docs/OWN-WINDOW-3.5.md): the
 /// item's tabs in three groups, each its own color (W.21); Next and Previous through the learning tabs to the next item (Learn →
-/// Example → Laboratory → Exercise → Review → the next item's Learn, a tab with nothing on it skipped); and instructors' contributions,
+/// Example → Exercise → Laboratory → Review → the next item's Learn, a tab with nothing on it skipped); and instructors' contributions,
 /// bundled and read live from softwareplus.ai, on the tabs they were written for (W.22).
 /// </summary>
 public sealed partial class CoursePage
@@ -76,7 +76,7 @@ public sealed partial class CoursePage
         _flow.HasStep = step => step switch
         {
             LearningStep.Example => _exampleTitles.Count > 0 || Contributed("example") > 0,
-            LearningStep.Laboratory => Contributed("laboratory") > 0,
+            LearningStep.Laboratory => HasWritingLab || Contributed("laboratory") > 0,
             LearningStep.Exercise => _hasExercise || Contributed("exercise") > 0,
             _ => true,
         };
@@ -163,15 +163,15 @@ public sealed partial class CoursePage
         if (item.CompletesByReading && Progress.StateOf(item) != global::Learning.Core.Progress.ItemState.Complete)
             md.Append("- **Not complete yet:** this item is complete when you press **I have read this** on the Learn tab (Ctrl+1).\n");
         if (item.Kind == ItemKind.Assess)
-            md.Append("- Answer the questions on the Exercise tab (Ctrl+4); a wrong answer says which item to look at again.\n")
+            md.Append("- Answer the questions on the Exercise tab (Ctrl+3); a wrong answer says which item to look at again.\n")
               .Append("- When the check is complete, **Hand in a progress report** (top right) makes the signed PDF your instructor may ask for.\n");
         else
         {
             md.Append("- Say in your own words what the Learn tab (Ctrl+1) showed, then look back to see what you missed.\n");
             if (_content.Find(item.Exercise) is not null)
-                md.Append("- Work the Exercise (Ctrl+4) without looking at the Example; check it by hand, or in Python or R.\n");
+                md.Append("- Work the Exercise (Ctrl+3) without looking at the Example; check it by hand, or in Python or R.\n");
             else if (item.Quiz is not null)
-                md.Append("- Answer the questions on the Exercise tab (Ctrl+4) without looking back.\n");
+                md.Append("- Answer the questions on the Exercise tab (Ctrl+3) without looking back.\n");
             if (item.Module.Items.FirstOrDefault(i => i.Kind == ItemKind.Assess && i.Covers.Contains(item.Id, StringComparer.OrdinalIgnoreCase)) is { } check)
                 md.Append($"- The module check, **{check.Number} {check.Title}**, asks about this item.\n");
             md.Append(_session is null
@@ -215,9 +215,10 @@ public sealed partial class CoursePage
             : "# Laboratory\n\nNo laboratory exercise for this item. Your instructor may give you lab work in your course's own materials.\n\n" +
               "*Instructors who teach with the book: you can contribute laboratory or other exercises from the Feedback tab (Contribute…).*") +
             ContributionCatalog.Markdown(labs);
-        _labTab.Header = labs.Count > 0 ? "Laboratory" : "Laboratory –";
-        _flow.SetTip(_labTab, labs.Count > 0 ? "Work outside the book for this item, contributed by an instructor who teaches with the book (Ctrl+3)"
-            : "No laboratory exercise for this item; an instructor may contribute one from the Feedback tab (Ctrl+3)");
+        ShowLaboratory(item, labs);
+        _labTab.Header = labs.Count > 0 || item.WordLab is not null ? "Laboratory" : "Laboratory –";
+        _flow.SetTip(_labTab, item.WordLab is not null ? "Questions to answer in writing with this item's key terms (Ctrl+4)" : labs.Count > 0 ? "Work outside the book for this item, contributed by an instructor who teaches with the book (Ctrl+4)"
+            : "No laboratory exercise for this item; an instructor may contribute one from the Feedback tab (Ctrl+4)");
         _review.Markdown = ReviewMarkdown(item) + ContributionCatalog.Markdown(_contributions.For(item.Id, "review"));
         var examples = _contributions.For(item.Id, "example");
         var exercises = _contributions.For(item.Id, "exercise");
@@ -239,8 +240,8 @@ public sealed partial class CoursePage
                 ? "## An exercise from an instructor\n\nThis item's exercise was contributed by an instructor who teaches with the book: open **Contributed by instructors** below. " +
                   "It is not checked by Statistics+; the item is complete when you press **I have read this** on the Learn tab."
                 : "## No exercise for this item\n\nThis item is complete when you have read it: press **I have read this** on the Learn tab.";
-            _flow.SetTip(_exerciseTab, exercises.Count > 0 ? "An exercise contributed by an instructor, under the page (Ctrl+4)"
-                : "This item has no exercise: it is complete when you have read it (Ctrl+4)");
+            _flow.SetTip(_exerciseTab, exercises.Count > 0 ? "An exercise contributed by an instructor, under the page (Ctrl+3)"
+                : "This item has no exercise: it is complete when you have read it (Ctrl+3)");
         }
         // a dash on a tab means nothing for this item (in the path it means in development): a screen reader says so in words
         foreach (var tab in new[] { _exampleTab, _labTab, _exerciseTab })

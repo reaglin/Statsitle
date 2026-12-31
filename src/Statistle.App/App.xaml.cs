@@ -99,6 +99,7 @@ public partial class App : Application
         global::Learning.Core.LearningApp.Name = "Statistics+";
         global::Learning.Wpf.LearningProgram.SiteFolder = "statistle";
         global::Learning.Wpf.LearningProgram.StoreId = "9MV608S7M9X6";
+        global::Learning.Wpf.ToolShelf.Register(global::Learning.Wpf.GlossaryWindow.Tool(Learning.CoursePage.CreateGlossary));
         var v = typeof(App).Assembly.GetName().Version;
         if (v is not null) global::Learning.Wpf.LearningProgram.Version = $"{v.Major}.{v.Minor}.{v.Build}";
     }

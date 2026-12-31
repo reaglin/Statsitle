@@ -6,6 +6,7 @@ objectives: [st.m24.o3]
 example: st.m24.winprob.eg
 exercise: st.m24.winprob.ex
 reference: [ratings-win-probability]
+terms: [Logistic regression, Elo rating, Win probability]
 ---
 
 # Ratings and win probability

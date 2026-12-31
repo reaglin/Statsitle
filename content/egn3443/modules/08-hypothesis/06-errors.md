@@ -7,6 +7,7 @@ builds-on: st.m8.applying
 example: st.m8.errors.eg
 exercise: st.m8.errors.ex
 reference: [type-i-ii-errors-power]
+terms: [Power of a test, Type I error, Type II error]
 ---
 
 # Type I and Type II errors

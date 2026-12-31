@@ -5,6 +5,7 @@ minutes: 30
 objectives: [st.m1.o1, st.m1.o5]
 quiz: quizzes/m1-introduction.json
 reference: [engineering-statistics, descriptive-statistics]
+terms: [Parameter, Population, Sample, Statistic]
 ---
 
 # Introduction to statistics in engineering

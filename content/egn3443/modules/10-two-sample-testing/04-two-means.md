@@ -7,6 +7,7 @@ builds-on: st.m10.assumptions
 example: st.m10.two-means.eg
 exercise: st.m10.two-means.ex
 reference: [two-sample-t-tests, paired-t-test]
+terms: [p-value, Standard error, Statistic, t-test]
 ---
 
 # Comparing two means

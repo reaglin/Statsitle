@@ -6,6 +6,7 @@ objectives: [st.m19.o3]
 example: st.m19.diagnostic.eg
 exercise: st.m19.diagnostic.ex
 reference: [diagnostic-tests]
+terms: [Sensitivity, Specificity, Positive predictive value, ROC curve]
 ---
 
 # Diagnostic tests

@@ -16,6 +16,7 @@
         "The heat's mean is exactly 421.5 MPa, the middle of the interval"
       ],
       "correct": [0],
+      "hints": ["", "The interval is about one number, the mean. Single bars spread much wider than it does.", "You could count the specimens in that range directly. An interval is built to say something about more than the pieces tested.", ""],
       "explanation": "A confidence interval for a mean is about the mean of the population (the heat), not about individual bars or specimens. Individual strengths spread much wider than the interval. 421.5 MPa, the middle, is the point estimate, not the exact mean."
     },
     {
@@ -30,6 +31,7 @@
         "It meets it only if every bar in the heat is above 431 MPa"
       ],
       "correct": [0],
+      "hints": ["", "A narrow interval is nicer, but what counts is where it lies compared with 400 MPa.", "The requirement here is on the mean, not on each bar, and 412 MPa is not the limit in the specification.", ""],
       "explanation": "Every plausible value of the mean, from 412 to 431 MPa, is above 400 MPa, so the data support the requirement on the mean. (A requirement on individual bars would need a different check.)"
     },
     {
@@ -44,6 +46,7 @@
         "The test failed, because p is not exactly equal to α = 0.05"
       ],
       "correct": [0],
+      "hints": ["", "A test can fail to find a difference, but it never proves that there is none.", "Rejecting needs p smaller than α. Compare 0.0639 with 0.05.", ""],
       "explanation": "p = 0.0639 is larger than α = 0.05, so H₀ is not rejected. That means the evidence is not strong enough, not that H₀ has been proved. A larger sample might detect a small difference."
     },
     {
@@ -58,6 +61,7 @@
         "Most pistons must be out of tolerance after this offset"
       ],
       "correct": [0],
+      "hints": ["", "The p-value says how sure we are of a difference, not how large it is. Compare 0.002 mm with the tolerance.", "A tiny difference can be real. With 10,000 pistons, even a very small one is found.", ""],
       "explanation": "With a very large sample, even a tiny real difference gives a small p-value. Whether it matters is an engineering question: 0.002 mm is 4 % of the 0.050 mm tolerance, far too small to matter. Statistical significance is not practical significance."
     },
     {
@@ -72,6 +76,7 @@
         "30 packages from the end of the shift, when the operator has time"
       ],
       "correct": [0],
+      "hints": ["", "The machine may still be warming up, so these packages stand for the start of the shift only.", "Choosing by how a package looks picks one kind of package on purpose.", ""],
       "explanation": "Inference needs a sample that represents the population. Packages spread at random over the shift represent it; the others are biased toward one time or one kind of package, and no calculation can correct that."
     },
     {
@@ -96,6 +101,7 @@
         "The interval from 64 parts is wider"
       ],
       "correct": [0],
+      "hints": ["", "The number of parts is four times larger, but the width depends on its square root.", "The spread s is the same, but the width also depends on how many parts were measured.", ""],
       "explanation": "The width is proportional to s / √n. Four times the parts gives √4 = 2 times smaller standard error, so the interval is about half as wide (a little less than half, because the t critical value also shrinks slightly)."
     }
   ]

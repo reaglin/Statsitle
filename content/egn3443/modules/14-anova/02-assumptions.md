@@ -7,6 +7,7 @@ builds-on: st.m14.introduction
 example: st.m14.assumptions.eg
 exercise: st.m14.assumptions.ex
 reference: [anova-assumptions, checking-assumptions, rank-tests]
+terms: [Analysis of variance, Median, Residual]
 ---
 
 # Assumptions underlying ANOVA

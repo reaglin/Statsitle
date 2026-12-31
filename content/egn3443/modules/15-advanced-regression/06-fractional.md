@@ -7,6 +7,7 @@ builds-on: st.m15.factorial
 example: st.m15.fractional.eg
 quiz: quizzes/m15-fractional.json
 reference: [factorial-designs]
+terms: [Factorial design, Fractional factorial design, Defining relation, Alias, Resolution]
 ---
 
 # Fractional factorial designs

@@ -7,6 +7,7 @@ builds-on: st.m1.variability
 example: st.m1.distributions.eg
 quiz: quizzes/m1-distributions.json
 reference: [distributions-preview]
+terms: [Normal distribution, Poisson distribution, Binomial distribution, Random variable, z-score]
 ---
 
 # Probability distributions

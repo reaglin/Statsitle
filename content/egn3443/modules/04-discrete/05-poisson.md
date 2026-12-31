@@ -7,6 +7,7 @@ builds-on: st.m4.binomial
 example: st.m4.poisson.eg
 exercise: st.m4.poisson.ex
 reference: [poisson-distribution, which-distribution]
+terms: [Poisson distribution]
 ---
 
 # The Poisson distribution

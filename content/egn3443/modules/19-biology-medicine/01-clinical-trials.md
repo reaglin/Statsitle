@@ -6,6 +6,7 @@ objectives: [st.m19.o1]
 example: st.m19.trials.eg
 exercise: st.m19.trials.ex
 reference: [clinical-trials]
+terms: [Clinical trial, Randomisation, Blinding, Placebo, Number needed to treat]
 ---
 
 # Clinical trials

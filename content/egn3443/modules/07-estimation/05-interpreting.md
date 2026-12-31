@@ -7,6 +7,7 @@ builds-on: st.m7.proportions
 example: st.m7.interpreting.eg
 quiz: quizzes/m7-interpreting.json
 reference: [interpreting-confidence-intervals]
+terms: [Confidence interval, Confidence level]
 ---
 
 # Interpreting confidence intervals

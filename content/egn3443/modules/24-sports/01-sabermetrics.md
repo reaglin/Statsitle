@@ -6,6 +6,7 @@ objectives: [st.m24.o1]
 example: st.m24.sabermetrics.eg
 exercise: st.m24.sabermetrics.ex
 reference: [sabermetrics]
+terms: [Sabermetrics, On-base percentage, Batting average, Regression to the mean]
 ---
 
 # Sabermetrics and moneyball

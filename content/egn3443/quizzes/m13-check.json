@@ -9,7 +9,8 @@
       "kind": "choice",
       "objective": "st.m13.o1",
       "lookAgain": "st.m13.foundations",
-      "prompt": "A centrifugal pump was run at 15 flow rates and a straight line fitted to its head against the flow: R² = 0.952, slope p < 0.0001. Here are the residuals against the fitted values. What do they say about the line?\n[[figure: st.m13.check.pump 2]]",
+      "prompt": "A centrifugal pump was run at 15 flow rates and a straight line fitted to its head against the flow: R² = 0.952, slope p < 0.0001. Here are the residuals against the fitted values. What do they say about the line?",
+      "figure": "figure: st.m13.check.pump 2",
       "options": [
         "The residuals arch, so the head follows a curve the line misses",
         "The residuals fan out, so the error spread grows with the head",
@@ -119,7 +120,8 @@
       "kind": "choice",
       "objective": "st.m13.o5",
       "lookAgain": "st.m13.refinement",
-      "prompt": "A fatigue specimen's crack length was measured every 5 000 load cycles, and a straight line fitted to length against cycles (R² = 0.85). The crack grows faster and faster. Here are the residuals. Which refinement fits the finding best?\n[[figure: st.m13.check.crack 2]]",
+      "prompt": "A fatigue specimen's crack length was measured every 5 000 load cycles, and a straight line fitted to length against cycles (R² = 0.85). The crack grows faster and faster. Here are the residuals. Which refinement fits the finding best?",
+      "figure": "figure: st.m13.check.crack 2",
       "options": [
         "Remove the first and last points, whose residuals are the largest of all",
         "Fit ln(length) against cycles, the form of steady percentage growth",

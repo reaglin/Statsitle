@@ -6,6 +6,7 @@ objectives: [st.m24.o2]
 example: st.m24.pythagorean.eg
 exercise: st.m24.pythagorean.ex
 reference: [pythagorean-expectation]
+terms: [Residual, Pythagorean expectation]
 ---
 
 # The Pythagorean expectation

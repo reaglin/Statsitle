@@ -6,6 +6,7 @@ objectives: [st.m6.o1, st.m6.o2]
 example: st.m6.introduction.eg
 quiz: quizzes/m6-introduction.json
 reference: [sampling-distribution-of-the-mean, law-of-large-numbers]
+terms: [Random variable, Sampling distribution, Standard error, Statistic]
 ---
 
 # Introduction to sampling distributions

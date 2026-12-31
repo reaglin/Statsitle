@@ -7,6 +7,7 @@ builds-on: st.m11.interpreting
 example: st.m11.applying.eg
 exercise: st.m11.applying.ex
 reference: [reading-regression-output, regression-fit-and-residuals]
+terms: [Regression]
 ---
 
 # Applying regression to real data

@@ -7,6 +7,7 @@ builds-on: st.m8.errors
 example: st.m8.interpreting.eg
 exercise: st.m8.interpreting.ex
 reference: [hypothesis-testing-steps, chi-square-tests]
+terms: [p-value, Population, Statistic, Practical significance]
 ---
 
 # Interpreting and communicating results

@@ -6,6 +6,7 @@ objectives: [st.m23.o3]
 example: st.m23.experiments.eg
 exercise: st.m23.experiments.ex
 reference: [online-experiments]
+terms: [A/B test, Practical significance]
 ---
 
 # Online experiments

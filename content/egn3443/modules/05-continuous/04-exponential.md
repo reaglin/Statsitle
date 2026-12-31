@@ -7,6 +7,7 @@ builds-on: st.m5.normal
 example: st.m5.exponential.eg
 exercise: st.m5.exponential.ex
 reference: [exponential-distribution, probability-density-function]
+terms: [Exponential distribution, Variance, Hazard]
 ---
 
 # The exponential distribution

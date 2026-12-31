@@ -6,6 +6,7 @@ objectives: [st.m23.o4]
 example: st.m23.bayes.eg
 exercise: st.m23.bayes.ex
 reference: [naive-bayes]
+terms: [Naive Bayes, Likelihood ratio]
 ---
 
 # Naive Bayes

@@ -7,6 +7,7 @@ builds-on: st.m7.means
 example: st.m7.proportions.eg
 exercise: st.m7.proportions.ex
 reference: [confidence-interval-proportion]
+terms: [Confidence interval, Margin of error, Standard error]
 ---
 
 # Confidence intervals for proportions

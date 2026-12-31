@@ -6,6 +6,7 @@ objectives: [st.m15.o1]
 example: st.m15.interactions.eg
 exercise: st.m15.interactions.ex
 reference: [advanced-regression]
+terms: [F-test, Multiple regression, Indicator variable, Interaction term, Partial F-test]
 ---
 
 # Multiple regression in depth

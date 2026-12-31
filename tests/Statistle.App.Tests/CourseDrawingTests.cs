@@ -36,7 +36,7 @@ public sealed class CourseDrawingTests
                 {
                     root.IsSelected = true;
                     WpfHost.Pump();
-                    foreach (var child in root.Children)
+                    foreach (var child in root.Children.Where(c => c.Item is not null))
                     {
                         page.Path.Select(child.Item!);
                         WpfHost.Pump();
@@ -48,7 +48,7 @@ public sealed class CourseDrawingTests
                             window.UpdateLayout();
                             WpfHost.Pump();
                         }
-                        // Every example to try draws (Learning Core plan 3.22): no widget left as a grey "cannot draw" note.
+                        // Every example to try draws (Learning Core plan 3.22): no widget left as a grey "cannot show" note.
                         tabs.SelectedIndex = 1;
                         for (var k = 0; k < page.ExampleTitles.Count; k++)
                         {
@@ -56,7 +56,7 @@ public sealed class CourseDrawingTests
                             window.UpdateLayout();
                             WpfHost.Pump();
                             if (page.ExamplePageShowing is { } shown)
-                                Assert.DoesNotContain(new System.Windows.Documents.TextRange(shown.Document.ContentStart, shown.Document.ContentEnd).Text, "cannot draw", StringComparison.Ordinal);
+                                Assert.DoesNotContain(new System.Windows.Documents.TextRange(shown.Document.ContentStart, shown.Document.ContentEnd).Text, "cannot show", StringComparison.Ordinal);
                         }
                         opened++;
                     }
@@ -73,9 +73,9 @@ public sealed class CourseDrawingTests
     [Fact]
     public void A_question_with_a_figure_draws_the_figure_in_the_quiz()
     {
-        // Plan 10.15: [[figure: task n]] in a question's prompt is drawn, as in a Learn page; the tag is not shown as text.
+        // Plan 10.15: a question's "figure" (figure: task n) is drawn, as in a Learn page; the tag is not shown as text.
         var content = StatsContent.Load(Egn3443());
-        var item = content.Package.AllItems.First(i => i.Quiz?.Questions.Any(q => q.Prompt.Contains("[[figure:", StringComparison.Ordinal)) == true);
+        var item = content.Package.AllItems.First(i => i.Quiz?.Questions.Any(q => q.FigureWidget is not null) == true);
         WpfHost.Run(() =>
         {
             var page = new CoursePage(content);
@@ -85,13 +85,13 @@ public sealed class CourseDrawingTests
             {
                 page.Path.Select(item);
                 WpfHost.Pump();
-                page.ItemTabs.SelectedIndex = 3;   // Exercise (3.5.0: after Laboratory)
+                page.ItemTabs.SelectedIndex = 2;   // Exercise (4.0.0: before Laboratory)
                 window.UpdateLayout();
                 WpfHost.Pump();
                 var all = Descendants(page.QuizView).ToList();
                 Assert.Contains(all, d => d is Statistle.App.Plotting.FigurePanel);
                 Assert.DoesNotContain(all.OfType<TextBlock>(), t => t.Text.Contains("[[", StringComparison.Ordinal));
-                Assert.DoesNotContain(all.OfType<TextBlock>(), t => t.Text.Contains("cannot draw", StringComparison.Ordinal));
+                Assert.DoesNotContain(all.OfType<TextBlock>(), t => t.Text.Contains("cannot show", StringComparison.Ordinal));
             }
             finally
             {
@@ -157,7 +157,7 @@ public sealed class CourseDrawingTests
                 var checks = 0;
                 page.ExerciseView.Checked += (_, _, _) => checks++;
                 page.Path.Select(item);
-                page.ItemTabs.SelectedIndex = 3;   // Exercise (3.5.0: after Laboratory)
+                page.ItemTabs.SelectedIndex = 2;   // Exercise (4.0.0: before Laboratory)
                 WpfHost.Pump();
                 var boxes = page.ExerciseView.AnswerBoxes;
                 boxes[0].Text = "1";
@@ -265,7 +265,11 @@ public sealed class CourseShots
                 Shot("01-my-progress");
                 page.Path.Roots.First(r => r.Module is not null).IsSelected = true;
                 Shot("02-module");
-                foreach (var item in content.Package.AllItems)
+                LearningPath.Choose(page.Path.ModuleNodes.First(n => n.Module!.Number == 1).Children.Single(n => n.IsModuleOutcomes));
+                Shot("03-outcomes");
+                // STATISTLE_COURSE_ITEMS: only these items' ids, separated by commas
+                var only = Environment.GetEnvironmentVariable("STATISTLE_COURSE_ITEMS")?.Split(',') ?? [];
+                foreach (var item in content.Package.AllItems.Where(i => only.Length == 0 || only.Contains(i.Id)))
                 {
                     page.Path.Select(item);
                     var slug = item.Id.Split('.').Last();

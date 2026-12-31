@@ -6,6 +6,7 @@ objectives: [st.m23.o5]
 example: st.m23.anomaly.eg
 exercise: st.m23.anomaly.ex
 reference: [clustering-anomalies]
+terms: [Median, Outlier, z-score, Anomaly detection, k-means]
 ---
 
 # Clustering and anomaly detection

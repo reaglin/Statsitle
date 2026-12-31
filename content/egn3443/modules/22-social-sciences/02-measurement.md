@@ -6,6 +6,7 @@ objectives: [st.m22.o2]
 example: st.m22.measurement.eg
 quiz: quizzes/m22-measurement.json
 reference: [scales-reliability]
+terms: [Likert scale, Cronbach's alpha, Reliability, Validity, Ceiling effect, Factor analysis]
 ---
 
 # Measurement: Likert scales, reliability and validity

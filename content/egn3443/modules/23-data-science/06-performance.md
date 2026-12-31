@@ -6,6 +6,7 @@ objectives: [st.m23.o6]
 example: st.m23.performance.eg
 exercise: st.m23.performance.ex
 reference: [system-performance]
+terms: [Independent events, Availability, Benchmark]
 ---
 
 # Performance and reliability of systems

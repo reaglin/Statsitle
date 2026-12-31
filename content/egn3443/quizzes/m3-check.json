@@ -64,7 +64,8 @@
       "kind": "numeric",
       "objective": "st.m3.o3",
       "lookAgain": "st.m3.theoretical-experimental",
-      "prompt": "The course's three-card 21: three cards are dealt from a full deck (J, Q, K count 10; an ace 1 or 11), and the event is a total of exactly 21. The program dealt 1000 hands and got 21 in **93** of them, an experimental probability of 0.093. Its running proportion is below.\n[[figure: st.m3.check.twentyone 1]]\nCounting every hand gives the theoretical probability, 0.0910. With n trials, an experimental proportion is typically within ±2√(p(1 − p)/n) of the theoretical p. How wide is that band for these 1000 hands: ± what? Give it to three decimals or more.",
+      "prompt": "The course's three-card 21: three cards are dealt from a full deck (J, Q, K count 10; an ace 1 or 11), and the event is a total of exactly 21. The program dealt 1000 hands and got 21 in **93** of them, an experimental probability of 0.093. Its running proportion is below. Counting every hand gives the theoretical probability, 0.0910. With n trials, an experimental proportion is typically within ±2√(p(1 − p)/n) of the theoretical p. How wide is that band for these 1000 hands: ± what? Give it to three decimals or more.",
+      "figure": "figure: st.m3.check.twentyone 1",
       "answer": 0.0182,
       "tolerance": 0.0005,
       "explanation": "2 × √(0.091 × 0.909 / 1000) = 2 × 0.0091 = 0.018. The band is 0.091 ± 0.018, from 0.073 to 0.109, and the simulation's 0.093 is well inside it. The running proportion wanders widely over the first hands and settles as the hands add up."

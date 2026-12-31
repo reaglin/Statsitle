@@ -7,6 +7,7 @@ builds-on: st.m5.calculating
 example: st.m5.applying.eg
 exercise: st.m5.applying.ex
 reference: [which-continuous-distribution, weibull-and-fitting, exponential-distribution]
+terms: [Continuous distribution, Weibull distribution, Hazard, Lognormal distribution]
 ---
 
 # Applying continuous distributions

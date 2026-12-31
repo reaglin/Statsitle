@@ -6,6 +6,7 @@ objectives: [st.m20.o4]
 example: st.m20.risk.eg
 exercise: st.m20.risk.ex
 reference: [risk-expected-value-var]
+terms: [Expected value, Sample mean, Standard deviation, Value at Risk, Expected shortfall]
 ---
 
 # Risk and uncertainty

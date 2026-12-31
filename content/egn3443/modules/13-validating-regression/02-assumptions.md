@@ -7,6 +7,7 @@ builds-on: st.m13.foundations
 example: st.m13.assumptions.eg
 exercise: st.m13.assumptions.ex
 reference: [validation-assumptions, validation-residual-plots]
+terms: [Multiple regression, Prediction interval, Regression, Residual, Variance]
 ---
 
 # Assessing model assumptions

@@ -6,6 +6,7 @@ objectives: [st.m4.o1, st.m4.o5]
 example: st.m4.introduction.eg
 quiz: quizzes/m4-introduction.json
 reference: [probability-mass-function]
+terms: [Cumulative distribution function, Discrete distribution, Random variable]
 ---
 
 # Introduction to discrete distributions

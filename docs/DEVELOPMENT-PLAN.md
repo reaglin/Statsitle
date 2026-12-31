@@ -306,6 +306,25 @@ order.
 | R.5 | SoftwarePlus.ai: the Statistics+ page and help for 2.1 (`site/statistle/` only) | ⚠️ **Committed 2026-11-23, not deployed** (SoftwarePlus `e8f58a4`): `index.html` is the Statistics+ 2.1 page (three parts, Part III's six fields, the new window, eight new pictures; the 2.0 draft `index-next.html` removed); **help/course.html** *How to use the Course* (new); the Workbench help says Statistics+ and the help column. The coordinator deploys at submission. Outside `statistle/` and not changed here: the home tile still says Statistle (`site/index.html`, `apps.json`) — **Deployed 2026-11-23** with the submission (`deploy.ps1 -Only statistle`) |
 | R.6 | Ron: WACK, then submit (Partner Center draft 2: remove the 2.0.0 package, upload 2.1.0, the listing, screenshots, notes); once live, tag `v2.1.0` | ⚠️ **Ron: WACK (elevated), then submit** — **WACK PASS 23/24 (Ron) and submitted for certification 2026-11-23** (listing, 10 screenshots and certification notes entered by Claude). **Certified and live on the Microsoft Store 2026-11-24 (Ron)**; tagged `v2.1.0`; the softwareplus.ai home tile no longer says "On the Store today as Statistle" (deployed). ⚠️ Ron: try Help ▸ Check for a new version in the Store copy |
 
+## 4.0.0 on Learning Core 4 (started 2026-12-30, branch `core-4`)
+
+Ron, 2026-12-30: *"You can start now, the feature set implemented will not change much"* and *"start work on the next priority items"*
+(PythonProgramming+ and Statistics+). Next/Previous *"acts like a book taking the student through everything"*. This replaces 3.6.1, whose
+hand test is skipped (Ron, 2026-12-30). Not packaged or submitted: that waits for Ron's day 1.
+
+| # | What | State |
+|---|---|---|
+| X.1 | **The core's lesson, quiz and Glossary** in place of the book's own `MarkdownView`, `QuizView` and `GlossaryPanel` (deleted; this answers U.3). The lesson is in pages; questions come one at a time | ⚠️ Ron: round 4.0.0 |
+| X.2 | **Next and Previous through every page, example, question, laboratory and review** (`CoursePage.Stops.cs`); the Exercise tab before the Laboratory, Ctrl+3 and Ctrl+4 | ⚠️ Ron: round 4.0.0 |
+| X.3 | **The Glossary is a window over the lesson**, also on the start screen; each module has a Glossary and an Outcomes row. A lesson's terms (`terms:`) are written by `tools/item_terms.py` | ⚠️ Ron: round 4.0.0 |
+| X.4 | **Writing labs** on the Laboratory tab, with a finished answer as the last example | ⚠️ Ron: round 4.0.0 |
+| X.5 | A question's figure is in its `figure`, not its prompt (14 questions; two figures to compare are `figure: task n, other n`) | done, tested |
+| X.6 | **Module 1 written as the pilot**: 5 outcome guides, 6 writing labs, 28 term examples (`tools/examples/m01.txt`), hints on its 16 practice questions | ⚠️ Ron: is this writing right for the book? |
+| X.7 | The other modules: 108 outcome guides, 122 writing labs, 165 term examples, hints on 112 practice questions (`learning-cli check content/egn3443 --v4` counts them) | after X.6 |
+| X.8 | 19 glossary drawings from Astra (`..\docs\V4-GLOSSARY-DRAWINGS-1.md`), then placed as `Picture:` lines | waits for Astra |
+| X.9 | The book's own `NotesPanel` is kept: highlighting (a color without a note) needs the core's | to do |
+| X.10 | Checks: 832 tests pass; they run in 4 parts at once in about 90 seconds. No UX review yet | UX review before release |
+
 ## 3.6.1 on Learning Core 3.6.6 (2026-12-22)
 
 Ron, 2026-12-22: *"Go through and bring all the completed books to the 3.6.6 Learning Core. Create a manual-test for them, but wait

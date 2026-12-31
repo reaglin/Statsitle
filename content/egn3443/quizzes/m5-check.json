@@ -104,7 +104,8 @@
       "kind": "choice",
       "objective": "st.m5.o3",
       "lookAgain": "st.m5.applying",
-      "prompt": "An engineer fitted two families to the hours between 30 unplanned restarts of a process controller. The exponential gave Q–Q r = 0.990; the Weibull gave Q–Q r = 0.991 with β̂ = 0.91. The two Q–Q plots, exponential first:\n[[figure: st.m5.check.exp 4]]\n[[figure: st.m5.check.weibull 4]]\nWhich model should the engineer report?",
+      "prompt": "An engineer fitted two families to the hours between 30 unplanned restarts of a process controller. The exponential gave Q–Q r = 0.990; the Weibull gave Q–Q r = 0.991 with β̂ = 0.91. The two Q–Q plots are below, the exponential first. Which model should the engineer report?",
+      "figure": "figure: st.m5.check.exp 4, st.m5.check.weibull 4",
       "options": [
         "The exponential: β̂ ≈ 1, the fit is as good, and it is the simpler one",
         "The Weibull: its r is larger, so it is always the right choice",

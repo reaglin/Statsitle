@@ -7,6 +7,7 @@ builds-on: st.m9.assumptions
 example: st.m9.nonparametric.eg
 exercise: st.m9.nonparametric.ex
 reference: [rank-tests, checking-assumptions]
+terms: [Nonparametric test, t-test]
 ---
 
 # Introduction to non-parametric methods

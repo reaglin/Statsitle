@@ -7,6 +7,7 @@ builds-on: st.m8.formulating
 example: st.m8.test-statistics.eg
 exercise: st.m8.test-statistics.ex
 reference: [test-statistics, sampling-distribution-of-the-mean]
+terms: [Degrees of freedom, p-value, Sampling distribution, Standard deviation, Standard error, Test statistic]
 ---
 
 # Test statistics and sampling distributions

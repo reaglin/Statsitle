@@ -6,6 +6,7 @@ objectives: [st.m21.o4]
 example: st.m21.spatial.eg
 quiz: quizzes/m21-spatial.json
 reference: [spatial-statistics]
+terms: [Inverse distance weighting, Variogram, Nugget, Kriging]
 ---
 
 # Spatial statistics

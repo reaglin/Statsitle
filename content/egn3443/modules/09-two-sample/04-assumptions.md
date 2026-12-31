@@ -7,6 +7,7 @@ builds-on: st.m9.selecting
 example: st.m9.assumptions.eg
 exercise: st.m9.assumptions.ex
 reference: [checking-assumptions, choosing-a-two-sample-test]
+terms: [F-test, Variance]
 ---
 
 # Assumptions and conditions

@@ -68,7 +68,8 @@
       "id": "q6",
       "kind": "choice",
       "objective": "st.m5.o1",
-      "prompt": "The picture shows the reflow times' density with an area shaded. What does the shaded area tell you?\n[[figure: st.m5.introduction.eg 1]]",
+      "prompt": "The picture shows the reflow times' density with an area shaded. What does the shaded area tell you?",
+      "figure": "figure: st.m5.introduction.eg 1",
       "options": [
         "The probability that a board takes from 84 to 96 s",
         "The number of boards that take between 84 and 96 s",

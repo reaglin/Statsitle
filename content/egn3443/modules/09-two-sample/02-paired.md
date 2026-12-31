@@ -7,6 +7,7 @@ builds-on: st.m9.two-sample
 example: st.m9.paired.eg
 exercise: st.m9.paired.ex
 reference: [paired-t-test, two-sample-t-tests]
+terms: [p-value, Standard error, Statistic]
 ---
 
 # Paired sample comparisons

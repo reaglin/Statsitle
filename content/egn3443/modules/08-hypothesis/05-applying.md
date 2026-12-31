@@ -7,6 +7,7 @@ builds-on: st.m8.p-values
 example: st.m8.applying.eg
 exercise: st.m8.applying.ex
 reference: [choosing-a-test, chi-square-tests]
+terms: [Chi-square test, Hypothesis test, p-value, Paired samples, Statistic]
 ---
 
 # Applying common hypothesis tests

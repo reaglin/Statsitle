@@ -6,6 +6,7 @@ objectives: [st.m19.o6]
 example: st.m19.dose.eg
 exercise: st.m19.dose.ex
 reference: [dose-response-bioassay]
+terms: [LD50, Logit, Logistic regression]
 ---
 
 # Dose–response and bioassay

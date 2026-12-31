@@ -7,6 +7,7 @@ builds-on: st.m15.comparing
 example: st.m15.factorial.eg
 exercise: st.m15.factorial.ex
 reference: [factorial-designs]
+terms: [Factorial design, Margin of error, Main effect, Coded variable, Lenth's method]
 ---
 
 # Two-level factorial designs

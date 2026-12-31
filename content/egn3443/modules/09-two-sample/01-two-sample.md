@@ -6,6 +6,7 @@ objectives: [st.m9.o1, st.m9.o2]
 example: st.m9.two-sample.eg
 exercise: st.m9.two-sample.ex
 reference: [two-sample-t-tests, inference-preview]
+terms: [Degrees of freedom, Hypothesis test, p-value, Standard error, Test statistic]
 ---
 
 # Two-sample hypothesis tests

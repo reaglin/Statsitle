@@ -97,7 +97,8 @@
       "kind": "choice",
       "objective": "st.m6.o4",
       "lookAgain": "st.m6.clt",
-      "prompt": "A shuttle leaves every 10 minutes and riders arrive at random, so a rider's wait is uniform from 0 to 10 minutes: flat and symmetric, not skewed. The histogram shows 5000 sample means, each of **n = 5** waits, with the normal curve of mean μ and standard error σ/√n.\n[[figure: st.m6.check.uniform 1]]\nShould a normal distribution be used for probabilities about x̄ at this sample size?",
+      "prompt": "A shuttle leaves every 10 minutes and riders arrive at random, so a rider's wait is uniform from 0 to 10 minutes: flat and symmetric, not skewed. The histogram shows 5000 sample means, each of **n = 5** waits, with the normal curve of mean μ and standard error σ/√n. Should a normal distribution be used for probabilities about x̄ at this sample size?",
+      "figure": "figure: st.m6.check.uniform 1",
       "options": [
         "Yes: with a symmetric population, x̄ is near normal at n = 5",
         "No: the CLT needs n of 30 or more for every population that is not normal",

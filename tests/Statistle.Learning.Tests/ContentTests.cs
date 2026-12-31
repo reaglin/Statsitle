@@ -65,7 +65,7 @@ public class ContentTests(ITestOutputHelper output)
         // Plan 10.15: the pilot's skew question shows a histogram; a widget naming a missing task is a problem.
         var shipped = StatsContent.Load(Egn3443);
         Assert.Contains(shipped.Package.AllItems.Where(i => i.Quiz is not null).SelectMany(i => i.Quiz!.Questions),
-            q => q.Prompt.Contains("[[figure:", StringComparison.Ordinal));
+            q => q.FigureWidget is not null);
 
         var copy = Path.Combine(Path.GetTempPath(), "statistle-content-" + Guid.NewGuid().ToString("N"));
         try
@@ -73,11 +73,11 @@ public class ContentTests(ITestOutputHelper output)
             CopyFolder(Egn3443, copy);
             var quiz = Path.Combine(copy, "quizzes", "m2-distribution.json");
             var text = File.ReadAllText(quiz)
-                .Replace("[[figure: st.m2.selecting.eg 1]]", "[[figure: st.m2.no-such-task 1]]", StringComparison.Ordinal)
+                .Replace("\"figure: st.m2.selecting.eg 1\"", "\"figure: st.m2.no-such-task 1\"", StringComparison.Ordinal)
                 .Replace("so it is positively skewed.\"", "so it is positively skewed.\\n[[figure: st.m2.selecting.eg 9]]\"", StringComparison.Ordinal);
             File.WriteAllText(quiz, text);
             var problems = StatsContent.Load(copy).Validate();
-            Assert.Contains(problems, p => p.Contains("m2-distribution.json, question q9 (prompt)", StringComparison.Ordinal) && p.Contains("st.m2.no-such-task", StringComparison.Ordinal));
+            Assert.Contains(problems, p => p.Contains("m2-distribution.json, question q9 (figure)", StringComparison.Ordinal) && p.Contains("st.m2.no-such-task", StringComparison.Ordinal));
             Assert.Contains(problems, p => p.Contains("question q9 (explanation)", StringComparison.Ordinal) && p.Contains("must be 1 to", StringComparison.Ordinal));
         }
         finally

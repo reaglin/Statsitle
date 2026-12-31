@@ -133,6 +133,15 @@ public sealed class StatsContent
                         foreach (var w in Widgets.In(text))
                             if (CheckWidget(w) is { } problem)
                                 problems.Add($"{item.QuizFile ?? item.File}, question {q.Id} ({part}): {problem}");
+            // a question's own figure (4.0.0: "figure": "figure: task n", drawn under the prompt); a widget in the prompt is not drawn
+            if (item.Quiz is { } quiz3)
+                foreach (var q in quiz3.Questions)
+                {
+                    if (q.FigureWidget is { } figure && CheckWidget(figure) is { } problem)
+                        problems.Add($"{item.QuizFile ?? item.File}, question {q.Id} (figure): {problem}");
+                    if (Widgets.In(q.Prompt).Any())
+                        problems.Add($"{item.QuizFile ?? item.File}, question {q.Id} (prompt): a question's figure goes in its \"figure\", not in the prompt.");
+                }
         }
         return problems;
     }
@@ -226,6 +235,8 @@ public sealed class StatsContent
         if (tag.Name.Equals("try", StringComparison.OrdinalIgnoreCase))
             return TrySpec.Parse(tag.Argument, out var parseProblem) is not { } spec ? parseProblem
                 : spec.Problems(this).FirstOrDefault() is { } problem ? problem : null;
+        if (FigureArguments(tag) is { Count: > 1 } several)
+            return several.Select(a => CheckWidget(tag with { Argument = a })).FirstOrDefault(p => p is not null);
         var (id, number) = WidgetArgument(tag.Argument);
         if (Find(id) is not { } task) return $"[[{tag.Name}: {tag.Argument}]] names the task {id}, which is not in tasks/.";
         if (!tag.Name.Equals("figure", StringComparison.OrdinalIgnoreCase)) return null;
@@ -251,6 +262,11 @@ public sealed class StatsContent
 
     /// <summary>Where an illustration's picture is: <c>images/&lt;name&gt;.png</c> in the package's folder.</summary>
     public string IllustrationPath(string name) => Path.Combine(Package.Folder, "images", name + ".png");
+
+    /// <summary>The figures a <c>figure</c> widget names, usually one; two to compare are written <c>figure: task n, other-task n</c>.</summary>
+    public static IReadOnlyList<string> FigureArguments(WidgetTag tag) =>
+        tag.Name.Equals("figure", StringComparison.OrdinalIgnoreCase)
+            ? tag.Argument.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries) : [tag.Argument];
 
     /// <summary>Splits a widget's argument into the task id and an optional number (default 1).</summary>
     public static (string Id, int Number) WidgetArgument(string argument)

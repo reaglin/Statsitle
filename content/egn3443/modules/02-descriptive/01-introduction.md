@@ -6,6 +6,7 @@ objectives: [st.m2.o1, st.m2.o2, st.m2.o5]
 example: st.m2.introduction.eg
 quiz: quizzes/m2-introduction.json
 reference: [descriptive-statistics]
+terms: [Box plot, Histogram, Parameter, Population, Sample, Statistic]
 ---
 
 # Introduction to descriptive statistics

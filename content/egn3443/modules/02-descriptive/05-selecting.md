@@ -7,6 +7,7 @@ builds-on: st.m2.distribution
 example: st.m2.selecting.eg
 quiz: quizzes/m2-selecting.json
 reference: [choosing-measures, mean-median-mode, quartiles-and-outliers]
+terms: [Coefficient of variation, Interquartile range, Median, Mode, Standard deviation]
 ---
 
 # Selecting and applying the right measures

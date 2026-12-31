@@ -132,11 +132,13 @@
                         </Expander.Header>
                         <StackPanel Margin="0,8,0,0">
                             <TextBlock Style="{DynamicResource Lead}" Foreground="{DynamicResource InkBrush}"
-                                       Text="Use these without signing in. The Workbench is the statistics calculator (data tables, analyses, Report, Plots and Code) for your own assignments; nothing is recorded as progress, and you can sign in later from the Learner menu. Check reports and class codes is for instructors: it shows whether a learner's Statistics+ report is genuine and unchanged." />
+                                       Text="Use these without signing in. The Workbench is the statistics calculator (data tables, analyses, Report, Plots and Code) for your own assignments; nothing is recorded as progress, and you can sign in later from the Learner menu. The Glossary is the book's key terms, with examples and flashcards. Check reports and class codes is for instructors: it shows whether a learner's Statistics+ report is genuine and unchanged." />
                             <WrapPanel Margin="0,4,0,0">
                                 <Button x:Name="WorkbenchButton" Content="_Just the Workbench (no sign-in)" Click="Workbench_Click" Margin="0,0,8,4"
                                         AutomationProperties.Name="Just the Workbench, no sign-in"
                                         ToolTip="Opens the statistics calculator on its own, for your own assignments. No learner is signed in and no progress is kept; you can sign in later" />
+                                <Button x:Name="GlossaryButton" Content="Glossar_y" Click="Glossary_Click" Margin="0,0,8,4"
+                                        ToolTip="Opens the book's key terms, with what each means, examples and flashcards. No sign-in needed" />
                                 <Button x:Name="CheckReportButton" Content="Chec_k reports and class codes (for instructors)…" Click="CheckReport_Click" Margin="0,0,8,4"
                                         ToolTip="Checks that a learner's progress report is genuine and unchanged, checks a result line, and makes a class code for your class. No sign-in needed; nothing is sent anywhere" />
                             </WrapPanel>

@@ -7,6 +7,7 @@ builds-on: st.m14.f-statistic
 example: st.m14.one-way.eg
 exercise: st.m14.one-way.ex
 reference: [one-way-anova, anova-assumptions]
+terms: [Analysis of variance, Effect size]
 ---
 
 # One-way ANOVA

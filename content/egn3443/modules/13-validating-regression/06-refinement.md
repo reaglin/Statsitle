@@ -7,6 +7,7 @@ builds-on: st.m13.weaknesses
 example: st.m13.refinement.eg
 exercise: st.m13.refinement.ex
 reference: [validation-refinement, validation-diagnostics]
+terms: [Median, Multiple regression, Regression]
 ---
 
 # Model refinement and decisions

@@ -6,6 +6,7 @@ objectives: [st.m20.o6]
 example: st.m20.abtest.eg
 exercise: st.m20.abtest.ex
 reference: [market-research-ab-tests]
+terms: [Margin of error, Conversion rate, A/B test, Practical significance]
 ---
 
 # Market research and A/B testing

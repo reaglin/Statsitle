@@ -6,6 +6,7 @@ objectives: [st.m24.o6]
 example: st.m24.science.eg
 exercise: st.m24.science.ex
 reference: [sports-science-measurement]
+terms: [Reliability, Typical error, Smallest worthwhile change]
 ---
 
 # Sports science and measurement

@@ -7,6 +7,7 @@ builds-on: st.m7.interpreting
 example: st.m7.precision.eg
 exercise: st.m7.precision.ex
 reference: [margin-of-error-sample-size, confidence-interval-mean, confidence-interval-proportion]
+terms: [Confidence level, Margin of error]
 ---
 
 # Precision and margin of error

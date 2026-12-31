@@ -59,7 +59,8 @@
       "id": "q5",
       "kind": "choice",
       "objective": "st.m7.o5",
-      "prompt": "The Simulation drew samples from a population whose mean μ it knows, and built a 90 % interval from each. The figure shows the first 100; the vertical line is μ, and the red intervals miss it. What do the red intervals show?\n[[figure: st.m7.interpreting.ninety 2]]",
+      "prompt": "The Simulation drew samples from a population whose mean μ it knows, and built a 90 % interval from each. The figure shows the first 100; the vertical line is μ, and the red intervals miss it. What do the red intervals show?",
+      "figure": "figure: st.m7.interpreting.ninety 2",
       "options": [
         "Correct calculations from samples that by chance fell far from μ",
         "Intervals calculated with a mistake, such as z used in place of t",

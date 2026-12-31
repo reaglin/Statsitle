@@ -7,6 +7,7 @@ builds-on: st.m3.rules
 example: st.m3.interpreting.eg
 quiz: quizzes/m3-interpreting.json
 reference: [conditional-probability-and-bayes, probability-rules]
+terms: [Prior probability]
 ---
 
 # Interpreting probability in context

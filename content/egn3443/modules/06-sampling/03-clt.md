@@ -7,6 +7,7 @@ builds-on: st.m6.parameters-statistics
 example: st.m6.clt.eg
 exercise: st.m6.clt.ex
 reference: [sampling-distribution-of-the-mean]
+terms: [Central limit theorem, Population, Skewness, Standard deviation, Standard error, z-score]
 ---
 
 # The Central Limit Theorem

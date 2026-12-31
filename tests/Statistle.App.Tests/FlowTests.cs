@@ -80,7 +80,7 @@ public sealed class FlowTests
     private static string Words(TabItem t) => (string)t.Header;
 
     [Fact]
-    public void The_tabs_are_in_flow_order_in_three_groups_and_Ctrl_3_is_Laboratory()
+    public void The_tabs_are_in_flow_order_in_three_groups_and_Ctrl_3_is_Exercise()
     {
         WpfHost.Run(() =>
         {
@@ -89,13 +89,13 @@ public sealed class FlowTests
             try
             {
                 var tabs = page.ItemTabs.Items.OfType<TabItem>().ToList();
-                Assert.Equal(["Learn", "Example", "Laboratory", "Exercise", "Review", "Reference", "Resources", "My notes", "Feedback", "Print"],
+                Assert.Equal(["Learn", "Example", "Exercise", "Laboratory", "Review", "Reference", "Resources", "My notes", "Feedback", "Print"],
                     tabs.Select(Words));
                 foreach (var t in tabs.Take(5)) Assert.Equal(TabGroup.Learning, page.Flow.GroupOf(t));
                 foreach (var t in tabs.Skip(5).Take(2)) Assert.Equal(TabGroup.Instructor, page.Flow.GroupOf(t));
                 foreach (var t in tabs.Skip(7)) Assert.Equal(TabGroup.Utility, page.Flow.GroupOf(t));
                 // color is never the only sign: each tooltip starts with its group's name
-                Assert.StartsWith("For learning: ", (string)tabs[3].ToolTip);
+                Assert.StartsWith("For learning: ", (string)tabs[2].ToolTip);
                 Assert.StartsWith("Course and references: ", (string)tabs[5].ToolTip);
                 Assert.StartsWith("Your notes and tools: ", (string)page.FeedbackTab.ToolTip);
 
@@ -111,11 +111,11 @@ public sealed class FlowTests
                 Assert.False(page.Flow.HasStep(LearningStep.Laboratory));
                 // a dash on a tab is said in words (in the path it means "in development")
                 Assert.Equal("Laboratory, nothing for this item", System.Windows.Automation.AutomationProperties.GetName(page.LabTab));
-                // Ctrl+3 is Laboratory and Ctrl+4 Exercise, in the flow's order; Ctrl+Shift+F the Feedback tab
+                // Ctrl+3 is Exercise and Ctrl+4 Laboratory, in the flow's order; Ctrl+Shift+F the Feedback tab
                 Key(page, System.Windows.Input.Key.D3, ModifierKeys.Control);
-                Assert.Same(page.LabTab, page.ItemTabs.SelectedItem);
-                Key(page, System.Windows.Input.Key.D4, ModifierKeys.Control);
                 Assert.Equal("Exercise", Words((TabItem)page.ItemTabs.SelectedItem));
+                Key(page, System.Windows.Input.Key.D4, ModifierKeys.Control);
+                Assert.Same(page.LabTab, page.ItemTabs.SelectedItem);
                 Key(page, System.Windows.Input.Key.D9, ModifierKeys.Control);
                 Assert.Same(page.PrintTab, page.ItemTabs.SelectedItem);
                 Key(page, System.Windows.Input.Key.F, ModifierKeys.Control | ModifierKeys.Shift);
@@ -123,8 +123,8 @@ public sealed class FlowTests
                 Key(page, System.Windows.Input.Key.D5, ModifierKeys.Control);
                 Assert.Same(page.ReviewTab, page.ItemTabs.SelectedItem);
                 // an item's own tooltips keep their group's name and say the new shortcut
-                Assert.StartsWith("For learning: ", (string)tabs[3].ToolTip);
-                Assert.Contains("(Ctrl+4)", (string)tabs[3].ToolTip, StringComparison.Ordinal);
+                Assert.StartsWith("For learning: ", (string)tabs[2].ToolTip);
+                Assert.Contains("(Ctrl+3)", (string)tabs[2].ToolTip, StringComparison.Ordinal);
             }
             finally { Close(open); }
         });
@@ -139,17 +139,23 @@ public sealed class FlowTests
             var page = open.Page;
             try
             {
-                var item = ItemWithExampleAndExercise();
+                var item = Content.Value.Package.FindItem("st.m2.central-tendency")!;
                 var after = item.Module.Items[item.Module.Items.IndexOf(item) + 1];
                 page.Path.Select(item);
                 WpfHost.Pump();
                 var learn = (TabItem)page.ItemTabs.Items[0];
                 var example = (TabItem)page.ItemTabs.Items[1];
-                var exercise = (TabItem)page.ItemTabs.Items[3];
+                var exercise = (TabItem)page.ItemTabs.Items[2];
                 Assert.Same(learn, page.ItemTabs.SelectedItem);
+                // every page of the lesson, then every example (Ron, 2026-12-30)
+                Assert.True(page.LearnView.PageCount > 1);
+                Assert.Equal("Next: page 2 ▸", page.NextButton.Content);
+                for (var k = 1; k < page.LearnView.PageCount; k++) { Press(page.NextButton); Assert.Equal(k, page.LearnView.PageIndex); }
                 Assert.Equal("Next: Example ▸", page.NextButton.Content);
                 Press(page.NextButton);
                 Assert.Same(example, page.ItemTabs.SelectedItem);
+                Assert.Equal(0, page.ExampleParts.SelectedIndex);
+                for (var k = 1; k < page.ExampleTitles.Count; k++) { Press(page.NextButton); Assert.Equal(k, page.ExampleParts.SelectedIndex); }
                 // the Laboratory has nothing on it, so Next passes over it
                 Assert.Equal("Next: Exercise ▸", page.NextButton.Content);
                 Press(page.NextButton);
@@ -225,13 +231,17 @@ public sealed class FlowTests
                 page.ItemTabs.SelectedItem = example;
                 WpfHost.Pump();
                 Assert.True(page.ExampleStrip.IsVisible);
+                page.ShowExamplePart(page.ExampleTitles.Count - 1);
+                Assert.Equal("Next: Exercise ▸", page.NextButton.Content);
+                Press(page.NextButton);
                 Assert.Equal("Next: Laboratory ▸", page.NextButton.Content);
+                page.ItemTabs.SelectedItem = example;
 
                 // Contribute… from the Feedback tab names the item and the tab the learner came from
                 page.ItemTabs.SelectedItem = page.FeedbackTab;
                 WpfHost.Pump();
                 var url = page.FeedbackView.ContributeUrl();
-                Assert.StartsWith("https://softwareplus.ai/contribute/?program=statistle&version=3.6.1", url, StringComparison.Ordinal);
+                Assert.StartsWith("https://softwareplus.ai/contribute/?program=statistle&version=4.0.0", url, StringComparison.Ordinal);
                 Assert.Contains("&item=" + Uri.EscapeDataString(item.Id), url, StringComparison.Ordinal);
                 Assert.Contains("&tab=example", url, StringComparison.Ordinal);
                 Assert.Contains("&module=" + item.Number, page.FeedbackView.CurrentUrl(), StringComparison.Ordinal);
@@ -330,5 +340,112 @@ public sealed class FlowTests
         {
             try { Directory.Delete(folder, recursive: true); } catch (IOException) { } catch (UnauthorizedAccessException) { }
         }
+    }
+
+    [Fact]
+    public void Next_goes_through_each_question_with_hints_on_practice_and_none_on_a_check()
+    {
+        WpfHost.Run(() =>
+        {
+            var open = Open();
+            var page = open.Page;
+            try
+            {
+                var all = Content.Value.Package.AllItems.ToList();
+                var practice = all.First(i => i.Kind != ItemKind.Assess && i.Quiz?.Questions.Count > 1 && i.Quiz.Questions.Any(q => QuizHints.For(q).Count > 0));
+                page.OpenItem(practice);
+                WpfHost.Pump();
+                page.ItemTabs.SelectedIndex = 2;
+                WpfHost.Pump();
+                Assert.Equal("Next: question 2 ▸", page.NextButton.Content);
+                Press(page.NextButton);
+                Assert.Equal(1, page.QuizView.QuestionIndex);
+                Assert.Contains(practice.Quiz!.Questions, q => page.QuizView.HintButton(q.Id) is not null);
+
+                var check = all.First(i => i.Kind == ItemKind.Assess && i.Quiz is not null);
+                page.OpenItem(check);
+                WpfHost.Pump();
+                Assert.False(page.QuizView.OfferHints);
+                Assert.DoesNotContain(check.Quiz!.Questions, q => page.QuizView.HintButton(q.Id) is not null);
+            }
+            finally { Close(open); }
+        });
+    }
+
+    [Fact]
+    public void A_modules_Glossary_opens_over_the_page_and_its_Outcomes_list_the_items_that_teach_them()
+    {
+        WpfHost.Run(() =>
+        {
+            var open = Open();
+            var page = open.Page;
+            CoursePage.PlaceTool = t => { t.WindowStartupLocation = WindowStartupLocation.Manual; t.Left = t.Top = -32000; t.ShowInTaskbar = t.ShowActivated = false; };
+            try
+            {
+                var module = Content.Value.Package.Modules.First(m => m.Number == 2);
+                page.OpenItem(module.Items[0]);
+                WpfHost.Pump();
+                var row = page.Path.NodeOf(module)!;
+                LearningPath.Choose(row.Children.Single(c => c.IsModuleGlossary));
+                WpfHost.Pump();
+                Assert.NotNull(global::Learning.Wpf.ToolShelf.OpenWindow("glossary"));
+                Assert.Same(module.Items[0], page.CurrentItem);   // the lesson stays, and its row is chosen again
+                Assert.True(page.Path.NodeOf(module.Items[0])!.IsSelected);
+
+                LearningPath.Choose(row.Children.Single(c => c.IsModuleOutcomes));
+                WpfHost.Pump();
+                Assert.Null(page.CurrentItem);
+                Assert.NotNull(page.OutcomesView.Selected);
+                Assert.NotEmpty(page.OutcomesView.Topics);
+            }
+            finally
+            {
+                global::Learning.Wpf.ToolShelf.CloseAll();
+                CoursePage.PlaceTool = null;
+                Close(open);
+            }
+        });
+    }
+
+    [Fact]
+    public void A_writing_lab_keeps_what_is_written_and_its_finished_answer_is_the_last_example()
+    {
+        WpfHost.Run(() =>
+        {
+            var open = Open();
+            var page = open.Page;
+            try
+            {
+                var item = Content.Value.Package.FindItem("st.m1.descriptive")!;
+                page.OpenItem(item);
+                WpfHost.Pump();
+                Assert.Equal("Laboratory", Words(page.LabTab));
+                Assert.True(page.Flow.HasStep(LearningStep.Laboratory));
+                Assert.Equal("A finished writing answer", page.ExampleTitles[^1]);
+                page.ItemTabs.SelectedIndex = 1;
+                page.ShowExamplePart(page.ExampleTitles.Count - 1);
+                WpfHost.Pump();
+                Assert.True(page.WritingPart!.IsVisible);
+                Assert.Contains("interquartile range", page.WritingPart.Markdown, StringComparison.Ordinal);
+                Assert.Equal("Next: Exercise ▸", page.NextButton.Content);
+                Press(page.NextButton);
+                Press(page.NextButton);
+                Assert.Same(page.LabTab, page.ItemTabs.SelectedItem);
+                Assert.Equal(2, page.WordLab.Boxes.Count);
+                page.WordLab.Boxes[0].Text = "The median is 3 hours.";
+
+                // another item, then back; and signed out, nothing of it stays
+                page.OpenItem(Content.Value.Package.FindItem("st.m2.central-tendency")!);
+                WpfHost.Pump();
+                page.OpenItem(item);
+                WpfHost.Pump();
+                Assert.Equal("The median is 3 hours.", page.WordLab.Boxes[0].Text);
+                page.SignIn(null);
+                page.OpenItem(item);
+                WpfHost.Pump();
+                Assert.All(page.WordLab.Boxes, b => Assert.Equal("", b.Text));
+            }
+            finally { Close(open); }
+        });
     }
 }

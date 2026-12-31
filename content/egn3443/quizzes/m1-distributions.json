@@ -16,6 +16,7 @@
         "None: the count cannot be modeled"
       ],
       "correct": [0],
+      "hints": ["", "A Poisson count has no fixed number of trials. Here the inspector takes exactly 25.", "A normal distribution is for a measurement on a continuous scale. This is a count: 0, 1, 2 and so on.", ""],
       "explanation": "A fixed number of trials (25 transistors), each defective or not with the same probability 0.03, independently: binomial. There is an \"out of how many\": 25."
     },
     {
@@ -30,6 +31,7 @@
         "Uniform, between 0 and 5 breaks a month"
       ],
       "correct": [0],
+      "hints": ["", "A binomial count is out of a whole number of trials. Nothing here is \"out of 2.5\".", "A count of rare events takes whole values and cannot go below 0. A bell curve centered on 2.5 can.", ""],
       "explanation": "Random events counted in a fixed interval (a month) at a mean rate, with no fixed number of trials: Poisson with λ = 2.5."
     },
     {
@@ -44,6 +46,7 @@
         "None, because thickness cannot vary"
       ],
       "correct": [0],
+      "hints": ["", "The binomial counts successes in a fixed number of trials. A thickness is measured, not counted.", "The Poisson counts events in an interval. A thickness is not a number of events.", ""],
       "explanation": "A continuous measurement that varies symmetrically around a mean because of many small independent effects is the classic case for the normal distribution."
     },
     {

@@ -7,6 +7,7 @@ builds-on: st.m4.expected-value
 example: st.m4.binomial.eg
 exercise: st.m4.binomial.ex
 reference: [binomial-distribution, which-distribution]
+terms: [Binomial distribution]
 ---
 
 # The binomial distribution

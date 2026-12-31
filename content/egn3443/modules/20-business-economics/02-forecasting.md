@@ -6,6 +6,7 @@ objectives: [st.m20.o2]
 example: st.m20.forecasting.eg
 exercise: st.m20.forecasting.ex
 reference: [forecasting-trend-smoothing]
+terms: [Sample mean, Prediction interval, Time series, Seasonality, Moving average, Exponential smoothing]
 ---
 
 # Economic forecasting

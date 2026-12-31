@@ -6,6 +6,7 @@ objectives: [st.m24.o4]
 example: st.m24.hothand.eg
 exercise: st.m24.hothand.ex
 reference: [streaks-hot-hand]
+terms: [Hot hand, Runs test]
 ---
 
 # Streaks and the hot hand

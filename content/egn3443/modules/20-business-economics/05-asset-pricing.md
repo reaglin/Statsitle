@@ -6,6 +6,7 @@ objectives: [st.m20.o5]
 example: st.m20.capm.eg
 exercise: st.m20.capm.ex
 reference: [capm-beta-portfolio]
+terms: [Coefficient of determination, Variance, Diversification, Beta (finance), Capital asset pricing model]
 ---
 
 # Asset pricing

@@ -6,6 +6,7 @@ objectives: [st.m8.o1, st.m8.o4, st.m8.o5]
 example: st.m8.foundations.eg
 quiz: quizzes/m8-foundations.json
 reference: [hypothesis-testing-steps, inference-preview]
+terms: [Hypothesis test, p-value, Parameter, Population, Sample, Standard error, Test statistic, Type I error, Type II error]
 ---
 
 # Foundations of hypothesis testing

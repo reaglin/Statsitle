@@ -6,6 +6,7 @@ objectives: [st.m23.o1]
 example: st.m23.learning.eg
 exercise: st.m23.learning.ex
 reference: [model-evaluation]
+terms: [Overfitting, Training set, Cross-validation, Root mean squared error, Data leakage]
 ---
 
 # Learning from data: training, testing and cross-validation

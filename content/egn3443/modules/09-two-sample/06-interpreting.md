@@ -7,6 +7,7 @@ builds-on: st.m9.nonparametric
 example: st.m9.interpreting.eg
 exercise: st.m9.interpreting.ex
 reference: [two-sample-t-tests, inference-preview]
+terms: [Confidence interval, Effect size, p-value, Cohen's d, Practical significance]
 ---
 
 # Interpreting and communicating results

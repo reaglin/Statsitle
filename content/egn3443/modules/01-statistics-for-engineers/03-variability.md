@@ -7,6 +7,7 @@ builds-on: st.m1.descriptive
 example: st.m1.variability.eg
 quiz: quizzes/m1-variability.json
 reference: [frequency-and-histograms, quartiles-and-outliers, skewness-and-shape, sources-of-variability]
+terms: [Bimodal, Box plot, Histogram, Outlier]
 ---
 
 # Data variability and distribution shape

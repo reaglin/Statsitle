@@ -6,6 +6,7 @@ objectives: [st.m22.o3]
 example: st.m22.experiments.eg
 exercise: st.m22.experiments.ex
 reference: [psychology-experiments-apa]
+terms: [Effect size, Cohen's d]
 ---
 
 # Experiments in psychology

@@ -7,6 +7,7 @@ builds-on: st.m14.assumptions
 example: st.m14.f-statistic.eg
 exercise: st.m14.f-statistic.ex
 reference: [one-way-anova]
+terms: [Analysis of variance, Degrees of freedom]
 ---
 
 # The F-statistic and ANOVA logic

@@ -6,6 +6,7 @@ objectives: [st.m9.o1, st.m9.o5]
 builds-on: st.m9.paired
 quiz: quizzes/m9-selecting.json
 reference: [choosing-a-two-sample-test, two-sample-t-tests, paired-t-test]
+terms: [t-test]
 ---
 
 # Selecting the appropriate test

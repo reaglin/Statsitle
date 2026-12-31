@@ -91,7 +91,6 @@ public sealed partial class CoursePage : UserControl
     // My notes, the Glossary and Course Links (Q17, Ron 2026-11-23: "Bring the Statistics up to the standard of the other PlusBooks").
     private readonly NotesPanel _itemNotes = new();
     private readonly NotesPanel _allNotes = new() { AllNotes = true };
-    private readonly GlossaryPanel _glossary = new();
     private readonly TabItem _notesTab;
     private readonly TextBlock _notesSignIn;
 
@@ -99,7 +98,7 @@ public sealed partial class CoursePage : UserControl
     private readonly global::Learning.Wpf.PrintPanel _print = new();
     private readonly TabItem _printTab;
     private string? _printedFor;
-    private Border _notesPage = new(), _glossaryPage = new();
+    private Border _notesPage = new();
     private readonly Button _courseText = new() { Content = "📘 Course website", Margin = new Thickness(0, 0, 6, 4), Visibility = Visibility.Collapsed };
     private readonly Button _courseLms = new() { Content = "🎓 Course in the LMS", Margin = new Thickness(0, 0, 6, 4), Visibility = Visibility.Collapsed };
     private readonly Button _courseLinks = new() { Content = "Course Links…", Margin = new Thickness(0, 0, 0, 4) };
@@ -132,7 +131,8 @@ public sealed partial class CoursePage : UserControl
         _reference.WidgetFactory = _exerciseNone.WidgetFactory = Widget;
         // The Learn page's [[see-example: N]] is a button to Example N (Learning Core plan 3.22: the Try it goes on the Example tab).
         _learn.WidgetFactory = w => w.Name.Equals("see-example", StringComparison.OrdinalIgnoreCase) ? SeeExampleButton(w.Argument) : Widget(w);
-        _quiz.WidgetFactory = WidgetElement;
+        _quiz.WidgetRenderer = new Figures(this);
+        _quiz.ContentFolder = MarkdownView.DefaultContentFolder = content.Package.Folder;   // where the pictures are
 
         // ── The tree ──
         _tree.ItemTemplate = TreeTemplate();
@@ -237,10 +237,13 @@ public sealed partial class CoursePage : UserControl
         footer.Children.Add(_learnFooter);
         DockPanel.SetDock(footer, Dock.Bottom);
         learnPanel.Children.Add(footer);
+        var pager = BuildPager();   // the lesson a page at a time (4.0.0)
+        DockPanel.SetDock(pager, Dock.Bottom);
+        learnPanel.Children.Add(pager);
         learnPanel.Children.Add(_learn);
 
         // No access keys on the tabs: Ctrl+1 to Ctrl+9 choose them, and Alt+L must open the Learner menu (UX sweep, plan 15.1).
-        // 3.5.0 (W.21): the tabs in flow order, in three groups: Learn, Example, Laboratory, Exercise, Review; Reference, Resources;
+        // 3.5.0 (W.21): the tabs in flow order, in three groups: Learn, Example, Exercise, Laboratory, Review (4.0.1's order); Reference, Resources;
         // My notes, Feedback, Print.
         _learnTab = Tab("Learn", learnPanel, "The lesson: the idea, the formulas, a worked case, and the Python and R (Ctrl+1)");
         AutomationProperties.SetName(_exampleParts, "This item's examples: choose one");
@@ -253,12 +256,17 @@ public sealed partial class CoursePage : UserControl
         examplePanel.Children.Add(_exampleStrip);   // W.22: instructors' examples for this item, under the book's own
         examplePanel.Children.Add(_exampleHost);
         _exampleTab = Tab("Example", examplePanel, "Examples to try, each with a figure, and a worked example: the data, every result, the figures and the code (Ctrl+2)");
-        _labTab = Tab("Laboratory", _lab, "Work outside the book for this item; instructors who teach with the book may contribute one (Ctrl+3)");
+        var labHost = new Grid();
+        labHost.RowDefinitions.Add(new RowDefinition());
+        labHost.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+        labHost.Children.Add(_lab);
+        labHost.Children.Add(_wordLab);
+        _labTab = Tab("Laboratory", labHost, "Questions to answer in writing with this item's key terms, or work outside the book from an instructor (Ctrl+4)");
         var exercisePanel = new DockPanel();
         DockPanel.SetDock(_exerciseStrip, Dock.Bottom);
         exercisePanel.Children.Add(_exerciseStrip);
         exercisePanel.Children.Add(_exerciseHost);
-        _exerciseTab = Tab("Exercise", exercisePanel, "Your turn: work out the results and check them, or answer the questions (Ctrl+4)");
+        _exerciseTab = Tab("Exercise", exercisePanel, "Your turn: work out the results and check them, or answer the questions (Ctrl+3)");
         // Review (the flow's last step): the item summed up from what the book has, and instructors' review questions (CoursePage.Flow.cs).
         _reviewTab = Tab("Review", _review, "What this item helps you do and how to check yourself, with instructors' review questions when there are some (Ctrl+5)");
         _referenceTab = Tab("Reference", _reference, "The formulas, the Python and R functions, and the sources, to look back at (Ctrl+6)");
@@ -276,9 +284,8 @@ public sealed partial class CoursePage : UserControl
         // No access key on the tab; the panel's buttons are P_rint this module… and _Save as text….
         _printTab = Tab("Print", _print, "This whole module as text, to print or to save as a file: every item's lesson, its worked example and its exercise as set, the outcomes and the courses they meet; never the module check or the exercises' answers (Ctrl+9)");
         AutomationProperties.SetName(_print, "Print: this whole module as text");
-        _print.Render = md => MarkdownView.Build(md, null);
         _print.Status += (_, text) => Status?.Invoke(text);
-        foreach (var tab in new[] { _learnTab, _exampleTab, _labTab, _exerciseTab, _reviewTab, _referenceTab, _resourcesTab, _notesTab, _feedbackTab, _printTab })
+        foreach (var tab in new[] { _learnTab, _exampleTab, _exerciseTab, _labTab, _reviewTab, _referenceTab, _resourcesTab, _notesTab, _feedbackTab, _printTab })
             _tabs.Items.Add(tab);
         _tabs.SelectionChanged += (_, e) =>
         {
@@ -334,12 +341,13 @@ public sealed partial class CoursePage : UserControl
         Content = grid;
 
         InputBindings.Add(new KeyBinding(new RelayKey(() => ToggleMenu()), Key.F2, ModifierKeys.None));
-        // Ctrl+1 to Ctrl+9 choose a tab by its name, in the 3.5 order (Ctrl+3 Laboratory, Ctrl+4 Exercise); Ctrl+Shift+F the Feedback tab.
-        foreach (var (key, tab) in new[] { (Key.D1, _learnTab), (Key.D2, _exampleTab), (Key.D3, _labTab), (Key.D4, _exerciseTab), (Key.D5, _reviewTab),
+        // Ctrl+1 to Ctrl+9 choose a tab by its name, in the tabs' order (Ctrl+3 Exercise, Ctrl+4 Laboratory); Ctrl+Shift+F the Feedback tab.
+        foreach (var (key, tab) in new[] { (Key.D1, _learnTab), (Key.D2, _exampleTab), (Key.D3, _exerciseTab), (Key.D4, _labTab), (Key.D5, _reviewTab),
                                            (Key.D6, _referenceTab), (Key.D7, _resourcesTab), (Key.D8, _notesTab), (Key.D9, _printTab) })
             InputBindings.Add(new KeyBinding(new RelayKey(() => ShowTab(tab)), key, ModifierKeys.Control));
         InputBindings.Add(new KeyBinding(new RelayKey(() => ShowTab(_feedbackTab)), Key.F, ModifierKeys.Control | ModifierKeys.Shift));
         InitializeFlow();
+        InitializeStops();
 
         // W.14: at a narrow width (a 1280 × 720 screen) help steps aside by itself, so the page keeps the room for its figures and
         // tables; its strip stays, and it comes back when the window is wide again. The learner's own choice is not changed.
@@ -404,6 +412,7 @@ public sealed partial class CoursePage : UserControl
     public void SignIn(LearnerFile? session)
     {
         _quiz.Remember();
+        _wordLab.Forget();         // saves what was typed first
         KeepNoteDraft();           // the learner leaving: a note half written is kept in their file, not lost
         _itemNotes.Forget();       // nothing of their notes stays on screen
         _allNotes.Forget();
@@ -654,9 +663,8 @@ public sealed partial class CoursePage : UserControl
     {
         _path.NoteCounts = () => _session?.Data.Notes.CountByItem() ?? new Dictionary<string, int>();
         // The theme on the panels themselves, so they draw even while their page is not on screen.
-        foreach (var panel in new FrameworkElement[] { _itemNotes, _allNotes, _glossary }) LearningTheme.Apply(panel);
+        foreach (var panel in new FrameworkElement[] { _itemNotes, _allNotes }) LearningTheme.Apply(panel);
         _notesPage = new Border { Child = _allNotes, Padding = new Thickness(16, 12, 16, 8), Tag = "notes" };
-        _glossaryPage = new Border { Child = _glossary, Padding = new Thickness(16, 12, 16, 8), Tag = "glossary" };
         foreach (var panel in new[] { _itemNotes, _allNotes })
         {
             panel.Session = () => _session;
@@ -669,15 +677,11 @@ public sealed partial class CoursePage : UserControl
         foreach (var (view, tab) in NotedPages)
         {
             view.EnableNotes();
-            view.CanNote = () => _session is not null;
             view.NoteRequested += i => RequestNote(view, tab, i);
             view.NoteMarkClicked += i => ShowNotesOn(view, tab, i);
             view.Glossary = _content.Package.Glossary;
-            view.TermClicked += entry => ShowGlossaryPage(entry);
+            view.TermClicked += entry => ShowGlossary(entry);
         }
-        _glossary.Load(_content.Package);
-        _glossary.Back = BackFromGlossary;
-        _glossary.Open = (item, _) => { _glossaryFrom = null; _path.Select(item); };
     }
 
     /// <summary>The pages a learner can note, with the tab each is on.</summary>
@@ -687,9 +691,6 @@ public sealed partial class CoursePage : UserControl
     public NotesPanel ItemNotes => _itemNotes;
 
     public NotesPanel AllNotesPage => _allNotes;
-
-    /// <summary>The Glossary page (for the tests).</summary>
-    public GlossaryPanel GlossaryPage => _glossary;
 
     /// <summary>The Learn tab's page (for the tests).</summary>
     public MarkdownView LearnView => _learn;
@@ -880,41 +881,6 @@ public sealed partial class CoursePage : UserControl
         Status?.Invoke((kept is null ? "" : kept + " ") + (_session is null ? "My notes: sign in first (Learner ▸ Sign in); your notes are kept in your own progress file." : "My notes: every note you have written, newest first. Type in Find in my notes to search; Open goes to a note in its lesson."));
     }
 
-    private GlossaryEntry? _glossaryTerm;
-    /// <summary>The item and tab the learner left for the Glossary, to go back to.</summary>
-    private (LearningItem Item, TabItem? Tab)? _glossaryFrom;
-
-    /// <summary>The Glossary page, at one term (from a key term in a lesson) or at the top.</summary>
-    public void ShowGlossaryPage(GlossaryEntry? entry)
-    {
-        if (entry is not null && _item is { } from) _glossaryFrom = (from, _tabs.SelectedItem as TabItem);
-        else if (entry is null) _glossaryFrom = null;
-        var keptNote = KeepNoteDraft();
-        _item = null;
-        _right.Content = _glossaryPage;
-        _glossary.SetBack(_glossaryFrom is var (fromItem, fromTab) ? $"◂ Back to {fromItem.Number} ({fromTab?.Header as string ?? "Learn"})" : null);
-        if (entry is not null) _glossary.ShowTerm(entry);
-        _glossaryTerm = entry;
-        ScreenHelp("Glossary",
-            "The book's key terms, A to Z: what each means, its other names, and the items that use it. Type in **Find a term** to look one up; press an item number under **Used in** to open that item. " +
-            "In a lesson, a key term has a dotted underline the first time a page uses it: point at it to read its meaning, click it to come here.");
-        Status?.Invoke((keptNote is null ? "" : keptNote + " ") + (entry is not null
-            ? $"Glossary: “{entry.Term}” is marked. Press an item number under Used in to open that item" + (_glossaryFrom is null ? "." : ", or ◂ Back to go back where you were.")
-            : "Glossary: every key term, A to Z. Type in Find a term to look one up."));
-    }
-
-    /// <summary>The term the Glossary page showed last (for the tests).</summary>
-    public GlossaryEntry? GlossaryTermShown => _glossaryTerm;
-
-    private void BackFromGlossary()
-    {
-        if (_glossaryFrom is not var (item, tab)) return;
-        _glossaryFrom = null;
-        _path.Select(item);
-        if (tab is not null && _item == item) _tabs.SelectedItem = tab;
-        Status?.Invoke($"Back on {item}.");
-    }
-
     /// <summary>The buttons under PlusBook Learning: the course website and the LMS when set, and a way to set them.</summary>
     private void ShowCourseLinks()
     {
@@ -1019,16 +985,18 @@ public sealed partial class CoursePage : UserControl
                 RowOf(_path.Dashboard)?.Focus();
             });
         }
-        else if (node.IsTool)
+        else if (node.IsTool || node.IsGlossary || node.IsModuleGlossary)
         {
-            // The Workbench opens in its own part of the window; the row on screen before stays chosen, so the Course is as it was.
+            // The Workbench opens in its own part of the window, and the Glossary in its own window; the row on screen before stays chosen, so the Course is as it was.
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, () =>
             {
                 _restoring = true;
                 node.IsSelected = false;
                 if (old is not null && !old.IsTool && !old.IsCommon) old.IsSelected = true;
                 _restoring = false;
-                WorkbenchRequested?.Invoke();
+                if (node.IsModuleGlossary) OpenGlossary()?.ShowModule(node.Module!);
+                else if (node.IsGlossary) ShowGlossary();
+                else WorkbenchRequested?.Invoke();
             });
         }
         else Open(node);
@@ -1061,7 +1029,6 @@ public sealed partial class CoursePage : UserControl
     {
         QuizView.ForgetAll();
         TaskWorkspace.ForgetAll();
-        _quiz.Reset();
         _lastLearner = null;
         if (_item is not null) { _item = null; LearningPath.Choose(_path.Dashboard); ShowDashboard(); }
     }
@@ -1146,8 +1113,8 @@ public sealed partial class CoursePage : UserControl
 
         - **Learn** (Ctrl+1): the lesson: the idea, the formulas, a worked case, the Python and R. **▶ Try it on the Example tab** opens the example that goes with what you have just read.
         - **Example** (Ctrl+2): examples to try, each with a figure: change the values and watch the results and the figure change. Then the worked example: the data, every result, the figures and the code (**Open in the Workbench** copies it to the calculator). With more than one, choose **Example 1**, **Example 2** … at the top. Nothing here counts toward your progress.
-        - **Laboratory** (Ctrl+3): work outside the book. Statistics+ has none of its own yet; instructors who teach with the book may contribute one, and then it shows here. A tab marked **–** has nothing on it for this item.
-        - **Exercise** (Ctrl+4): your turn: work out the results (by hand, or in Python or R) and press **Check my answers**, or answer the questions.
+        - **Exercise** (Ctrl+3): your turn: work out the results (by hand, or in Python or R) and press **Check my answers**, or answer the questions, one at a time. **Hint** takes away one wrong answer and says why; a module check has no hints.
+        - **Laboratory** (Ctrl+4): questions to answer in writing with the item's key terms; what you write is kept, and it is not graded. Instructors who teach with the book may add work of their own. A tab marked **–** has nothing on it for this item.
         - **Review** (Ctrl+5): what the item helps you do, and how to check yourself before the module check; instructors' review questions when there are some.
         - **Reference** (Ctrl+6): the formulas, the Python and R functions, and the sources. **Resources** (Ctrl+7): readings, data and tools on the web.
         - **My notes** (Ctrl+8): your own notes on the item. **Feedback** (Ctrl+Shift+F): **Send feedback…** about this page to the author, and **Contribute…** for instructors.
@@ -1159,11 +1126,11 @@ public sealed partial class CoursePage : UserControl
 
         Write your own notes as you learn: on an item's **My notes** tab, or right-click a paragraph of a lesson and choose **Add a note to this paragraph** (a ✎ after it shows the note). Only you see them; they are kept in your progress file and never put in a report. **My notes** in PlusBook Tools has them all, with a search box.
 
-        A key term has a dotted underline the first time a page uses it: point at it to read its meaning, click it to open the **Glossary**.
+        A key term has a dotted underline the first time a page uses it: point at it to read its meaning, click it to open the **Glossary** in its own window over the lesson. Each module has its own **Glossary** and **Outcomes** in the path.
 
         If your class gives you its course website and LMS address, **Course Links…** (under PlusBook Learning, or Learner ▸ Course links…) keeps them, with buttons that open them.
 
-        An item is complete when its exercise passes, when you pass its questions, or (for a reading) when you press **I have read this**. **Next ▸** and **◂ Previous** (top right) go through the item's green tabs in order, then on to the next item (Alt+Page Down and Alt+Page Up); Ctrl+Shift+Page Down and Ctrl+Shift+Page Up go a whole item.
+        An item is complete when its exercise passes, when you pass its questions, or (for a reading) when you press **I have read this**. **Next ▸** and **◂ Previous** (top right) take you through everything, as a book does: each page of the lesson, each example, the exercise or each question, the laboratory and the review, then the next item (Alt+Page Down and Alt+Page Up); Ctrl+Shift+Page Down and Ctrl+Shift+Page Up go a whole item.
 
         A wrong answer says whether it is too high or too low, names a common mistake when it sees one, or says where to look again; never the answer itself. Try as often as you like. **Show a hint** gives one hint at a time.
 
@@ -1204,7 +1171,7 @@ public sealed partial class CoursePage : UserControl
         if (node.IsDashboard) ShowDashboard();
         else if (node.IsReports) ShowReports();
         else if (node.IsNotes) ShowNotesPage();
-        else if (node.IsGlossary) ShowGlossaryPage(null);
+        else if (node.IsModuleOutcomes) ShowModuleOutcomes(node.Module!);
         else if (node.IsPart) ShowPart(node);
         else if (node.Item is { } item) ShowItem(item);
         else if (node.Module is { } module) ShowModule(module);
@@ -1339,9 +1306,7 @@ public sealed partial class CoursePage : UserControl
     {
         _quiz.Remember();
         var keptNote = _item != item ? KeepNoteDraft() : null;
-        // The item's own key terms are marked on its pages; an item that lists none marks every term in the glossary.
-        var ownTerms = item.Terms.Select(_content.Package.Glossary.Find).OfType<GlossaryEntry>().ToHashSet();
-        foreach (var (view, _) in NotedPages) view.MarkOnly = ownTerms.Count == 0 ? null : ownTerms.Contains;
+        // Every key term is marked where a page first uses it. An item's own terms ("terms:") make its module's Glossary (4.0.0).
         _item = item;
         _resources.ShowItem(item);
         Progress.Opened(_content.Package, item, DateTimeOffset.Now);
@@ -1354,11 +1319,13 @@ public sealed partial class CoursePage : UserControl
         // The examples first: the Learn page's see-example buttons name them.
         var (learn, written) = ExamplePages.Split(item.Learn);
         var example = _content.Find(item.Example);
-        _exampleTitles = [.. written.Select(p => p.Title), .. example is null ? Array.Empty<string>() : [example.Title]];
+        var writing = HasWritingExample ? global::Learning.Wpf.Controls.WordLabPanel.ExampleMarkdown(item.WordLab!, _content.Package.Glossary) : null;
+        _exampleTitles = [.. written.Select(p => p.Title), .. example is null ? Array.Empty<string>() : [example.Title], .. writing is null ? Array.Empty<string>() : ["A finished writing answer"]];
         _learnBase = learn.Trim().Length > 0 ? learn : $"# {item.Title}\n\n*This page is still to be written.*";
 
         // Example: the written examples (each a page with a figure to try), then the item's worked example.
         foreach (var old in _examplePages) _exampleHost.Children.Remove(old);
+        if (_writingPart is not null) _exampleHost.Children.Remove(_writingPart);
         _examplePages.Clear();
         string Heading(int k) => (_exampleTitles.Count > 1 ? $"Example {k + 1}: " : "Example: ") + _exampleTitles[k];
         for (var k = 0; k < written.Count; k++)
@@ -1375,9 +1342,16 @@ public sealed partial class CoursePage : UserControl
             _exampleHost.Children.Add(view);
             _examplePages.Add(view);
         }
+        // last, a finished answer to a question like the writing lab's (4.0.0)
+        _writingPart = writing is null ? null : new MarkdownView { Markdown = writing, Visibility = Visibility.Collapsed };
+        if (_writingPart is not null)
+        {
+            AutomationProperties.SetName(_writingPart, Heading(_exampleTitles.Count - 1));
+            _exampleHost.Children.Add(_writingPart);
+        }
         _exampleHasTask = example is not null;
         if (example is not null)
-            _example.ShowExample(example, Heading(_exampleTitles.Count - 1), written.Count == 0 ? null
+            _example.ShowExample(example, Heading(written.Count), written.Count == 0 ? null
                 : "Also on this tab, to try for yourself: " + string.Join("; ", Enumerable.Range(0, written.Count).Select(k => $"Example {k + 1}, {_exampleTitles[k]}")) + " (choose it above).");
         else _example.ShowMessage(item.Kind == ItemKind.Assess
             ? "A module check has no example of its own: each item it covers has its own."
@@ -1388,7 +1362,8 @@ public sealed partial class CoursePage : UserControl
             _exampleParts.Items.Add(new TabItem
             {
                 Header = new TextBlock { Text = $"Example {k + 1}: " + _exampleTitles[k], MaxWidth = 420, TextTrimming = TextTrimming.CharacterEllipsis },
-                ToolTip = k < written.Count ? $"Example {k + 1}: {_exampleTitles[k]}, to try here" : $"Example {k + 1}: {_exampleTitles[k]}, worked: the data, every result, the figures and the Python and R",
+                ToolTip = HasWritingExample && k == _exampleTitles.Count - 1 ? $"Example {k + 1}: a finished answer to a question like the ones on the Laboratory tab"
+                    : k < written.Count ? $"Example {k + 1}: {_exampleTitles[k]}, to try here" : $"Example {k + 1}: {_exampleTitles[k]}, worked: the data, every result, the figures and the Python and R",
             });
         _exampleParts.Visibility = _exampleTitles.Count > 1 ? Visibility.Visible : Visibility.Collapsed;
         _showingExamples = false;
@@ -1399,6 +1374,7 @@ public sealed partial class CoursePage : UserControl
         _flow.SetTip(_exampleTab, _exampleTitles.Count switch
         {
             0 => "This item has no example; an instructor may contribute one from the Feedback tab (Ctrl+2)",
+            1 when writing is not null => "A finished answer to a question like the writing lab's (Ctrl+2)",
             1 => example is null ? $"An example to try: {_exampleTitles[0]} (Ctrl+2)" : "A worked example: the data, every result, the figures and the code (Ctrl+2)",
             var n => $"{n} examples: {string.Join("; ", _exampleTitles)} (Ctrl+2)",
         });
@@ -1427,6 +1403,7 @@ public sealed partial class CoursePage : UserControl
                 && item.Module.Items.FirstOrDefault(i => i.Kind != ItemKind.Assess && i.Objectives.Contains(objective, StringComparer.OrdinalIgnoreCase)) is { } teaches
                     ? $"Look again at {teaches}."
                     : null;
+            _quiz.OfferHints = item.Kind != ItemKind.Assess;   // two on a practice question, none on a module check (Ron, 2026-12-30)
             _quiz.ShuffleSeed = _session?.Data.Profile.ProfileId ?? "";
             _quiz.Load(quiz, item.Kind == ItemKind.Assess ? $"Module {item.Module.Number} check: the questions" : "Questions", intro);
             _exerciseHost.Content = new ScrollViewer { Content = _quiz, VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
@@ -1441,10 +1418,10 @@ public sealed partial class CoursePage : UserControl
         }
         _hasExercise = (string)_exerciseTab.Header != "Exercise –";
         _exerciseNoneHeader = (string)_exerciseTab.Header;
-        _flow.SetTip(_exerciseTab, _content.Find(item.Exercise) is not null ? "Your turn: work out the results and check them (Ctrl+4)"
-            : item.Quiz is not null ? $"{item.Quiz.Questions.Count} questions to answer (Ctrl+4)"
-            : item.Kind == ItemKind.Assess ? "What this module check covers, and where you are (Ctrl+4)"
-            : "This item has no exercise: it is complete when you have read it (Ctrl+4)");
+        _flow.SetTip(_exerciseTab, _content.Find(item.Exercise) is not null ? "Your turn: work out the results and check them (Ctrl+3)"
+            : item.Quiz is not null ? $"{item.Quiz.Questions.Count} questions to answer (Ctrl+3)"
+            : item.Kind == ItemKind.Assess ? "What this module check covers, and where you are (Ctrl+3)"
+            : "This item has no exercise: it is complete when you have read it (Ctrl+3)");
 
         _reference.Markdown = ReferenceMarkdown(item);
         ShowItemStatus();
@@ -1457,12 +1434,12 @@ public sealed partial class CoursePage : UserControl
         RefreshNotes();
         ScreenHelp(item.Kind == ItemKind.Assess ? "a module check" : "an item",
             item.Kind == ItemKind.Assess
-                ? "The module check: questions on the whole module, on the Exercise tab (Ctrl+4). It is complete when the items it covers are complete and you pass its questions (80 %). " +
+                ? "The module check: questions on the whole module, on the Exercise tab (Ctrl+3). It is complete when the items it covers are complete and you pass its questions (80 %). " +
                   "Then make a report to hand in: **Hand in a progress report** at the top right, or **Hand in a report** in PlusBook Tools."
-                : "One topic of the course. The green tabs are for learning, in order: **Learn** (Ctrl+1), **Example** (Ctrl+2), **Laboratory** (Ctrl+3, when the item has one), **Exercise** (Ctrl+4), **Review** (Ctrl+5). " +
+                : "One topic of the course. The green tabs are for learning, in order: **Learn** (Ctrl+1), **Example** (Ctrl+2), **Exercise** (Ctrl+3), **Laboratory** (Ctrl+4, when the item has one), **Review** (Ctrl+5). " +
                   "The blue ones are to look things up: **Reference** (Ctrl+6) and **Resources** (Ctrl+7). The yellow ones are yours: **My notes** (Ctrl+8), **Feedback** (Ctrl+Shift+F) and **Print** (Ctrl+9) for the whole module on paper. " +
                   "Read, try the example, then do the exercise; right-click a paragraph to put a note on it. The line under the title says where you are with it. " +
-                  "**Next ▸** and **◂ Previous** (top right) go through the green tabs and on to the next item, a tab with nothing on it skipped (Alt+Page Down and Alt+Page Up; Ctrl+Shift+Page Down and Page Up go a whole item).");
+                  "**Next ▸** and **◂ Previous** (top right) go through everything as a book does: each page of the lesson, each example, each question, the laboratory and the review, then the next item; a tab with nothing on it is skipped (Alt+Page Down and Alt+Page Up; Ctrl+Shift+Page Down and Page Up go a whole item).");
         Status?.Invoke((keptNote is null ? "" : keptNote + " ") + $"{item}: {_learnFooter.Text}");
     }
 
@@ -1482,10 +1459,10 @@ public sealed partial class CoursePage : UserControl
             : "Makes the progress report of this module check. It is not complete yet, so the report says Incomplete and lists what is missing";
         _read.IsEnabled = state != ItemState.Complete;
         _read.ToolTip = state == ItemState.Complete ? "This item is already complete" : "Marks this item complete. An item without an exercise is complete when you have read it.";
-        _learnFooter.Text = item.Kind == ItemKind.Assess ? "The questions are on the Exercise tab (Ctrl+4)."
-            : item.Exercise is not null ? (ExampleCount(item) > 1 ? "Next: the Examples (Ctrl+2): the ones to try, then the worked one. Then your own Exercise (Ctrl+4)." : "Next: the worked Example (Ctrl+2), then your own Exercise (Ctrl+4).")
-            : item.Quiz is not null ? (state == ItemState.Complete ? "Complete. Next ▸ (top right) goes on through this item's tabs to the next item." : "When you have read the page, answer the questions on the Exercise tab (Ctrl+4).")
-            : state == ItemState.Complete ? "Complete. Next ▸ (top right) goes on through this item's tabs to the next item."
+        _learnFooter.Text = item.Kind == ItemKind.Assess ? "The questions are on the Exercise tab (Ctrl+3)."
+            : item.Exercise is not null ? (ExampleCount(item) > 1 ? "Next: the Examples (Ctrl+2): the ones to try, then the worked one. Then your own Exercise (Ctrl+3)." : "Next: the worked Example (Ctrl+2), then your own Exercise (Ctrl+3).")
+            : item.Quiz is not null ? (state == ItemState.Complete ? "Complete. Next ▸ goes on through this item to the next." : "When you have read the page, answer the questions on the Exercise tab (Ctrl+3).")
+            : state == ItemState.Complete ? "Complete. Next ▸ goes on through this item to the next."
             : ExampleCount(item) > 0 ? "Try the Example tab (Ctrl+2) too. When you have read the page, press I have read this."
             : "When you have read the page, press I have read this.";
     }
@@ -1502,6 +1479,11 @@ public sealed partial class CoursePage : UserControl
     /// <summary>The Example tab's Example 1, Example 2 … strip (for the tests).</summary>
     public TabControl ExampleParts => _exampleParts;
 
+    private MarkdownView? _writingPart;
+
+    /// <summary>The finished writing answer on the Example tab, if the item has one (for the tests).</summary>
+    public MarkdownView? WritingPart => _writingPart;
+
     /// <summary>The written example showing on the Example tab, if one is (for the tests).</summary>
     public MarkdownView? ExamplePageShowing => _examplePages.FirstOrDefault(v => v.Visibility == Visibility.Visible);
 
@@ -1509,13 +1491,17 @@ public sealed partial class CoursePage : UserControl
     public void ShowExamplePart(int k)
     {
         for (var i = 0; i < _examplePages.Count; i++) _examplePages[i].Visibility = i == k ? Visibility.Visible : Visibility.Collapsed;
-        _example.Visibility = k >= _examplePages.Count ? Visibility.Visible : Visibility.Collapsed;
+        var writing = _writingPart is not null && k == _exampleTitles.Count - 1;
+        if (_writingPart is not null) _writingPart.Visibility = writing ? Visibility.Visible : Visibility.Collapsed;
+        _example.Visibility = k >= _examplePages.Count && !writing ? Visibility.Visible : Visibility.Collapsed;
+        _examplePart = k;
         if (_exampleParts.SelectedIndex != k && k < _exampleParts.Items.Count)
         {
             _showingExamples = true;
             _exampleParts.SelectedIndex = k;
             _showingExamples = false;
         }
+        if (_right.Content == _itemPage) _flow.Update();
     }
 
     private void ExampleParts_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -1525,13 +1511,15 @@ public sealed partial class CoursePage : UserControl
         if (_showingExamples || _exampleParts.SelectedIndex < 0) return;
         var k = _exampleParts.SelectedIndex;
         ShowExamplePart(k);
-        Status?.Invoke(k < _examplePages.Count
+        Status?.Invoke(_writingPart?.Visibility == Visibility.Visible
+            ? "A finished answer to a question like the ones on the Laboratory tab. Read it before you write your own."
+            : k < _examplePages.Count
             ? $"Example {k + 1}: {_exampleTitles[k]}. Try it: change the values and watch the figure and the results. Nothing here counts toward your progress."
             : $"Example {k + 1}: {_exampleTitles[k]}, worked: the data, every result, the figures and the Python and R. Open in the Workbench to change it.");
     }
 
     /// <summary>"◂ Back to the lesson" at the top of a written example: the Learn tab, as the learner left it.</summary>
-    private Block BackToLessonButton()
+    private Button BackToLessonButton()
     {
         var back = new Button
         {
@@ -1543,11 +1531,11 @@ public sealed partial class CoursePage : UserControl
             _tabs.SelectedItem = _learnTab;
             Status?.Invoke("Back to the lesson. The examples stay on the Example tab (Ctrl+2).");
         };
-        return MarkdownView.Wrap(back);
+        return back;
     }
 
     /// <summary>The Learn page's <c>[[see-example: N]]</c>: a button that opens Example N on the Example tab.</summary>
-    private Block? SeeExampleButton(string argument)
+    private Button? SeeExampleButton(string argument)
     {
         if (!int.TryParse(argument.Trim(), out var n) || n < 1 || n > _exampleTitles.Count) return null;
         var title = _exampleTitles[n - 1];
@@ -1562,7 +1550,7 @@ public sealed partial class CoursePage : UserControl
         };
         AutomationProperties.SetName(button, $"Try it on the Example tab: {words}");
         button.Click += (_, _) => OpenExample(n);
-        return MarkdownView.Wrap(button);
+        return button;
     }
 
     /// <summary>What a see-example button does: the Example tab, on Example n (from 1).</summary>
@@ -1670,8 +1658,8 @@ public sealed partial class CoursePage : UserControl
         return built;
     }
 
-    /// <summary>A widget as a block of a Markdown page (Learn, Reference, an exercise's text).</summary>
-    private Block? Widget(WidgetTag tag) => WidgetElement(tag) is { } element ? MarkdownView.Wrap(element) : null;
+    /// <summary>A widget of a Markdown page (Learn, Reference, an exercise's text).</summary>
+    private FrameworkElement? Widget(WidgetTag tag) => WidgetElement(tag);
 
     /// <summary>
     /// Draws [[figure: task n]], [[data: task]], [[results: task]] and [[code: task]] (docs/CONTENT-FORMAT.md), for a
@@ -1686,9 +1674,13 @@ public sealed partial class CoursePage : UserControl
             try { return new TryAnalysis(task, spec); }
             catch (ContentException) { return null; }
         }
-        if (tag.Name.Equals("illustration", StringComparison.OrdinalIgnoreCase))
-            return StatsContent.IllustrationName(tag.Argument) is { } picture && ModulePrint.Says(tag.Argument) is { } says
-                ? Illustration(_content.IllustrationPath(picture), says) : null;
+        if (StatsContent.FigureArguments(tag) is { Count: > 1 } several)
+        {
+            var together = new StackPanel();   // two figures to compare, one under the other
+            foreach (var one in several)
+                if (WidgetElement(tag with { Argument = one }) is { } drawn) together.Children.Add(drawn);
+            return together;
+        }
         var (id, number) = StatsContent.WidgetArgument(tag.Argument);
         if (Built(id) is not { } built) return null;
         switch (tag.Name.ToLowerInvariant())
@@ -1713,30 +1705,6 @@ public sealed partial class CoursePage : UserControl
                 return TaskWorkspace.CodeTabs(built);
             default:
                 return null;
-        }
-    }
-
-    /// <summary>
-    /// An [[illustration: name; says …]]: the picture at <paramref name="path"/>, never wider than it was drawn (at most 960), named for
-    /// a screen reader by what it shows; when it cannot be read, the words of what it shows instead (Astra review 2026-12-19).
-    /// </summary>
-    public static FrameworkElement Illustration(string path, string says)
-    {
-        try
-        {
-            using var stream = File.OpenRead(path);
-            var bitmap = BitmapFrame.Create(stream, BitmapCreateOptions.None, BitmapCacheOption.OnLoad);
-            var image = new Image
-            {
-                Source = bitmap, Stretch = Stretch.Uniform, StretchDirection = StretchDirection.DownOnly, MaxWidth = 960,
-                HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 6), ToolTip = says,
-            };
-            AutomationProperties.SetName(image, says);
-            return image;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FileFormatException or NotSupportedException)
-        {
-            return new TextBlock { Text = "Picture: " + says, TextWrapping = TextWrapping.Wrap, FontStyle = FontStyles.Italic, Margin = new Thickness(0, 6, 0, 6) };
         }
     }
 
@@ -1771,6 +1739,9 @@ public sealed partial class CoursePage : UserControl
         detail.SetValue(TextBlock.MarginProperty, new Thickness(18, 0, 0, 0));
         detail.SetValue(TextBlock.TextWrappingProperty, TextWrapping.Wrap);
         detail.SetBinding(TextBlock.MaxWidthProperty, new Binding(nameof(PathNode.TextWidth)));
+        var bare = new Style(typeof(TextBlock));   // a row with nothing under its name leaves no gap
+        bare.Triggers.Add(new Trigger { Property = TextBlock.TextProperty, Value = "", Setters = { new Setter(VisibilityProperty, Visibility.Collapsed) } });
+        detail.SetValue(StyleProperty, bare);
         panel.AppendChild(top);
         panel.AppendChild(detail);
         template.VisualTree = panel;
