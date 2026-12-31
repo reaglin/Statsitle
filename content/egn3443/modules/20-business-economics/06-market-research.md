@@ -19,11 +19,10 @@ A brand surveys 600 customers chosen at random; 222 say they would recommend it.
 
 p̂ ± 1.96 √(p̂(1 − p̂)/n) = 0.370 ± 0.039, **33.1 % to 40.9 %**.
 
-The **margin of error**, ±3.9 points, is what market research reports print as "accurate to within ±4 points". Three things it does not cover:
+The **margin of error**, ±3.9 points, is what market research reports print as "accurate to within ±4 points". It depends on the sample size: to halve it, quadruple the sample (item 7.6), here about 2,400 customers for ±2 points. Two things it does not cover:
 
 - **Who was asked.** The interval assumes a random sample. Customers who answer an email survey may be the happiest ones (**selection bias**); no formula fixes that.
 - **How the question was worded.** "Would you recommend us?" and "Would you recommend us to a friend this week?" measure different things.
-- **Sample size.** To halve the margin of error, quadruple the sample (item 7.6): about 2,400 customers for ±2 points.
 
 [[see-example: 1]]
 
@@ -43,10 +42,10 @@ The Example: 2,400 visitors saw A and 288 bought (12.0 %); 2,350 saw B and 341 b
 
 ## What business adds to the test
 
-- **Decide the sample size first.** A test stopped "when it looks significant" finds false winners (item 23.3 shows why). Plan n from the smallest lift worth having.
+- **Decide the sample size first.** A test stopped "when it looks significant" finds more false winners (item 23.3 shows why). Plan n from the smallest lift worth having.
 - **One primary metric.** Conversion, say. Testing twenty metrics and reporting the one that moved is a multiple-testing trap (item 14.1).
 - **Practical significance.** With huge samples, a 0.1-point lift can be "significant" and worthless. Report the interval for the lift, not only the p-value.
-- **Randomise the unit you care about.** Assign customers, not page views, if one customer can see both pages.
+- **Randomize the unit you care about.** Assign customers, not page views, if one customer can see both pages.
 
 ## In Python and R
 
@@ -66,7 +65,7 @@ prop.test(c(288, 341), c(2400, 2350), correct = FALSE)   # chi-square = z^2
 - **Reading the margin of error as the whole error**, ignoring who answered.
 - **Peeking**: checking the A/B test every day and stopping at the first p < 0.05.
 - **A significant but tiny lift** reported as a win.
-- **Comparing groups that were not randomised** (this month on B against last month on A).
+- **Comparing groups that were not randomized** (this month on B against last month on A).
 
 ## What to do next
 

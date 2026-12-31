@@ -2,7 +2,7 @@
   "id": "st.m15.polynomial.try",
   "title": "Reactor yield: straight line, quadratic or cubic",
   "analysis": "MultipleRegression",
-  "intro": "The ten batches of the Learn page, with Tc = Temperature − 85 °C as a column too (the temperature centred on the middle of the range). Change the terms in Predictor columns and watch the residuals, adjusted R² and the cross-validated RMSE.",
+  "intro": "The ten batches of the Learn page, with Tc = Temperature − 85 °C as a column too (the temperature centered at 85 °C, near the middle of the range). Change the terms in Predictor columns and watch the residuals, adjusted R² and the cross-validated RMSE.",
   "tables": [
     {
       "name": "Reactor",

@@ -83,7 +83,7 @@
       "kind": "numeric",
       "objective": "st.m20.o4",
       "lookAgain": "st.m20.risk",
-      "prompt": "A trading desk's one-day change in value is modelled as normal with mean 0 and standard deviation $2.0 million. What is its one-day 95 % Value at Risk, in $ million? Give it to two decimals.",
+      "prompt": "A trading desk's one-day change in value is modeled as normal with mean 0 and standard deviation $2.0 million. What is its one-day 95 % Value at Risk, in $ million? Give it to two decimals.",
       "answer": 3.29,
       "tolerance": 0.01,
       "unit": "$ million",
@@ -108,12 +108,12 @@
       "prompt": "The CAPM regression of a food company's monthly excess return on the market's gives β = 0.6 (95 % interval 0.4 to 0.8), α = 0.1 % a month (p = 0.70) and R² = 0.35. Which reading is right?",
       "options": [
         "The stock beats the market by 0.1 % a month, a gain the market does not explain",
-        "It moves about 0.6 % per 1 % market move; 65 % of its variance is its own risk",
+        "It moves about 0.6 % per 1 % market move, which explains 35 % of its variance",
         "The stock is riskier than the market, since its β is significantly different from 0",
         "60 % of the stock's return is explained by the market, the share β = 0.6 gives"
       ],
       "correct": [1],
-      "explanation": "β = 0.6 is the slope: less market risk than the market itself. R² = 0.35 is the share of the variance that is market risk, so 65 % is company-specific, which a diversified investor can largely remove. α = 0.1 % with p = 0.70 is not distinguishable from zero: no evidence the stock beats the market."
+      "explanation": "β = 0.6 is the slope: less market risk than the market itself. R² = 0.35 is the share of the variance that is market risk, so 65 % is not explained by the market. Much of that is company-specific, and a diversified investor can largely remove it. α = 0.1 % with p = 0.70 is not distinguishable from zero: no evidence that the stock earns more than its beta explains."
     },
     {
       "id": "q10",
@@ -123,12 +123,12 @@
       "prompt": "A web team runs an A/B test of two sign-up pages and checks the p-value every morning. On day 6 it is 0.04, and they stop the test and declare B the winner. What is wrong?",
       "options": [
         "Nothing: p < 0.05 on any day means B is better, so stopping early saves time",
-        "Peeking daily and stopping at p < 0.05 makes a false winner likely",
+        "Peeking daily and stopping at p < 0.05 makes a false winner more likely",
         "They should have used α = 0.10, the usual level for website experiments",
         "An A/B test cannot compare sign-up rates, only click counts"
       ],
       "correct": [1],
-      "explanation": "Each look is another chance for chance alone to dip below 0.05, so peeking inflates the false-positive rate far above 5 %. The sample size should have been fixed in advance: plan it from the smallest lift worth having, run to it, and test once (or use a method designed for repeated looks)."
+      "explanation": "Each look is another chance for chance alone to dip below 0.05, so peeking raises the false-positive rate above 5 %, and the more looks, the higher it gets. The sample size should have been fixed in advance: plan it from the smallest lift worth having, run to it, and test once (or use a method designed for repeated looks)."
     }
   ]
 }

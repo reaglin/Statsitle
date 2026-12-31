@@ -12,7 +12,7 @@ terms: [Cross-validation, Polynomial regression, Stationary point]
 
 # Polynomial regression
 
-Many responses rise and then fall, or fall and then rise. A reaction's yield climbs with temperature until side reactions take over. A vehicle's fuel use per kilometre is high at crawling speed (low gears) and at high speed (air drag), and lowest in between. A straight line cannot follow such a curve, and Module 13's transformations (logs, square roots) bend a line one way only. A **polynomial** in x can follow a peak or a valley:
+Many responses rise and then fall, or fall and then rise. A reaction's yield climbs with temperature until side reactions take over. A vehicle's fuel use per kilometer is high at crawling speed (low gears) and at high speed (air drag), and lowest in between. A straight line cannot follow such a curve, and Module 13's transformations (logs, square roots) bend a line one way only. A **polynomial** in x can follow a peak or a valley:
 
 ŷ = b₀ + b₁x + b₂x²   (quadratic), or ŷ = b₀ + b₁x + b₂x² + b₃x³   (cubic).
 
@@ -54,15 +54,15 @@ The residuals against fitted values show no pattern left. (With the straight lin
 
 [[see-example: 1]]
 
-## Centring: the same curve with a smaller VIF
+## Centering: the same curve with a smaller VIF
 
-T and T² over 60 to 105 °C are almost perfectly correlated, and the VIF of each is **171**. That does not harm the fitted curve or its predictions, but it makes b₁ and b₂ individually unstable and their standard errors large. **Centring** cures it: fit on Tc = T − 85 and Tc² instead. The curve, R², σ̂ and predictions are identical; the VIFs fall to 1.16 (not quite 1, because the mean temperature is 82.5 °C, not 85); and b₁ becomes the slope at 85 °C, near the middle of the range, which is worth reading (Montgomery and Runger, Chapter 12, polynomial regression models). The Example tab has the Tc column to try.
+T and T² over 60 to 105 °C are almost perfectly correlated, and the VIF of each is **171**. That does not harm the fitted curve or its predictions, but b₁ is then the slope at 0 °C, far outside the data, and its standard error is large (0.218). **Centering** cures this: fit on Tc = T − 85 and Tc² instead. The curve, R², σ̂ and predictions are identical; the VIFs fall to 1.16 (not quite 1, because the mean temperature is 82.5 °C, not 85); and b₁ becomes the slope at 85 °C, near the middle of the range, which is worth reading and has a standard error of only 0.018. The bend, b₂, and its standard error do not change (Montgomery and Runger, Chapter 12, polynomial regression models). The Example tab has the Tc column to try.
 
 ## How high a degree?
 
-A polynomial of degree n − 1 passes through all n points and predicts new data badly. Choose the lowest degree that leaves no pattern in the residuals, and check by:
+When the n points all have different x values, some polynomial of degree n − 1 or less passes through every one of them. It follows the noise as well as the curve, so it usually predicts new data badly. Choose the lowest degree that leaves no pattern in the residuals, and check by:
 
-- the **partial F** (or t) of the highest term: here a cubic term has p = 0.71, so the cubic adds nothing;
+- the **partial F** (or t) of the highest term: here a cubic term has p = 0.71, so there is no evidence that it is needed;
 - **adjusted R²**: 0.9903 for the quadratic, 0.9890 for the cubic;
 - **cross-validation** (item 13.4): with 5 folds the quadratic's prediction error is 0.90 % and the cubic's 1.75 %. The extra term fits the noise and predicts worse. (The Workbench's folds are blocks of rows in order, as scikit-learn's KFold without shuffling. These rows are sorted by temperature, so the first and last folds test the ends of the range, a stern test of a polynomial; shuffled folds give other numbers.)
 
@@ -99,7 +99,7 @@ The program's own code for the Example, with every result printed:
 
 - **Calling a quadratic "nonlinear regression".** It is linear in its coefficients and fitted by ordinary least squares; item 15.3's models are not.
 - **Reading b₁ as "the effect of x"** in a quadratic. It is the slope at x = 0; the slope changes along the curve.
-- **Raising the degree until R² is nearly 1.** R² always rises; check the highest term's test, adjusted R² and the cross-validated error.
+- **Raising the degree until R² is nearly 1.** R² never falls when you add a power, even a useless one; check the highest term's test, adjusted R² and the cross-validated error.
 - **Predicting beyond the data** with a polynomial.
 
 ## What to do next

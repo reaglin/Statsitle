@@ -26,7 +26,7 @@ Sport is one of the most measured activities there is: every pitch, shot, pass a
 
 This module shows **how statistics is used in sport**: which numbers predict winning, how much of a season is luck, what a streak means, how ratings and odds are probabilities, and how to tell a real improvement in an athlete from measurement noise. It does not teach the methods again; where a method was taught in Part I, the page says where.
 
-**The data in this module are illustrative**: made up for this book, with the sizes and patterns of real leagues, but the teams and players are not real. Each page names where real data can be found (box scores and season records are public). The page on odds treats them **as probability only**: it gives no betting advice, and it shows why the expected value of a bet is negative.
+**The data in this module are illustrative**: made up for this book, with the sizes and patterns of real leagues, but the teams and players are not real. Each page names where real data can be found (box scores and season records are public). The page on odds treats them **as probability only**: it gives no betting advice, and it shows why the expected value of a bet is usually negative.
 
 This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 

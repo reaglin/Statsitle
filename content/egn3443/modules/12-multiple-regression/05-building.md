@@ -65,7 +65,7 @@ Dropping Binder cost nothing in R² (it is 0.8286 to four decimals either way), 
 
 [[figure: st.m12.building.eg 2]]
 
-The residuals against the fitted values show no curve and no funnel: the spread is about the same from 4 mm to 12 mm of predicted rutting. One section (row 13) lies 2.5 mm above its prediction, the largest miss; Module 13 shows how to judge whether one point like that changes the model. The largest VIF is 1.17, so the coefficients are not inflated by overlapping predictors.
+The residuals against the fitted values show no curve and no funnel: the spread is about the same from 4 mm to 12 mm of predicted rutting. One section (row 13) lies 2.5 mm above its prediction, the largest miss; Module 13 shows how to judge whether one point like that changes the model. The largest VIF is 1.17, so overlap makes no standard error more than about 8 % larger (√1.17 = 1.08).
 
 [[see-example: 1]]
 
@@ -96,7 +96,7 @@ Rut depth = −5.256 + 0.5987·Air voids + 0.1317·Pavement temp + 0.005431·Tra
 
 A report says what was fitted, how it was chosen, and what each number means in the units of the problem:
 
-> Rut depth in 20 test sections was modeled by multiple linear regression on four candidate predictors. Backward elimination at α = 0.05 removed binder content (p = 0.97). The final model, with air voids, maximum pavement temperature and truck traffic, explains 83 % of the variation in rut depth (R² = 0.829, adjusted R² = 0.796, F = 25.8 on 3 and 16 df, p < 0.001); the residual standard error is 1.04 mm. With the other two predictors held fixed, each 1 % of air voids adds 0.60 mm of rutting (95 % CI 0.30 to 0.89), each 1 °C of pavement temperature 0.13 mm (0.07 to 0.19), and each 100 thousand ESALs 0.54 mm (0.30 to 0.78). The residuals showed no pattern.
+> Rut depth in 20 test sections was modeled by multiple linear regression on four candidate predictors. Backward elimination at α = 0.05 removed binder content (p = 0.97). The final model, with air voids, maximum pavement temperature and truck traffic, explains 83 % of the variation in rut depth (R² = 0.829, adjusted R² = 0.796, F = 25.8 on 3 and 16 df, p < 0.001); the residual standard error is 1.04 mm. With the other two predictors held fixed, each extra percentage point of air voids adds 0.60 mm of predicted rutting (95 % CI 0.30 to 0.89), each 1 °C of pavement temperature 0.13 mm (0.07 to 0.19), and each 100 thousand ESALs 0.54 mm (0.30 to 0.78). The residuals showed no pattern.
 
 ## In Python and R
 
@@ -124,7 +124,7 @@ The program's code for the Example (it fits the model selection chose, and lists
 
 ## Common mistakes
 
-- **Keeping a predictor because R² went up.** R² always goes up. Use adjusted R², the p-value and the residuals.
+- **Keeping a predictor because R² went up.** R² never goes down when you add one. Use adjusted R², the p-value and the residuals.
 - **Reporting the selected model's p-values as if the model had been chosen in advance.** Say the predictors were selected, and validate on new data.
 - **Dropping several predictors at once.** Remove one at a time: when one leaves, the others' p-values change.
 - **Letting the procedure override engineering sense.** A predictor with a known mechanism may stay with p slightly above 0.05; a significant one with no mechanism deserves suspicion.

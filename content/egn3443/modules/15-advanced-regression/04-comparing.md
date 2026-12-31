@@ -36,7 +36,7 @@ Only models of the **same response**, fitted to the **same data**, can be compar
 | Residual standard error σ̂ | any two models of the same y, nested or not, linear or nonlinear | smaller is better, other things equal; it already charges for each parameter (n − p) |
 | Cross-validated error (item 13.4) | any models | smaller is better; the honest measure of prediction on new data |
 
-R² itself never compares models with different numbers of terms (it can only rise as terms are added), and for a nonlinear model it is a description, not a test.
+R² itself never compares models with different numbers of terms (it never falls when terms are added), and for a nonlinear model it is a description, not a test.
 
 Among models that are adequate and about equally good, prefer the **simplest**, and the one whose form makes engineering sense: a curve that levels off where the physics says it must, parameters that have a meaning and a sign you can explain. This is the principle of **parsimony**.
 
@@ -107,7 +107,7 @@ The concrete of the Learn page, fitted with the rise to a limit: σ̂ = **2.31 M
 
 1. **Set the Model to Power.** σ̂ grows to **3.63 MPa** and the residuals arch: the power curve keeps rising where the concrete has levelled off.
 2. **Set it to Saturation.** σ̂ falls to **0.95 MPa**, the residuals scatter with no pattern, and Shapiro–Wilk's p is 0.74. This is the model of the worked example.
-3. **Set it to Logistic.** A third parameter lowers SS_E, but σ̂ is **2.15 MPa**: the S-curve's shape does not suit strength that rises fastest at the start, and the extra parameter cannot hide it.
+3. **Set it to Logistic.** It has a third parameter, but σ̂ is **2.15 MPa**, more than twice the saturation curve's, and its SS_E is larger too (27.8 against 6.3 MPa²). The S-curve's shape does not suit strength that rises fastest at the start, and the extra parameter cannot hide it.
 4. **Set it to Exponential.** σ̂ is **8.27 MPa**: a curve that bends upward cannot follow one that levels off.
 
 [[try: st.m15.comparing.try Form | Equation ResidualSe RSquared ShapiroP figure=2]]

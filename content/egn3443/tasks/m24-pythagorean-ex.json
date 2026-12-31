@@ -2,7 +2,7 @@
   "id": "st.m24.pythagorean.ex",
   "title": "The Pythagorean exponent of a basketball league",
   "analysis": "SimpleRegression",
-  "intro": "Illustrative data, made up for this book: the sizes and patterns are realistic, the teams and players are not real. One 82-game season of 30 basketball teams: points per game scored and allowed, wins and losses, and the logs. Fit ln(W/L) = b₀ + k ln(PS/PA).\n\nGive the exponent k (the slope, two decimals), the intercept (three decimals) and R² (three decimals). Why is the exponent so much larger than baseball's?\n\nIn the Workbench: **Simple linear regression**, **x column** *ln(PS/PA)*, **y column** *ln(W/L)*.",
+  "intro": "Illustrative data, made up for this book: the sizes and patterns are realistic, the teams and players are not real. The 82-game records of 30 basketball teams, each made up separately, so the wins and losses do not balance as in a real league: points per game scored and allowed, wins and losses, and the logs. Fit ln(W/L) = b₀ + k ln(PS/PA).\n\nGive the exponent k (the slope, two decimals), the intercept (three decimals) and R² (three decimals). Why is the exponent so much larger than baseball's?\n\nIn the Workbench: **Simple linear regression**, **x column** *ln(PS/PA)*, **y column** *ln(W/L)*.",
   "tables": [
     {
       "name": "League",

@@ -1,0 +1,30 @@
+m10-designs q1
+- Independent samples of 8 and 8 decks :: Look at what was done with the decks before the coin was used.
+- Repeated measures on 16 decks :: That would mean that each deck gets both sealants. Here each deck gets one.
+m10-designs q2
+- Paired: 25 pairs, with the 7 extra shafts dropped :: Which shaft from lathe 2 would belong with the first shaft from lathe 1? Nothing in the study says.
+- Repeated measures on 57 shafts :: That would mean that the same shaft is measured twice. Each shaft here was turned on one lathe and measured once.
+m10-designs q3
+- Independent samples of 9 straw and 9 coir plots :: Each straw plot lies beside one coir plot. Think about what those two share.
+- Repeated measures on 9 plots :: There are two plots on each hillside, and each plot gets one blanket.
+m10-designs q6
+- The p-value is unchanged, because the two tests use the same means :: The means are the same, but the two tests do not calculate the standard error in the same way.
+- The test cannot be run, because Welch needs different sample sizes :: Welch's test works with equal sizes and with unequal sizes.
+m10-designs q7
+- Nothing, as long as the two columns have the same length :: Two columns of the same length can still hold values that have nothing to do with each other.
+- The paired test needs at least 30 pairs, so she should use Welch instead :: The paired t-test has no such minimum. With few pairs, the differences should look roughly normal.
+m10-designs q8
+- Matched pairs are allowed only when the same unit is measured twice :: Two different units can also form a pair, such as two houses of the same size and age.
+- Pairs must be chosen at random, not by any feature of the units :: Matched pairs are formed on purpose, by a feature. Chance then decides which of the two gets which treatment.
+m10-foundations q1
+- The mean number of leaks per segment, μ₁ − μ₂ :: Nobody counted the leaks. Look at what is recorded for each segment.
+- The mean difference within pairs, μ_d :: The two methods checked different segments, so no two values belong together.
+m10-foundations q2
+- H₀: p₁ − p₂ = 0 against H₁: p₁ − p₂ < 0 :: This H₁ says that group 1, the old seal, leaks less often than the new one.
+- H₀: p̂₁ − p̂₂ = 0 against H₁: p̂₁ − p̂₂ > 0 :: Hypotheses are about the populations. The hat marks a value calculated from a sample.
+m10-foundations q4
+- The one-sided p-value should be 0.16, double the two-sided one :: When the data lie on the side that H₁ names, the one-sided p-value is half of the two-sided one, not double.
+- A one-sided test can only be used with the z-test, never with a t-test :: A t-test can be one-sided too, with the whole of α in one tail.
+m10-foundations q6
+- The two mixes have the same mean strength. :: A test can miss a real difference, especially with small samples, so it does not show that two means are equal.
+- There is a 31 % chance that the mixes have the same mean strength. :: The p-value is calculated as if the means were equal, so it cannot be the chance that they are.

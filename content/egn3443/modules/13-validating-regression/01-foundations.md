@@ -15,7 +15,7 @@ terms: [Regression, Residual]
 
 ## What validation is, and why a good R² is not enough
 
-Least squares always finds *a* line. It finds one through data that curve, through data whose scatter grows tenfold from one end to the other, and through data with a typing error in them, and it reports an R² and a slope p-value for each. Those numbers answer "how much of y's variation does this line explain?" and "is there any relation at all?". They do not answer the questions an engineer needs answered before using the model:
+Least squares always finds *a* line. It finds one through data that curve, through data whose scatter grows tenfold from one end to the other, and through data with a typing error in them, and it reports an R² and a slope p-value for each. Those numbers answer "how much of y's variation does this line explain?" and "is there any straight-line trend at all?". They do not answer the questions an engineer needs answered before using the model:
 
 - Is the model the **right shape** for the data?
 - Are the **assumptions** behind its p-values and intervals met?
@@ -48,7 +48,7 @@ Any pattern is the model telling you what it missed:
 
 | What you see | What it means | Assumption |
 |---|---|---|
-| A random horizontal band | Nothing missed | All four look fine |
+| A random horizontal band | No curve and no funnel to see | Linearity and equal variance look fine; check the other two separately (item 13.2) |
 | A curve (a U, an arch) | The relation bends and the line does not | Linearity |
 | A funnel (spread grows or shrinks along ŷ) | The error depends on the size of y | Equal variance |
 | One point far from the band | An outlier: an error, or a case the model does not cover | Check the point (item 13.5) |

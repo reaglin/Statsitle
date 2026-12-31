@@ -20,7 +20,7 @@ Ask three questions: what kind of data, how many groups, and (for two) independe
 
 **Measurements vs counts.** A length, time or strength is a measurement: compare means. "How many fell in each category" is a count: use χ².
 
-**Paired vs independent.** Paired when each value in one sample is matched to one in the other (same part, same specimen, same day). Pairing removes the unit-to-unit variation; analysing paired data as independent wastes it.
+**Paired vs independent.** Paired when each value in one sample is matched to one in the other (same part, same specimen, same day). Pairing removes the unit-to-unit variation; analyzing paired data as independent wastes it.
 
 **Not normal, small samples?** Module 9 gives the rank tests (Mann–Whitney, Wilcoxon).
 

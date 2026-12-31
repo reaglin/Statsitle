@@ -16,6 +16,7 @@
         "It cannot be told without a histogram"
       ],
       "correct": [0],
+      "hints": ["", "Look for the value that is far from the others, and ask whether it is a small one or a large one.", "In symmetric data the mean and the median are about equal. Here they are 0.8 s apart, and one value is far out.", ""],
       "explanation": "One long cycle (9.8 s) makes a tail of large values and pulls the mean above the median. A long tail on the right is positive skew. (The program gives a skewness of 2.80.)"
     },
     {
@@ -30,6 +31,7 @@
         "The midpoint of the range, 6.4 s"
       ],
       "correct": [0],
+      "hints": ["", "Count how many of the eight cycles took longer than 4.06 s.", "This describes the one longest cycle, not a typical one.", ""],
       "explanation": "Seven of the eight cycles took 3.0 to 3.5 s. The one 9.8 s cycle pulls the mean above all seven of them, so the mean is not typical. The median is not moved by it."
     },
     {
@@ -44,6 +46,7 @@
         "Bimodal (two peaks)"
       ],
       "correct": [0],
+      "hints": ["", "A long tail of large values would pull the mean above the median. Compare the two numbers here.", "For symmetric data the skewness is near 0. This one is well outside −0.5 to 0.5.", ""],
       "explanation": "The mean is below the median and the skewness is negative and below −1: a long tail of low strengths, a few weak welds. That is strong negative skew."
     },
     {
@@ -58,6 +61,7 @@
         "Strongly skewed"
       ],
       "correct": [0],
+      "hints": ["", "Few samples have a skewness of exactly zero. Look at how far from zero this one is.", "", "Strongly skewed data have a skewness above 1 or below −1."],
       "explanation": "A skewness between −0.5 and 0.5 is read as about symmetric, and the mean and median agree. Few samples are exactly symmetric, so a small positive value does not mean skew."
     },
     {
@@ -72,6 +76,7 @@
         "It has no skew, because rainfall cannot be negative"
       ],
       "correct": [0],
+      "hints": ["", "The peak is on the left, but the peak does not name the skew. Look at the side where the bars stretch out.", "In a symmetric histogram the left half is close to a mirror image of the right half. Here the tallest bar is at one end.", ""],
       "explanation": "Skew is named by the long tail, not by the peak. The peak is on the left and the tail stretches right, so it is positively skewed. Quantities bounded at zero, like rainfall, are often right-skewed."
     },
     {
@@ -86,6 +91,7 @@
         "A box plot cannot show skew"
       ],
       "correct": [0],
+      "hints": ["", "That shape has its long whisker on the side of the large values. Check which whisker is long here.", "In a symmetric box plot the median is near the middle of the box and the whiskers are about equally long.", ""],
       "explanation": "The values below the median are spread over a long distance (a long left whisker, and a long lower half of the box), while the values above it are packed close. The long tail is on the side of small values: negative skew."
     },
     {
@@ -124,6 +130,7 @@
         "Bimodal (two peaks)"
       ],
       "correct": [0],
+      "hints": ["", "That shape has its few far values on the left, among the shortest times. Look where they are in the picture.", "", "A second peak needs many values close together. Here the values away from the tallest bar are few."],
       "explanation": "Almost every reply is in the tallest bar on the left, and a few replies stand far out to the right (the longest took 1240 ms). The long tail is on the right, so it is positively skewed."
     }
   ]

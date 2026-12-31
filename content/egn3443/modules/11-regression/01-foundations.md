@@ -57,7 +57,7 @@ The **correlation coefficient** r measures how closely the points follow a strai
 
 r = S_xy / √(S_xx · S_yy)
 
-r is always between −1 and +1:
+r is always between −1 and +1. (It needs some spread in both variables: if all the x values, or all the y values, are the same, the bottom is 0 and r cannot be calculated.)
 
 | r | Means |
 |---|---|
@@ -97,7 +97,7 @@ r = −0.01 and R² = 0.0001, yet the efficiency clearly depends on the flow. A 
 
 Here r = −0.23 and R² = 0.05: there is no useful relation.
 
-**Correlation is not causation.** A strong r says x and y move together, not that x causes y. Both may follow a third variable: across a city's summer days, ice-cream sales and pump failures both rise with the temperature. To show that x *causes* a change in y, set x yourself in a designed experiment, as the concrete supplier did with the water–cement ratio.
+**Correlation is not causation.** A strong r says x and y move together, not that x causes y. Both may follow a third variable: across a city's summer days, ice-cream sales and pump failures both rise with the temperature. To show that x *causes* a change in y, set x yourself in a designed experiment, as the concrete supplier did with the water–cement ratio, and keep the other influences the same or spread them out at random.
 
 **One unusual point can make or break r.** Always look at the scatter plot before trusting the number.
 
@@ -129,7 +129,7 @@ The Workbench writes the whole regression in both languages, under the results o
 - **Trusting r without the plot.** r near 0 can hide a strong curve, and a high r can come from one far-off point.
 - **Reading r as a slope.** r = −0.92 does not mean "strength falls 0.92 MPa per unit". The slope has units (item 11.2); r has none.
 - **Mixing up r and R².** R² = r² is the share of variation explained. r = 0.7 explains only 49 %.
-- **Reading cause into correlation.** Only a designed experiment shows cause and effect.
+- **Reading cause into correlation.** Correlation alone never shows cause and effect; a well-designed experiment can.
 
 ## What to do next
 

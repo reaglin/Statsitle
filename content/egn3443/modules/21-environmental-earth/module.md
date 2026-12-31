@@ -26,7 +26,7 @@ How big a flood should a culvert be built for? Is the climate at a station warmi
 
 This module shows **how statistics is used in the environmental and earth sciences**. It does not teach the methods again. Where a method was taught in Part I, the page says where. Where it belongs to Part II (extreme-value theory, spatial models), the page explains only as much as the application needs, and Part II will cover it in full. The flood-frequency terms follow the hydrology text this program accompanies, *Hydrology: Water Quantity and Quality Control* (Wanielista, Kersten and Eaglin), and SMADA, its software.
 
-**The data in this module are illustrative**: made up for this book, with realistic sizes and patterns, and labelled as such. They are not records of a real river, station, county or region. Each page names where real data of the same kind can be found.
+**The data in this module are illustrative**: made up for this book, with realistic sizes and patterns, and labeled as such. They are not records of a real river, station, county or region. Each page names where real data of the same kind can be found.
 
 This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 

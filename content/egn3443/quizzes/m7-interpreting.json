@@ -16,6 +16,7 @@
         "95 % of samples of 14 cylinders will have a mean between 31.2 and 34.6 MPa"
       ],
       "correct": [0],
+      "hints": ["", "", "The interval is for the mean of the mix. Single cylinders vary much more than that.", "The interval is centered on the mean of this sample. Other samples do not gather around that number."],
       "explanation": "The confidence belongs to the method: about 95 % of intervals built this way contain μ. Once calculated, this interval either contains μ or not, so a probability statement about μ is not right. The interval is about the mean, not single cylinders, and it is centered on this sample's x̄, not on μ, so it does not predict other samples' means."
     },
     {
@@ -44,6 +45,7 @@
         "The 99 % interval is centered higher, because it covers more of the values"
       ],
       "correct": [0],
+      "hints": ["", "Confidence and precision are not the same thing. Think about how many standard errors you must go out to be surer.", "The sample gives the same mean and the same standard error, but the interval has one more ingredient.", ""],
       "explanation": "Both are centered on the same x̄. The 99 % interval uses a larger critical value (2.576 against 1.960 for z), so it is wider. Being surer that the interval contains μ costs precision."
     },
     {
@@ -68,6 +70,7 @@
         "Intervals that should be thrown away before the others are reported"
       ],
       "correct": [0],
+      "hints": ["", "The simulation used the same calculation for every interval, red or blue.", "There is only one population here, and the vertical line is its mean.", ""],
       "explanation": "Every interval was built by the same correct method from a sample of the same population. A 90 % method misses μ about 10 % of the time just from the luck of the sample. In real work you cannot tell which kind of interval you have, which is why the confidence describes the method."
     },
     {
@@ -82,6 +85,7 @@
         "The claim is proved false: the true mean is certainly below 246 h"
       ],
       "correct": [0],
+      "hints": ["", "Being close to the end is not enough. Check whether 250 is one of the plausible values.", "", "The interval is 95 % confident, not certain. The method misses the true mean now and then."],
       "explanation": "Values outside a 95 % interval are not plausible at that confidence, and 250 h is above the whole interval. That is strong evidence against the claim, not proof: a 95 % method misses about 1 time in 20."
     },
     {
@@ -96,6 +100,7 @@
         "\"95 % of the morning trips take between 18.4 and 21.0 minutes, so the 20-minute target is met.\""
       ],
       "correct": [0],
+      "hints": ["", "This is correct, but the city cannot use it: it has no unit and does not mention the target.", "", "The interval is about the mean trip and not about single trips. Also check where 20 lies in it."],
       "explanation": "The first names the quantity, the units and the confidence, and reads the result against the target: 20 minutes is inside the interval, so the data cannot say on which side the mean is. The second is right but has no units and says nothing about the target. The third makes a probability statement about μ, and the fourth reads the interval as a range for single trips."
     }
   ]

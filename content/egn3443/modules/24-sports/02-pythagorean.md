@@ -27,7 +27,7 @@ A regression of ln(W/L) on ln(RS/RA) (Module 11) has the exponent k as its **slo
 
 ## The Example: a baseball league
 
-One 162-game season of 30 teams (illustrative data, made up for this book):
+Thirty teams' records over 162 games each (illustrative data, made up for this book; each record was made up separately, so the teams did not play each other, and the wins and losses in the table do not balance as they would in a real league):
 
 [[data: st.m24.pythagorean.eg]]
 
@@ -41,11 +41,11 @@ One 162-game season of 30 teams (illustrative data, made up for this book):
 
 [[see-example: 1]]
 
-## Luck is the residual
+## Luck and the residual
 
-The formula says how many games a team *should* have won from its runs. The difference between its actual and expected wins is, to a statistician, the residual; to a manager, **luck**: mostly the result of close games, which a team wins about half the time whatever its quality. A team that outperforms its Pythagorean record by 8 wins rarely does it again the next season (item 24.1's regression to the mean). Front offices use the expected record, not the actual one, to judge how good a team really is.
+The formula says how many games a team *should* have won from its runs. The difference between its actual and expected wins is what the runs do not explain. (The regression's residual is the same idea, measured in ln(W/L) and from the fitted line.) Much of it is usually **luck**: the result of close games, which are near to a coin toss. Some of it can be real, because the formula leaves things out, such as a very good closing pitcher. A team that outperforms its Pythagorean record by 8 wins rarely does it again the next season (item 24.1's regression to the mean). Front offices use the expected record, not the actual one, to judge how good a team really is.
 
-The residual standard error here, 0.158 in ln(W/L), is about **6 wins** over 162 games for a .500 team: the luck in one season.
+The residual standard error here, 0.158 in ln(W/L), is about **6 wins** over 162 games for a .500 team: the typical size of luck, and of everything else the formula leaves out, in one season.
 
 ## In Python and R
 
@@ -55,13 +55,13 @@ from scipy import stats
 fit = stats.linregress(np.log(rs/ra), np.log(w/l))
 k = fit.slope
 expected_w = (rs**k / (rs**k + ra**k)) * 162
-luck = w - expected_w
+extra_w = w - expected_w                          # wins the runs do not explain (much of it luck)
 ```
 
 ```r
 fit <- lm(log(w/l) ~ log(rs/ra)); k <- coef(fit)[2]
 expected_w <- rs^k / (rs^k + ra^k) * 162
-w - expected_w                          # luck, in wins
+w - expected_w                          # wins the runs do not explain (much of it luck)
 ```
 
 [[code: st.m24.pythagorean.eg]]
@@ -80,7 +80,7 @@ On the **Exercise** tab, a basketball league: fit the exponent, and see why it i
 
 The thirty teams: **k = 1.89**, intercept −0.03, R² = **0.75**.
 
-1. **A luckier season.** Take the first team (ln(W/L) = −0.4992, a bad team that was also below its line) and raise its ln(W/L) by 0.25, to −0.2492: about 10 more wins, as if it had won most of its close games. Its point moves up toward the line, so the fit even improves a little (R² **0.76**), and the exponent moves only to **1.80**. One team's luck hardly changes the league's k.
-2. **Put it back**, and lower a team that is above the line by 0.25: its good luck is taken away and its point moves onto the line. Over 30 teams the lucky and unlucky seasons roughly cancel, which is why the fitted k is still sensible.
+1. **A luckier season.** Take the first team (ln(W/L) = −0.7492, a bad team that was also below its line) and raise its ln(W/L) by 0.25, to −0.4992: about 9 more wins, as if it had won most of its close games. Its point moves up toward the line, so the fit even improves a little (R² **0.76**), and the exponent moves only to **1.80**. One team's luck hardly changes the league's k.
+2. **Put it back**, and take a team that is well above the line, the third one (ln(W/L) = 0.2231). Lower it by its residual, 0.337, to −0.114: its extra wins are taken away and its point moves onto the old line. The line itself then shifts a little. Over 30 teams the lucky and unlucky seasons roughly cancel, which is why the fitted k is still sensible.
 
 [[try: st.m24.luck.try "@League/ln(W/L)" | Equation Slope Intercept RSquared ResidualSe Influential figure=1]]

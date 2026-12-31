@@ -13,8 +13,8 @@ title: Psychometrics: standard scores, norms and percentiles
 | Score at percentile p | mean + z_p × SD |
 | Standard error of measurement | SD √(1 − reliability); report a score as a band, ± 2 SEM |
 
-**Factor analysis** finds a few underlying factors that explain the correlations among many items or subtests; loadings are the
-items' correlations with the factors (Part II).
+**Factor analysis** finds a few underlying factors that explain the correlations among many items or subtests; loadings say
+how strongly each item goes with each factor: its correlation with the factor when the factors are uncorrelated (Part II).
 
 ## Python and R
 

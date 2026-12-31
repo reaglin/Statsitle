@@ -25,6 +25,6 @@
   ],
   "hints": [
     "Mean = n × M/N = 50 × 60/400.",
-    "P(X ≤ 5) adds P(X = 0) to P(X = 5): P(X = k) = C(60, k) C(340, 50 − k) / C(400, 50)."
+    "P(X ≤ 5) is the sum of all six probabilities from P(X = 0) up to P(X = 5): P(X = k) = C(60, k) C(340, 50 − k) / C(400, 50)."
   ]
 }

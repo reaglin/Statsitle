@@ -39,6 +39,6 @@
     }
   ],
   "hints": [
-    "A mean near 0 means no learning or fatigue between trials; the SD measures the noise."
+    "A mean near 0 shows no clear learning or fatigue between trials (a small effect is still possible); the SD measures the noise."
   ]
 }

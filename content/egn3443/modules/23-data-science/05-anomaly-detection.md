@@ -6,12 +6,12 @@ objectives: [st.m23.o5]
 example: st.m23.anomaly.eg
 exercise: st.m23.anomaly.ex
 reference: [clustering-anomalies]
-terms: [Median, Outlier, z-score, Anomaly detection, k-means]
+terms: [Median, Outlier, z-score, Anomaly, Anomaly detection, k-means]
 ---
 
 # Clustering and anomaly detection
 
-Two everyday data-science tasks need no labelled examples at all. **Clustering** finds groups in data (customers who behave alike, sensor readings from different machine states). **Anomaly detection** finds the cases that fit no group: a failing server, a fraudulent login, a broken sensor. Both rest on Module 2's ideas of center and spread.
+Two everyday data-science tasks need no labeled examples at all. **Clustering** finds groups in data (customers who behave alike, sensor readings from different machine states). **Anomaly detection** finds the cases that fit no group: a failing server, a fraudulent login, a broken sensor. Both rest on Module 2's ideas of center and spread.
 
 ## Anomalies as outliers
 
@@ -46,7 +46,7 @@ k-means splits the data into k groups:
 
 Six values, k = 2, starting centers 2 and 12: 2, 3, 4, 10, 11, 12. Each value goes to the nearer center: {2, 3, 4} and {10, 11, 12}. The new centers are their means, **3** and **11**, and nothing changes after that.
 
-The number of clusters k is chosen by the data scientist (an "elbow" in the within-cluster variance as k grows helps). Variables on different scales must be **standardised** (z-scores) first, or the one with the largest numbers decides the clusters. A point far from every center is an anomaly too.
+The number of clusters k is chosen by the data scientist (an "elbow" in the within-cluster variance as k grows helps). Variables on different scales must be **standardized** (z-scores) first, or the one with the largest numbers decides the clusters. A point far from every center is an anomaly too.
 
 ## In Python and R
 
@@ -59,7 +59,8 @@ KMeans(n_clusters=2, n_init=10).fit(x.reshape(-1, 1)).cluster_centers_
 ```
 
 ```r
-boxplot.stats(x)$out                      # values beyond the fences
+q <- quantile(x, c(0.25, 0.75)); q[2] + 1.5 * (q[2] - q[1])   # the upper fence, as in the Workbench
+boxplot.stats(x)$out                      # values beyond the fences (its quartiles can differ a little)
 kmeans(x, centers = 2)$centers
 ```
 

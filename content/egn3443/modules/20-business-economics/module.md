@@ -12,7 +12,7 @@ outcomes:
   - st.m20.o3: Calculate inflation from a price index, and fit and read a Taylor rule for a central bank's policy rate
   - st.m20.o4: Measure the risk of a decision with the expected value, the standard deviation and the Value at Risk
   - st.m20.o5: Estimate a stock's beta and alpha by regression, and explain diversification with the variance of a portfolio
-  - st.m20.o6: Design and analyse market research: a survey's margin of error and an A/B test of two conversion rates
+  - st.m20.o6: Design and analyze market research: a survey's margin of error and an A/B test of two conversion rates
 topics:
   - "Econometrics"
   - "Economic forecasting"
@@ -26,7 +26,7 @@ Economists and business analysts use the statistics of Part I every day, under n
 
 This module shows **how statistics is used in business and economics**: the field's own questions, words and data. It does not teach the methods again. Where a method was taught in Part I, the page says where ("see item 11.2"), so you can go back to it. Where a method belongs to Part II (time series, for example), the page explains only as much as the application needs, and Part II will cover it in full.
 
-**The data in this module are illustrative**: made up for this book, with realistic sizes and patterns, and labelled as such. They are not real prices, rates or returns. Each page names where real data of the same kind can be found.
+**The data in this module are illustrative**: made up for this book, with realistic sizes and patterns, and labeled as such. They are not real prices, rates or returns. Each page names where real data of the same kind can be found.
 
 This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 

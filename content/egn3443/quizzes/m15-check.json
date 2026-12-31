@@ -12,8 +12,8 @@
       "prompt": "A model of pump efficiency (%) is ŷ = 52.0 + 0.30·Flow + 6.0·Impeller − 0.08·Flow·Impeller, where Flow is in L/min and Impeller is 0 for the standard impeller and 1 for the new one. What is the slope of efficiency on Flow **for the new impeller**? Give two decimals.",
       "answer": 0.22,
       "tolerance": 0.005,
-      "unit": "% per L/min",
-      "explanation": "For Impeller = 1 the model is (52.0 + 6.0) + (0.30 − 0.08)·Flow, so the slope is 0.30 − 0.08 = 0.22 % per L/min. The interaction coefficient is the change in the slope between the two impellers."
+      "unit": "percentage points per L/min",
+      "explanation": "For Impeller = 1 the model is (52.0 + 6.0) + (0.30 − 0.08)·Flow, so the slope is 0.30 − 0.08 = 0.22 percentage points per L/min. The interaction coefficient is the change in the slope between the two impellers."
     },
     {
       "id": "q2",

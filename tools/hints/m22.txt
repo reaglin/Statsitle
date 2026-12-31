@@ -1,0 +1,11 @@
+m22-measurement q3
+- The scale is valid, because an alpha of 0.88 shows it measures satisfaction :: Alpha shows how well the items agree with each other. It cannot show what they measure.
+- Alpha must have been miscalculated from the items :: Nothing in the question points to a mistake in the calculation. An alpha of 0.88 is an ordinary value.
+
+m22-measurement q4
+- Content validity :: Content validity asks whether the questions cover the whole idea. Comparing two dates does not check that.
+- A ceiling effect in the scores :: A ceiling effect is many scores at the top of the scale. The question does not say where the scores lie.
+
+m22-measurement q5
+- A floor effect among the weaker pupils :: A floor effect is many scores at the lowest value. The question says nothing about pupils with no right answers.
+- Nothing: a high score is good :: A high score is good for the pupil. The study needs to see whether the scores change.

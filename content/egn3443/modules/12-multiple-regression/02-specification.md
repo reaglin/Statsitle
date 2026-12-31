@@ -29,7 +29,7 @@ Three counts describe a fitted model:
 
 The **error degrees of freedom** are **n − k − 1** = n − p: the observations left over after p coefficients have been estimated. They are the divisor in σ̂, the degrees of freedom of every coefficient's t-test, and the denominator degrees of freedom of the F-test (item 12.4). With k = 1 they are Module 11's n − 2.
 
-You need more observations than coefficients, n > k + 1, just to fit the model, and many more to estimate it well. A common rule of thumb asks for at least 10 to 15 observations per predictor. The examples in this module are smaller, to keep the tables short; with so few observations per predictor, treat their conclusions as tentative.
+You need at least as many observations as coefficients, n ≥ k + 1, just to fit the model. With exactly n = k + 1 the fit goes through every point and no error degrees of freedom are left, so σ̂ and the tests need n > k + 1. To estimate the model well you need many more. A common rule of thumb asks for at least 10 to 15 observations per predictor. The examples in this module are smaller, to keep the tables short; with so few observations per predictor, treat their conclusions as tentative.
 
 ## The Example: electricity use of an office building
 
@@ -67,7 +67,7 @@ A multiple **linear** regression is linear in the β's, not necessarily in the x
 - y = β₀ + β₁ ln x₁ + β₂x₂ + ε, a transformed predictor;
 - y = β₀ + β₁x₁ + β₂x₂ + β₃x₁x₂ + ε, an **interaction** (the effect of x₁ depends on x₂).
 
-y = β₀·exp(β₁x) + ε is not linear in β₁, so it is not a linear model as written (taking logs of y is one way round, item 13.6).
+y = β₀·exp(β₁x) + ε is not linear in β₁, so it is not a linear model as written (item 13.6 fits a straight line to ln y instead; that is a different model, in which the error multiplies y and is not added to it).
 
 ## The role of the error term
 
@@ -102,7 +102,7 @@ This is the Learn page's Example: 15 days, three predictors, four coefficients. 
 
 1. **Set Variable selection to Backward elimination.** Sunshine is dropped (p = **0.51**). With two predictors the error degrees of freedom become 15 − 2 − 1 = **12**, and σ̂ falls a little, to **26.1 kWh**.
 2. **Set it back to All the predictors listed, and copy the Outdoor temp values into Sunshine.** Two predictors are now the same column, like °C and °F, and least squares cannot separate them: the program reports the predictors as collinear and fits nothing.
-3. **Now change the last Sunshine value from 30.5 to 31.5.** The fit works again, but the two nearly identical predictors have a VIF of **334**, and the temperature coefficient turns to **−3.5 kWh per °C**: warmer days using less electricity, the wrong sign. That is multicollinearity.
+3. **Now change the last Sunshine value from 30.5 to 31.5.** The fit works again, but the two nearly identical predictors have VIFs of about 333 and **334**, and the temperature coefficient turns to **−3.5 kWh per °C**: warmer days using less electricity, the wrong sign. That is multicollinearity.
 4. **Back to the start** puts the real sunshine hours back.
 
 [[try: st.m12.specification.try Selection "@Building/Outdoor temp" @Building/Occupancy @Building/Sunshine | Equation DfError ResidualSe MaxVif SelectionNote figure=1]]

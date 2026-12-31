@@ -1,0 +1,12 @@
+m11-multiple q1
+- A simple regression of break rate on age, the most obvious cause :: The utility knows three things about every main. This model uses one of them.
+- Three separate simple regressions, then the average of their slopes :: The slopes have different units, so their average has no meaning.
+m11-multiple q2
+- A multiple regression: infill density and the bar number as predictors :: The bar number is only a label. There is no reason why it should change the strength.
+- No regression: twenty bars are too few for any model at all :: A rough rule asks for 10 to 15 observations per predictor. Count the predictors in the question.
+m11-multiple q3
+- Model B, because its R² of 0.712 is the higher of the two R² values :: Plain R² does not fall when a predictor is added, so a small rise is expected even from a useless one.
+- Model A, because a model's R² must be below 0.71 to avoid overfitting :: There is no such limit on R². Look at the other measure in the question.
+m11-multiple q4
+- Temperature explains 41.5 % of the variation in the electricity use :: The share of variation explained is R². A coefficient has units, here kWh per °C.
+- The use is 41.5 kWh when both the temperature and occupancy are 0 :: That would be the intercept, the constant in the equation.

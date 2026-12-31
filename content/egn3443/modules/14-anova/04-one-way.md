@@ -24,8 +24,8 @@ A **one-way** (single-factor) design has one factor with k levels and a measured
 2. **Look and check** (item 14.2). Box plots of the groups; Levene's test for equal variances; Shapiro–Wilk and the Q–Q plot of the residuals for normality; independence from the design.
 3. **The ANOVA table** (item 14.3): SS, df, MS, F and its p-value.
 4. **Decide.** Reject H₀ when p < α.
-5. **Size of the effect.** **η² (eta squared)** = SS between / SS total is the share of the response's variation that the factor accounts for, from 0 to 1. Cohen's rough guide calls 0.01 small, 0.06 medium and 0.14 large. A tiny p with a tiny η² is a real but unimportant difference. (The Workbench also gives ω², a less optimistic estimate for small samples.)
-6. **Which means differ?** If H₀ is rejected, follow with Tukey's HSD (item 14.6).
+5. **Size of the effect.** **η² (eta squared)** = SS between / SS total is the share of the response's variation that the factor accounts for, from 0 to 1. Cohen's rough guide calls 0.01 small, 0.06 medium and 0.14 large. A tiny p with a tiny η² is strong evidence of a difference that explains little of the variation. Whether the difference matters is an engineering question: look at the differences of the means, in their units. (The Workbench also gives ω², a less optimistic estimate for small samples.)
+6. **Which means differ?** If H₀ is rejected, follow with Tukey's HSD (item 14.6). Like the F test, it assumes equal variances. After Welch's ANOVA, use the Games–Howell procedure instead.
 7. **Report** it in words an engineer can act on.
 
 ## Two ways to lay out the data

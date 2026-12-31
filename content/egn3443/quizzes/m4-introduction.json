@@ -31,6 +31,7 @@
         "X is the probability that any one valve leaks"
       ],
       "correct": [0],
+      "hints": ["", "", "Think of what 2.5 leaking valves would look like in the batch.", "That probability is a number between 0 and 1. X is what the inspector writes down after the check."],
       "explanation": "X is decided by chance when the batch is inspected, so it is a random variable. It counts valves, so its values are the whole numbers 0, 1, …, 10. The probability that one valve leaks is a parameter of its distribution, not X itself."
     },
     {
@@ -63,6 +64,7 @@
         "70 % of the values of X are equal to 2"
       ],
       "correct": [0],
+      "hints": ["", "F adds up the probabilities of several values. This option has only one of them.", "F adds the probabilities from the smallest value upward. This option looks at the values on the other side.", ""],
       "explanation": "The cumulative distribution function F(x) is P(X ≤ x), the sum of the PMF up to and including x: the chance that X is 2 or less is 70 %. P(X > 2) is then 1 − 0.70 = 0.30."
     }
   ]

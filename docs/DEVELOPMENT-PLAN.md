@@ -320,12 +320,13 @@ packaged when every module has the new writing.
 | X.3 | **The Glossary is a window over the lesson**, also on the start screen; each module has a Glossary and an Outcomes row. A lesson's terms (`terms:`) are written by `tools/item_terms.py` | ⚠️ Ron: round 4.0.0 |
 | X.4 | **Writing labs** on the Laboratory tab, with a finished answer as the last example | ⚠️ Ron: round 4.0.0 |
 | X.5 | A question's figure is in its `figure`, not its prompt (14 questions; two figures to compare are `figure: task n, other n`) | done, tested |
-| X.6 | **Module 1 written as the pilot**: 5 outcome guides, 6 writing labs, 28 term examples (`tools/examples/m01.txt`), hints on its 16 practice questions | ⚠️ Ron: is this writing right for the book? |
-| X.7 | The other modules: 108 outcome guides, 122 writing labs, 165 term examples, hints on 112 practice questions (`learning-cli check content/egn3443 --v4` counts them) | after X.6 |
+| X.6 | **Module 1 written as the pilot**: 5 outcome guides, 6 writing labs, 28 term examples, hints on its 16 practice questions | Ron, 2026-12-31: well done; the others follow it |
+| X.7 | **Every module written** (2026-12-31): 113 outcome guides, 128 writing labs, an example for each term, hints on 128 practice questions. Each file read by a second reviewer; 21 findings fixed | ⚠️ Ron: round "4.0.0 complete" |
 | X.8 | 19 glossary drawings from Astra (`..\docs\V4-GLOSSARY-DRAWINGS-1.md`), then placed as `Picture:` lines | done 2026-12-31: 64 terms have one (`tools/add_drawings.py`) |
 | X.9 | The book's own `NotesPanel` is kept: highlighting (a color without a note) needs the core's | to do |
-| X.10 | Checks: 832 tests pass; they run in 4 parts at once in about 90 seconds. No UX review yet | UX review before release |
+| X.10 | Checks: 832 tests in 4 parts at once; `--v4` and strict 0 problems; quizzes fair. The bottom Previous/Next bar (Learning Core 4.0.4, Ron 2026-12-31) | tested |
 | X.11 | **Accuracy audit of Modules 1–5** (Neon, Astra; checked by Claude, `..\CODEX_REVIEW\Audits\Statsitle-76a2126\VERIFIED.md`): the 34 confirmed corrections made 2026-12-31. No answer key was wrong. Part C, what to tell a manager about a pipeline alarm (`m3-interpreting` q4), now says to answer every alarm by the site's emergency procedure and expect some to be false (Ron's approval 2026-12-31, passed on by the UniversityPhysics session) | ⚠️ Ron: check |
+| X.12 | **Accuracy audit of Modules 6–15 and 19–24** (Astra; every finding checked again by Claude, `..\CODEX_REVIEW\Audits\Statsitle-b560e9c\VERIFIED-*.md`), corrected 2026-12-31. No answer key was wrong. The pump exercise of 12.4 now gives its flow in m³/h; `m15-interactions-ex` accepts a p-value only to 0.00005 | ⚠️ Ron: check the pump's unit |
 
 ## 3.6.1 on Learning Core 3.6.6 (2026-12-22)
 

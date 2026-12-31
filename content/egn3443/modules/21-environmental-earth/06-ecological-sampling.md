@@ -35,7 +35,7 @@ Suppose a pond holds 500 fish. 100 are caught, marked and released; a second cat
 
 - The expected number marked is 80 × 100/500 = **16**, with standard deviation **3.3**.
 - If the catch holds exactly 16 marked fish, N̂ = 100 × 80/16 = **500**: right on. Chapman: 101 × 81/17 − 1 = **480**.
-- But R varies from catch to catch: with R = 12 the estimate is 667, with R = 20 it is 400. The spread of the hypergeometric is the uncertainty of N̂. With few recaptures, the estimate is poor: plan the catches so that R is at least 10 or so.
+- But R varies from catch to catch: with R = 12 the estimate is 667, with R = 20 it is 400. The hypergeometric describes the spread of R, and N̂ = 8,000/R turns it into an uneven spread: 4 marked fish too few raise the estimate by 167, and 4 too many lower it by only 100. (With R = 0 there is no estimate at all.) With few recaptures, the estimate is poor: plan the catches so that R is at least 10 or so.
 
 [[see-example: 1]]
 
@@ -49,7 +49,7 @@ A survey counts 50 trees: 30 oak, 15 maple, 5 birch. pᵢ = 0.6, 0.3, 0.1:
 
 H = −(0.6 ln 0.6 + 0.3 ln 0.3 + 0.1 ln 0.1) = −(−0.306 − 0.361 − 0.230) = **0.898**.
 
-Three species equally common would give ln 3 = 1.099, the maximum for three; the **evenness** is 0.898/1.099 = **0.82**. The **Simpson index**, 1 − Σ pᵢ² (here 1 − 0.46 = 0.54), is the chance that two individuals picked at random belong to different species.
+Three species equally common would give ln 3 = 1.099, the maximum for three; the **evenness** is 0.898/1.099 = **0.82**. The **Simpson index**, 1 − Σ pᵢ² (here 1 − 0.46 = 0.54), is the chance that two individuals picked at random belong to different species, if the first one is put back before the second is picked. (For two different trees out of these 50 it is 0.55; in a large population the two are the same.)
 
 ## In Python and R
 

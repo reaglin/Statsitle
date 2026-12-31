@@ -24,6 +24,8 @@ A significant F says the means are not all equal. It does not say which ones dif
 | **Scheffé** | every pair and every contrast (such as "the mean of A and B against C") | the F distribution | you explore contrasts after the fact; the most conservative for pairs |
 | **Dunnett** | each group against one control | a distribution made for k − 1 comparisons with a control | new designs against the current one |
 
+Tukey's HSD uses the one pooled MS within, so it assumes equal variances, as the F test does. When the variances differ and you used Welch's ANOVA (item 14.2), the **Games–Howell** procedure compares every pair with the pair's own two variances.
+
 The Workbench calculates Tukey's HSD. Statistics texts give the others (Montgomery and Runger, Chapter 13; the NIST/SEMATECH e-Handbook, Section 7.4.7).
 
 ## Tukey's HSD
@@ -35,7 +37,7 @@ HSD = q(α; k, N − k) × √(MS within / n)
 - **q(α; k, N − k)** is the upper α point of the **studentized range** distribution: the distribution of (largest mean − smallest mean)/(standard error) for k means when H₀ is true. It depends on the number of groups k and the within-groups df N − k. Python `stats.studentized_range.ppf(1 - alpha, k, N - k)`, R `qtukey(1 - alpha, k, N - k)`. The Workbench reports it as **Tukey q critical**.
 - **n** is the size of each group. With unequal groups, the Tukey–Kramer form uses √(MS within/2 × (1/nᵢ + 1/nⱼ)) in place of √(MS within/n) for each pair; the Workbench and R do this automatically.
 
-Two means differ when |ȳᵢ − ȳⱼ| > HSD. Equivalently, each pair gets a **simultaneous confidence interval** (ȳᵢ − ȳⱼ) ± HSD; all of them together cover the true differences with 95 % confidence. A pair differs when its interval does not contain 0. The **adjusted p-value** of a pair is below α exactly then.
+Two means differ when |ȳᵢ − ȳⱼ| > HSD. Equivalently, each pair gets a **simultaneous confidence interval** (ȳᵢ − ȳⱼ) ± HSD; all of them together cover the true differences with confidence 1 − α, which is 95 % for α = 0.05. A pair differs when its interval does not contain 0. The **adjusted p-value** of a pair is below α exactly then.
 
 ## A worked case by hand
 

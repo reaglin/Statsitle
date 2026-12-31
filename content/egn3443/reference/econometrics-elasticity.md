@@ -11,7 +11,7 @@ title: Econometrics: elasticity and omitted variables
 |---|---|---|
 | Price elasticity of demand | ε = (%Δ quantity)/(%Δ price) | % change in quantity for a 1 % change in price |
 | Log–log model | ln q = b₀ + b₁ ln p | b₁ = ε; the demand curve is q = e^b₀ p^b₁ |
-| Log–linear model | ln y = b₀ + b₁ x | 100·b₁ ≈ % change in y per unit of x |
+| Log–linear model | ln y = b₀ + b₁ x | 100·b₁ ≈ % change in y per unit of x for a small b₁; exactly 100(e^b₁ − 1) % |
 | Effect of a price change | q₁/q₀ = (p₁/p₀)^b₁ | exact, for any size of change |
 | Revenue | R = p·q, R₁/R₀ = (p₁/p₀)^(1 + b₁) | revenue rises with price when −1 < b₁ < 0 (inelastic) |
 

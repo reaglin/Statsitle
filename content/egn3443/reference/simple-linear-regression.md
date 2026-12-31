@@ -10,7 +10,7 @@ title: Simple linear regression
 
 | Quantity | Formula |
 |---|---|
-| Slope | b₁ = S_xy / S_xx = r · s_y / s_x |
+| Slope (the x values must not all be the same) | b₁ = S_xy / S_xx = r · s_y / s_x |
 | Intercept | b₀ = ȳ − b₁x̄ (the line passes through (x̄, ȳ)) |
 | Residual | eᵢ = yᵢ − ŷᵢ (they sum to 0) |
 | Residual standard error | σ̂ = √(SS_E / (n − 2)) |

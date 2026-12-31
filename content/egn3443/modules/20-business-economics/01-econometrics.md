@@ -19,7 +19,7 @@ A café chain wants to know what happens to sales if it raises the price of a la
 
 > elasticity = (% change in quantity) / (% change in price)
 
-An elasticity of −1.3 means a 1 % price rise loses about 1.3 % of the cups sold. Demand elasticities are negative (higher price, fewer sales). The size decides what happens to revenue:
+An elasticity of −1.3 means a 1 % price rise loses about 1.3 % of the cups sold. Demand elasticities are nearly always negative (higher price, fewer sales). The size decides what happens to revenue:
 
 | Elasticity | Called | A price rise … |
 |---|---|---|
@@ -46,7 +46,7 @@ The café chain set twelve prices, one a week, from $2.50 to $5.25, and counted 
 [[results: st.m20.econometrics.eg]]
 
 - ln(cups) = 9.128 − 1.322 ln(price). **The price elasticity is −1.32**, with a 95 % interval from −1.43 to −1.22 (item 11.5 for the interval).
-- R² = 0.987: price explains nearly all the week-to-week change in sales here. The chain varied only the price, so there is little else to explain.
+- R² = 0.987: the line accounts for 98.7 % of the variation in ln(cups). The chain changed only the price, but the price also went up every week. Anything else that changed over the twelve weeks, such as the weather, is mixed in with it. Trying the prices in random order would be safer.
 - A 10 % price rise: cups × 1.10^(−1.322) = 0.882, about **11.8 % fewer cups**. Revenue (price × cups) is × 1.10 × 0.882 = 0.970, **3 % lower**. Demand is elastic, so a price rise does not pay.
 
 [[see-example: 1]]
@@ -59,7 +59,7 @@ Suppose regions with high gasoline prices also have good public transport. Peopl
 
 Two other habits of econometrics:
 
-- **Units and logs.** A log–log slope is an elasticity; a log–linear slope (only y logged) is the proportional change in y per unit of x (× 100 for a percentage).
+- **Units and logs.** A log–log slope is an elasticity; a log–linear slope (only y logged) is about the proportional change in y per unit of x (× 100 for a percentage), when it is small. The exact change is 100(e^b₁ − 1) %: a slope of 0.05 means 5.1 %, and a slope of 0.69 means 99 %, not 69 %.
 - **Correlation is not policy.** A slope from observational data says what goes together. Whether changing x *causes* y to change needs an experiment, or an argument that nothing omitted moves with x.
 
 ## In Python and R
@@ -81,7 +81,7 @@ coef(fit); confint(fit); summary(fit)$r.squared
 ## Common mistakes
 
 - **Reading the slope of the untransformed line as an elasticity.** The slope of cups on price is cups per dollar, not a percentage.
-- **Forgetting the sign.** "An elasticity of 1.3" for demand means −1.3.
+- **Forgetting the sign.** "An elasticity of 1.3" for demand nearly always means −1.3: check that sales fall when the price rises.
 - **Logging only one variable** and calling the slope an elasticity.
 - **Ignoring omitted variables** in observational data: income, the season, a competitor's price.
 
@@ -93,7 +93,7 @@ On the **Exercise** tab, fourteen regions' gasoline prices and the gallons bough
 
 This is the Learn page's coffee data. It starts with both variables logged: the slope is the elasticity, **−1.322**, and R² = **0.987**.
 
-1. **Set Transform y to None** (x still logged). The slope is now cups per unit of ln(price): not an elasticity, and the curve fits less well.
+1. **Set Transform y to None** (x still logged). The slope is now cups per unit of ln(price): not an elasticity. R² is **0.978**, but it is now about cups and not ln(cups), so the two R² values cannot be compared directly. Measured in cups, this curve's typical miss is about 79 cups, against 64 for the log–log curve.
 2. **Set Transform x to None too.** The plain line of cups on price has a slope of cups per dollar. It is a fair summary in the middle, but the scatter plot shows the bend the log–log model takes in: demand falls fast at low prices and slowly at high ones.
 3. **Put both back to Log**, and change the last week's cups (1070) to 1500. The elasticity moves toward zero and R² drops: one unusual week (a holiday, a broken machine) shifts the estimate. Look at the residual plots before you trust it.
 

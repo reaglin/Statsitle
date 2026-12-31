@@ -16,7 +16,7 @@ A fitted line is an estimate from one sample. Another ten joints, another day of
 
 ## The test on the slope
 
-The question "does y depend on x at all?" is the hypothesis test
+The question "is there a straight-line trend at all?" is the hypothesis test
 
 H₀: β₁ = 0 (no linear relation) against H₁: β₁ ≠ 0
 
@@ -32,7 +32,7 @@ b₁ ± t(α/2, n − 2) × SE(b₁)
 
 where t(α/2, n − 2) is the t value with n − 2 degrees of freedom and α/2 above it (item 7.3). If the interval does not contain 0, the test rejects H₀ at that α.
 
-**The four points by hand** (items 11.1 to 11.4): σ̂ = 0.949, S_xx = 5, so SE(b₁) = 0.949 / √5 = 0.424, and t = 0.8 / 0.424 = 1.886 on 2 df, p = 0.200. With t(0.025, 2) = 4.303, the 95 % interval is 0.8 ± 4.303 × 0.424 = 0.8 ± 1.825, from −1.03 to 2.63. It contains 0, so the data cannot rule out "no relation". Four points are too few to show one.
+**The four points by hand** (items 11.1 to 11.4): σ̂ = 0.949, S_xx = 5, so SE(b₁) = 0.949 / √5 = 0.424, and t = 0.8 / 0.424 = 1.886 on 2 df, p = 0.200. With t(0.025, 2) = 4.303, the 95 % interval is 0.8 ± 4.303 × 0.424 = 0.8 ± 1.825, from −1.03 to 2.63. It contains 0, so the data cannot rule out a true slope of 0. With only four points, even a slope this steep is not significant.
 
 There is a test on the intercept too (H₀: β₀ = 0). It is rarely of interest, because x = 0 is usually far from the data.
 
@@ -74,7 +74,7 @@ The residual plot and the Q–Q plot are under the Example's results. Check them
 
 A small p says the slope is not 0. It does not say the slope is **large** or **useful**. With hundreds of observations, a slope too small to matter can have p < 0.001. Always read the size of the slope, with its interval, in the units of the problem: "between 1.0 and 1.6 MPa per 10 °C" lets an engineer decide whether raising the oven temperature is worth the energy.
 
-And a large p is **not** proof of no relation. Twelve operators' assembly times against their age (item 11.1) give slope −0.017 min per year, p = 0.475. Its 95 % interval is −0.070 to 0.035 min per year, which contains 0. The data show no evidence of a relation, and they also rule out a large one: at most about 0.07 minutes per year faster, or 0.035 minutes per year slower, for each year of age.
+And a large p is **not** proof of no relation. Twelve operators' assembly times against their age (item 11.1) give slope −0.017 min per year, p = 0.475. Its 95 % interval is −0.070 to 0.035 min per year, which contains 0. The data show no evidence of a linear relation, and they also rule out a large one: at most about 0.07 minutes per year faster, or 0.035 minutes per year slower, for each year of age.
 
 ## Turning results into conclusions
 
@@ -85,7 +85,7 @@ A good conclusion gives the direction, the size with its uncertainty, the streng
 Check every conclusion against these pitfalls:
 
 - **Extrapolation:** say the range of x the data cover, and do not predict beyond it.
-- **Causation:** the joints' temperature was set by the experimenter, so here a causal reading is fair. With observational data (x only recorded, not set) say "associated with", not "causes".
+- **Causation:** the joints' temperature was set by the experimenter, which is a good start, but it is not enough. If all the hot joints came from another batch of adhesive, the batch could be the cause. A causal reading is fair when the joints were given to the temperatures at random and everything else was kept the same. With observational data (x only recorded, not set) say "associated with", not "causes".
 - **Assumptions:** if a residual check failed, the p-values and intervals cannot be trusted. Say so.
 
 ## In Python and R
@@ -135,6 +135,6 @@ This is the Learn page's case by hand: the four points (1, 2), (2, 3), (3, 5), (
 
 1. **Move x₀ (Predict at) to 4,** the end of the data. ŷ₀ = 4.7, and both intervals widen: **1.28** to **8.12** for the mean, **−0.62** to **10.02** for a new point. They are narrowest at x̄.
 2. **Move x₀ to 7,** outside the data. ŷ₀ = 7.1 with a mean interval of **−1.36** to **15.56**: an extrapolation the data cannot support.
-3. **Move x₀ back to 2.5, and type the four points four times** (x = 1, 2, 3, 4, 1, 2, 3, 4, … and y = 2, 3, 5, 4, 2, 3, 5, 4, …), 16 points with the same pattern. The slope is still 0.8, but SE(b₁) = **0.160**, t = **4.99** on 14 df and p = **0.0002**; its interval, **0.46** to **1.14**, no longer holds 0. The mean interval shrinks to **3.12** to **3.88**, while the prediction interval, **1.91** to **5.09**, stays wide: one new point still scatters around the line.
+3. **Move x₀ back to 2.5, and type the four points four times** (x = 1, 2, 3, 4, 1, 2, 3, 4, … and y = 2, 3, 5, 4, 2, 3, 5, 4, …), to see what goes wrong. The slope is still 0.8, but the program now reports SE(b₁) = **0.160**, t = **4.99** on 14 df, p = **0.0002** and an interval from **0.46** to **1.14**, which no longer holds 0. **Do not believe it.** The program takes the rows as 16 independent points, but copies bring no new information. There are still only four points, and the right answer is still p = 0.200 and −1.03 to 2.63. Only new, independent measurements can make the slope more certain.
 
 [[try: st.m11.slope.try @Points/x @Points/y PredictAt=0..8 | SlopeSe SlopeT SlopeP SlopeLower SlopeUpper MeanLower MeanUpper NewLower NewUpper figure=1]]

@@ -1,0 +1,18 @@
+Nonresponse bias :: If busy people seldom answer a survey about free time, nonresponse bias makes the average free time look too high.
+Stratified sample :: To ask 200 of a college's students, a stratified sample takes 50 at random from each of the four years.
+Weighting :: If men are half of the town but 40 % of the replies, weighting counts each man's answer 0.50 / 0.40 = 1.25 times.
+Likert scale :: "The instructions were clear", answered from 1 (strongly disagree) to 5 (strongly agree), is one item of a Likert scale.
+Cronbach's alpha :: Three items with variances that add to 3.0 and totals with a variance of 6.0 give a Cronbach's alpha of 3/2 × (1 − 3.0 / 6.0) = 0.75.
+Reliability :: For a measurement: five judges who give the same dive 7.5, 7.5, 7.0, 7.5 and 7.5 show good reliability. For a part: a pump with a reliability of 0.95 at 1,000 hours is still running then in about 95 of 100 cases.
+Validity :: A driving test done only on paper has weak validity: it measures what people know about driving, not how they drive.
+Ceiling effect :: If most guests give a hotel 10 out of 10, a ceiling effect hides whether the new breakfast made them happier.
+Factor analysis :: A factor analysis of 20 questions about a job may find two factors, such as pay and the people at work.
+Reverse causation :: People who use a cane fall more often; that is probably reverse causation, because falls lead people to use a cane.
+Simpson's paradox :: A new recipe scores better than the old one with trained cooks and with beginners but worse in total, because mostly beginners tried it: Simpson's paradox.
+Norm group :: The norm group of a hand-strength test may be 2,000 healthy adults aged 20 to 40, so it says little about a child's score.
+Standard score :: A z-score of 0.5 becomes a standard score of 55 on a scale with mean 50 and standard deviation 10.
+Standard error of measurement :: With a standard deviation of 10 and a reliability of 0.84, the standard error of measurement is 10 × √0.16 = 4 points.
+Replication crisis :: In the replication crisis, researchers repeated 100 published psychology experiments and found a significant effect again in fewer than half.
+p-hacking :: Testing a diet on weight, sleep, mood and blood pressure, and reporting only the one with p < 0.05, is p-hacking.
+Preregistration :: In a preregistration, a team writes down that it will test 80 people on one memory score with a two-sided t-test, before anyone is tested.
+Publication bias :: If ten studies of a vitamin find nothing and only the one that found something is printed, publication bias makes the vitamin look useful.

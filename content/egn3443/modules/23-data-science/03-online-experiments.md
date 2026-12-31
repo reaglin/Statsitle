@@ -36,7 +36,7 @@ A dashboard shows the p-value updating every hour. Stopping the test the first t
 
 ## Many metrics
 
-Each test reports dozens of metrics: clicks, sessions, revenue, cancellations, by country and device. With 30 metrics and nothing really changed, the chance that at least one is "significant" at 0.05 is 1 − 0.95³⁰ ≈ **0.79**. Good practice:
+Each test reports dozens of metrics: clicks, sessions, revenue, cancellations, by country and device. With 30 independent metrics and nothing really changed, the chance that at least one is "significant" at 0.05 is 1 − 0.95³⁰ ≈ **0.79**. Real metrics from the same users are related, so the chance is usually lower, but still far above 5 %. Good practice:
 
 - name **one primary metric** before the test;
 - treat the rest as **guardrails** (things that must not get worse) or as ideas for the next test;
@@ -58,7 +58,7 @@ low, high = confint_proportions_2indep(10700, 200000, 10400, 200000, method="wal
 
 ```r
 prop.test(c(10400, 10700), c(200000, 200000), correct = FALSE)
-1 - 0.95^30                                  # chance of a false winner among 30 metrics
+1 - 0.95^30                                  # chance of a false winner among 30 independent metrics
 ```
 
 [[code: st.m23.experiments.eg]]
@@ -76,7 +76,7 @@ On the **Exercise** tab, a new sign-up button tested on 150,000 visitors per arm
 
 [[example: Many metrics: something always moves]]
 
-Simulated A/B tests where the change does nothing, each checking **30 metrics** at α = 0.05. In **779 of 1,000** tests at least one metric was "significant" (theory: 1 − 0.95³⁰ = 0.785).
+Simulated A/B tests where the change does nothing, each checking **30 independent metrics** at α = 0.05. In **779 of 1,000** tests at least one metric was "significant" (theory: 1 − 0.95³⁰ = 0.785).
 
 1. **Move the number of metrics to 1**: back to about 5 %, the rate a single primary metric promises.
 2. **Back to 30, and move α to 0.05/30 = 0.0017** (a Bonferroni correction): the chance of any false winner falls to about 5 %.

@@ -46,11 +46,11 @@ where k is the number of predictors (1 in simple regression). For the four point
 R² has no units. An engineer also needs to know **how far off a prediction typically is, in y's units**.
 
 - The **residual standard error** σ̂ = √(SS error / (n − 2)) estimates σ, the standard deviation of the points around the true line. It divides by n − 2, the **error degrees of freedom**: two are used up by estimating b₀ and b₁. For the four points, σ̂ = √(1.80/2) = **0.949**. Statistics+, R's `summary(lm)` and statsmodels report this one.
-- The **root-mean-square error** RMSE = √(SS error / n) divides by n. It is the usual measure when models are compared on prediction (Module 13), and it is the one the course website's Module 11 reading defines. (Module 13's *Fit for Purpose* activity compares models by **s**, which is σ̂: SS error divided by n minus the number of coefficients, item 13.6.) For the four points, RMSE = √(1.80/4) = 0.671.
+- The **root-mean-square error** RMSE = √(SS error / n) divides by n. It is the usual measure when models are compared on prediction (Module 13), and it is the one the course website's Module 11 reading defines. (Module 13's *Fit for Purpose* activity compares models by **s**, which is σ̂ = √(SS error / (n − p)), where p is the number of coefficients, item 13.6.) For the four points, RMSE = √(1.80/4) = 0.671.
 
 With many observations the two are nearly the same. Either way, about 95 % of the points lie within ±2σ̂ of the line, if the residuals are roughly normal.
 
-## The F-test: is there a relation at all?
+## The F-test: is there a linear relation at all?
 
 The **ANOVA table** for regression sets out the sums of squares with their degrees of freedom (df). A **mean square** (MS) is a sum of squares divided by its df:
 
@@ -60,7 +60,7 @@ The **ANOVA table** for regression sets out the sums of squares with their degre
 | Error | n − 2 | SS error | MS_E = SS error / (n − 2) = σ̂² | | |
 | Total | n − 1 | SS total | | | |
 
-F tests H₀: β₁ = 0 (y does not depend on x linearly) against H₁: β₁ ≠ 0. If H₀ were true, F would follow the F distribution with 1 and n − 2 degrees of freedom (item 9.4 met the F distribution). A large F, and a p-value below α, is evidence of a relation.
+F tests H₀: β₁ = 0 (y does not depend on x linearly) against H₁: β₁ ≠ 0. If H₀ were true, F would follow the F distribution with 1 and n − 2 degrees of freedom (item 9.4 met the F distribution). A large F, and a p-value below α, is evidence of a linear relation.
 
 For the four points: MS_R = 3.20, MS_E = 0.90, F = 3.20 / 0.90 = **3.56** on 1 and 2 df, p = 0.200. With only four points, even r = 0.80 is not significant at α = 0.05.
 
@@ -78,7 +78,7 @@ Twelve road sections, aged 1 to 12 years since resurfacing, with their Pavement 
 
 [[results: st.m11.evaluating.eg]]
 
-Reading the fit: ŷ = 95.47 − 3.059 × age, so the PCI falls about 3.1 points a year. R² = 0.957: age explains 96 % of the variation in PCI. σ̂ = 2.46 PCI points is the typical miss, and about 95 % of sections are within ±5 PCI of the line (±2σ̂). F = 221.6 on 1 and 10 df with p < 0.0001, so the relation is real. (The RMSE would be √(60.41/12) = 2.24.)
+Reading the fit: ŷ = 95.47 − 3.059 × age, so the PCI falls about 3.1 points a year. R² = 0.957: age explains 96 % of the variation in PCI. σ̂ = 2.46 PCI points is the typical miss, and about 95 % of sections are within ±5 PCI of the line (±2σ̂). F = 221.6 on 1 and 10 df with p < 0.0001: strong evidence that PCI falls with age. (The RMSE would be √(60.41/12) = 2.24.)
 
 ## Checking the assumptions with the residuals
 

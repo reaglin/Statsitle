@@ -25,7 +25,8 @@ def term(words):
 # words a heading uses in their everyday (or another field's) sense: these terms need the bold
 BOLD_ONLY = {"Sample", "Statistic", "Regression", "Weighting", "Reliability", "Resolution", "Alias", "Validity", "Sensitivity", "Benchmark"}
 # "Reliability" is a measure's consistency in this glossary, not a component's life
-NOT_HERE = {"Reliability": ("01-", "05-", "13-", "16-", "17-", "19-")}
+NOT_HERE = {"Reliability": ("01-", "05-", "13-", "16-", "17-", "19-"),
+            "Hazard": ("21-",), "Stationarity": ("15-",)}   # natural hazards; the stationary point of a surface
 # terms whose glossary name is not how a lesson writes them
 TAUGHT_IN = {
     "Power of a test": "08-hypothesis/06-errors.md", "Beta (finance)": "20-business-economics/05-asset-pricing.md",

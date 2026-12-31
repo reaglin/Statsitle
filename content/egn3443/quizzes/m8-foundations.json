@@ -16,6 +16,7 @@
         "H₀: μ > 40 N·m, the mean torque of the wrench is too high"
       ],
       "correct": [0],
+      "hints": ["", "This says that something has changed. The test starts from the opposite idea.", "x̄ is known once the readings are taken, so there is no need to test it.", ""],
       "explanation": "H₀ is the \"nothing has changed\" statement about the population mean μ, and it holds the equals sign. μ ≠ 40 is the alternative. A hypothesis is never about x̄: the sample mean is known once the readings are taken."
     },
     {
@@ -30,6 +31,7 @@
         "About 3 % of the bearings in the population have a diameter that is off target"
       ],
       "correct": [0],
+      "hints": ["", "The p-value is calculated as if the mean were on target, so it cannot also say how likely that is.", "", "The test is about the mean, and not about how many single bearings are off."],
       "explanation": "A p-value is computed assuming H₀ is true: it is the probability of a result at least this extreme under H₀. It is not the probability that H₀ is true or false, and it says nothing about the share of individual bearings."
     },
     {
@@ -44,6 +46,7 @@
         "The test failed: a p-value above α means the test cannot be used"
       ],
       "correct": [0],
+      "hints": ["", "Think of the courtroom: a verdict of \"not guilty\" does not prove that the person is innocent.", "Compare 0.21 with 0.05. Rejecting needs a p-value below α.", ""],
       "explanation": "p = 0.21 ≥ 0.05, so H₀ is not rejected. That means the evidence is not strong enough, as a \"not guilty\" verdict does; it does not prove the mean is exactly 12.0 mm. Nothing is wrong with the test."
     },
     {

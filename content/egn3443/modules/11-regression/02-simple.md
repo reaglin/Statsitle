@@ -27,6 +27,8 @@ SS error = Σ(yᵢ − ŷᵢ)²
 - **slope** b₁ = S_xy / S_xx
 - **intercept** b₀ = ȳ − b₁x̄
 
+The x values must not all be the same: then S_xx = 0, and there is no slope to calculate.
+
 The second formula says the least-squares line always passes through the point of means (x̄, ȳ). The residuals of a least-squares line always add up to 0.
 
 The slope can also be written b₁ = r · s_y / s_x, where s_x and s_y are the standard deviations of x and y. So the slope has the sign of r, and r = 0 means a flat line.
@@ -112,7 +114,7 @@ In R's formula `y ~ x` the response comes first. In both languages, swapping x a
 ## Common mistakes
 
 - **Swapping x and y.** Regressing x on y minimizes the horizontal misses, not the vertical ones, and gives a different line. Its slope S_xy / S_yy is not 1/b₁ unless r = ±1. Put the variable you want to predict on the y side.
-- **A sign slip in the intercept.** b₀ = ȳ − b₁x̄. With a negative slope, −b₁x̄ is positive.
+- **A sign slip in the intercept.** b₀ = ȳ − b₁x̄. With a negative slope and a positive x̄, −b₁x̄ is positive.
 - **Rounding the slope early.** Keep at least four significant figures until the prediction is done.
 - **Extrapolating.** A prediction outside the range of x in the data is a guess, however good R² is.
 - **Reading the intercept as physics** when x = 0 is far from the data.

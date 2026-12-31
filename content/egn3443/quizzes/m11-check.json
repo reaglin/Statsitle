@@ -13,7 +13,7 @@
       "answer": 58.0,
       "tolerance": 0.05,
       "unit": "°C",
-      "explanation": "b₁ = S_xy / S_xx = −84 / 56 = −1.5 °C per L/min. b₀ = ȳ − b₁x̄ = 40 − (−1.5)(12) = 40 + 18 = 58.0 °C. The line is ŷ = 58.0 − 1.5x. With a negative slope, −b₁x̄ is added."
+      "explanation": "b₁ = S_xy / S_xx = −84 / 56 = −1.5 °C per L/min. b₀ = ȳ − b₁x̄ = 40 − (−1.5)(12) = 40 + 18 = 58.0 °C. The line is ŷ = 58.0 − 1.5x. Here the slope is negative and x̄ is positive, so −b₁x̄ is added."
     },
     {
       "id": "q2",
@@ -47,17 +47,17 @@
       "kind": "choice",
       "objective": "st.m11.o2",
       "lookAgain": "st.m11.interpreting",
-      "prompt": "A regression of a pump's vibration (mm/s) on its running hours (thousands) gives: slope 0.42, standard error 0.12, p = 0.003, 95 % CI 0.16 to 0.68, R² = 0.52, n = 14. Which reading is right?",
+      "prompt": "A regression of a pump's vibration (mm/s) on its running hours (thousands) gives: slope 0.42, standard error 0.12, p = 0.004, 95 % CI 0.16 to 0.68, R² = 0.51, n = 14. Which reading is right?",
       "options": [
         "Running hours explain 42 % of its variation, and the relation is weak",
-        "Vibration rises 0.16 to 0.68 mm/s per 1,000 h, and hours explain 52 % of it",
-        "The chance that vibration does not depend on hours is 0.003, or 0.3 %",
+        "Vibration rises 0.16 to 0.68 mm/s per 1,000 h, and hours explain 51 % of it",
+        "The chance that vibration does not depend on hours is 0.004, or 0.4 %",
         "Each 1,000 h adds exactly 0.42 mm/s to every pump's vibration level"
       ],
       "correct": [
         1
       ],
-      "explanation": "The slope's interval gives the plausible size of the effect, 0.16 to 0.68 mm/s per 1,000 h, and R² = 0.52 is the share of the variation explained. 0.42 is the slope, not R². A p-value is not the probability that H₀ is true. And 0.42 is an estimate of the average rise, not an exact rise for every pump."
+      "explanation": "The slope's interval gives the plausible size of the effect, 0.16 to 0.68 mm/s per 1,000 h, and R² = 0.51 is the share of the variation explained. 0.42 is the slope, not R². A p-value is not the probability that H₀ is true. And 0.42 is an estimate of the average rise, not an exact rise for every pump."
     },
     {
       "id": "q5",
@@ -127,7 +127,7 @@
       "correct": [
         1
       ],
-      "explanation": "The residuals are small for short trips and fan out for long ones: the variance is not constant (heteroscedasticity, the opposite of homoscedasticity). There is no curve. The residuals of a least-squares line always average 0, and they are never all zero, so neither says anything about the assumptions. With a funnel, σ̂ is too big for short trips and too small for long ones, and the intervals are wrong at both ends."
+      "explanation": "The residuals are small for short trips and fan out for long ones: the variance is not constant (heteroscedasticity, the opposite of homoscedasticity). There is no curve. The residuals of a least-squares line always average 0, and they are all zero only when every point lies exactly on the line, so neither says anything about the assumptions. With a funnel, σ̂ is too big for short trips and too small for long ones, and the intervals are wrong at both ends."
     },
     {
       "id": "q9",
@@ -144,7 +144,7 @@
       "correct": [
         1
       ],
-      "explanation": "Long runs of the same sign in time order mean each error is like the one before it: the errors are not independent (autocorrelation, perhaps from a slow drift in the sensor). The standard errors and p-values are then too optimistic. Module 13 tests it with the Durbin–Watson statistic."
+      "explanation": "Long runs of the same sign in time order mean each error is like the one before it: the errors are not independent (autocorrelation, perhaps from a slow drift in the sensor). The usual standard errors and p-values can then be wrong, and they are often too small. Module 13 tests it with the Durbin–Watson statistic."
     },
     {
       "id": "q10",

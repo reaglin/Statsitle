@@ -25,6 +25,7 @@
         "I = E, resolution I"
       ],
       "correct": [0],
+      "hints": ["", "The generator sets the column of E, so E must be in the relation. Multiply both sides of E = ABCD by E.", "", "I is a column of +1's. The column of E is +1 in half of the runs and −1 in the other half."],
       "explanation": "Multiply E = ABCD by E: I = ABCDE. The shortest (and only) word has five letters, so the resolution is V: main effects and two-factor interactions are clear of each other (each main effect is aliased with a four-factor interaction, each two-factor interaction with a three-factor one)."
     },
     {
@@ -34,13 +35,14 @@
       "prompt": "In a 2⁴⁻¹ design with defining relation I = ABCD, what is the alias of the BC interaction?",
       "options": ["AD", "ABC", "BCD", "It has none"],
       "correct": [0],
-      "explanation": "Multiply BC by the word ABCD: BC × ABCD = AB²C²D = AD, since B² = C² = I. So the estimate labelled BC is really BC + AD."
+      "hints": ["", "To find an alias, multiply the effect by the word ABCD. ABC is what D gives, not BC.", "", "In a half fraction, every effect shares its column with another one, because half of the runs were left out."],
+      "explanation": "Multiply BC by the word ABCD: BC × ABCD = AB²C²D = AD, since B² = C² = I. So the estimate labeled BC is really BC + AD."
     },
     {
       "id": "q4",
       "kind": "choice",
       "objective": "st.m15.o4",
-      "prompt": "A half fraction of three factors uses C = AB, so I = ABC (4 runs). The estimate labelled A comes out large. What can be said?",
+      "prompt": "A half fraction of three factors uses C = AB, so I = ABC (4 runs). The estimate labeled A comes out large. What can be said?",
       "options": [
         "It estimates A + BC: either could be large, and this design cannot tell",
         "The main effect of A is large; the BC interaction cannot affect it",
@@ -48,6 +50,7 @@
         "Nothing, because a design with 4 runs estimates no effects"
       ],
       "correct": [0],
+      "hints": ["", "This would need A and BC to have different columns. Multiply A by the word ABC to see whether they do.", "", "Four runs still give a mean at high A and a mean at low A, and so an estimate. The question is what that estimate is made of."],
       "explanation": "A × ABC = BC, so A is aliased with BC in this resolution III design. Unless BC can be assumed negligible, a follow-up (more runs, or the other half of the fraction) is needed to separate them."
     },
     {

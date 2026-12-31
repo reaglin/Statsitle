@@ -16,6 +16,7 @@
         "The number of nozzle clogs in a week"
       ],
       "correct": [0],
+      "hints": ["", "You find this by counting parts, and it can only be a whole number from 0 to 50.", "", "Clogs are counted one by one. There is no value between 2 clogs and 3 clogs."],
       "explanation": "A time is measured and can take any value in a range, so it is continuous. The other three are counts: discrete, as in Module 4."
     },
     {
@@ -30,6 +31,7 @@
         "1, because 25.00 mm is the mean and every shaft is aimed at it"
       ],
       "correct": [0],
+      "hints": ["", "The height is probability per millimeter, and it can even be larger than 1. Think about which part of the picture stands for a probability.", "Half above and half below is about the two sides of 25.00. The question asks about the one value itself.", ""],
       "explanation": "For a continuous variable only intervals have probability. The area over one point is 0. The density at 25.00 is a height (probability per mm), not a probability."
     },
     {
@@ -53,6 +55,7 @@
         "Yes. Every value between 0 and 3 is equally likely"
       ],
       "correct": [0],
+      "hints": ["", "Not being negative is one of the two rules, but a height below 1 is not the other one. Look at the whole area.", "A density may be flat. The uniform distribution has a flat one.", ""],
       "explanation": "A density needs f(x) ≥ 0 and a total area of 1. This rectangle has area 0.5 × 3 = 1.5. A flat density is fine (the uniform, item 5.2), but its height would have to be 1/3."
     },
     {
@@ -77,6 +80,7 @@
         "The density of the boards between 84 and 96 s"
       ],
       "correct": [0],
+      "hints": ["", "The picture does not say how many boards were made, so the area cannot be a count.", "One exact time is a line with no width. The shaded part covers a whole range of times.", ""],
       "explanation": "An area under a density is a probability: here P(84 ≤ X ≤ 96) = 0.6827. It is not a count, and no single time has a probability above 0."
     }
   ]

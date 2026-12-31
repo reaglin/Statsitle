@@ -1,0 +1,12 @@
+m13-foundations q1
+- Normality: the residuals are too few to come from a normal distribution :: The number of residuals says nothing about their distribution. A normal Q–Q plot is the picture that checks it.
+- None: the residuals sit on both sides of zero, so the model is fine :: The residuals of a least-squares line add up to zero, so both signs appear for good and bad models alike. Look at the shape of the whole plot.
+m13-foundations q2
+- The error spread grows along the plot, so the variances are unequal :: Unequal variances make a funnel around zero, narrow at one end. Look at which side of zero the points are on, from left to right.
+- The residuals look random, so the line is a valid model for the heater :: In a random band, both signs are mixed all along the plot. Check the signs at the two ends.
+m13-foundations q3
+- The residuals curve upward, so a quadratic term is needed :: A curve puts the middle of the plot on one side of zero and both ends on the other. Compare the ends with the middle.
+- The residuals are all within ±2 mm, so the model must be perfect :: A residual is what the model could not explain. A perfect model would leave residuals of zero.
+m13-foundations q6
+- Reliability, answered by the residual plot of the fitted model :: The residual plot uses the same 40 observations the model was fitted to. The question is about next month's.
+- Reliability, answered by the slope's t-test and its p-value :: The t-test asks whether there is a straight-line relation at all. It does not measure how far off a prediction will be.

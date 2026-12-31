@@ -1,0 +1,2 @@
+Analysis of variance :: To compare the mean life of four battery brands, 10 batteries each, an analysis of variance uses one F test with 3 and 36 degrees of freedom instead of six t-tests.
+Main effect :: If the yield averages 82 % at high pressure and 75 % at low pressure, over all the temperatures tested, the main effect of pressure is 7 percentage points.

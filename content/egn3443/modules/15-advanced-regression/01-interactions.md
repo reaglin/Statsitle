@@ -73,7 +73,7 @@ The coolant matters. In the Workbench, name the terms in **Terms to test togethe
 
 ## A note on interactions and VIF
 
-An interaction term is built from its parts, so it is correlated with them: the VIF of Feed·Coolant here is 7.8 (Module 13 called above 5 a warning). That inflation is mostly an artefact of where zero is. Centring a measured predictor (subtracting its mean before forming the product) lowers it without changing the fitted lines, R² or the test of the interaction. Item 15.2 shows the same for x².
+An interaction term is built from its parts, so it is often correlated with them (in the coded designs of item 15.5 it is not). The VIF of Feed·Coolant here is 7.8 (Module 13 called above 5 a warning). That inflation is mostly an artifact of where zero is. Centering a measured predictor (subtracting its mean before forming the product) can lower it. Here, centering Feed takes it from 7.8 to 2.0, without changing the fitted lines, R² or the test of the interaction. Item 15.2 shows the same for x².
 
 ## In Python and R
 

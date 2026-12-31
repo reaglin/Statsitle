@@ -11,7 +11,7 @@ terms: [Replication crisis, p-hacking, Preregistration, Publication bias]
 
 # The replication crisis
 
-In 2015 a team of 270 psychologists repeated 100 published experiments as closely as they could. Fewer than half of the original findings came out significant again, and the effects that did were on average about half as large (Open Science Collaboration, *Science*, 2015). Medicine, economics and other fields have found the same problem. The causes are statistical, and so are the cures.
+In 2015 a team of 270 psychologists repeated 100 published experiments as closely as they could. Fewer than half of the original findings came out significant again, and the effects found in the repeats were on average about half as large as the original ones (Open Science Collaboration, *Science*, 2015). Medicine, economics and other fields have found the same problem. The causes are statistical, and so are the cures.
 
 ## How false findings get published
 
@@ -28,13 +28,13 @@ A study of 20 people tests whether a training raises a score with standard devia
 
 - **Power = 0.44**: the study finds a real 5-point effect less than half the time.
 - **80 % power needs 56 people.**
-- Item 22.3's recall experiment, with 24 per group, had about 21 % power for its effect: the same story.
+- Item 22.3's recall experiment, with 24 per group, had about 20 % power for its effect: the same story.
 
 [[see-example: 1]]
 
 ## The cures
 
-- **Preregistration**: publish the hypotheses, the outcome, the sample size and the analysis **before** collecting data. Choices can no longer follow the data. **Registered reports** go further: the journal accepts the study on its design, before the results.
+- **Preregistration**: publish the hypotheses, the outcome, the sample size and the analysis **before** collecting data. Then everyone can see whether the plan was followed. Other analyses are still allowed, but they are reported as unplanned. **Registered reports** go further: the journal accepts the study on its design, before the results.
 - **Power analysis**: plan the sample size for a realistic effect, often smaller than the original study reported.
 - **Effect sizes and intervals** rather than p-values alone (item 22.3).
 - **Replication**: repeat important findings, and publish the repeats whatever they show.
@@ -45,14 +45,14 @@ A study of 20 people tests whether a training raises a score with standard devia
 ```python
 from scipy import stats
 from statsmodels.stats.power import TTestIndPower
-# the Example's one-sided z test (H0: mu = 50, sigma 10, true mean 53), power at n = 20:
-stats.norm.sf(stats.norm.ppf(0.95) - (53 - 50) / (10 / 20**0.5))
+# the Example's one-sided z test (H0: mu = 100, sigma 15, true mean 105), power at n = 20:
+stats.norm.sf(stats.norm.ppf(0.95) - (105 - 100) / (15 / 20**0.5))
 TTestIndPower().solve_power(effect_size=0.33, nobs1=24, alpha=0.05)     # power of item 22.3's study
 TTestIndPower().solve_power(effect_size=0.33, power=0.8, alpha=0.05)    # n per group for 80 % power
 ```
 
 ```r
-pnorm(qnorm(0.95) - (53 - 50) / (10 / sqrt(20)), lower.tail = FALSE)   # the Example's power
+pnorm(qnorm(0.95) - (105 - 100) / (15 / sqrt(20)), lower.tail = FALSE)   # the Example's power
 power.t.test(n = 24, delta = 0.33, sd = 1)          # power of item 22.3's study
 power.t.test(delta = 0.33, sd = 1, power = 0.8)     # n per group
 ```

@@ -2,7 +2,7 @@
   "id": "st.m24.pythagorean.eg",
   "title": "The Pythagorean exponent of a baseball league",
   "analysis": "SimpleRegression",
-  "intro": "Illustrative data, made up for this book: the sizes and patterns are realistic, the teams and players are not real. One 162-game season of 30 teams: runs scored (RS), runs allowed (RA), wins and losses. ln(W/L) regressed on ln(RS/RA): the slope is the Pythagorean exponent, and each residual is a team's luck.",
+  "intro": "Illustrative data, made up for this book: the sizes and patterns are realistic, the teams and players are not real. The 162-game records of 30 teams, each made up separately, so the wins and losses do not balance as in a real league: runs scored (RS), runs allowed (RA), wins and losses. ln(W/L) regressed on ln(RS/RA): the slope is the Pythagorean exponent, and each residual is what the runs do not explain, much of it luck.",
   "tables": [
     {
       "name": "League",

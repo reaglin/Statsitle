@@ -8,7 +8,7 @@ title: The replication crisis, p-hacking and power
 |---|---|
 | Power, one-sided z-test | P(Z > z_α − (μ₁ − μ₀)√n/σ) (item 8.6) |
 | n for power 1 − β (one-sided) | ((z_α + z_β)σ/(μ₁ − μ₀))² |
-| n per group, two groups, effect d | ≈ 2(z_{α/2} + z_β)²/d² (d = 0.5: 63; d = 0.33: 145 for 80 % power) |
+| n per group, two groups, effect d | ≈ 2(z_{α/2} + z_β)²/d² (d = 0.5: 63; d = 0.33: 145 for 80 % power; the t-test needs one more) |
 | Chance of a false positive among m tries | 1 − (1 − α)^m when the tries are independent |
 
 **Causes:** low power, p-hacking (flexible analysis), publication bias, HARKing. **Cures:** preregistration, registered

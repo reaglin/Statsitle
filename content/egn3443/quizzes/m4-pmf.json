@@ -16,6 +16,7 @@
         "0.25, 0.25, 0.25, 0.20"
       ],
       "correct": [0],
+      "hints": ["", "No value is negative, but add the four and compare the total with what it must be.", "The total is right, but look at each value on its own.", ""],
       "explanation": "0.10 + 0.45 + 0.30 + 0.15 = 1.00 and none is negative, so the first is valid. The second adds to 1.10 and the fourth to 0.95. The third adds to 1.00 but has a negative value, which no probability can be."
     },
     {
@@ -75,6 +76,7 @@
         "It cannot be found without P(X = 1), P(X = 2), … for every value"
       ],
       "correct": [0],
+      "hints": ["", "This is the chance of exactly one failure. \"At least one\" also covers two failures, three and so on.", "This is \"at most one\", and it includes the months with no failure at all.", ""],
       "explanation": "\"At least one\" is everything except zero, so P(X ≥ 1) = 1 − P(X = 0) = 1 − 0.72 = 0.28. The complement needs one number instead of all the others."
     }
   ]

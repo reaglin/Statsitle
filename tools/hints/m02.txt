@@ -1,0 +1,47 @@
+m2-distribution q1
+- Negatively (left) skewed :: Look for the value that is far from the others, and ask whether it is a small one or a large one.
+- About symmetric :: In symmetric data the mean and the median are about equal. Here they are 0.8 s apart, and one value is far out.
+
+m2-distribution q2
+- The mean, 4.06 s :: Count how many of the eight cycles took longer than 4.06 s.
+- The maximum, 9.8 s :: This describes the one longest cycle, not a typical one.
+
+m2-distribution q3
+- Positively (right) skewed :: A long tail of large values would pull the mean above the median. Compare the two numbers here.
+- About symmetric :: For symmetric data the skewness is near 0. This one is well outside −0.5 to 0.5.
+
+m2-distribution q4
+- Positively skewed, because the skewness is above zero :: Few samples have a skewness of exactly zero. Look at how far from zero this one is.
+- Strongly skewed :: Strongly skewed data have a skewness above 1 or below −1.
+
+m2-distribution q5
+- Negatively (left) skewed: the peak is on the left :: The peak is on the left, but the peak does not name the skew. Look at the side where the bars stretch out.
+- About symmetric around the middle bar :: In a symmetric histogram the left half is close to a mirror image of the right half. Here the tallest bar is at one end.
+
+m2-distribution q6
+- Positively (right) skewed :: That shape has its long whisker on the side of the large values. Check which whisker is long here.
+- About symmetric :: In a symmetric box plot the median is near the middle of the box and the whiskers are about equally long.
+
+m2-distribution q9
+- Negatively (left) skewed :: That shape has its few far values on the left, among the shortest times. Look where they are in the picture.
+- Bimodal (two peaks) :: A second peak needs many values close together. Here the values away from the tallest bar are few.
+
+m2-introduction q1
+- The statement about the whole pour :: Most of the pour was not tested. Ask whether this statement only sums up the numbers that were measured.
+- Both parts, since each uses the 20 cylinders :: Both start from the 20 cylinders, but one part says something about concrete that was not tested.
+
+m2-selecting q2
+- That the typical part comes from a supplier between A and B :: No supplier is between A and B. Think of what the numbers 1, 2 and 3 stand for.
+- That 40 % of the parts come from supplier B :: A mean of 1.4 can come from different mixtures of the three suppliers, so it does not give the share of any one.
+
+m2-selecting q3
+- The median, because the data are skewed :: The median is a good typical day. Ask what happens to the energy of the very high days, which are on the bill too.
+- The mode, because it is the most common value :: Energy use is measured, so its values rarely repeat, and the most common value says little about the sum of 30 days.
+
+m2-selecting q4
+- "The mean response time was 252.7000 ms with a standard deviation of 238.0652 ms, over the twenty replies polled." :: Two slow replies pull this mean above 18 of the 20 replies, and the reader does not need four decimals.
+- "Response times are fine: the median is under 200 ms, and half of the replies take between 179 and 203 ms." :: The numbers are right, but something that matters to an operations manager is left out. Read the question's data again.
+
+m2-selecting q6
+- The concrete has a larger standard deviation in MPa than the bolts have in mm, so it varies more :: MPa and mm are different units, so a number in one cannot be larger than a number in the other.
+- The bolts are five times stronger :: A coefficient of variation describes how much values differ, not how strong something is.

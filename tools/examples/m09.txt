@@ -1,0 +1,5 @@
+t-test :: To compare the mean life of 8 belts from one maker with 8 from another, when σ is not known, an engineer uses a two-sample t-test.
+F-test :: If 16 shafts from one lathe have a variance of 0.0009 mm² and 16 from another have 0.0003 mm², an F-test compares them with F = 3.0 on 15 and 15 degrees of freedom.
+Nonparametric test :: To compare the skewed repair costs of 7 pumps with those of 9 others, a nonparametric test such as Mann–Whitney ranks all 16 costs and works with the ranks.
+Effect size :: If a new nozzle cuts the mean cycle time from 60 to 57 seconds, the effect size is 3 seconds, whether p is 0.04 or 0.0001.
+Cohen's d :: Two glues with mean strengths of 52 and 50 N and a pooled standard deviation of 4 N have a Cohen's d of 2 / 4 = 0.5.

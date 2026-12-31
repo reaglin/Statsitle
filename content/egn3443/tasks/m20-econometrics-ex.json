@@ -75,7 +75,7 @@
   ],
   "hints": [
     "Take the natural logarithm of both columns first: x = ln(price), y = ln(gallons). Then it is an ordinary least-squares line (item 11.2).",
-    "The slope of a log–log line is the elasticity: the percentage change in quantity for a 1 % change in price. Demand elasticities are negative.",
+    "The slope of a log–log line is the elasticity: the percentage change in quantity for a 1 % change in price. Demand elasticities are nearly always negative.",
     "In R: fit <- lm(log(gallons) ~ log(price)); coef(fit); confint(fit); summary(fit)$r.squared."
   ]
 }

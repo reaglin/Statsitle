@@ -86,7 +86,7 @@ summary(fit); confint(fit)
 
 - **Inflation as the index's level** rather than its percentage change.
 - **Reading the regression as a law.** A Taylor rule describes past decisions; a bank can change how it reacts.
-- **Forgetting the real rate.** A 5 % policy rate with 6 % inflation is a negative real rate: loose policy, not tight.
+- **Forgetting the real rate.** A 5 % policy rate sounds high, but with 6 % inflation the real rate is about −1 %. To judge whether policy is loose or tight, compare the real rate with the neutral real rate r* (2 % in Taylor's rule).
 
 ## What to do next
 

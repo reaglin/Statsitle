@@ -1,11 +1,11 @@
 {
   "id": "st.m21.quakes.ex",
-  "title": "A regional catalogue: the b-value",
+  "title": "A regional catalog: the b-value",
   "analysis": "SimpleRegression",
-  "intro": "Illustrative data, made up for this book. Another region's catalogue: log₁₀ of the yearly number of earthquakes of at least magnitude M. Fit log₁₀ N = a − bM.\n\nGive the intercept a and the slope (−b) (three decimals), and the fitted log₁₀ N at M = 6.5 (three decimals). The rate of M ≥ 6.5 earthquakes is 10 to that power each year.\n\nIn the Workbench: **Simple linear regression**, **x column** *Magnitude*, **y column** *Log10 N per year*, **Predict at x₀** 6.5.",
+  "intro": "Illustrative data, made up for this book. Another region's catalog: log₁₀ of the yearly number of earthquakes of at least magnitude M. Fit log₁₀ N = a − bM.\n\nGive the intercept a and the slope (−b) (three decimals), and the fitted log₁₀ N at M = 6.5 (three decimals). The rate of M ≥ 6.5 earthquakes is 10 to that power each year.\n\nIn the Workbench: **Simple linear regression**, **x column** *Magnitude*, **y column** *Log10 N per year*, **Predict at x₀** 6.5.",
   "tables": [
     {
-      "name": "Catalogue",
+      "name": "Catalog",
       "columns": {
         "Magnitude": [
           3.0,
@@ -30,8 +30,8 @@
   ],
   "settings": {
     "Name": "Gutenberg–Richter",
-    "XColumn": "@Catalogue/Magnitude",
-    "YColumn": "@Catalogue/Log10 N per year",
+    "XColumn": "@Catalog/Magnitude",
+    "YColumn": "@Catalog/Log10 N per year",
     "Confidence": 0.95,
     "PredictAt": 6.5
   },

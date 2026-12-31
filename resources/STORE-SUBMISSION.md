@@ -8,6 +8,21 @@ Everything Partner Center asks for that is not listing copy. Listing text is in
 Modelled on SMADA's `resources/STORE-SUBMISSION.md` — the two apps are the same kind of
 offline desktop calculator on the same Partner Center account, so most answers are identical.
 
+## Where each item stands — 4.0.0, an update on Learning Core 4.0.4 (2026-12-31)
+
+An update of the live 3.6.0 (Ron, 2026-12-31: Day 1 of the version 4 releases). Same identity; whole book free, no add-ons.
+
+| Item | Status |
+|---|---|
+| Version | ☑ 4.0.0 (`StatistleVersion`; `AppxManifest.xml` 4.0.0.0; content manifest) |
+| Every module in the v4 writing; `--v4` and strict 0 problems; fair quizzes; tests | ☐ |
+| Accuracy audit (Neon, Astra; every finding checked by Claude) | ☐ Modules 1–10 done; 11–15 and 19–24 being checked |
+| Listing copy and notes for certification | ☑ `STORE-LISTING.md`, and below |
+| Screenshots | ☐ |
+| `.msixupload` | ☐ |
+| WACK, upload, the word to submit | ⚠️ **Ron** |
+| The rest of the submission | ☐ Claude, with Ron's word |
+
 ## Where each item stands — 3.6.0, an update on Learning Core 3.6.3 (2026-12-18)
 
 Ron, 2026-12-18: two PlusBook updates a day by download priority, Statistics+ first; a book's major.minor is its Learning Core's
@@ -179,10 +194,11 @@ Statistics+ is a statistics course and calculator. The expected answers, all neg
 > **How to try it.** The first screen is in sections. Open **Who is learning?** (choose its name), press **New
 > learner**, type any name and a 4-digit PIN, and keep or skip the recovery code. The Course opens: PlusBook Tools and
 > the book's three parts on the left, help on the right. Open **Part I** and **Module 2**, and choose an item. Its tabs,
-> in three colored groups: Learn (a lesson), Example (change the values and the figure redraws), Laboratory (empty unless
-> an instructor contributed one), Exercise (type an answer and press Check my answers; the program checks it against the
-> value it calculates), Review; Reference, Resources (links to free readings); My notes, Feedback, Print. **Next ▸** and
-> **◂ Previous** at the bottom walk through them. **Part III** holds
+> in three colored groups: Learn (a lesson), Example (change the values and the figure redraws), Exercise (type an answer and press Check my answers; the program checks
+> it against the value it calculates), Laboratory (a short writing lab: it is saved for the instructor to read and is not
+> graded), Review; Reference, Resources (links to free readings); My notes, Feedback, Print. **Next ▸** and
+> **◂ Previous**, at the top right and at the foot of the learning tabs, go through every page, example and question and on to the next item.
+> Each module has its own Glossary and an Outcomes page, on the left under the module. **Part III** holds
 > applications in six fields (for example Module 24 · Sports). **Part II** opens with Module 15 (advanced regression and
 > experimental design); its Modules 16–18 are marked "In development" and open to a notice. The **Print** tab (Ctrl+9) shows the
 > open item's whole module as text, with Print and Save buttons. The Workbench (the strip at the top, or "Just the

@@ -2,7 +2,7 @@
   "id": "st.m15.interactions.ex",
   "title": "Weld strength: two electrodes",
   "analysis": "MultipleRegression",
-  "intro": "A welding engineer made 14 test welds at currents from 100 to 160 A, seven with the standard electrode (Electrode = 0) and seven with a new coated one (Electrode = 1), and measured each weld's tensile strength (MPa). Does the new electrode change how strength grows with current?\n\nFit Strength = b₀ + b₁·Current + b₂·Electrode + b₃·Current·Electrode. Find the interaction coefficient b₃ (three decimals) and its p-value (four decimals), the partial F for the two electrode terms together (two decimals), and adjusted R² (four decimals).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Multiple regression**, set **Data table** to the table you pasted, **Response column (y)** to *Strength*, **Predictor columns** to *Current, Electrode, Current\\*Electrode*, **Coefficient to read** to *Current\\*Electrode* and **Terms to test together** to *Electrode, Current\\*Electrode*; then read **Chosen coefficient (b)**, **p-value of b**, **Partial F** and **Adjusted R²**. Ctrl+L brings you back.",
+  "intro": "A welding engineer made 14 test welds at currents from 100 to 160 A, seven with the standard electrode (Electrode = 0) and seven with a new coated one (Electrode = 1), and measured each weld's tensile strength (MPa). Does the new electrode change how strength grows with current?\n\nFit Strength = b₀ + b₁·Current + b₂·Electrode + b₃·Current·Electrode. Find the interaction coefficient b₃ (three decimals) and its p-value (four decimals; a p-value below 0.00005 rounds to 0.0000, and a report gives it as p < 0.0001), the partial F for the two electrode terms together (two decimals), and adjusted R² (four decimals).\n\nTo use the Workbench: press **Copy the data**, press Ctrl+B, click **+ Data table** and paste (Ctrl+V). Choose **Multiple regression**, set **Data table** to the table you pasted, **Response column (y)** to *Strength*, **Predictor columns** to *Current, Electrode, Current\\*Electrode*, **Coefficient to read** to *Current\\*Electrode* and **Terms to test together** to *Electrode, Current\\*Electrode*; then read **Chosen coefficient (b)**, **p-value of b**, **Partial F** and **Adjusted R²**. Ctrl+L brings you back.",
   "tables": [
     {
       "name": "Welds",
@@ -80,7 +80,7 @@
     {
       "result": "ChosenP",
       "prompt": "p-value of b₃",
-      "tolerance": 0.0005,
+      "tolerance": 0.00005,
       "wrong": "Check the Workbench settings against the list above: Strength is the response and the predictors are Current, Electrode and Current*Electrode, in one model."
     },
     {

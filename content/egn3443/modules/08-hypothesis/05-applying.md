@@ -41,7 +41,7 @@ Some data are **counts**: how many items fell in each of k categories. The quest
 - **Statistic:** χ² = Σ (Oᵢ − Eᵢ)² / Eᵢ, adding over the categories, where Oᵢ is the observed count.
 - **Reference distribution:** chi-square (χ²) with **df = k − 1** degrees of freedom (one less again for each parameter estimated from the same data). The counts must add to n, so only k − 1 of them are free.
 - **p-value:** the area to the **right** of χ². Any departure from H₀, in any category, makes χ² larger, so the test is always upper-tailed.
-- **Check:** every expected count at least 5. If not, combine neighbouring categories.
+- **Check:** every expected count at least 5. If not, combine neighboring categories.
 
 **A worked case by hand.** A die is rolled 60 times: the faces 1 to 6 come up 8, 12, 9, 11, 6 and 14 times. Is it fair? H₀: each face has p = 1/6, so each Eᵢ = 60/6 = 10.
 

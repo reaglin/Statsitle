@@ -49,7 +49,7 @@
       "prompt": "A cohort study followed 200 exposed and 400 unexposed people; 30 of the exposed and 20 of the unexposed developed the disease. What is the relative risk? Give it to one decimal.",
       "answer": 3.0,
       "tolerance": 0.05,
-      "explanation": "Risk if exposed = 30/200 = 0.15; if unexposed = 20/400 = 0.05. RR = 0.15/0.05 = 3.0: exposure triples the risk. A cohort study can estimate the risk in each group, so it gives the relative risk directly."
+      "explanation": "Risk if exposed = 30/200 = 0.15; if unexposed = 20/400 = 0.05. RR = 0.15/0.05 = 3.0: the exposed group had three times the risk. A cohort study can estimate the risk in each group, so it gives the relative risk directly."
     },
     {
       "id": "q5",
@@ -69,14 +69,14 @@
       "prompt": "A blood marker's ROC curve has an area under the curve (AUC) of 0.52. What does that say about the marker as a diagnostic test?",
       "options": [
         "It is an excellent test: 52 % sensitivity is high",
-        "It is barely better than chance at any cut-off",
+        "Overall, it separates the groups barely better than chance",
         "It has a positive predictive value of 52 % at its best cut-off",
         "It needs a larger sample size before it can be judged"
       ],
       "correct": [
         1
       ],
-      "explanation": "An AUC of 0.5 is the diagonal of the ROC plot: a test that separates the groups no better than tossing a coin. 0.52 is barely above it. Good tests have an AUC above about 0.8."
+      "explanation": "The AUC is the chance that a sick person, picked at random, has a higher marker value than a healthy one. Here it is 52 %, against 50 % for a useless marker. The AUC sums up all the cut-offs, so look at the curve itself to judge a single one. Good tests usually have an AUC above about 0.8."
     },
     {
       "id": "q7",
@@ -86,7 +86,7 @@
       "prompt": "Eight patients' months to relapse (+ = censored): 2, 3+, 5, 5, 8, 9+, 12, 14. Use the Kaplan–Meier method to estimate S(8), the probability of being relapse-free after 8 months. Give it to three decimals.",
       "answer": 0.438,
       "tolerance": 0.0015,
-      "explanation": "At 2: 8 at risk, 1 relapse, S = 7/8 = 0.875. 3+ is censored. At 5: 6 at risk, 2 relapses, S = 0.875 × 4/6 = 0.583. At 8: 4 at risk, 1 relapse, S = 0.583 × 3/4 = 0.4375 ≈ 0.438. The censored patients leave the at-risk count without a relapse."
+      "explanation": "At 2: 8 at risk, 1 relapse, S = 7/8 = 0.875. 3+ is censored. At 5: 6 at risk, 2 relapses, S = 0.875 × 4/6 = 0.583. At 8: 4 at risk, 1 relapse, S = 7/8 × 4/6 × 3/4 = 0.4375 ≈ 0.438. The censored patients leave the at-risk count without a relapse."
     },
     {
       "id": "q8",

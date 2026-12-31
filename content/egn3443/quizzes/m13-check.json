@@ -28,12 +28,12 @@
       "prompt": "The outlet temperature of a heat exchanger was logged every hour for 30 hours and fitted against the inlet flow. The residuals against the fitted values show no curve and no funnel, Shapiro–Wilk of the residuals gives p = 0.47, and with the rows in time order the Durbin–Watson statistic is 0.84. What should the engineer conclude?",
       "options": [
         "The residuals are not normal, so the slope's p-value cannot be trusted",
-        "Successive errors are related, so the standard errors are too small",
+        "Successive errors are related, so the standard errors may be wrong",
         "The variances are unequal, so the prediction intervals are too narrow",
         "All the assumptions hold, since the residual plot shows no pattern at all"
       ],
       "correct": [1],
-      "explanation": "Durbin–Watson near 2 means independent errors; 0.84 on rows in time order is well below 2 (and below the table's lower bound for n = 30, about 1.35), so the errors of successive hours are positively autocorrelated. The independence assumption fails, and the standard errors, p-values and intervals are too optimistic. Shapiro–Wilk p = 0.47 gives no evidence against normality, and the plot against ŷ shows no funnel; neither of those checks looks at time order."
+      "explanation": "Independent errors give a Durbin–Watson near 2; 0.84 on rows in time order is well below 2 (and below the table's lower bound for n = 30, about 1.35), so this is strong evidence that the errors of successive hours are positively autocorrelated. The usual standard errors, p-values and intervals then cannot be relied on. They are often too optimistic; how far off they are depends on how the flow changed from hour to hour. Shapiro–Wilk p = 0.47 gives no evidence against normality, and the plot against ŷ shows no funnel; neither of those checks looks at time order."
     },
     {
       "id": "q3",
@@ -103,7 +103,7 @@
         "The F-test is wrong when the t-tests disagree: report the model without tests"
       ],
       "correct": [0],
-      "explanation": "VIFs of 14.2 and 13.8 (above 5 to 10) mean weight and axles carry nearly the same information: their standard errors are inflated about √14 ≈ 3.7 times, so neither is significant alone although together they clearly matter (the F-test). Removing both would throw away a real effect. Keep the one that is cheaper to measure or easier to interpret, or combine them, refit, and check the VIFs and the cross-validated error again."
+      "explanation": "VIFs of 14.2 and 13.8 (above 5 to 10) mean weight and axles carry nearly the same information: their standard errors are inflated about √14 ≈ 3.7 times, so neither can be shown to matter on its own. That is not evidence that they have no effect, so do not remove both. (The overall F-test includes speed, so it does not test this pair alone. To do that, compare the model with one that has speed only.) Keep the one that is cheaper to measure or easier to interpret, or combine them, refit, and check the VIFs and the cross-validated error again."
     },
     {
       "id": "q8",
@@ -143,7 +143,7 @@
         { "left": "ln t and t", "right": "Eliminate: a term that is not significant" },
         { "left": "ln t", "right": "Keep: the final model" }
       ],
-      "explanation": "The line's residuals arch, so its form is wrong. The quadratic's residuals are clean and both its terms significant, but its s (4.5 mm) is larger than the log model's (3.3 mm) on the same y. Adding t to ln t raises R² a little, as any term does, but t's p = 0.47 says it adds nothing, and adjusted R² falls from 0.988 to 0.987. The ln t model is clean, has one significant term and the smallest s: keep it, and cross-validate it before use."
+      "explanation": "The line's residuals arch, so its form is wrong. The quadratic's residuals are clean and both its terms significant, but its s (4.5 mm) is larger than the log model's (3.3 mm) on the same y. Adding t to ln t raises R² a little, as almost any term does, but t's p = 0.47 says it adds nothing, and adjusted R² falls from 0.988 to 0.987. The ln t model is clean, has one significant term and the smallest s: keep it, and cross-validate it before use."
     }
   ]
 }

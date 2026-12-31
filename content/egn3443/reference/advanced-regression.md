@@ -8,7 +8,7 @@ title: Interactions, indicators, polynomials and the partial F-test
 
 **Interaction term:** the product of two columns. In ŷ = b₀ + b₁x₁ + b₂x₂ + b₃x₁x₂ the slope of x₁ is b₁ + b₃x₂. With an indicator I: the line for I = 0 is b₀ + b₁x, for I = 1 it is (b₀ + b₂) + (b₁ + b₃)x. Keep the parts of a product in the model (hierarchy).
 
-**Polynomial:** ŷ = b₀ + b₁x + b₂x² (+ b₃x³ …), fitted by ordinary least squares (linear in the b's). The slope at x is b₁ + 2b₂x; the stationary point is x_s = −b₁/(2b₂), a maximum if b₂ < 0 and a minimum if b₂ > 0. Centring (x − x̄) removes most of the correlation between x and x² without changing the fit.
+**Polynomial:** ŷ = b₀ + b₁x + b₂x² (+ b₃x³ …), fitted by ordinary least squares (linear in the b's). The slope at x is b₁ + 2b₂x; the stationary point is x_s = −b₁/(2b₂), a maximum if b₂ < 0 and a minimum if b₂ > 0. Centering (x − x̄) removes most of the correlation between x and x² without changing the fit.
 
 **Partial (extra-sum-of-squares) F-test** of q terms:
 

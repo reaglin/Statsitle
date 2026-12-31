@@ -1,0 +1,16 @@
+Indicator variable :: In a model of fuel use, the indicator variable Tire is 0 for summer tires and 1 for winter tires; a coefficient of 0.4 means winter tires use 0.4 L/100 km more at the same speed.
+Interaction term :: If a model of motor current has the interaction term 0.02·Speed·Load, each extra kilogram of load makes the current rise 0.02 A faster for each m/s of speed.
+Partial F-test :: Leaving two terms out raises SS error from 40 to 64, and the full model's MS error is 2.0, so the partial F-test gives F = (24 / 2) / 2.0 = 6.0.
+Polynomial regression :: A pump is most efficient at a middle flow, so polynomial regression with flow and flow² can follow the rise and the fall of its efficiency.
+Stationary point :: The curve ŷ = 20 + 12x − 1.5x² has slope 12 − 3x, so its stationary point is x = 4, a maximum where ŷ = 44.
+Nonlinear regression :: Nonlinear regression fits V = a(1 − e^(−bt)) to the voltage of a charging capacitor; a is the final voltage and 1/b is the time constant.
+Factorial design :: Two temperatures, two pressures and two times make a factorial design of 2 × 2 × 2 = 8 combinations.
+Coded variable :: For an oven run at 160 °C and 200 °C, the coded variable is (Temperature − 180)/20, so 190 °C becomes +0.5.
+Lenth's method :: A 2³ experiment run once gives the effects 0.2, −0.4, 0.3, 8.0, −0.5, 5.1 and 0.1; Lenth's method gives a margin of error of 1.69, so 8.0 and 5.1 are judged active.
+Fractional factorial design :: Seven factors at two levels have 128 combinations; a fractional factorial design can screen them in 16 planned runs.
+Defining relation :: A half fraction of six factors built with F = ABCDE has the defining relation I = ABCDEF.
+Alias :: In a half fraction with I = ABCDEF, the alias of AB is CDEF, so the estimate labeled AB is really AB + CDEF.
+Resolution :: A half fraction with I = ABCDEF has resolution VI: its main effects are aliased with five-factor interactions, which are usually negligible.
+Stationarity :: A pump's vibration readings show stationarity while their distribution stays the same from week to week; a slow rise as a bearing wears breaks it.
+Response surface :: Hardness fitted from temperature, time, their squares and their product is a response surface, and its contour plot shows where the hardness peaks.
+Central composite design :: For three factors, a central composite design with 8 corner runs, 6 axial runs and 6 center runs has 20 runs.

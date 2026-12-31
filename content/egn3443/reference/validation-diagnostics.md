@@ -7,7 +7,7 @@ title: Multicollinearity, outliers and influence
 | Diagnostic | Formula | Flag |
 |---|---|---|
 | Variance inflation factor | VIFⱼ = 1/(1 − Rⱼ²), Rⱼ² from predictor j on the other predictors | above 5 (some say 10) |
-| Standardized residual | rᵢ = eᵢ/(σ̂√(1 − hᵢᵢ)) | beyond ±3: outlier (±2: look) |
+| Standardized residual | rᵢ = eᵢ/(σ̂√(1 − hᵢᵢ)) | beyond ±3: outlier (±2: look); it can never pass ±√(n − p), so small samples may show no flag |
 | Leverage | hᵢᵢ, the diagonal of H = X(XᵀX)⁻¹Xᵀ; for a line 1/n + (xᵢ − x̄)²/S_xx | above 2p/n (some 3p/n) |
 | Cook's distance | Dᵢ = (rᵢ²/p) · hᵢᵢ/(1 − hᵢᵢ) | above 1 (some 4/n) |
 

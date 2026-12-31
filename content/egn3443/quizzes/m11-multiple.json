@@ -18,6 +18,7 @@
       "correct": [
         1
       ],
+      "hints": ["The utility knows three things about every main. This model uses one of them.", "", "The slopes have different units, so their average has no meaning.", ""],
       "explanation": "The break rate has several known causes, and the utility wants to predict from all of them together. That is a multiple regression with three predictors. Separate simple regressions would each mix in the effects of the others, and averaging their slopes has no meaning."
     },
     {
@@ -34,6 +35,7 @@
       "correct": [
         0
       ],
+      "hints": ["", "The bar number is only a label. There is no reason why it should change the strength.", "", "A rough rule asks for 10 to 15 observations per predictor. Count the predictors in the question."],
       "explanation": "One predictor answers the question, and the experiment held everything else fixed, so a simple regression of strength on infill density is the model. The bar number is only a label. If the scatter plot curved, a curve could be tried (Module 13), but not \"always\"."
     },
     {
@@ -50,7 +52,8 @@
       "correct": [
         2
       ],
-      "explanation": "Plain R² always rises when a predictor is added, so its tiny rise from 0.710 to 0.712 says nothing. Adjusted R² charges for each predictor, and it fell from 0.702 to 0.696: the second predictor does not earn its place. Keep the simpler model A."
+      "hints": ["Plain R² does not fall when a predictor is added, so a small rise is expected even from a useless one.", "", "", "There is no such limit on R². Look at the other measure in the question."],
+      "explanation": "Plain R² never falls when a predictor is added, so its tiny rise from 0.710 to 0.712 says nothing. Adjusted R² charges for each predictor, and it fell from 0.702 to 0.696: the second predictor does not earn its place. Keep the simpler model A."
     },
     {
       "id": "q4",
@@ -66,6 +69,7 @@
       "correct": [
         0
       ],
+      "hints": ["", "", "The share of variation explained is R². A coefficient has units, here kWh per °C.", "That would be the intercept, the constant in the equation."],
       "explanation": "A coefficient in a multiple regression is the change in the predicted y for one unit more of its predictor with the other predictors held constant. Here: 41.5 kWh more per °C at the same occupancy. The share explained is R², not a coefficient, and the use at zero for both is the intercept."
     },
     {

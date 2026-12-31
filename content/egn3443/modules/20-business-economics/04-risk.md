@@ -43,17 +43,17 @@ A **risk-averse** decision maker accepts a lower expected value for a smaller st
 
 ## Scenarios
 
-The five numbers above are **scenarios**: what the planners think could happen, with probabilities they judged. They are only as good as that judgement. A careful analysis asks how the decision changes if the probabilities change (a **sensitivity analysis**), and adds a "stress" scenario that is unlikely but very bad.
+The five numbers above are **scenarios**: what the planners think could happen, with probabilities they judged. They are only as good as that judgment. A careful analysis asks how the decision changes if the probabilities change (a **sensitivity analysis**), and adds a "stress" scenario that is unlikely but very bad.
 
 ## Value at Risk
 
-Banks and investment funds summarise the bad end of a distribution with the **Value at Risk** (VaR): the loss that will not be exceeded with a stated probability over a stated time.
+Banks and investment funds summarize the bad end of a distribution with the **Value at Risk** (VaR): the loss that will not be exceeded with a stated probability over a stated time.
 
 > The one-day 95 % VaR is $41 thousand: on 95 days in 100 the portfolio loses less than $41 thousand; on 5 days in 100 it loses more.
 
-If the day's change in value is modelled as normal (item 5.3) with mean μ and standard deviation σ, the 95 % VaR is the 5 % quantile turned into a loss: VaR = −(μ − 1.645 σ). For μ = $0.2 thousand and σ = $25 thousand, the 5 % quantile is −$40.9 thousand, so **VaR = $40.9 thousand**. The Example tab moves μ and σ.
+If the day's change in value is modeled as normal (item 5.3) with mean μ and standard deviation σ, the 95 % VaR is the 5 % quantile turned into a loss: VaR = −(μ − 1.645 σ). For μ = $0.2 thousand and σ = $25 thousand, the 5 % quantile is −$40.9 thousand, so **VaR = $40.9 thousand**. The Example tab moves μ and σ.
 
-VaR's weaknesses are statistical: daily returns have **heavier tails** than the normal, so the normal VaR understates the chance of a big loss; and VaR says nothing about **how much** is lost on the bad 5 % of days. The **expected shortfall** (the average loss beyond the VaR) answers that, and banking rules now ask for it.
+VaR's weaknesses are statistical: daily returns have **heavier tails** than the normal, so the normal model can make very large losses look too rare (check it at the level you use, 95 % or 99 %); and VaR says nothing about **how much** is lost on the bad 5 % of days. The **expected shortfall** (the average loss beyond the VaR) answers that, and banking rules now ask for it.
 
 [[see-example: 1]]
 
@@ -88,7 +88,7 @@ On the **Exercise** tab, a plan to automate a warehouse: its expected gain, its 
 
 [[example: Value at Risk: the mean, the spread and the tail]]
 
-A portfolio's one-day change in value, modelled as normal with mean **$0.2 thousand** and standard deviation **$25 thousand**. The 5 % quantile is **−$40.9 thousand**: the one-day 95 % VaR is $40.9 thousand.
+A portfolio's one-day change in value, modeled as normal with mean **$0.2 thousand** and standard deviation **$25 thousand**. The 5 % quantile is **−$40.9 thousand**: the one-day 95 % VaR is $40.9 thousand.
 
 1. **Double the risk:** move σ to 50. The VaR roughly doubles: VaR grows in proportion to σ.
 2. **Back to 25, and set the probability to 0.01**: the 99 % VaR, the 1 % quantile, is a larger loss (about $58 thousand).

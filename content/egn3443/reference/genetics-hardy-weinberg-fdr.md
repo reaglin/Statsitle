@@ -10,7 +10,7 @@ title: Genetics: Hardy–Weinberg and the false discovery rate
 | Hardy–Weinberg proportions | AA p², Aa 2pq, aa q² |
 | Test | chi-square goodness of fit (item 8.5), df = 3 − 1 − 1 = 1 (p estimated) |
 | Bonferroni | test each of m at α/m (genome-wide: 5 × 10⁻⁸) |
-| Benjamini–Hochberg (FDR q) | sort p-values; find the largest k with p₍ₖ₎ ≤ (k/m)q; reject the first k |
+| Benjamini–Hochberg (FDR q) | sort p-values; find the largest k with p₍ₖ₎ ≤ (k/m)q; reject the first k; holds for independent (or positively related) tests |
 | Chance of at least one false positive in m independent tests | 1 − (1 − α)^m |
 
 ## Python and R

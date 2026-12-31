@@ -51,7 +51,7 @@ ANOVA works with two groups too: then F = t², and it gives the same p-value as 
 
 ## One-way and multi-factor designs
 
-A **one-way** ANOVA has one factor: bond strength at three curing temperatures (items 14.3 and 14.4). A **two-way** (multi-factor) ANOVA has two or more factors studied together: yield at two catalysts × three temperatures (item 14.5). The second factor brings a new question: does the effect of one factor depend on the level of the other? That is the **interaction**.
+A **one-way** ANOVA has one factor: bond strength at three curing temperatures (items 14.3 and 14.4). A **multi-factor** ANOVA studies two or more factors together. With exactly two it is a **two-way** ANOVA: yield at two catalysts × three temperatures (item 14.5). The second factor brings a new question: does the effect of one factor depend on the level of the other? That is the **interaction**.
 
 ## What ANOVA assumes (item 14.2)
 

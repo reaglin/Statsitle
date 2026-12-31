@@ -7,7 +7,7 @@ status: ready
 minutes: 330
 prerequisites: [st.m10]
 outcomes:
-  - st.m19.o1: Explain how a clinical trial uses randomisation, blinding and a planned sample size, and compare two treatments' outcome rates
+  - st.m19.o1: Explain how a clinical trial uses randomization, blinding and a planned sample size, and compare two treatments' outcome rates
   - st.m19.o2: Calculate incidence, prevalence, relative risk and the odds ratio from a study's 2 × 2 table, and explain confounding
   - st.m19.o3: Find a diagnostic test's predictive values from its sensitivity, specificity and the prevalence with Bayes' rule, and read an ROC curve
   - st.m19.o4: Estimate a survival curve with the Kaplan–Meier method, and describe time to an event with the hazard and a parametric model
@@ -22,11 +22,11 @@ topics:
   - "Dose–response and bioassay"
 ---
 
-Medicine and biology were among the first fields to build their decisions on statistics, and they are the strictest about it: a new drug is approved, a public-health warning issued, or a gene linked to a disease only when the numbers hold up. **Biostatistics** uses the methods of Part I with its own designs and words: the randomised trial, the cohort and case-control study, sensitivity and specificity, the survival curve, the odds ratio.
+Medicine and biology were among the first fields to build their decisions on statistics, and they are the strictest about it: a new drug is approved, a public-health warning issued, or a gene linked to a disease only when the numbers hold up. **Biostatistics** uses the methods of Part I with its own designs and words: the randomized trial, the cohort and case-control study, sensitivity and specificity, the survival curve, the odds ratio.
 
 This module shows **how statistics is used in biology and medicine**. It does not teach the methods again. Where a method was taught in Part I, the page says where ("see item 10.5"). Where it belongs to Part II (logistic regression and maximum likelihood, for example), the page explains only as much as the application needs, and Part II will cover it in full.
 
-**The data in this module are illustrative** (made up for this book, and labelled as such), except the beetle data of item 19.6, which are a classic published data set (Bliss, 1935). None of the illustrative numbers describe a real drug, disease or population.
+**The data in this module are illustrative** (made up for this book, and labeled as such), except the beetle data of item 19.6, which are a classic published data set (Bliss, 1935). None of the illustrative numbers describe a real drug, disease or population.
 
 This module has six topics and a module check. Each topic is an item with these lesson tabs (and My notes, for your own notes):
 

@@ -1,6 +1,6 @@
 {
   "id": "st.m19.trials.eg",
-  "title": "A randomised trial of a new treatment",
+  "title": "A randomized trial of a new treatment",
   "analysis": "TwoSampleTest",
   "intro": "Illustrative data, made up for this book. 400 patients were randomly assigned, 200 to the new treatment and 200 to the standard one, double-blind. Recovered within 30 days: 142 on the new treatment, 118 on the standard.",
   "settings": {

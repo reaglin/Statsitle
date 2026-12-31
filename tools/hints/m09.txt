@@ -1,0 +1,21 @@
+m9-selecting q1
+- Welch t-test :: This test is for two separate groups. Look at where the two halves in the two labs come from.
+- F-test for two variances :: This test compares spreads. The question asks whether the labs differ on average.
+m9-selecting q2
+- Welch t-test :: Welch estimates the spread from the samples. Look at what the control charts already tell you.
+- Paired t-test :: A pair needs two values that belong together. No bottle from line 1 has a partner on line 2.
+m9-selecting q4
+- Welch t-test :: With samples this small, a t-test needs roughly normal data. Look again at the shape of the lifetimes.
+- Wilcoxon signed-rank test :: This test ranks the differences within pairs. No LED of design A has a partner in design B.
+m9-selecting q5
+- Mann–Whitney U test :: This test is for two separate groups. Here the same nine drivers brake with both materials.
+- Two-proportion z-test :: This test compares shares of yes-or-no results. A stopping distance is a measurement, not a yes or a no.
+m9-selecting q6
+- Welch t-test :: This test compares means. Look at the words in bold: they are not about the mean diameter.
+- Paired t-test :: The two lathes turned different shafts, so there are no pairs, and this test is about a mean.
+m9-selecting q7
+- Pooled t-test :: This test compares the means of a measurement. Here each weld only passes or fails.
+- F-test for two variances :: This test compares the spreads of a measurement. No spread was measured here.
+m9-selecting q8
+- Pooled t-test :: This test uses one common spread for both groups. Compare the two standard deviations first.
+- Paired t-test :: Each cylinder is cured in one way and tested once, and none has a partner in the other group.

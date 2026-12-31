@@ -10,10 +10,10 @@ title: Using Statistics+: keys, marks and menus
 |---|---|
 | Ctrl+L | Show the Course |
 | Ctrl+B | Show the Workbench |
-| Ctrl+1 to Ctrl+5 | The learning tabs of an item: Learn, Example, Laboratory, Exercise, Review |
+| Ctrl+1 to Ctrl+5 | The learning tabs of an item: Learn, Example, Exercise, Laboratory, Review |
 | Ctrl+6, Ctrl+7, Ctrl+8, Ctrl+9 | The Reference, Resources, My notes and Print tabs |
 | Ctrl+Shift+F | The Feedback tab |
-| Alt+Page Down, Alt+Page Up | Next and Previous: the next or previous tab of the item, and on to the next or previous item |
+| Alt+Page Down, Alt+Page Up | Next and Previous: the next or previous page, example, question or tab, and on to the next or previous item |
 | Ctrl+Shift+Page Down, Ctrl+Shift+Page Up | The next or previous item |
 | F1 | Help for the screen you are on |
 | Ctrl+Z | Undo, in the Workbench |

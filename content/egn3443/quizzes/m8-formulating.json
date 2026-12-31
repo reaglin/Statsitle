@@ -16,6 +16,7 @@
         "H₀: μ = 600 against H₁: μ ≠ 600"
       ],
       "correct": [0],
+      "hints": ["", "This would look for cells that last longer than claimed. Read what the customer suspects.", "Look at where the equals sign is. The test is calculated from the hypothesis that has it.", ""],
       "explanation": "The maker's claim is the status quo, so H₀: μ = 600. The customer needs evidence that the mean is lower, so H₁: μ < 600, a lower-tailed test. The equals sign never goes in H₁."
     },
     {
@@ -30,6 +31,7 @@
         "H₁: x̄ ≠ 3.2 mm, two-tailed"
       ],
       "correct": [0],
+      "hints": ["", "This finds pipes that are too thin, but the question also names another problem.", "", "Look at the symbol. A hypothesis is about all the pipe that is made, and not about the sample."],
       "explanation": "A change in either direction matters, so the alternative is non-directional: μ ≠ 3.2 mm. The hypothesis is about the population mean μ, not the sample mean x̄."
     },
     {
@@ -44,6 +46,7 @@
         "H₀: p = 0.06 against H₁: p > 0.06"
       ],
       "correct": [0],
+      "hints": ["", "The two statements have changed places. What the engineer hopes to show is the part that needs evidence.", "", "This looks for a share that has gone up. Read what the new procedure is meant to do."],
       "explanation": "The parameter is the population proportion p (a share of welds). The sample proportion p̂ is a statistic, known once the data are in, so no hypothesis is about it. The improvement is what needs evidence, so it goes in H₁: p < 0.06; H₀ keeps the equals sign at the historical rate."
     },
     {
@@ -72,6 +75,7 @@
         "H₁: μ > 40 cannot be tested with a z or t statistic, only with a χ² statistic"
       ],
       "correct": [0],
+      "hints": ["", "The tail comes from the question. Think about when it has to be fixed.", "The sample size is not the problem here. Think about what the engineer had already seen before the switch.", ""],
       "explanation": "The tail comes from the question, fixed before the data are seen. Picking it to match the data halves the p-value, so a true H₀ is rejected more often than α allows. The sample size and the kind of statistic do not change with the tail."
     },
     {

@@ -28,13 +28,13 @@ A random sample of 1,000 likely voters; 520 support a ballot measure (illustrati
 
 ## Planning the sample size
 
-The margin of error at 95 % is about 1.96 √(p(1 − p)/n), largest when p = 0.5. For ±3 points: n = 1.96² × 0.25 / 0.03² = **1,068** (item 7.6). That is why national polls ask about a thousand people: the margin depends on the **sample size**, not on the size of the population.
+The margin of error at 95 % is about 1.96 √(p(1 − p)/n), largest when p = 0.5. For ±3 points: n = 1.96² × 0.25 / 0.03² = **1,068** (item 7.6). That is why national polls ask about a thousand people: as long as the sample is a small part of the population, the margin depends on the **sample size**, not on the size of the population. (If you ask a large part of a small group, such as 300 of a school's 500 pupils, the margin is smaller than this formula says.)
 
 ## Stratified samples and weighting
 
 A simple random sample can by chance have too many young people or too few rural ones. Pollsters **stratify**: divide the population into groups (age, region) and sample each. If a group ends up under-represented in the replies, its answers are **weighted** up.
 
-Suppose 30 % of voters are under 40 but only 20 % of the poll's respondents are. Each young respondent gets a weight of 0.30/0.20 = 1.5, each older one 0.70/0.80 = 0.875. If 60 % of the young and 45 % of the older respondents support the measure, the unweighted share is 0.2 × 60 + 0.8 × 45 = **48 %**, and the weighted share 0.3 × 60 + 0.7 × 45 = **49.5 %**. Weighting corrects the mix, but it widens the margin of error, because some answers count more than others.
+Suppose 30 % of voters are under 40 but only 20 % of the poll's respondents are. Each young respondent gets a weight of 0.30/0.20 = 1.5, each older one 0.70/0.80 = 0.875. If 60 % of the young and 45 % of the older respondents support the measure, the unweighted share is 0.2 × 60 + 0.8 × 45 = **48 %**, and the weighted share 0.3 × 60 + 0.7 × 45 = **49.5 %**. Weighting corrects the mix, but it usually widens the margin of error, because some answers count more than others. (If the groups differ strongly in their answers, it can also make the margin smaller.) Survey software works out the margin for the weighted sample.
 
 ## The errors the margin does not cover
 
@@ -54,7 +54,8 @@ n = 1.96**2 * 0.25 / 0.03**2          # sample size for +/- 3 points
 ```
 
 ```r
-prop.test(520, 1000, correct = FALSE)$conf.int
+p <- 520/1000; p + c(-1, 1) * qnorm(0.975) * sqrt(p*(1-p)/1000)   # the interval above
+# prop.test(520, 1000, correct = FALSE)$conf.int uses another formula (the score interval): slightly different limits
 1.96^2 * 0.25 / 0.03^2
 # weighted surveys: library(survey); svydesign(...); svymean(...)
 ```

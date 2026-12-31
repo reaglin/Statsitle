@@ -1,0 +1,1 @@
+Least squares :: For the same five points, one line has squared misses that add to 2.00 and another has 1.10; least squares chooses the line with the smallest possible sum.

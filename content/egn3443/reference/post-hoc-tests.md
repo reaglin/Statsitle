@@ -8,7 +8,8 @@ After a significant ANOVA F, a post-hoc test finds which means differ while hold
 
 | Procedure | Compares | Use when |
 |---|---|---|
-| Tukey's HSD | all k(k − 1)/2 pairs | the usual choice for all pairs |
+| Tukey's HSD | all k(k − 1)/2 pairs | the usual choice for all pairs, with equal variances |
+| Games–Howell | all k(k − 1)/2 pairs | the variances differ (after Welch's ANOVA) |
 | Bonferroni | m chosen comparisons, each at α/m | a few comparisons planned in advance |
 | Scheffé | all pairs and all contrasts | exploring contrasts; conservative for pairs |
 | Dunnett | each group against one control | new treatments against a standard |

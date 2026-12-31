@@ -45,7 +45,7 @@ The coefficients are chosen exactly as in Module 11: **ordinary least squares (O
 
 SS_E = Σ (yᵢ − ŷᵢ)²
 
-as small as possible. With one predictor that gives the slope and intercept formulas of Module 11. With several, the answer is a matrix formula, b = (XᵀX)⁻¹Xᵀy, where the matrix X has a column of 1's (for the intercept) and one column per predictor. Nobody does that by hand: the Workbench, Python's statsmodels and R's `lm` all solve it, and they give the same numbers.
+as small as possible. With one predictor that gives the slope and intercept formulas of Module 11. With several, the answer is a matrix formula, b = (XᵀX)⁻¹Xᵀy, where the matrix X has a column of 1's (for the intercept) and one column per predictor. (It has one answer only when no predictor is an exact combination of the others; item 12.2.) Nobody does that by hand: the Workbench, Python's statsmodels and R's `lm` all solve it, and they give the same numbers.
 
 ## The Example: concrete with both predictors
 
@@ -130,7 +130,7 @@ On the **Exercise** tab, fit a two-predictor model to the fuel use of delivery t
 This is the Learn page's Example: twelve cylinders, curing time and W/C ratio together. It starts there: Strength = 62.767 + 0.5815·Curing days − 74.22·W/C ratio, the curing coefficient **0.582 MPa per day** with p = **0.0001**, R² = **0.832** and σ̂ = **1.53 MPa**.
 
 1. **Set Variable selection to Forward selection.** Forward selection tries one predictor first, and no model comes out: adding Curing days alone would give p = **0.299**, the simple regression's p-value. One predictor at a time, curing time looks useless, because the water it moves with cancels its effect.
-2. **Set it back to All the predictors listed, and change cylinder 2's strength from 38.8 to 35.7 MPa**, about what the model predicts for it. Its point moves onto the diagonal, R² rises to **0.916** and σ̂ falls to **1.01 MPa**. The curing coefficient stays at **0.582**: one cylinder's miss changes how well the model fits more than what it says.
+2. **Set it back to All the predictors listed, and change cylinder 2's strength from 38.8 to 35.7 MPa**, about what the model predicts for it. Its point moves close to the diagonal, about 0.7 MPa above it, R² rises to **0.916** and σ̂ falls to **1.01 MPa**. The curing coefficient stays at **0.582**: one cylinder's miss changes how well the model fits more than what it says.
 3. **Back to the start** puts 38.8 back.
 
 [[try: st.m12.simple-to-multiple.try Selection "@Cylinders/Curing days" "@Cylinders/W/C ratio" @Cylinders/Strength | Equation ChosenEstimate ChosenP RSquared ResidualSe SelectionNote figure=1]]

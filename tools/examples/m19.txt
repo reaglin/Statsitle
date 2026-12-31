@@ -1,0 +1,24 @@
+Clinical trial :: In a clinical trial of a migraine tablet, 300 patients are put into two groups of 150 at random, and one group gets a placebo.
+Randomization :: With randomization, a computer's random numbers decide which of two dressings each patient gets, and the nurse has no say in it.
+Blinding :: With blinding, the doctor who measures how well the skin has healed does not know which cream the patient used.
+Placebo :: A tablet with the same look and taste as the medicine, but with no active substance, is a placebo.
+Number needed to treat :: If a drug lowers the risk of a heart attack from 5 % to 4 %, the number needed to treat is 1 / 0.01 = 100.
+Prevalence :: If 90 of 1,500 students have asthma today, the prevalence is 6 %.
+Incidence :: If 20 of 800 healthy workers develop a skin rash during a year, the incidence is 2.5 % a year.
+Relative risk :: If 9 % of night workers and 5 % of day workers develop an ulcer, the relative risk for night work is 1.8.
+Odds ratio :: If 20 of 100 exposed people and 10 of 100 others fall ill, the odds ratio is (20 × 90) / (80 × 10) = 2.25, while the relative risk is 2.
+Cohort study :: A cohort study follows 2,000 welders and 2,000 office workers for 15 years, and counts who develops lung disease.
+Case-control study :: A case-control study asks 100 people with a rare eye disease and 200 without it whether they ever worked with a laser.
+Confounder :: Children with bigger feet read better; age is a confounder, because older children have bigger feet and have had more years of reading.
+Sensitivity :: If a test is positive for 45 of 50 patients who have the infection, its sensitivity is 90 %.
+Specificity :: If a test is negative for 190 of 200 people who do not have the infection, its specificity is 95 %.
+Positive predictive value :: If 60 people test positive and 45 of them have the infection, the positive predictive value is 45 / 60 = 75 %.
+ROC curve :: A cut-off that finds 80 % of the sick people and flags 10 % of the healthy ones is the point (0.10, 0.80) on the ROC curve.
+Survival function :: If 80 % of the pacemaker batteries still work after 5 years, the survival function there is S(5) = 0.80.
+Censoring :: A patient who moves away after 14 months without a relapse has a time of 14+ months; this is censoring, because the time to relapse is only known to be longer.
+Kaplan–Meier estimate :: If 1 of 5 patients at risk relapses at the first event, the Kaplan–Meier estimate drops from 1 to 0.80; if 1 of the remaining 4 relapses next, it drops to 0.60.
+Hardy–Weinberg equilibrium :: If the frequency of allele A is 0.7, Hardy–Weinberg equilibrium predicts 49 % AA, 42 % Aa and 9 % aa.
+False discovery rate :: If a method holds the false discovery rate at 5 % and reports 200 genes, at most about 10 of them are expected to be false, on average.
+LD50 :: If half of the rats die at a dose of 300 mg per kg of body weight, the LD50 is 300 mg/kg.
+Logit :: For a share of 0.80, the logit is ln(0.80 / 0.20) = 1.39; for 0.20 it is −1.39, and for 0.50 it is 0.
+Logistic regression :: Logistic regression can estimate the chance that a patient is readmitted, a yes or no result, from age and blood pressure.

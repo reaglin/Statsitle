@@ -16,6 +16,7 @@
         "Independent samples of 16 and 16 decks"
       ],
       "correct": [1],
+      "hints": ["Look at what was done with the decks before the coin was used.", "", "That would mean that each deck gets both sealants. Here each deck gets one.", ""],
       "explanation": "Two different decks form each pair, matched on what else affects chloride penetration, and the treatment is assigned within the pair. That is a matched-pairs design: test the 8 differences A − B with the paired t-test, 7 degrees of freedom."
     },
     {
@@ -30,6 +31,7 @@
         "Repeated measures on 57 shafts"
       ],
       "correct": [2],
+      "hints": ["Which shaft from lathe 2 would belong with the first shaft from lathe 1? Nothing in the study says.", "", "", "That would mean that the same shaft is measured twice. Each shaft here was turned on one lathe and measured once."],
       "explanation": "Different shafts on each lathe, chosen separately: no shaft from lathe 1 has a partner on lathe 2. The samples are independent. Dropping shafts to make pairs would invent a pairing that does not exist."
     },
     {
@@ -44,6 +46,7 @@
         "Independent samples of 18 plots"
       ],
       "correct": [0],
+      "hints": ["", "Each straw plot lies beside one coir plot. Think about what those two share.", "There are two plots on each hillside, and each plot gets one blanket.", ""],
       "explanation": "The two plots on a hillside share its slope, soil and rainfall, so they come as a natural pair. Test the nine differences straw − coir with the paired t-test, 8 degrees of freedom. Treated as independent, the hillside-to-hillside variation would hide the difference between the blankets."
     },
     {
@@ -81,6 +84,7 @@
         "The test cannot be run, because Welch needs different sample sizes"
       ],
       "correct": [2],
+      "hints": ["", "The means are the same, but the two tests do not calculate the standard error in the same way.", "", "Welch's test works with equal sizes and with unequal sizes."],
       "explanation": "Compressors differ in loudness, and each one's two readings rise and fall together. The paired test removes that by subtracting within each compressor; Welch's test keeps it in s₁ and s₂, so the standard error is large, t small and p large. The test loses power and may miss a real reduction."
     },
     {
@@ -95,6 +99,7 @@
         "The paired test needs at least 30 pairs, so she should use Welch instead"
       ],
       "correct": [1],
+      "hints": ["Two columns of the same length can still hold values that have nothing to do with each other.", "", "", "The paired t-test has no such minimum. With few pairs, the differences should look roughly normal."],
       "explanation": "The beams from the two plants have nothing to do with each other, so there are no pairs. Sorting both columns lines up values that only look alike, and the differences are small by construction: the paired test then claims far more precision than the data have. Use a two-sample test (Welch unless equal variances are reasonable)."
     },
     {
@@ -109,6 +114,7 @@
         "A plate digit is a label, and pairs need a measured variable instead"
       ],
       "correct": [0],
+      "hints": ["", "Two different units can also form a pair, such as two houses of the same size and age.", "Matched pairs are formed on purpose, by a feature. Chance then decides which of the two gets which treatment.", ""],
       "explanation": "Pairing helps only when the two members of a pair are alike in what drives the outcome (weight, brakes, driver). Matching on a plate digit leaves all the car-to-car variation in the differences, and the paired test then has n − 1 degrees of freedom instead of n₁ + n₂ − 2, for nothing."
     }
   ]

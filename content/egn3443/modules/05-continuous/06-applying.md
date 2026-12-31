@@ -18,7 +18,7 @@ A real problem does not say "use the normal". It gives a situation, and often a 
 
 | Model | The quantity | Shape | Clues in the words |
 |---|---|---|---|
-| **Uniform** U(a, b) | equally likely anywhere in a range | flat | "at random within", "between a and b, no value favoured", a rounding error |
+| **Uniform** U(a, b) | equally likely anywhere in a range | flat | "at random within", "between a and b, no value favored", a rounding error |
 | **Normal** N(μ, σ²) | a measurement scattered around a target by many small effects | symmetric bell | dimensions, fill volumes, strengths, measurement errors |
 | **Exponential** Exp(λ) | the waiting time to a random event; the life of a part that fails at random | skewed right, highest at 0 | "at random", "on average λ per hour", a mean time between failures, no wear |
 | **Weibull** (β, η) | the life of a part that wears out (or fails early); the strength of a brittle material | flexible; skewed right for β < 3.6 | bearings, belts, fatigue, "wears out", "infant mortality" |

@@ -12,10 +12,11 @@
       "options": [
         "The relation is curved; a straight line is the wrong shape",
         "The errors are not normal, so only the p-values are in doubt",
-        "The spread of the errors grows with load, so ln y should be modelled",
+        "The spread of the errors grows with load, so ln y should be modeled",
         "Nothing: residuals always alternate in sign around a fitted line"
       ],
       "correct": [0],
+      "hints": ["", "Normality is about how the sizes of the errors are distributed. Here the sign depends on the load, and that is a different problem.", "", "When a model is right, the signs change in no particular order. Here they come in three blocks."],
       "explanation": "A U-shape (or an arch) in the residuals against x is the signature of a curve the model has missed: the line is too high in the middle and too low at the ends. Add a squared term, or choose a curved model, and look again. A funnel, not a U, would point to growing spread."
     },
     {
@@ -24,19 +25,20 @@
       "objective": "st.m15.o3",
       "prompt": "Two models of the same tensile strength data: model 1 has 3 terms and R² = 0.912; model 2 has the same 3 terms plus 4 more and R² = 0.921. The partial F-test of the 4 extra terms has p = 0.47. Which model should be reported, and why?",
       "options": [
-        "Model 1: the four extra terms add nothing beyond chance",
+        "Model 1: there is little evidence that the extra terms help",
         "Model 2: it has the higher R², so it explains more of the variation",
         "Model 2: more terms always predict new data better",
         "Neither: R² below 0.95 means both are inadequate"
       ],
       "correct": [0],
-      "explanation": "R² can only rise when terms are added, so its small rise proves nothing. The partial F-test asks whether the 4 terms together lower SS_E by more than noise would; p = 0.47 says no. By parsimony, keep model 1."
+      "hints": ["", "R² cannot fall when terms are added, even useless ones. A slightly higher R² is expected here.", "Extra terms can follow the noise in the data they were fitted to, and then they predict new data worse.", ""],
+      "explanation": "R² never falls when terms are added, so its small rise proves nothing. The partial F-test asks whether the 4 terms together lower SS_E by more than noise would; p = 0.47 gives no evidence that they do. That does not prove that they have no effect, but by parsimony, keep model 1."
     },
     {
       "id": "q3",
       "kind": "choice",
       "objective": "st.m15.o3",
-      "prompt": "An engineer fits y = a·e^(b·x) to corrosion data in two ways: (A) nonlinear least squares on y, and (B) a straight line through (x, ln y), transformed back. The residual plot of fit A shows a funnel: the spread grows with y. Which fit suits these data better?",
+      "prompt": "An engineer fits y = a·e^(b·x) to corrosion data in two ways: (A) nonlinear least squares on y, and (B) a straight line through (x, ln y), transformed back. All the readings are positive. The residual plot of fit A shows a funnel: the spread grows in proportion to the fitted value. Which fit suits these data better?",
       "options": [
         "Fit B: an error proportional to y is constant on the log scale",
         "Fit A: nonlinear least squares is always more accurate than a transformation",
@@ -44,7 +46,8 @@
         "Both are the same fit, so it does not matter which"
       ],
       "correct": [0],
-      "explanation": "The two fits make different assumptions about the error. Least squares on y assumes the same spread everywhere; the line through ln y assumes a spread proportional to y. A funnel in fit A's residuals says the spread grows with y, so the log fit's assumption suits these data. They are not the same fit: they weight the points differently."
+      "hints": ["", "Neither method is better for every data set. It depends on how the errors spread, so read the residual plot.", "", "One makes the squared errors of y small, and the other those of ln y. They give different values of a and b."],
+      "explanation": "The two fits make different assumptions about the error. Least squares on y assumes the same spread everywhere; the line through ln y assumes a spread proportional to y. In fit A's residuals the spread grows in proportion to the fitted value, so the log fit's assumption suits these data. (A funnel alone does not say this: a spread can grow more slowly than y. Check the residuals of ln y too.) They are not the same fit: they weight the points differently."
     },
     {
       "id": "q4",
@@ -81,6 +84,7 @@
         "Both models are inadequate, because adequate models never disagree"
       ],
       "correct": [0],
+      "hints": ["", "", "Errors cancel when they lie in opposite directions. Nothing here says that one curve is too high and the other too low.", "Adequate means that a model describes the data it was fitted to. Look at where the two models disagree."],
       "explanation": "Inside the range of the data both are adequate. Beyond it, the data say nothing, and each curve continues as its form dictates: an extrapolation. Report the range checked, and get data near 10⁸ cycles, or choose the form on physical grounds."
     },
     {
@@ -96,6 +100,7 @@
         "One outlier at the oldest age, and otherwise no pattern"
       ],
       "correct": [0],
+      "hints": ["", "", "In a funnel, the points move away from zero on both sides toward one end. Check whether both signs appear at the oldest ages.", "Cover the point at the oldest age and read the signs of the others from left to right."],
       "explanation": "The residuals run positive, positive, then negative four times, then positive three times: a systematic shape, not scatter. The rise to a limit levels off too sharply for this concrete. The saturation curve leaves no such pattern, and its σ̂ is less than half as large."
     }
   ]

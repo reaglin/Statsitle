@@ -17,12 +17,12 @@ How long until a cancer returns, a transplanted kidney fails, a wound heals? **S
 
 A study ends after five years. Some patients have not relapsed yet; some moved away. We know only that their time to relapse is **longer than** the time they were followed. Such a time is **censored**, written with a "+": 17+ months.
 
-Leaving censored patients out, or treating their time as the event time, makes survival look worse than it is. The methods of survival analysis use what a censored time does say: the patient survived at least that long.
+Treating a censored time as an event time makes survival look worse than it is, because the event is counted too early. Leaving censored patients out can mislead in either direction. The methods of survival analysis use what a censored time does say: the patient was free of the event at least that long. They assume that the patients who leave have the same risk afterwards as those who stay. If the sickest patients drop out, that is not true.
 
 ## The survival function and the hazard
 
 - **S(t) = P(T > t)**: the share still free of the event at time t. It starts at 1 and falls.
-- The **hazard** h(t): the rate of the event at time t among those still at risk. A constant hazard gives the **exponential** model (item 5.4); a rising or falling one the **Weibull** (item 5.6).
+- The **hazard** h(t): the rate of the event at time t among those still at risk. A constant hazard gives the **exponential** model (item 5.4); the **Weibull** model (item 5.6) allows one that rises or falls as a power of t.
 
 ## The Kaplan–Meier estimate
 

@@ -12,13 +12,13 @@ title: Residuals and residual plots
 | SS error | Σeᵢ² | the residuals themselves add up to 0 (least squares with an intercept) |
 | Residual standard error | σ̂ = √(SS error/(n − p)) | p coefficients (p = 2 for a line) |
 | Leverage (line) | hᵢᵢ = 1/n + (xᵢ − x̄)²/S_xx | average p/n |
-| Standardized residual | rᵢ = eᵢ/(σ̂√(1 − hᵢᵢ)) | beyond ±2: look; beyond ±3: outlier |
+| Standardized residual | rᵢ = eᵢ/(σ̂√(1 − hᵢᵢ)) | beyond ±2: look; beyond ±3: outlier; never beyond ±√(n − p) |
 
 ## Reading the residual plot (residuals against ŷ)
 
 | Pattern | Means | Try |
 |---|---|---|
-| Random horizontal band | model adequate | — |
+| Random horizontal band | form and equal spread look fine | check the collection order and the Q–Q plot |
 | Curve, U or arch | wrong functional form (linearity) | transform x, or add x² |
 | Funnel | unequal variance (heteroscedasticity) | transform y, often ln y |
 | Runs of one sign, in collection order | dependent errors (independence) | add the time-related cause |

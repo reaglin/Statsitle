@@ -1,0 +1,18 @@
+Econometrics :: Using the wages and years of schooling of 5,000 workers to estimate how much pay goes up with a year of school is econometrics.
+Price elasticity of demand :: If a 1 % higher bus fare loses 0.3 % of the passengers, the price elasticity of demand is −0.3, which is inelastic.
+Omitted-variable bias :: A regression of house price on the number of bathrooms alone has omitted-variable bias: bigger houses have more bathrooms, so the bathrooms get the credit for size.
+Time series :: The number of passengers at an airport in each month from 2015 to 2024 is a time series with 120 values.
+Seasonality :: A swimming pool that sells twice as many tickets every July as every April shows seasonality.
+Moving average :: For weekly sales of 90, 110, 100 and 120, the four-week moving average is 105.
+Exponential smoothing :: With α = 0.5, an old level of 100 and a new value of 150, exponential smoothing gives the new level 0.5 × 150 + 0.5 × 100 = 125.
+Price index :: If a basket of goods cost $400 in the base year and costs $460 now, the price index is 115.
+Inflation :: If a price index goes from 115.0 to 118.0 in a year, inflation is 3.0 / 115.0 = 2.6 %.
+Taylor rule :: With inflation at 3 % and output 1 % below its potential, the Taylor rule gives 1 + 1.5 × 3 − 0.5 × 1 = 5.0 %.
+Output gap :: If an economy could produce $500 billion a year without strain and produces $490 billion, its output gap is −2 %.
+Value at Risk :: A one-day 99 % Value at Risk of $2 million means that a loss larger than $2 million is expected on about one day in 100.
+Expected shortfall :: If the five days worse than the Value at Risk lost 3, 3, 4, 5 and 10 million dollars, the expected shortfall is estimated as their mean, $5 million.
+Diversification :: A farmer who grows wheat, apples and potatoes uses diversification: a year that is bad for one crop is often not bad for all three.
+Beta (finance) :: A stock with a beta of 0.5 is expected to fall by about 2 % from market movement when the market's excess return is −4 %.
+Capital asset pricing model :: If the market's expected excess return is 6 % a year, the capital asset pricing model gives a stock with a beta of 1.5 an expected excess return of 9 %.
+Conversion rate :: If 45 of 1,500 visitors to a web shop buy something, the conversion rate is 3 %.
+A/B test :: In an A/B test, half of an app's users, chosen at random, see a green button and half see a blue one, and the shares that press it are compared.

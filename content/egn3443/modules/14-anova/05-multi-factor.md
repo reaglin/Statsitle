@@ -18,7 +18,7 @@ A process usually has more than one setting that matters: the catalyst **and** t
 
 - every run tells you about **both** factors, so it needs fewer runs for the same precision;
 - the variation due to the second factor is taken out of the error, so the F tests are more sensitive;
-- it is the only way to see an **interaction**.
+- it shows every **interaction**. (A well-chosen fraction of the combinations can show some of them: item 15.6.)
 
 ## The design
 
@@ -69,7 +69,7 @@ A 2 × 2 design with n = 2 runs per cell (a = b = 2, N = 8):
 4. **SS error.** Every run is 1 from its cell mean, so SS error = 8 × 1² = **8**, on ab(n − 1) = 4 df, and MS error = 2.
 5. **F's.** A: 2/2 = 1.0; B: 8/2 = 4.0; A × B: 8/2 = 4.0, each on 1 and 4 df. The critical value F(0.05; 1, 4) is 7.71, so none is significant (p = 0.374, 0.116 and 0.116): eight runs are too few to tell.
 
-Read it with the plot in mind: at A = 1, B raises the mean by 4; at A = 2, B changes nothing. That is an interaction, whether or not this small study can prove it.
+Read it with the plot in mind: at A = 1, B raises the mean by 4; at A = 2, B changes nothing. These sample means suggest an interaction, but this small study cannot show that it is more than chance.
 
 [[see-example: 1]]
 
@@ -134,7 +134,7 @@ Choose **Two-way ANOVA**. Set **Data table**, then **Factor A column**, **Factor
 ## Common mistakes
 
 - **Reading the main effects first.** If the interaction is significant, a main effect is an average of effects that differ, and it can point the wrong way. Look at the interaction plot and the cell means.
-- **"The lines are not parallel, so there is an interaction."** Sample means are never exactly parallel. The F test for the interaction decides.
+- **"The lines are not parallel, so there is an interaction."** Chance alone makes the lines of sample means at least a little uneven, almost every time. Use the F test for the interaction to judge the evidence.
 - **Two one-way ANOVAs instead of one two-way.** The other factor's variation stays in the error, and the interaction is never seen.
 - **Leaving out the interaction term** (A + B instead of A * B) when there are replicates: its variation inflates the error.
 
@@ -142,12 +142,12 @@ Choose **Two-way ANOVA**. Set **Data table**, then **Factor A column**, **Factor
 
 On the **Exercise** tab, three mold designs and two resins. Find the three F's and the interaction's p-value, and decide which effects are real.
 
-[[example: The 2 × 2 design: parallel lines and more runs]]
+[[example: The 2 × 2 design: parallel lines and copied runs]]
 
 This is the Learn page's worked case by hand: two runs in each of four cells. It starts there: SS A × B = **8**, MS error = **2**, and the interaction's F = **4.0** with p = **0.116**; the lines in the interaction plot are far from parallel.
 
 1. **Change the last two runs (A = 2, B = 2) from 13 and 15 to 17 and 19.** Now B raises the mean by 4 at both levels of A: the lines are parallel, SS A × B = **0** and its p-value is **1**. A and B become significant (p = **0.040** and **0.016**).
 2. **Back to the start, then halve the scatter in every cell**: 10.5, 11.5, 14.5, 15.5, 13.5, 14.5, 13.5, 14.5. The cell means are the same, so the plot does not change, but MS error falls to **0.5** and the interaction's F rises to **16** (p = **0.016**): the same crossing lines, now significant.
-3. **Back to the start, then run every cell twice more**: paste each column's eight values again below themselves. With n = 4 the error has 12 df, MS error = **1.33**, and the interaction is significant, p = **0.0047**.
+3. **Back to the start, then copy the runs, to see what goes wrong**: paste each column's eight values again below themselves. The program takes the copies for new runs: the error has 12 df, MS error = **1.33**, and the interaction's p-value is **0.0047**. Do not believe it. Copies add no information, and the right p-value is still **0.116**. Four runs in each cell would take eight new runs of the process.
 
 [[try: st.m14.multi-factor.try @Design/A @Design/B @Design/Response | SsAB MsError FAB PA PB PAB figure=1]]

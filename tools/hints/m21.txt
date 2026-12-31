@@ -1,0 +1,9 @@
+m21-spatial q3
+- The water level varies by up to 6 m across the whole aquifer :: The 6 is on the distance axis, in kilometers. The size of the variation is on the other axis, in m².
+- The interpolation error is 6 m everywhere on the map :: The range is a distance between wells, not an error. An error would also change from place to place.
+m21-spatial q4
+- A large sill :: The sill describes pairs that are far apart. These boreholes are very close to each other.
+- A long range :: The range says how far apart places can be and still be alike. These are close together and not alike.
+m21-spatial q5
+- Exact values between the wells, with no error at all :: Nothing was measured between the wells, so every method can only estimate there.
+- Faster calculation of the map, even for thousands of wells :: Kriging has more to work out than a simple rule on distances, so speed is not its advantage.

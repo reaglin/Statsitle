@@ -29,6 +29,7 @@
         "That supplier A makes the best parts on average"
       ],
       "correct": [0],
+      "hints": ["", "No supplier is between A and B. Think of what the numbers 1, 2 and 3 stand for.", "A mean of 1.4 can come from different mixtures of the three suppliers, so it does not give the share of any one.", ""],
       "explanation": "Supplier is nominal (categorical) data. Numbers used as codes cannot be averaged. Report the mode (the most common supplier) or the share of parts from each."
     },
     {
@@ -43,6 +44,7 @@
         "The minimum, to be safe if the next days are quiet"
       ],
       "correct": [0],
+      "hints": ["", "The median is a good typical day. Ask what happens to the energy of the very high days, which are on the bill too.", "Energy use is measured, so its values rarely repeat, and the most common value says little about the sum of 30 days.", ""],
       "explanation": "When a total matters, use the mean, even for skewed data: the total of n days is n × x̄. The median would leave out the high days that are part of the bill."
     },
     {
@@ -57,6 +59,7 @@
         "\"Response times are fine: the median is under 200 ms, and half of the replies take between 179 and 203 ms.\""
       ],
       "correct": [0],
+      "hints": ["", "Two slow replies pull this mean above 18 of the 20 replies, and the reader does not need four decimals.", "", "The numbers are right, but something that matters to an operations manager is left out. Read the question's data again."],
       "explanation": "The first statement gives a typical value and a spread in plain words and units, names the unusual values, and says what they mean for the reader. The second uses measures that do not suit skewed data, with too many digits. The third is for a statistician. The fourth hides the slow replies, which matter most."
     },
     {
@@ -81,6 +84,7 @@
         "The bolts are five times stronger"
       ],
       "correct": [0],
+      "hints": ["", "MPa and mm are different units, so a number in one cannot be larger than a number in the other.", "", "A coefficient of variation describes how much values differ, not how strong something is."],
       "explanation": "The CV has no unit, so it compares spread between quantities measured in different units. A standard deviation in MPa cannot be compared with one in mm."
     },
     {

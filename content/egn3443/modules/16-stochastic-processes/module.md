@@ -7,7 +7,7 @@ status: coming-later
 minutes: 0
 prerequisites: []
 outcomes:
-  - st.m16.o1: Model a system that evolves over time as a Markov chain or a Poisson process, and find its long-run behaviour
+  - st.m16.o1: Model a system that evolves over time as a Markov chain or a Poisson process, and find its long-run behavior
   - st.m16.o2: Describe the Wiener process (Brownian motion) and the idea of stochastic calculus for systems driven by noise
 topics:
   - "Markov chains"

@@ -1,0 +1,4 @@
+Confidence level :: With a confidence level of 90 %, about 90 of every 100 intervals made from repeated samples contain the true mean, and about 10 miss it.
+Critical value :: For a two-sided z-test at α = 0.05 the critical values are −1.960 and 1.960, so z = 2.3 is in the rejection region; a 95 % z interval uses the same 1.960.
+Margin of error :: If the mean travel time is 48 minutes and the confidence interval is 45 to 51 minutes, the margin of error is 3 minutes.
+t-distribution :: A 95 % interval from 7 readings and their own s uses the t-distribution with 6 degrees of freedom: its critical value is 2.447, not the normal curve's 1.960.

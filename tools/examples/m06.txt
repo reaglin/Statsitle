@@ -1,0 +1,3 @@
+Sampling distribution :: Weigh 5 apples from a large crate and write down their mean; the means of all the samples of 5 that you could take form the sampling distribution of the mean.
+Standard error :: If single temperature readings have σ = 6 °C, the mean of 36 independent readings has a standard error of 6/√36 = 1 °C.
+Central limit theorem :: Single service times at a counter are skewed, but by the central limit theorem the mean of 100 independent times is usually close to normal.

@@ -15,7 +15,7 @@ title: Multiple linear regression
 | p = k + 1 | coefficients, the intercept included |
 | n − k − 1 | error degrees of freedom |
 
-**Ordinary least squares:** the b's minimize SS_E = Σ(yᵢ − ŷᵢ)²; in matrix form b = (XᵀX)⁻¹Xᵀy, where X has a column of 1's and one column per predictor.
+**Ordinary least squares:** the b's minimize SS_E = Σ(yᵢ − ŷᵢ)²; in matrix form b = (XᵀX)⁻¹Xᵀy, where X has a column of 1's and one column per predictor (no column may be an exact combination of the others). σ̂ and the tests need n > k + 1.
 
 **Partial regression coefficient bⱼ:** the change in mean y for one unit more of xⱼ with every other predictor held fixed; units of y per unit of xⱼ.
 

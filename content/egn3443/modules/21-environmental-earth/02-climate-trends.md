@@ -6,7 +6,7 @@ objectives: [st.m21.o2]
 example: st.m21.trends.eg
 exercise: st.m21.trends.ex
 reference: [trend-tests]
-terms: [Median, Mann–Kendall test, Sen's slope, Stationarity, Anomaly detection]
+terms: [Median, Mann–Kendall test, Sen's slope, Stationarity, Anomaly]
 ---
 
 # Extreme values and climate trends
@@ -15,7 +15,7 @@ Is a station getting warmer? Are heavy rains getting heavier, lakes freezing lat
 
 ## The Example: forty years at a weather station
 
-The annual mean temperature at one station, as the difference from its 1984–2023 average (°C) (illustrative data, made up for this book):
+The annual mean temperature at one station, as the difference (°C) from a fixed reference temperature, the station's long-term average. This difference is called the **anomaly** (illustrative data, made up for this book):
 
 [[figure: st.m21.trends.eg 1]]
 
@@ -34,12 +34,12 @@ The Mann–Kendall test counts, over every pair of years, whether the later valu
 
 S = Σ over i < j of sign(xⱼ − xᵢ).
 
-With no trend, S is near 0; a rising series gives a large positive S. For n years without ties, Var(S) = n(n − 1)(2n + 5)/18, and Z = (S − 1)/√Var(S) for S > 0 is compared with the normal distribution.
+With no trend, S is near 0; a rising series gives a large positive S. For n independent years without ties, Var(S) = n(n − 1)(2n + 5)/18, and Z = (S − 1)/√Var(S) for S > 0 is compared with the normal distribution. If the years come in warm and cold spells, this variance is too small.
 
 Eight years of anomalies (°C): 0.12, −0.05, 0.20, 0.31, 0.18, 0.42, 0.37, 0.55.
 
 - Of the 28 pairs, 24 rise and 4 fall: **S = 20**.
-- Var(S) = 8 × 7 × 21 / 18 = 65.3; Z = 19/√65.3 = **2.35**; two-sided p = **0.019**: a significant upward trend.
+- Var(S) = 8 × 7 × 21 / 18 = 65.3; Z = 19/√65.3 = **2.35**; two-sided p = **0.019**: a significant upward trend. (The normal distribution is an approximation. For a record this short, software can count every possible order of the eight values, which gives p = 0.014.)
 
 The size of a Mann–Kendall trend is given by **Sen's slope**: the median of the slopes (xⱼ − xᵢ)/(j − i) over all pairs. It is robust to an odd year in the way the least-squares slope is not.
 

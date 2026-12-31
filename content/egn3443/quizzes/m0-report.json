@@ -29,6 +29,7 @@
         "It is left out of course reports"
       ],
       "correct": [0],
+      "hints": ["", "The introduction says which assignment the report answers. Ask how much room that needs.", "The methodology explains what you did and why, so it needs more room than the introduction does.", ""],
       "explanation": "The template asks for a brief introduction; one sentence, saying which assignment the report fulfills, is enough."
     },
     {
@@ -43,6 +44,7 @@
         "\"Fill weights vary from package to package, as every filling process does.\""
       ],
       "correct": [0],
+      "hints": ["", "This says how the work was done. The reader asked something about the mean weight.", "The number is there, but the reader still has to compare it with the target, and it has too many decimals.", ""],
       "explanation": "The conclusions answer the question that was asked, directly, with the number, its unit and n. The tool used belongs in the methodology, and the long unrounded number belongs, if anywhere, in the appendix."
     },
     {
@@ -71,6 +73,7 @@
         "Only when you used Python or another program"
       ],
       "correct": [0],
+      "hints": ["", "Many course problems are solved with your own calculation on the data that are given. Think of what a source would add there.", "", "The code you ran goes in the appendices. A program is a tool, not a source you read."],
       "explanation": "The template includes references only when using sources is part of the problem statement."
     },
     {
@@ -85,6 +88,7 @@
         "Instructions"
       ],
       "correct": [0],
+      "hints": ["", "Properties has the data, the settings and the results. It does not show the program that calculates them.", "Plots has the figures. An appendix needs something that a reader can run again.", ""],
       "explanation": "The Code tab shows the Python or R for the chosen analysis; Copy code and Save code as… take it to your report or to Colab. The Report tab also prints both as appendices."
     }
   ]

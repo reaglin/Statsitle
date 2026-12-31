@@ -2,7 +2,7 @@
   "id": "st.m21.trends.eg",
   "title": "A station's mean annual temperature, 1984–2023",
   "analysis": "SimpleRegression",
-  "intro": "Illustrative data, made up for this book. The annual mean temperature at one weather station, as the difference (°C) from its 1984–2023 average, for 40 years. A linear trend on the year.",
+  "intro": "Illustrative data, made up for this book. The annual mean temperature at one weather station, as the difference (°C) from a fixed reference temperature (its long-term average), for 40 years. A linear trend on the year.",
   "tables": [
     {
       "name": "Station",

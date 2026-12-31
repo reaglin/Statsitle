@@ -84,7 +84,7 @@ The last reading, at 25 kN, is far from the other loads: its leverage is 0.86 (2
 
 [[results: st.m13.weaknesses.influence]]
 
-Its Cook's distance is **24.1**, beyond any threshold. Notice what the plain residuals would have said: at 25 kN the residual is only −15.3 µε, smaller than the +23.8 µε at 10 kN, because the line has moved to meet the point. Its standardized residual, −2.80, and above all its Cook's distance, give it away. A raw residual never shows influence.
+Its Cook's distance is **24.1**, beyond any threshold. Notice what the plain residuals would have said: at 25 kN the residual is only −15.3 µε, smaller than the +23.8 µε at 10 kN, because the line has moved to meet the point. Its standardized residual, −2.80, and above all its Cook's distance, give it away. A raw residual does not measure influence.
 
 Without the 25 kN reading, the slope is 19.93 µε per kN instead of 15.08, σ̂ falls from 14.6 to 2.07 µε, and the line predicts about 499 µε at 25 kN. Here there is a documented reason to drop the point (the amplifier's range); without one, report the fit with and without it.
 
@@ -142,8 +142,8 @@ On the **Exercise** tab, diagnose a tool-wear model: find its largest VIF, lever
 
 This is the Learn page's Example: chiller power on load, flow and wet-bulb temperature. It starts there: R² = **0.991**, the largest VIF **107.5**, and the Flow coefficient **1.10 kW per L/s** with p = **0.54**.
 
-1. **Change the first afternoon's flow from 16.8 to 20.8 L/s.** One reading out of 15 moved, and R² is still **0.991**. But the Flow coefficient turns negative, **−0.12 kW per L/s** (more water pumped, less power: nonsense), and Load's rises from 0.475 to **0.614 kW per ton**. With VIFs this high the data cannot share the effect between the two predictors, so the split swings with any small change.
-2. **Back to the start** puts 16.8 back. R² never moved: the model as a whole predicts the same; it is the single coefficients that cannot be trusted.
+1. **Change the first afternoon's flow from 16.8 to 20.8 L/s.** One reading out of 15 moved, and R² hardly changes, from 0.991 to **0.990**. But the Flow coefficient turns negative, **−0.12 kW per L/s** (more water pumped, less power: nonsense), and Load's rises from 0.475 to **0.614 kW per ton**. With VIFs this high the data cannot share the effect between the two predictors, so the split swings with any small change.
+2. **Back to the start** puts 16.8 back. R² hardly moved, and no fitted power moved by more than 2.7 kW: the model as a whole predicts nearly the same. It is the single coefficients that cannot be trusted.
 
 [[try: st.m13.weaknesses.try @Chiller/Flow @Chiller/Load | Equation ChosenEstimate ChosenP RSquared MaxVif figure=1]]
 

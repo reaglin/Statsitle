@@ -51,25 +51,25 @@ SS = (Σ cᵢyᵢ)² / N,
 
 and with replicates the error sum of squares is what is left: SS_E = SS_T − Σ SS(effects), on N − 1 − (2^k − 1) = 2^k(n − 1) degrees of freedom. Each effect is tested by F = SS/MS_E on 1 and those degrees of freedom; equivalently, every effect has the standard error 2√(MS_E/N). The **coefficient** of an effect in the regression on the coded columns is half the effect, because the coded variable runs from −1 to +1, two units (Montgomery and Runger, Chapter 14).
 
-## The Example: moulding shrinkage
+## The Example: molding shrinkage
 
-An injection-moulded housing must shrink as little as possible. Three factors at two levels each, every combination run twice in random order (16 runs): barrel temperature 200 or 240 °C (A), injection pressure 60 or 90 MPa (B), hold time 4 or 8 s (C).
+An injection-molded housing must shrink as little as possible. Three factors at two levels each, every combination run twice in random order (16 runs): barrel temperature 200 or 240 °C (A), injection pressure 60 or 90 MPa (B), hold time 4 or 8 s (C).
 
 [[data: st.m15.factorial.eg]]
 
 [[results: st.m15.factorial.eg]]
 
-Reading the effects table, largest first:
+Reading the effects table, largest first. Each effect is a difference of two percentages, so its unit is the **percentage point** (point, for short):
 
-- **A, temperature: −0.360 %** (F = 482, p < 0.0001). The hotter barrel shrinks less.
-- **C, hold time: −0.235 %** (F = 205, p < 0.0001). Holding longer packs more material in.
-- **AC: +0.1475 %** (F = 81, p < 0.0001). Temperature and hold time interact.
-- **B, pressure: +0.1025 %** (F = 39, p = 0.0002), smaller but real.
+- **A, temperature: −0.360 points** (F = 482, p < 0.0001). The hotter barrel shrinks less.
+- **C, hold time: −0.235 points** (F = 205, p < 0.0001). Holding longer packs more material in.
+- **AC: +0.1475 points** (F = 81, p < 0.0001). Temperature and hold time interact.
+- **B, pressure: +0.1025 points** (F = 39, p = 0.0002), smaller but real.
 - AB (p = 0.065), BC (p = 0.77) and ABC (p = 0.13) are not significant.
 
-MS_E = 0.001075 on 8 degrees of freedom (from the replicates), so every effect has the standard error 2√(0.001075/16) = 0.0164 %.
+MS_E = 0.001075 on 8 degrees of freedom (from the replicates), so every effect has the standard error 2√(0.001075/16) = 0.0164 points.
 
-**Read the interaction before the main effects it involves.** The effect of temperature at short hold time is A − AC = −0.360 − 0.1475 = **−0.51 %**; at long hold time it is A + AC = −0.360 + 0.1475 = **−0.21 %**. Temperature matters most when the hold is short. The four cell means show the same: 1.975 % (low A, short hold), 1.468 % (high A, short), 1.593 % (low A, long), 1.380 % (high A, long). The lowest shrinkage is at high temperature, long hold and low pressure (1.30 % in its two runs).
+**Read the interaction before the main effects it involves.** The effect of temperature at short hold time is A − AC = −0.360 − 0.1475 = **−0.51 points**; at long hold time it is A + AC = −0.360 + 0.1475 = **−0.21 points**. Temperature matters most when the hold is short. The four cell means show the same: 1.975 % (low A, short hold), 1.468 % (high A, short), 1.593 % (low A, long), 1.380 % (high A, long). The lowest shrinkage is at high temperature, long hold and low pressure (1.30 % in its two runs).
 
 [[figure: st.m15.factorial.eg 4]]
 
@@ -83,8 +83,8 @@ Replicates cost runs: a replicated 2⁴ is 32 runs. With **one replicate** and e
 
 - s₀ = 1.5 × median |effect|;
 - the pseudo standard error PSE = 1.5 × median of the |effects| smaller than 2.5·s₀;
-- the **margin of error** ME = t(0.975, m/3) × PSE, m the number of effects; an effect larger than ME is active at about the 5 % level;
-- the stricter **simultaneous margin** SME = t(γ, m/3) × PSE, γ = (1 + 0.95^(1/m))/2, allows for judging all m effects at once.
+- the **margin of error** ME = t(0.975, m/3) × PSE, m the number of effects and 0.975 the area below t; an effect whose size |effect| is larger than ME is active at about the 5 % level;
+- the stricter **simultaneous margin** SME = t(γ, m/3) × PSE, γ = (1 + 0.95^(1/m))/2, allows for judging all m effects at once: compare |effect| with it in the same way.
 
 The same idea is drawn as the **normal probability plot of the effects**: the noise effects lie on a straight line through zero, and the active ones fall off it. The second example on the Example tab is a plasma etcher studied in an unreplicated 2⁴.
 
@@ -125,14 +125,14 @@ The program's own code for the Example, with every result printed:
 
 ## What to do next
 
-On the **Exercise** tab, analyse a 2³ factorial on the strength of an adhesive bond.
+On the **Exercise** tab, analyze a 2³ factorial on the strength of an adhesive bond.
 
-[[example: Moulding shrinkage: read the effects]]
+[[example: Molding shrinkage: read the effects]]
 
-The sixteen moulding runs of the Learn page, every interaction in the model, the AC effect read: **0.1475 %**, F = **80.95**, MS_E = **0.001075** on 8 degrees of freedom.
+The sixteen molding runs of the Learn page, every interaction in the model, the AC effect read: **0.1475 percentage points**, F = **80.95**, MS_E = **0.001075** on 8 degrees of freedom.
 
-1. **Read another effect**: type *B* in Effect to read. The pressure effect is **0.1025 %**, p = **0.0002**. Type *Pressure\*Temperature*: the AB effect, **0.035 %**, p = **0.065**.
-2. **Pool the three-factor interaction**: set Terms in the model to *Main effects and two-factor interactions*. ABC, small (0.0275 %), joins the error: the error degrees of freedom go from 8 to **9**, MS_E from 0.0011 to **0.0013**, and every conclusion stands.
+1. **Read another effect**: type *B* in Effect to read. The pressure effect is **0.1025 points**, p = **0.0002**. Type *Pressure\*Temperature*: the AB effect, **0.035 points**, p = **0.065**.
+2. **Pool the three-factor interaction**: set Terms in the model to *Main effects and two-factor interactions*. ABC, small (0.0275 points), joins the error: the error degrees of freedom go from 8 to **9**, MS_E from 0.0011 to **0.0013**, and every conclusion stands.
 3. **Main effects only**: type *A* in Effect to read (AC is about to leave the model: Effect to read would say it is pooled), then set Terms in the model to *Main effects only*. The three two-factor interactions are pooled, AC among them. AC is large, so MS_E grows to **0.0086**, and A's F falls from 482 to about **60**: pooling a term that is not negligible inflates the error. Decide what to pool before looking at the effects.
 
 [[try: st.m15.factorial.try Terms EffectOf | ActiveEffects ChosenEffect ChosenF ChosenP MsError DfError figure=1]]
@@ -141,7 +141,7 @@ The sixteen moulding runs of the Learn page, every interaction in the model, the
 
 Sixteen runs of a plasma etcher, one per combination of four factors: power (A), gas flow (B), chamber pressure (C) and electrode gap (D). Every interaction is in the model, so there is no error to test against, and Lenth's method judges the effects. Effect to read starts at AC.
 
-1. **Read the margins.** Lenth's PSE is **2.25 nm/min**, the margin of error **5.78** and the simultaneous margin **11.74**. Power (A, **+77.25**), pressure (C, **−42.5**) and their interaction (AC, **−27.75**) are far beyond both. In the normal plot they sit off the line through zero that the other effects follow.
+1. **Read the margins.** Lenth's PSE is **2.25 nm/min**, the margin of error **5.78** and the simultaneous margin **11.74**. Power (A, **+77.25**), pressure (C, **−42.5**) and their interaction (AC, **−27.75**) are far beyond both in size, whatever their sign. In the normal plot they sit off the line through zero that the other effects follow.
 2. **Read B**: the gas flow effect is **9.5 nm/min**, beyond the margin of error but inside the simultaneous margin: possibly real, worth confirming in a follow-up run.
 3. **Pool the higher interactions**: type *B* in Effect to read, then set Terms in the model to *Main effects and two-factor interactions*. The five three- and four-factor interactions become the error (MS_E **37.7** on 5 degrees of freedom), and B's F is **9.58**, p = **0.027**: the same verdict by another route. Type *D*: the gap (4.75) has p = **0.18**.
 

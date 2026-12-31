@@ -1,0 +1,1 @@
+# Module 10 teaches one term, Paired samples, and Module 8 lists it first, so its example is in m08.txt.

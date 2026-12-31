@@ -97,7 +97,7 @@ In the Workbench, type a predictor's name in **Coefficient to read** to see its 
 - **Forgetting "with the others held fixed".** b₁ is not what happens to y when x₁ rises and the other predictors rise with it, as they may in practice.
 - **Holding fixed what cannot be held fixed.** In y = β₀ + β₁x + β₂x², x² cannot stay fixed while x changes, so β₁ alone is not "the effect of x".
 - **Holding fixed outside the data.** If long curing only ever came with wet mixes, the model has never seen long curing with a dry mix; a prediction there is an extrapolation.
-- **Causation.** A coefficient from observational data describes an association adjusted for the predictors in the model. Only a designed experiment, like the turning trial, supports reading it as cause and effect.
+- **Causation.** A coefficient from observational data describes an association adjusted for the predictors in the model. Reading it as cause and effect needs a designed experiment, like the turning trial, with the other influences kept the same or spread out at random.
 - **"Not significant" read as "no effect".** It means these data could not detect one, given the other predictors.
 
 ## What to do next

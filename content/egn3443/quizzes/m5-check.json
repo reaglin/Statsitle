@@ -97,7 +97,7 @@
         { "left": "The time between random calls to a dispatch center", "right": "Exponential" },
         { "left": "The life of a gearbox that wears out with age", "right": "Weibull" }
       ],
-      "explanation": "No angle is favoured: uniform. A symmetric scatter around a target: normal. The time between random events at a steady rate: exponential. A life whose failure rate rises with age: Weibull with β > 1."
+      "explanation": "No angle is favored: uniform. A symmetric scatter around a target: normal. The time between random events at a steady rate: exponential. A life whose failure rate rises with age: Weibull with β > 1."
     },
     {
       "id": "q9",

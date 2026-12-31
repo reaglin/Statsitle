@@ -93,7 +93,7 @@ Rows must line up: row 3 of each column is the same pair of houses.
 
 ## In the Workbench
 
-Press **Open in the Workbench** on the Example tab, or press Ctrl+B and choose **Two-sample test** in the list on the left. Set **Test** to *Paired samples (paired t)*; with **Data from** set to *Columns of a data table*, **Column (sample 1)** is the first member of each pair. To see what misreading the design does, change **Test** to *Two means, unequal variances (Welch t)* and watch p jump from 0.0001 to 0.31. Ctrl+L brings you back to the Course. Ctrl+L brings you back to the Course.
+Press **Open in the Workbench** on the Example tab, or press Ctrl+B and choose **Two-sample test** in the list on the left. Set **Test** to *Paired samples (paired t)*; with **Data from** set to *Columns of a data table*, **Column (sample 1)** is the first member of each pair. To see what misreading the design does, change **Test** to *Two means, unequal variances (Welch t)* and watch p jump from 0.0001 to 0.31. Ctrl+L brings you back to the Course.
 
 ## What to do next
 

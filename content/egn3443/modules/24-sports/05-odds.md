@@ -11,7 +11,7 @@ terms: [Expected value, Decimal odds, Implied probability, Bookmaker's margin]
 
 # Odds as probability
 
-Sports pages print odds: "2.50", "6/4", "+150". Each is a probability in disguise. This page treats odds **only as probability**: how to read them, why the probabilities they imply do not add up to 1, and what the **expected value** of a stake is. It gives no betting advice. Its conclusion is a statistical fact: priced with a margin, the average bet loses; the expected value is negative.
+Sports pages print odds: "2.50", "6/4", "+150". Each is a probability in disguise. This page treats odds **only as probability**: how to read them, why the probabilities they imply do not add up to 1, and what the **expected value** of a stake is. It gives no betting advice. Its conclusion is a statistical fact: when the prices hold a margin, the average bet loses, and the expected value of a stake is usually negative.
 
 ## From odds to implied probability
 
@@ -27,7 +27,7 @@ A match with two outcomes is offered at decimal odds 1.80 and 2.10 (illustrative
 
 1/1.80 + 1/2.10 = 0.556 + 0.476 = **1.032**.
 
-True probabilities of all outcomes add to exactly 1. The extra 0.032 (3.2 %) is the bookmaker's **margin** (the "overround" or "vig"): it is built into every price, so that, whatever happens, the bookmaker expects to keep part of the money staked. Dividing each implied probability by 1.032 gives the market's estimate of the true probabilities: 0.538 and 0.462.
+True probabilities of all outcomes add to exactly 1. The extra 0.032 (3.2 %) is the bookmaker's **margin** (the "overround" or "vig"): it is built into the prices, so that, if the bets are balanced across the outcomes, the bookmaker keeps part of the money staked whichever one happens. Dividing each implied probability by 1.032 gives a simple estimate of the true probabilities: 0.538 and 0.462. If they are right, a stake on either outcome loses about 3.1 % on average.
 
 ## Expected value
 
@@ -38,12 +38,12 @@ A $10 stake at decimal odds 2.50 gains $15 if the outcome happens and loses $10 
 [[results: st.m24.odds.eg]]
 
 - E[gain] = 15 × 0.38 + (−10) × 0.62 = 5.70 − 6.20 = **−$0.50** per $10 staked: a loss of 5 % on average.
-- The standard deviation is **$12.13**: any one stake is a large gain or a total loss; only the average is predictable. Over many stakes the average loss is close to 5 %, which is the margin at work.
-- The expected value would be zero only if the true probability were 1/2.50 = 0.40, and the margin makes every offered price shorter than that fair price, 1/p.
+- The standard deviation is **$12.13**: any one stake is a large gain or a total loss; only the average is predictable. Over many stakes like this one the average loss is close to 5 %.
+- The expected value would be zero only if the true probability were 1/2.50 = 0.40, and the margin makes the offered prices, taken together, shorter than the fair prices, 1/p. One single price can still be too long or too short: the margin is a property of all the prices together.
 
 [[see-example: 1]]
 
-The same calculation applies to lotteries, raffles and casino games: for the player, the expected value is negative by design. Responsible-gambling organisations publish these figures for the same reason this page does.
+The same calculation applies to lotteries, raffles and casino games: for the player, the expected value is negative by design. Responsible-gambling organizations publish these figures for the same reason this page does.
 
 ## In Python and R
 
@@ -80,4 +80,4 @@ The Learn page's stake: gain **$15** with probability 0.38, lose **$10** with pr
 
 [[results: st.m24.stake.try]]
 
-The expected value is exactly **0**: a "fair" price. The margin is the gap between this and the −$0.50 above. Work it out for yourself at 0.35 and 0.65: 15 × 0.35 − 10 × 0.65 = **−$1.25** per $10. To change the numbers, choose the worked example (**Example 2** at the top of this tab), press **Open in the Workbench**, and edit the table of values.
+The expected value is exactly **0**: a "fair" price. The −$0.50 above came from a true probability below the 0.40 in the price. Work it out for yourself at 0.35 and 0.65: 15 × 0.35 − 10 × 0.65 = **−$1.25** per $10. To change the numbers, choose the worked example (**Example 2** at the top of this tab), press **Open in the Workbench**, and edit the table of values.

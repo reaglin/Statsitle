@@ -11,7 +11,7 @@ title: Ecological sampling: mark–recapture and diversity
 | Recaptures | hypergeometric: mean C·M/N (item 4.6) |
 | Shannon index | H = −Σ pᵢ ln pᵢ; maximum ln S for S species |
 | Evenness (Pielou) | J = H / ln S |
-| Simpson index | 1 − Σ pᵢ²: the chance two individuals are of different species |
+| Simpson index | 1 − Σ pᵢ²: the chance two individuals, picked at random with replacement, are of different species |
 
 **Assumptions of mark–recapture:** a closed population, no lost marks, every animal equally catchable.
 

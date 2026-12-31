@@ -1,0 +1,21 @@
+m8-foundations q1
+- H₀: μ ≠ 40 N·m, the mean torque of the wrench has changed :: This says that something has changed. The test starts from the opposite idea.
+- H₀: x̄ = 40 N·m, the sample mean of the readings is 40 :: x̄ is known once the readings are taken, so there is no need to test it.
+m8-foundations q2
+- There is a 3 % probability that the mean diameter of the bearings is on target :: The p-value is calculated as if the mean were on target, so it cannot also say how likely that is.
+- About 3 % of the bearings in the population have a diameter that is off target :: The test is about the mean, and not about how many single bearings are off.
+m8-foundations q3
+- Accept H₀: the data prove that the mean is exactly 12.0 mm :: Think of the courtroom: a verdict of "not guilty" does not prove that the person is innocent.
+- Reject H₀: the data show that the mean differs from 12.0 mm :: Compare 0.21 with 0.05. Rejecting needs a p-value below α.
+m8-formulating q1
+- H₀: μ = 600 against H₁: μ > 600 :: This would look for cells that last longer than claimed. Read what the customer suspects.
+- H₀: μ < 600 against H₁: μ = 600 :: Look at where the equals sign is. The test is calculated from the hypothesis that has it.
+m8-formulating q2
+- H₁: μ < 3.2 mm, lower-tailed :: This finds pipes that are too thin, but the question also names another problem.
+- H₁: x̄ ≠ 3.2 mm, two-tailed :: Look at the symbol. A hypothesis is about all the pipe that is made, and not about the sample.
+m8-formulating q3
+- H₀: p < 0.06 against H₁: p = 0.06 :: The two statements have changed places. What the engineer hopes to show is the part that needs evidence.
+- H₀: p = 0.06 against H₁: p > 0.06 :: This looks for a share that has gone up. Read what the new procedure is meant to do.
+m8-formulating q5
+- Nothing: a one-tailed test should always point the way the sample mean points :: The tail comes from the question. Think about when it has to be fixed.
+- A one-tailed test needs a larger sample than the two-tailed test she planned :: The sample size is not the problem here. Think about what the engineer had already seen before the switch.

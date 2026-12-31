@@ -1,0 +1,27 @@
+m0-how-it-works q2
+- It is complete and checked off :: A complete item has a check mark. This circle is only half filled.
+- You have not opened it yet :: An item that nobody has opened has an empty circle. Half of this one is filled.
+
+m0-how-it-works q3
+- Type the new value into the Example's table and press Enter :: The Example's table is there to read. It shows the analysis as it was worked, and you cannot type in it.
+- Start the Exercise again with the new value typed in :: The Exercise has its own data and asks for your results. It does not work with the Example's numbers.
+
+m0-how-it-works q4
+- Keep typing numbers a little lower until it is accepted :: This may find the number, but not the mistake, and the same mistake can come back in the module check.
+- Open the Reference tab, which has the exercise's answer :: The Reference tab has formulas, functions and sources. It does not have the answers to exercises.
+
+m0-report q2
+- At least one page :: The introduction says which assignment the report answers. Ask how much room that needs.
+- As long as the methodology :: The methodology explains what you did and why, so it needs more room than the introduction does.
+
+m0-report q3
+- "The analysis was carried out in Python using numpy and pandas on the 30 weights." :: This says how the work was done. The reader asked something about the mean weight.
+- "x̄ = 501.2366667 g, from the fill weights of the 30 packages." :: The number is there, but the reader still has to compare it with the target, and it has too many decimals.
+
+m0-report q5
+- Always, with at least three sources in APA style listed :: Many course problems are solved with your own calculation on the data that are given. Think of what a source would add there.
+- Only when you used Python or another program :: The code you ran goes in the appendices. A program is a tool, not a source you read.
+
+m0-report q6
+- Properties :: Properties has the data, the settings and the results. It does not show the program that calculates them.
+- Plots :: Plots has the figures. An appendix needs something that a reader can run again.

@@ -1,0 +1,9 @@
+m12-specification q2
+- Micrometers of film thickness per minute :: Multiply this unit by a thickness in µm and see whether the result is in minutes.
+- No units, because b₁ is a pure number :: Then b₁ × thickness would be in µm, and it could not be added to a time in minutes.
+m12-specification q4
+- y = β₀ + β₁/x + ε :: You can calculate 1/x first and use it as a predictor column. Then look at how the β's enter the equation.
+- y = β₀ + β₁x₁ + β₂x₁² + β₃x₂ + ε :: The square of x₁ is one more predictor column. "Linear" is about the β's, not about the x's.
+m12-specification q6
+- Its standard deviation grows in proportion to the fitted value ŷ :: That would give a funnel in the residual plot, which is a sign that an assumption fails.
+- Its values follow a uniform distribution centered on zero :: A uniform distribution makes large errors as likely as small ones. The usual model has mostly small errors.

@@ -35,7 +35,7 @@ Item 3.2 makes these precise with the sample space, the list of every outcome.
 
 ## Three ways to get a probability
 
-1. **Theoretical (classical).** When every outcome is equally likely, count: P(A) = favourable outcomes ÷ possible outcomes. A fair die shows a 4 with probability 1/6 = 0.1667, because one face of six is a 4. No die has to be rolled.
+1. **Theoretical (classical).** When every outcome is equally likely, count: P(A) = favorable outcomes ÷ possible outcomes. A fair die shows a 4 with probability 1/6 = 0.1667, because one face of six is a 4. No die has to be rolled.
 2. **Experimental (empirical, relative frequency).** Repeat the experiment and count: P(A) ≈ times A happened ÷ trials. If 12 of 400 castings from a mold are porous, the estimate is 12/400 = 0.03. Most engineering probabilities come this way, from test records and failure logs.
 3. **Subjective.** An expert's judgment when there is neither a model nor data: "I would put the chance of a delay at 30 %." It is used in planning, but it should be replaced by data when data arrive.
 

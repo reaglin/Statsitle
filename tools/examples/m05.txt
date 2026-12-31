@@ -1,0 +1,7 @@
+Continuous distribution :: The length of a cut pipe has a continuous distribution, because it can be 2.001 m, 2.0013 m or any value between; the number of pipes cut in a day does not.
+Probability density function :: If a drying time is equally likely anywhere from 0 to 5 hours, its probability density function is flat at 0.2 per hour, and the area over the first 2 hours is 0.4.
+Uniform distribution :: A leak that is equally likely anywhere along a 6 m pipe has a uniform distribution, so the chance that it is in the first 1.5 m is 0.25.
+Exponential distribution :: If power cuts come at random and independently, at a steady average of one in 50 days, the wait for the next one follows an exponential distribution, and it is 10 days or less with probability 0.181.
+Hazard :: The hazard of a tire rises with use: among tires still on the road, the worn ones fail at a higher rate than the new ones.
+Weibull distribution :: If the life of a saw blade follows a Weibull distribution with β = 2.5 and η = 40 hours, 63.2 % of the blades are worn out by 40 hours.
+Lognormal distribution :: Grain sizes in crushed rock often follow a lognormal distribution: most grains are small, a few are large, and a histogram of their logarithms is close to a bell.

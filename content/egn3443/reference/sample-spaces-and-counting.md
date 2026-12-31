@@ -26,7 +26,7 @@ title: Sample spaces and counting
 | Multiplication principle | n₁ × n₂ × … | 3 materials × 4 finishes × 2 sizes = 24 |
 | Permutations (order matters) | nPr = n! / (n − r)! | 3 of 8 tests in order: 336 |
 | Combinations (order does not matter) | nCr = n! / (r!(n − r)!) | 3 of 8 samples: 56 |
-| Probability by counting | favourable groups ÷ all groups | no defective in 3 of 10 relays, 2 defective: C(8, 3)/C(10, 3) = 56/120 |
+| Probability by counting | favorable groups ÷ all groups | no defective in 3 of 10 relays, 2 defective: C(8, 3)/C(10, 3) = 56/120 |
 
 ## Python and R
 

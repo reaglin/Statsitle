@@ -7,7 +7,7 @@ status: coming-later
 minutes: 0
 prerequisites: []
 outcomes:
-  - st.m17.o1: Analyse several correlated measurements together with multivariate models, and monitor a process with quality-control charts
+  - st.m17.o1: Analyze several correlated measurements together with multivariate models, and monitor a process with quality-control charts
   - st.m17.o2: Find the reliability of a system from its components, and propagate the uncertainty of inputs to a result
 topics:
   - "Multivariate models"

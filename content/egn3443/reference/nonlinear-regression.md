@@ -15,7 +15,7 @@ title: Nonlinear regression
 | Saturation (Michaelis–Menten) | a·x/(b + x) | a limit; b the x at a/2 |
 | Logistic | a/(1 + e^(−b·(x − c))) | a ceiling; b steepness; c mid-point |
 
-**Nonlinear least squares:** minimise SS_E(θ) = Σ(yᵢ − f(xᵢ; θ))² by a search from a start. Levenberg–Marquardt step: (JᵀJ + λ·diag(JᵀJ))δ = Jᵀr, J the n × p matrix ∂f/∂θ, r the residuals.
+**Nonlinear least squares:** minimize SS_E(θ) = Σ(yᵢ − f(xᵢ; θ))² by a search from a start. Levenberg–Marquardt step: (JᵀJ + λ·diag(JᵀJ))δ = Jᵀr, J the n × p matrix ∂f/∂θ, r the residuals.
 
 **Inference (large-sample):** σ̂² = SS_E/(n − p); SE(θⱼ) = √(σ̂²[(JᵀJ)⁻¹]ⱼⱼ) at the fit; t = θⱼ/SE on n − p degrees of freedom; interval θⱼ ± t(α/2, n − p)·SE.
 

@@ -24,7 +24,7 @@ H₀: μ₁ = μ₂ = … = μₖ. H₁: at least one mean differs. k groups, n�
 2. Check independence (design), normality (residuals), equal variances (Levene).
 3. Build the ANOVA table; find F and p.
 4. Decide; give η² and the group means.
-5. If H₀ is rejected, compare the pairs with Tukey's HSD.
+5. If H₀ is rejected, compare the pairs with Tukey's HSD (equal variances) or Games–Howell (unequal variances).
 
 ## Python and R
 

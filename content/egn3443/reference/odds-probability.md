@@ -13,8 +13,8 @@ title: Odds as probability
 | Market's fair probabilities | (1/dᵢ)/Σ(1/dⱼ) |
 | Expected value of a stake s | s(d − 1)·p − s(1 − p) = s(d·p − 1) |
 
-The expected value is zero only when p = 1/d; the margin makes the offered odds shorter than that, so for the person staking
-it is negative. This page is about probability only, not advice.
+The expected value is zero only when p = 1/d; the margin makes the offered odds, taken together, shorter than that, so for
+the person staking it is usually negative. This page is about probability only, not advice.
 
 ## Python and R
 

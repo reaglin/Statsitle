@@ -16,6 +16,7 @@
         "The variances of the two methods, σ₁²/σ₂²"
       ],
       "correct": [1],
+      "hints": ["Nobody counted the leaks. Look at what is recorded for each segment.", "", "The two methods checked different segments, so no two values belong together.", ""],
       "explanation": "Each segment gives a yes or no, so the outcome is binary and the parameter is a proportion: the share of segments where each method finds a leak. The groups are different segments (independent), so the test compares p₁ − p₂ with the two-proportion z-test of item 10.5."
     },
     {
@@ -30,6 +31,7 @@
         "H₀: p̂₁ − p̂₂ = 0 against H₁: p̂₁ − p̂₂ > 0"
       ],
       "correct": [0],
+      "hints": ["", "This H₁ says that group 1, the old seal, leaks less often than the new one.", "", "Hypotheses are about the populations. The hat marks a value calculated from a sample."],
       "explanation": "The claim to find evidence for is that the new seal (group 2) leaks less, so p₂ < p₁, which is p₁ − p₂ > 0. That goes in H₁; H₀ is the equality. Hypotheses are about the population proportions p, never the sample proportions p̂, which are known once the data are in."
     },
     {
@@ -53,6 +55,7 @@
         "A one-sided test can only be used with the z-test, never with a t-test"
       ],
       "correct": [2],
+      "hints": ["", "When the data lie on the side that H₁ names, the one-sided p-value is half of the two-sided one, not double.", "", "A t-test can be one-sided too, with the whole of α in one tail."],
       "explanation": "Choosing the direction after seeing the data (HARKing) halves the p-value without any new evidence. Had design 1 come out warmer, she would have chosen the other direction, so the real Type I error rate is 2 × 0.05 = 0.10. The direction must be fixed before the data are seen; here the report should say p = 0.08, two-sided."
     },
     {
@@ -80,6 +83,7 @@
         "The difference in mean strength is too small to matter."
       ],
       "correct": [1],
+      "hints": ["A test can miss a real difference, especially with small samples, so it does not show that two means are equal.", "", "The p-value is calculated as if the means were equal, so it cannot be the chance that they are.", ""],
       "explanation": "Not rejecting H₀ means the data cannot tell the means apart; it does not show they are equal, and it says nothing on its own about whether a difference would matter (the confidence interval does, item 10.6). p is calculated assuming H₀ is true, so it is not the probability that H₀ is true."
     }
   ]

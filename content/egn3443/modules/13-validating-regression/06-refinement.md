@@ -35,7 +35,7 @@ Each refinement is followed by the checks again: a transformation that straighte
 A **transformation** replaces x or y by a function of it, and the model is fitted as a straight line in the new variables. It is still least squares; only the columns change.
 
 - **Transform x** (ln x, √x, 1/x) changes the **shape** of the curve but keeps y's scale, so the residuals stay in y's units and can be compared directly with the line's; it cannot even out a funnel. Use it when the relation bends but the scatter is even. Which one: ln x for a rise that keeps slowing (strength gain, learning curves), 1/x for a fall towards a floor (cost per part with a setup cost, a heat sink's resistance against fin area), √x for a milder bend.
-- **Transform y** (ln y) changes both the shape and the **spread**: it shrinks large values more than small ones, so it can turn a funnel into a band and exponential growth into a line. Predictions are turned back by exp(), and then estimate the **median** of y rather than its mean.
+- **Transform y** (ln y) changes both the shape and the **spread**: it shrinks large values more than small ones, so it can turn a funnel into a band and exponential growth into a line. Predictions are turned back by exp(), and then estimate the **median** of y rather than its mean, as long as the errors of ln y are spread evenly around 0, as normal errors are.
 - **Functional form** can also change by adding terms: a **quadratic** term (a column x² in Multiple regression) for a curve with a peak or a valley, which no single transform can follow.
 
 Prefer the form the engineering suggests. A model whose shape follows the physics (y ∝ v² for braking, a fixed cost shared over a batch) is more likely to hold for new cases, and its coefficients mean something.

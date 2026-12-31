@@ -1,0 +1,19 @@
+Annual maximum :: If the highest flows of the storms in one year were 120, 310 and 95 m³/s, the annual maximum for that year is 310 m³/s.
+Exceedance probability :: If a flow of 500 m³/s has an exceedance probability of 0.02, there is a 2 % chance in any year that the largest flow is above it.
+Return period :: A rainfall with a 1 in 5 chance of being exceeded in any year has a return period of 5 years, but it can still be exceeded two years in a row.
+Frequency factor :: With a mean of 60 mm, a standard deviation of 18 mm and a Gumbel frequency factor of 2.592, the 50-year rainfall is 60 + 2.592 × 18 = 106.7 mm.
+Gumbel distribution :: With yearly maxima that have a mean of 40 mm and a standard deviation of 10 mm, the Gumbel distribution gives a 25-year value of 40 + 2.044 × 10 = 60.4 mm.
+Log-Pearson Type III :: To use log-Pearson Type III, an engineer takes the logarithm of each year's peak flow, and then finds the mean, the standard deviation and the skew of the logarithms.
+Mann–Kendall test :: For the yearly values 2, 4 and 3, two pairs rise and one falls, so the Mann–Kendall test starts from S = 2 − 1 = 1.
+Sen's slope :: For the yearly values 1, 2 and 9, the slopes between the pairs are 1, 7 and 4, so Sen's slope is their median, 4 a year.
+Anomaly detection :: In anomaly detection, a program watches a pump's vibration and marks the one hour in which it is five times its usual value.
+Geometric mean :: The geometric mean of 2, 4 and 32 µg/L is (2 × 4 × 32)^(1/3) = 6.35 µg/L, while the arithmetic mean is 12.7 µg/L.
+Detection limit :: If a laboratory's detection limit for lead is 1 µg/L, a sample with less than that is reported as "< 1 µg/L" and not as 0.
+Inverse distance weighting :: With inverse distance weighting, a borehole 0.5 km away gets the weight 1 / 0.5² = 4, and one 2 km away gets 1 / 2² = 0.25.
+Variogram :: A variogram of rainfall can show that gauges 2 km apart differ little, while gauges 50 km apart differ as much as any two gauges in the state.
+Nugget :: If a variogram's line meets the vertical axis at 0.5 m², the nugget is 0.5 m².
+Kriging :: Kriging of 40 soil samples gives a map of the copper in a field, and a second map of how uncertain each estimate is.
+Gutenberg–Richter law :: By the Gutenberg–Richter law with b = 1, a region with 50 earthquakes a year of magnitude 4 or more has about 5 a year of magnitude 5 or more.
+Mark–recapture :: If 40 beetles are marked, and 10 of the 50 caught a week later have a mark, mark–recapture estimates 40 × 50 / 10 = 200 beetles.
+Shannon index :: Four species in equal numbers give a Shannon index of ln 4 = 1.39; if one species has 85 % of the animals and the others 5 % each, it is 0.59.
+Anomaly :: If the average July in a town is 24.0 °C and this July was 25.2 °C, this July has an anomaly of +1.2 °C.

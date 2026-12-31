@@ -9,7 +9,7 @@
       "kind": "numeric",
       "objective": "st.m21.o1",
       "lookAgain": "st.m21.floods",
-      "prompt": "A culvert is designed for the 100-year flood and will be in service for 25 years. What is the probability that the design flood is exceeded at least once in those 25 years? Give it to three decimals.",
+      "prompt": "A culvert is designed for the 100-year flood and will be in service for 25 years. Assume that the years are independent and that the yearly chance does not change. What is the probability that the design flood is exceeded at least once in those 25 years? Give it to three decimals.",
       "answer": 0.222,
       "tolerance": 0.001,
       "explanation": "Each year the chance is 1/100 = 0.01, so the chance of no exceedance in 25 independent years is 0.99²⁵ = 0.778, and of at least one 1 − 0.778 = 0.222. The 100-year flood is not 'once in a hundred years': it has a 22 % chance in 25 years."

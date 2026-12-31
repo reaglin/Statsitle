@@ -9,7 +9,7 @@ title: Performance and reliability of computer systems
 | Benchmark interval | x̄ ± t(α/2, n − 1) s/√n (item 7.3) |
 | Arrivals in time t | Poisson with mean λt (item 4.5); times between arrivals exponential (item 5.4) |
 | Overload | P(X > capacity) |
-| Utilisation (one server) | ρ = arrival rate / service rate; waiting grows without limit as ρ → 1 |
+| Utilization (one server) | ρ = arrival rate / service rate; waiting grows without limit as ρ → 1 |
 | Availability | MTBF/(MTBF + MTTR) |
 | In series | A₁ × A₂ × … |
 | In parallel | 1 − (1 − A₁)(1 − A₂)… |

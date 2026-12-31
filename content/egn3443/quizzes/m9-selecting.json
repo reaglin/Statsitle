@@ -11,6 +11,7 @@
       "prompt": "Fifteen asphalt cores are each cut in half. One half is tested for air voids by lab A and the other half by lab B. Do the labs differ on average? The fifteen differences look roughly normal. Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [3],
+      "hints": ["", "", "This test is for two separate groups. Look at where the two halves in the two labs come from.", "", "", "", "This test compares spreads. The question asks whether the labs differ on average.", ""],
       "explanation": "Compared: a mean measurement. Paired: yes, the two halves of one core are a pair (same material, same mix). σ known: no. The differences look normal, so the paired t-test on the 15 differences, with 14 df."
     },
     {
@@ -20,6 +21,7 @@
       "prompt": "Years of control-chart data give the standard deviation of fill volume as σ = 0.8 mL on line 1 and σ = 1.1 mL on line 2. Fifty bottles from each line are measured. Is the mean fill different on the two lines? Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [0],
+      "hints": ["", "", "Welch estimates the spread from the samples. Look at what the control charts already tell you.", "A pair needs two values that belong together. No bottle from line 1 has a partner on line 2.", "", "", "", ""],
       "explanation": "Compared: a mean. Paired: no, different bottles. σ known: yes, both population standard deviations come from long process history, and the samples are large. That is the two-sample z-test, z = (x̄₁ − x̄₂)/√(0.8²/50 + 1.1²/50)."
     },
     {
@@ -38,6 +40,7 @@
       "prompt": "Eight LEDs of design A and nine of design B were run to failure. The lifetimes are strongly skewed to the right, one design-B LED lasted ten times longer than the rest, and Shapiro–Wilk gives p = 0.004 for design B. Do the lifetimes differ? Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [4],
+      "hints": ["", "", "With samples this small, a t-test needs roughly normal data. Look again at the shape of the lifetimes.", "", "", "This test ranks the differences within pairs. No LED of design A has a partner in design B.", "", ""],
       "explanation": "Independent samples, small, and clearly not normal (skewed, an extreme value, Shapiro–Wilk p = 0.004). The t-tests' assumption fails and the extreme value would dominate the means. The Mann–Whitney U test ranks all 17 lifetimes together, so the extreme value is just the largest rank."
     },
     {
@@ -47,6 +50,7 @@
       "prompt": "Nine drivers each brake from the same speed with two brake-pad materials, and the stopping distances are measured. The nine differences are symmetric around their center, but a few are very large in both directions, so they are clearly not normal. Does one material stop shorter? Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [5],
+      "hints": ["", "", "", "", "This test is for two separate groups. Here the same nine drivers brake with both materials.", "", "", "This test compares shares of yes-or-no results. A stopping distance is a measurement, not a yes or a no."],
       "explanation": "Paired: each driver uses both materials. The differences are not normal and there are only nine, so the paired t-test's assumption fails. They are symmetric, which is what the Wilcoxon signed-rank test needs, so the rank test for paired data fits."
     },
     {
@@ -56,6 +60,7 @@
       "prompt": "A new lathe is bought to turn shafts **more consistently**. Fifteen shafts from the new lathe and fifteen from the old one are measured. The question is whether the new lathe's diameters vary less. Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [6],
+      "hints": ["", "", "This test compares means. Look at the words in bold: they are not about the mean diameter.", "The two lathes turned different shafts, so there are no pairs, and this test is about a mean.", "", "", "", ""],
       "explanation": "The question is about spread, not the mean: the new variance is smaller than the old one. The F-test compares two variances with F = s₁²/s₂² and 14 and 14 df. It assumes both samples are normal."
     },
     {
@@ -65,6 +70,7 @@
       "prompt": "Of 400 welds made with procedure A, 12 failed inspection. Of 450 made with procedure B, 25 failed. Is the failure rate different? Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [7],
+      "hints": ["", "This test compares the means of a measurement. Here each weld only passes or fails.", "", "", "", "", "This test compares the spreads of a measurement. No spread was measured here.", ""],
       "explanation": "Each weld passes or fails, so the data are counts and the question is about two proportions, 12/400 and 25/450. The two-proportion z-test compares them; Module 10 teaches it."
     },
     {
@@ -74,6 +80,7 @@
       "prompt": "Twenty concrete cylinders, each from a different batch, are divided at random: ten are cured in a moist room and the ten **others** in the field. The strengths look normal, but the field-cured standard deviation is twice the moist-room one. Which test compares the mean strengths?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [2],
+      "hints": ["", "This test uses one common spread for both groups. Compare the two standard deviations first.", "", "Each cylinder is cured in one way and tested once, and none has a partner in the other group.", "", "", "", ""],
       "explanation": "Independent samples (different cylinders in each group, chosen at random, so no pairs), σ unknown, normal data, and clearly unequal spreads (an SD twice the other is a variance ratio of 4, above the course's 2 to 3). Welch's t-test does not assume equal variances; the pooled test does."
     }
   ]

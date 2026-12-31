@@ -40,7 +40,7 @@ A genome-wide study tests **hundreds of thousands** of genetic markers, each for
 - **Bonferroni**: test each at α/m. With m = 500,000, that is 10⁻⁷ (genome-wide studies use **5 × 10⁻⁸**). Safe, but it misses many real effects.
 - The **false discovery rate** (FDR; Benjamini and Hochberg, 1995): control the expected **share of false discoveries among the discoveries**, say 5 %, rather than the chance of any false one.
 
-**The Benjamini–Hochberg procedure.** Sort the m p-values, p₍₁₎ ≤ p₍₂₎ ≤ … ≤ p₍ₘ₎. Find the largest k with p₍ₖ₎ ≤ (k/m)·q, and call the first k discoveries.
+**The Benjamini–Hochberg procedure.** Sort the m p-values, p₍₁₎ ≤ p₍₂₎ ≤ … ≤ p₍ₘ₎. Find the largest k with p₍ₖ₎ ≤ (k/m)·q, and call the first k discoveries. This keeps the false discovery rate at q or below when the tests are independent (or tend to go up and down together). When there are no discoveries, the share of false ones counts as 0.
 
 Ten genes, q = 0.05 (illustrative p-values):
 
@@ -70,7 +70,7 @@ obs <- c(298, 489, 213); p <- (2*298 + 489) / 2000
 e <- 1000 * c(p^2, 2*p*(1-p), (1-p)^2)
 x2 <- sum((obs - e)^2 / e); pchisq(x2, df = 1, lower.tail = FALSE)
 pvals <- c(0.0002, 0.003, 0.011, 0.04, 0.2)          # your p-values
-p.adjust(pvals, method = "BH") < 0.05
+p.adjust(pvals, method = "BH") <= 0.05
 ```
 
 [[code: st.m19.genetics.eg]]
@@ -87,7 +87,7 @@ On the **Exercise** tab, 400 plants genotyped: test Hardy–Weinberg equilibrium
 
 [[example: Many genes tested at once]]
 
-A simulation: **20 tests**, each of a gene with no real effect, at α = 0.05. In **644 of 1,000** simulated studies at least one gene came out "significant" (theory: 1 − 0.95²⁰ = 0.64). This is the **familywise** error that Bonferroni controls; the false discovery rate on the Learn page is the gentler aim of keeping the *share* of false findings small.
+A simulation: **20 independent tests**, each of a gene with no real effect, at α = 0.05. In **644 of 1,000** simulated studies at least one gene came out "significant" (theory: 1 − 0.95²⁰ = 0.64). This is the **familywise** error that Bonferroni controls; the false discovery rate on the Learn page is the gentler aim of keeping the *share* of false findings small.
 
 1. **Move the number of tests to 100.** Nearly every study now "finds" something: about 99 %.
 2. **Move α to 0.0025** (Bonferroni for 20 tests, 0.05/20) with 20 tests. The chance of any false discovery falls back to about 5 %.

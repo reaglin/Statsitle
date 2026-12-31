@@ -13,7 +13,7 @@ title: Asset pricing: portfolios, beta and the CAPM
 | CAPM (Sharpe, 1964) | E[Rᵢ − R_f] = βᵢ E[R_m − R_f] |
 | Beta | βᵢ = Cov(Rᵢ, R_m)/Var(R_m): the slope of the regression of Rᵢ − R_f on R_m − R_f (item 11.2) |
 | Alpha | the intercept of that regression; CAPM says 0 |
-| Systematic share of risk | R² of that regression; 1 − R² is diversifiable |
+| Systematic share of risk | R² of that regression; 1 − R² is not explained by the market (mostly company-specific, which can be diversified away) |
 
 **Diversification:** with ρ < 1 the portfolio's SD is less than the weighted average of the SDs; company-specific risk
 cancels across many holdings, market risk does not.

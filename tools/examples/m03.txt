@@ -1,0 +1,1 @@
+Prior probability :: If 1 % of parts are faulty, the prior probability of a fault is 0.01; after an alarm from a test that flags 95 % of faulty parts and 4 % of good ones, it is 0.19.

@@ -16,7 +16,9 @@ Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve
 
 ## Analysis of variance
 Also: ANOVA
-A test of whether the means of three or more groups differ, made by comparing the variation between the groups with the variation within them.
+A method that splits the variation in the data into parts and compares them with an F-test. Most often it tests whether the means of three or more groups differ, by comparing the variation between the groups with the variation within them. In regression it compares what the model explains with what is left over.
+
+Example: To compare the mean life of four battery brands, 10 batteries each, an analysis of variance uses one F test with 3 and 36 degrees of freedom instead of six t-tests.
 
 Picture: term-anova-spread; says Brackets compare the range of eight observations in group A with the distance between the lowest and highest group means, and a dashed line marks the overall mean.; credit Drawn by a program from calculated values
 
@@ -38,15 +40,21 @@ Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, w
 ## Central limit theorem
 The rule that the sampling distribution of the sample mean is close to normal for a large enough sample, whatever the shape of the population (as long as its variance is finite), with standard error σ/√n for independent values.
 
+Example: Single service times at a counter are skewed, but by the central limit theorem the mean of 100 independent times is usually close to normal.
+
 Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
 ## Chi-square test
 Also: chi-square tests, chi-squared test
 A test that compares counts with the counts expected: goodness of fit to stated proportions, or independence in a table of counts. (Another chi-square test, on normal measurements, tests one variance.)
 
+Example: To see whether the choice of lunch depends on the shift, a chi-square test compares the number of each meal sold on each shift with the numbers expected if the shift made no difference.
+
 ## Coefficient of determination
 Also: R², R-squared
 The share of the variation in the response that a regression explains, from 0 (none) to 1 (all of it).
+
+Example: If a line for the sag of a cable against temperature has R² = 0.81, temperature explains 81 % of the variation in the sag.
 
 Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
@@ -68,11 +76,15 @@ Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence in
 Also: confidence levels
 The share of samples whose interval would contain the true value, such as 95 %: 1 − α.
 
+Example: With a confidence level of 90 %, about 90 of every 100 intervals made from repeated samples contain the true mean, and about 10 miss it.
+
 Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence intervals contain the true mean of 50, and the dashed interval falls entirely below it.; credit Drawn by a program from calculated values
 
 ## Continuous distribution
 Also: continuous distributions, continuous random variable, continuous random variables
 A model for a quantity that can take any value in a range, such as a length or a time; probabilities are areas under its density.
+
+Example: The length of a cut pipe has a continuous distribution, because it can be 2.001 m, 2.0013 m or any value between; the number of pipes cut in a day does not.
 
 Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the shaded area of 0.841 under the normal density to the point (1, 0.841) on the cumulative curve.; credit Drawn by a program from calculated values
 
@@ -80,11 +92,15 @@ Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the s
 Also: correlation coefficient, Pearson correlation
 A number from −1 to 1 that says how closely two measurements follow a straight line together; it does not say that one causes the other.
 
+Example: The length and the weight of bars cut from the same steel rod have a correlation close to 1, because longer bars weigh more in nearly the same proportion.
+
 Picture: term-correlation-panels; says Four sets of 40 points show correlations of 0.95, 0.50, 0.00, and −0.90 in reading order.; credit Drawn by a program from calculated values
 
 ## Critical value
 Also: critical values
-The value of a test statistic at the edge of the rejection region, from the test's distribution and α.
+The value of z, t or another distribution that cuts off a chosen tail area. In a test it marks the edge of the rejection region for α; in a confidence interval it multiplies the standard error.
+
+Example: For a two-sided z-test at α = 0.05 the critical values are −1.960 and 1.960, so z = 2.3 is in the rejection region; a 95 % z interval uses the same 1.960.
 
 Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
@@ -92,11 +108,15 @@ Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve
 Also: CDF
 The probability that a random variable is at most x, P(X ≤ x), for every x.
 
+Example: For one roll of a fair die, the cumulative distribution function at 4 is P(X ≤ 4) = 4/6 = 0.667.
+
 Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the shaded area of 0.841 under the normal density to the point (1, 0.841) on the cumulative curve.; credit Drawn by a program from calculated values
 
 ## Degrees of freedom
 Also: df
 The number of values free to vary once the estimates in a statistic are fixed, such as n − 1 for a sample variance; it picks which t, χ² or F distribution to use.
+
+Example: The sample variance of 12 rod lengths has 11 degrees of freedom: the distances from the mean add to zero, so 11 of them fix the last one.
 
 Picture: term-t-and-normal; says The t curve with 2 degrees of freedom has a lower peak and heavier tails than the t curve with 10 degrees of freedom and the standard normal curve.; credit Drawn by a program from calculated values
 
@@ -104,27 +124,39 @@ Picture: term-t-and-normal; says The t curve with 2 degrees of freedom has a low
 Also: discrete distributions, discrete random variable, discrete random variables
 A model for a count, such as defects in a batch, that gives the probability of each value.
 
+Example: The number of rainy days next weekend can be 0, 1 or 2; the probabilities 0.5, 0.3 and 0.2 make a valid discrete distribution, because none is negative and they add to 1.
+
 Picture: term-binomial-and-poisson; says On the same probability scale, the binomial bars peak at 3 and the Poisson bars peak equally at 2 and 3.; credit Drawn by a program from calculated values
 
 ## Effect size
 How big a difference is, apart from whether it is statistically significant: the difference in means itself, or Cohen's d (the difference divided by the standard deviation).
 
+Example: If a new nozzle cuts the mean cycle time from 60 to 57 seconds, the effect size is 3 seconds, whether p is 0.04 or 0.0001.
+
 ## Expected value
 Also: expected values
 The long-run average of a random variable, the population mean. For a discrete variable, multiply each value by its probability and add; for a continuous one, integrate x times the density.
 
+Example: A raffle ticket that wins $100 with probability 0.02, and nothing otherwise, has an expected value of $2, although no ticket pays $2.
+
 ## Exponential distribution
 The continuous distribution of the time between events of a Poisson process (independent events at a constant average rate λ), with mean 1/λ; it has no memory.
+
+Example: If power cuts come at random and independently, at a steady average of one in 50 days, the wait for the next one follows an exponential distribution, and it is 10 days or less with probability 0.181.
 
 ## F-test
 Also: F test, F statistic
 A test that compares two variances (or, in ANOVA and regression, two mean squares) by their ratio.
+
+Example: If 16 shafts from one lathe have a variance of 0.0009 mm² and 16 from another have 0.0003 mm², an F-test compares them with F = 3.0 on 15 and 15 degrees of freedom.
 
 Picture: term-anova-spread; says Brackets compare the range of eight observations in group A with the distance between the lowest and highest group means, and a dashed line marks the overall mean.; credit Drawn by a program from calculated values
 
 ## Factorial design
 Also: factorial designs, factorial experiment
 An experiment that runs every combination of the levels of two or more factors, so their interactions can be seen.
+
+Example: Two temperatures, two pressures and two times make a factorial design of 2 × 2 × 2 = 8 combinations.
 
 Picture: term-interaction-lines; says As factor A goes from low to high, the two levels of factor B give parallel lines without interaction and crossing lines with interaction.; credit Drawn by a program from calculated values
 
@@ -147,6 +179,8 @@ Picture: term-p-value-area; says Under the null hypothesis, the shaded area to t
 ## Independent events
 Two events where knowing one happened does not change the probability of the other: P(A and B) = P(A)·P(B).
 
+Example: Two tosses of a fair coin are independent events, so the chance of two heads is 0.5 × 0.5 = 0.25.
+
 ## Interquartile range
 Also: IQR
 The spread of the middle half of the data: the third quartile minus the first.
@@ -158,9 +192,13 @@ Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, w
 ## Kurtosis
 How heavy the tails of a distribution are compared with a normal distribution.
 
+Example: Travel times on a road that is now and then blocked by a crash have a high kurtosis: more trips are far from the mean than a normal distribution would give.
+
 ## Least squares
 Also: least-squares, ordinary least squares, OLS
 The way regression chooses its line: the one that makes the sum of the squared residuals as small as possible.
+
+Example: For the same five points, one line has squared misses that add to 2.00 and another has 1.10; least squares chooses the line with the smallest possible sum.
 
 Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
@@ -175,11 +213,15 @@ Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve
 ## Margin of error
 The half-width of a confidence interval: how far the estimate may be from the true value at the stated confidence.
 
+Example: If the mean travel time is 48 minutes and the confidence interval is 45 to 51 minutes, the margin of error is 3 minutes.
+
 Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence intervals contain the true mean of 50, and the dashed interval falls entirely below it.; credit Drawn by a program from calculated values
 
 ## Sample mean
 Also: sample means, arithmetic mean, average
 The sum of the values divided by how many there are; the balance point of the data.
+
+Example: Five cars stayed 40, 55, 60, 70 and 75 minutes in a parking garage; their sample mean is 300 / 5 = 60 minutes.
 
 Picture: term-mean-median-mode-skew; says On a right-skewed lognormal curve the mode is 0.70, the median is 1.00, and the mean is 1.20.; credit Drawn by a program from calculated values
 
@@ -202,9 +244,13 @@ Picture: term-mean-median-mode-skew; says On a right-skewed lognormal curve the 
 Also: multiple linear regression
 A regression with two or more predictors, each with its own coefficient.
 
+Example: A model that predicts the noise of a fan from its speed and its blade angle, each with its own coefficient, is a multiple regression.
+
 ## Nonparametric test
 Also: nonparametric tests, nonparametric
 A test that does not assume that the population follows a named family of distributions, such as the normal. It usually works with ranks or signs (Mann–Whitney, Wilcoxon, Kruskal–Wallis).
+
+Example: To compare the skewed repair costs of 7 pumps with those of 9 others, a nonparametric test such as Mann–Whitney ranks all 16 costs and works with the ranks.
 
 ## Normal distribution
 Also: normal distributions, Gaussian distribution, bell curve
@@ -242,6 +288,8 @@ Picture: term-p-value-area; says Under the null hypothesis, the shaded area to t
 Also: paired data, paired t-test, paired t test
 Two samples in which each value of one belongs with one value of the other: the same unit measured twice, two matched units, or a natural pair. Analyze the differences, not two separate samples.
 
+Example: Twelve filters weighed before and after use give paired samples, so the test looks at the 12 differences in mass.
+
 ## Parameter
 Also: parameters
 A number that describes a whole population, such as μ or σ; it is estimated from a sample by a statistic.
@@ -259,7 +307,7 @@ Example: If the 95th percentile of the response times is 1.8 seconds, 95 of ever
 Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
 
 ## Poisson distribution
-The discrete distribution of the number of events in a fixed interval when they happen independently at a steady rate λ; its mean and variance are both λ.
+The discrete distribution of the number of events in a fixed interval when they happen independently at a steady rate. Its mean and its variance are both λ, the average number in that interval (the rate times the length of the interval).
 
 Example: Calls to a help desk that come at random, 3 an hour on average, follow a Poisson distribution; an hour with no call has probability 0.0498.
 
@@ -282,17 +330,23 @@ Example: To judge a shipment of 10,000 bolts, the population is all 10,000, not 
 Also: statistical power
 The probability that a test rejects a false null hypothesis: 1 − β. It grows with the sample size and the size of the effect.
 
+Example: If the power of a test is 0.80 for a shift of 5 kPa, the test would find a true shift of that size in about 80 of every 100 repeated studies.
+
 Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
 ## Prediction interval
 Also: prediction intervals
 A range that will contain one new observation with a stated probability; wider than the confidence interval for the mean.
 
+Example: For one new pump at 50 % load, a line may give a 95 % prediction interval of 35 to 45 kW, while the confidence interval for the mean of such pumps is only 39 to 41 kW.
+
 Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
 ## Probability density function
 Also: density function
 The curve of a continuous distribution; the probability of a range is the area under it.
+
+Example: If a drying time is equally likely anywhere from 0 to 5 hours, its probability density function is flat at 0.2 per hour, and the area over the first 2 hours is 0.4.
 
 Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the shaded area of 0.841 under the normal density to the point (1, 0.841) on the cumulative curve.; credit Drawn by a program from calculated values
 
@@ -304,13 +358,17 @@ Example: The number of faulty chips in a sample of 20 is a random variable: it c
 
 ## Regression
 Also: linear regression, simple linear regression, regression line
-A model that predicts a response from one or more predictors, fitted by least squares.
+A model that predicts a response from one or more predictors. A linear regression is usually fitted by least squares, and a logistic regression by maximum likelihood.
+
+Example: A regression of a spring's length on its load gives length = 60 + 0.25 × load, in mm and N, so the predicted length at 20 N is 65 mm.
 
 Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
 ## Residual
 Also: residuals
 An observed value minus the value the model predicts for it. Their pattern shows whether the model fits.
+
+Example: A line predicts that a fan draws 18.2 kW, and it is measured at 17.5 kW, so the residual is 17.5 − 18.2 = −0.7 kW.
 
 Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
@@ -323,6 +381,8 @@ Example: Twenty cylinders cast while a bridge deck is poured are a sample of the
 ## Sampling distribution
 Also: sampling distributions
 The distribution of a statistic, such as the sample mean, over all the samples that could be taken.
+
+Example: Weigh 5 apples from a large crate and write down their mean; the means of all the samples of 5 that you could take form the sampling distribution of the mean.
 
 Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
@@ -346,6 +406,8 @@ Picture: term-normal-rule; says The shaded normal curve contains about 68%, 95%,
 Also: standard errors, SE
 The standard deviation of a statistic over repeated samples, such as σ/√n for the mean of n independent values: how much the estimate wobbles.
 
+Example: If single temperature readings have σ = 6 °C, the mean of 36 independent readings has a standard error of 6/√36 = 1 °C.
+
 Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
 ## Statistic
@@ -358,11 +420,15 @@ Example: The mean of 20 tested cylinders, x̄ = 32.3 MPa, is a statistic; anothe
 Also: t distribution, Student's t
 The bell-shaped distribution, wider than the normal, used when σ is estimated by s; its shape depends on the degrees of freedom.
 
+Example: A 95 % interval from 7 readings and their own s uses the t-distribution with 6 degrees of freedom: its critical value is 2.447, not the normal curve's 1.960.
+
 Picture: term-t-and-normal; says The t curve with 2 degrees of freedom has a lower peak and heavier tails than the t curve with 10 degrees of freedom and the standard normal curve.; credit Drawn by a program from calculated values
 
 ## t-test
 Also: t-tests, t test, t tests
-A test of means that uses the t-distribution because σ is estimated from the data.
+A test that measures how far an estimate, such as a mean, a difference of means or a regression slope, is from its value under the null hypothesis, in standard errors. It uses the t-distribution because σ is estimated from the data.
+
+Example: To compare the mean life of 8 belts from one maker with 8 from another, when σ is not known, an engineer uses a two-sample t-test.
 
 ## Test statistic
 Also: test statistics
@@ -376,16 +442,22 @@ Picture: term-p-value-area; says Under the null hypothesis, the shaded area to t
 Also: Type I errors
 Rejecting a null hypothesis that is true: a false alarm. Its probability is α, the level you chose (close to α when the test uses an approximation).
 
+Example: A water filter works as it should, but a test says that it does not, and the crew replaces it for nothing: that is a Type I error.
+
 Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
 ## Type II error
 Also: Type II errors
 Failing to reject a null hypothesis that is false: a missed effect. Its probability is β.
 
+Example: A batch of bricks is too weak, but the test does not show it, and the bricks go to the building site: that is a Type II error.
+
 Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
 ## Uniform distribution
 A distribution that is flat over a range: intervals of the same length inside the range have the same probability.
+
+Example: A leak that is equally likely anywhere along a 6 m pipe has a uniform distribution, so the chance that it is in the first 1.5 m is 0.25.
 
 ## Variance
 Also: variances, sample variance
@@ -395,6 +467,8 @@ Example: Slumps of 75, 80, 85, 90 and 95 mm have a variance of 62.5 mm²; its sq
 
 ## Weibull distribution
 The flexible continuous distribution of lifetimes and strengths, set by a shape β and a scale η; used in reliability.
+
+Example: If the life of a saw blade follows a Weibull distribution with β = 2.5 and η = 40 hours, 63.2 % of the blades are worn out by 40 hours.
 
 ## z-score
 Also: z-scores, z score, standardized value
@@ -407,122 +481,186 @@ Picture: term-normal-rule; says The shaded normal curve contains about 68%, 95%,
 ## Econometrics
 Regression and the other methods of statistics applied to economic data, which are usually observational rather than from experiments.
 
+Example: Using the wages and years of schooling of 5,000 workers to estimate how much pay goes up with a year of school is econometrics.
+
 ## Price elasticity of demand
 Also: elasticity, elasticities, price elasticity
 The percentage change in the quantity bought for a 1 % change in price; the slope of a log–log regression of quantity on price. Below −1 is elastic, between −1 and 0 inelastic.
+
+Example: If a 1 % higher bus fare loses 0.3 % of the passengers, the price elasticity of demand is −0.3, which is inelastic.
 
 ## Omitted-variable bias
 Also: omitted variable, omitted variables
 The bias in a regression slope when a variable that affects y and moves with x is left out of the model, so x gets the credit for it.
 
+Example: A regression of house price on the number of bathrooms alone has omitted-variable bias: bigger houses have more bathrooms, so the bathrooms get the credit for size.
+
 ## Time series
 A quantity measured at regular times (monthly sales, yearly rainfall), usually made of a trend, a seasonal pattern and noise.
+
+Example: The number of passengers at an airport in each month from 2015 to 2024 is a time series with 120 values.
 
 ## Seasonality
 Also: seasonal pattern, seasonal index
 A pattern in a time series that repeats every year, such as more heating in winter.
 
+Example: A swimming pool that sells twice as many tickets every July as every April shows seasonality.
+
 ## Moving average
 Also: moving averages
 The average of the last k values of a time series, recalculated each period; it smooths out noise and, with k a full year, the season.
 
+Example: For weekly sales of 90, 110, 100 and 120, the four-week moving average is 105.
+
 ## Exponential smoothing
 A forecast whose level is a weighted average of the newest value and the previous level, Lₜ = α yₜ + (1 − α) Lₜ₋₁.
+
+Example: With α = 0.5, an old level of 100 and a new value of 150, exponential smoothing gives the new level 0.5 × 150 + 0.5 × 100 = 125.
 
 ## Price index
 Also: consumer price index, CPI
 The cost of a fixed basket of goods and services relative to a base period set to 100; its percentage change is inflation.
 
+Example: If a basket of goods cost $400 in the base year and costs $460 now, the price index is 115.
+
 ## Inflation
 Also: inflation rate
 The percentage rise in a price index over a period, usually a year.
 
+Example: If a price index goes from 115.0 to 118.0 in a year, inflation is 3.0 / 115.0 = 2.6 %.
+
 ## Taylor rule
 A description of a central bank's policy rate as a linear function of inflation and the output gap, i = 1 + 1.5π + 0.5y in Taylor's 1993 form.
 
+Example: With inflation at 3 % and output 1 % below its potential, the Taylor rule gives 1 + 1.5 × 3 − 0.5 × 1 = 5.0 %.
+
 ## Output gap
 How far an economy's output is above or below its sustainable (potential) level, as a percentage of potential output.
+
+Example: If an economy could produce $500 billion a year without strain and produces $490 billion, its output gap is −2 %.
 
 ## Value at Risk
 Also: VaR
 The loss that will not be exceeded with a stated probability over a stated time; the lower quantile of the change in value, read as a loss.
 
+Example: A one-day 99 % Value at Risk of $2 million means that a loss larger than $2 million is expected on about one day in 100.
+
 ## Expected shortfall
 The average loss on the bad days beyond the Value at Risk.
 
+Example: If the five days worse than the Value at Risk lost 3, 3, 4, 5 and 10 million dollars, the expected shortfall is estimated as their mean, $5 million.
+
 ## Diversification
 Lowering a portfolio's risk by holding assets that do not always move together, so some of their ups and downs cancel.
+
+Example: A farmer who grows wheat, apples and potatoes uses diversification: a year that is bad for one crop is often not bad for all three.
 
 ## Beta (finance)
 Also: CAPM beta, market beta
 The slope of the regression of an asset's excess return on the market's: how much it moves when the market moves 1 %.
 
+Example: A stock with a beta of 0.5 is expected to fall by about 2 % from market movement when the market's excess return is −4 %.
+
 ## Capital asset pricing model
 Also: CAPM
 The model in which an asset's expected excess return is its beta times the market's expected excess return.
+
+Example: If the market's expected excess return is 6 % a year, the capital asset pricing model gives a stock with a beta of 1.5 an expected excess return of 9 %.
 
 ## Conversion rate
 Also: conversion rates
 The share of visitors or customers who take the action wanted, such as buying.
 
+Example: If 45 of 1,500 visitors to a web shop buy something, the conversion rate is 3 %.
+
 ## A/B test
 Also: A/B tests, A/B testing
-An experiment that shows two versions (A and B) to randomly chosen customers and compares an outcome, often with a test of two proportions.
+An experiment that decides at random which of two versions (A or B) each customer sees, and compares an outcome between the two groups, often with a test of two proportions.
+
+Example: In an A/B test, half of an app's users, chosen at random, see a green button and half see a blue one, and the shares that press it are compared.
 
 ## Clinical trial
-Also: clinical trials, randomised trial, randomized trial
-An experiment on patients that compares a treatment with a control, assigning patients at random.
+Also: clinical trials, randomized trial
+A planned study that gives people a treatment and measures what it does to their health. In a randomized trial, chance decides who gets the treatment and who is in the control group.
 
-## Randomisation
-Also: randomization, randomised, randomized
+Example: In a clinical trial of a migraine tablet, 300 patients are put into two groups of 150 at random, and one group gets a placebo.
+
+## Randomization
+Also: randomized
 Assigning units to groups by chance, so the groups differ only by chance in everything except the treatment.
+
+Example: With randomization, a computer's random numbers decide which of two dressings each patient gets, and the nurse has no say in it.
 
 ## Blinding
 Also: double-blind, single-blind
 Keeping patients (and in a double-blind trial their doctors and assessors) from knowing which treatment each patient gets.
 
+Example: With blinding, the doctor who measures how well the skin has healed does not know which cream the patient used.
+
 ## Placebo
 A dummy treatment given to a control group, so that the comparison is not distorted by expectations.
+
+Example: A tablet with the same look and taste as the medicine, but with no active substance, is a placebo.
 
 ## Number needed to treat
 Also: NNT
 The number of patients who must be treated for one more to benefit: 1 divided by the absolute risk difference.
 
+Example: If a drug lowers the risk of a heart attack from 5 % to 4 %, the number needed to treat is 1 / 0.01 = 100.
+
 ## Prevalence
 The share of a population that has a condition at a given time.
 
+Example: If 90 of 1,500 students have asthma today, the prevalence is 6 %.
+
 ## Incidence
 The share of people free of a condition who develop it over a stated period.
+
+Example: If 20 of 800 healthy workers develop a skin rash during a year, the incidence is 2.5 % a year.
 
 ## Relative risk
 Also: risk ratio
 The risk of a disease among the exposed divided by the risk among the unexposed.
 
+Example: If 9 % of night workers and 5 % of day workers develop an ulcer, the relative risk for night work is 1.8.
+
 ## Odds ratio
 Also: odds ratios
 The odds of disease among the exposed divided by the odds among the unexposed, (a·d)/(b·c) in a 2 × 2 table; close to the relative risk for a rare disease.
+
+Example: If 20 of 100 exposed people and 10 of 100 others fall ill, the odds ratio is (20 × 90) / (80 × 10) = 2.25, while the relative risk is 2.
 
 ## Cohort study
 Also: cohort studies, cohort
 An observational study that follows exposed and unexposed people forward in time and counts who develops the disease.
 
+Example: A cohort study follows 2,000 welders and 2,000 office workers for 15 years, and counts who develops lung disease.
+
 ## Case-control study
 Also: case-control studies
 An observational study that compares the past exposure of people with a disease (cases) and similar people without it (controls).
 
+Example: A case-control study asks 100 people with a rare eye disease and 200 without it whether they ever worked with a laser.
+
 ## Confounder
 Also: confounding, confounders
-A third variable related to both the exposure and the outcome, which can make an association look stronger or weaker than it is.
+A third variable that affects the outcome and goes together with the exposure, but is not a result of it. It can make an association look stronger or weaker than it is.
+
+Example: Children with bigger feet read better; age is a confounder, because older children have bigger feet and have had more years of reading.
 
 Picture: term-simpsons-paradox; says Each group of ten points slopes upward, while the dashed line fitted to all thirty points slopes downward.; credit Drawn by a program from calculated values
 
 ## Sensitivity
 The share of people with a condition whom a test correctly flags as positive.
 
+Example: If a test is positive for 45 of 50 patients who have the infection, its sensitivity is 90 %.
+
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## Specificity
 The share of people without a condition whom a test correctly clears as negative.
+
+Example: If a test is negative for 190 of 200 people who do not have the infection, its specificity is 95 %.
 
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
@@ -530,15 +668,21 @@ Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false
 Also: PPV, predictive value
 The probability that a person with a positive test has the condition; it depends on the prevalence (Bayes' rule).
 
+Example: If 60 people test positive and 45 of them have the infection, the positive predictive value is 45 / 60 = 75 %.
+
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## ROC curve
 Also: ROC, area under the ROC curve, AUC
 A plot of sensitivity against 1 − specificity for every cut-off of a test; the area under it measures how well the test separates the groups.
 
+Example: A cut-off that finds 80 % of the sick people and flags 10 % of the healthy ones is the point (0.10, 0.80) on the ROC curve.
+
 ## Survival function
 Also: survival curve
 S(t) = P(T > t), the share still free of the event at time t.
+
+Example: If 80 % of the pacemaker batteries still work after 5 years, the survival function there is S(5) = 0.80.
 
 Picture: term-survival-curves; says The estimated surviving share reaches zero for B at month 20 and remains at 0.40 for A at month 24, with ticks showing censoring.; credit Drawn by a program from calculated values
 
@@ -546,9 +690,13 @@ Picture: term-survival-curves; says The estimated surviving share reaches zero f
 Also: hazard rate
 The rate at which the event happens at time t among those who have not yet had it.
 
+Example: The hazard of a tire rises with use: among tires still on the road, the worn ones fail at a higher rate than the new ones.
+
 ## Censoring
 Also: censored
 Knowing only part of a value: that a time to an event is longer than the follow-up (the study ended or the subject left first), or, for a value below a detection limit, only that it is smaller.
+
+Example: A patient who moves away after 14 months without a relapse has a time of 14+ months; this is censoring, because the time to relapse is only known to be longer.
 
 Picture: term-survival-curves; says The estimated surviving share reaches zero for B at month 20 and remains at 0.40 for A at month 24, with ticks showing censoring.; credit Drawn by a program from calculated values
 
@@ -556,135 +704,205 @@ Picture: term-survival-curves; says The estimated surviving share reaches zero f
 Also: Kaplan–Meier, Kaplan-Meier
 The step-shaped estimate of a survival function from data with censoring, multiplying (1 − events/at risk) at each event time.
 
+Example: If 1 of 5 patients at risk relapses at the first event, the Kaplan–Meier estimate drops from 1 to 0.80; if 1 of the remaining 4 relapses next, it drops to 0.60.
+
 Picture: term-survival-curves; says The estimated surviving share reaches zero for B at month 20 and remains at 0.40 for A at month 24, with ticks showing censoring.; credit Drawn by a program from calculated values
 
 ## Hardy–Weinberg equilibrium
 Also: Hardy–Weinberg, Hardy-Weinberg
 The genotype proportions p², 2pq and q² expected for a gene with allele frequencies p and q in a randomly mating population.
 
+Example: If the frequency of allele A is 0.7, Hardy–Weinberg equilibrium predicts 49 % AA, 42 % Aa and 9 % aa.
+
 ## False discovery rate
 Also: FDR, Benjamini–Hochberg
-The expected share of false positives among the results declared significant; controlled by the Benjamini–Hochberg procedure.
+The expected share of false positives among the results declared significant; the Benjamini–Hochberg procedure keeps it below a chosen level when the tests are independent.
+
+Example: If a method holds the false discovery rate at 5 % and reports 200 genes, at most about 10 of them are expected to be false, on average.
 
 ## LD50
 Also: EC50, median lethal dose
 The dose (LD50) or concentration (EC50) at which half of those exposed respond; 10^(−b₀/b₁) from a logit line on log dose.
 
+Example: If half of the rats die at a dose of 300 mg per kg of body weight, the LD50 is 300 mg/kg.
+
 ## Logit
 Also: logits, log-odds
 ln(p/(1 − p)), which turns a probability between 0 and 1 into a number on the whole line.
+
+Example: For a share of 0.80, the logit is ln(0.80 / 0.20) = 1.39; for 0.20 it is −1.39, and for 0.50 it is 0.
 
 ## Annual maximum
 Also: annual maxima, annual peak, annual peaks
 The largest value of a quantity (flow, rainfall) in each year; the data of a frequency analysis.
 
+Example: If the highest flows of the storms in one year were 120, 310 and 95 m³/s, the annual maximum for that year is 310 m³/s.
+
 ## Exceedance probability
 The chance that a year's maximum exceeds a given value, P(X > x); the reciprocal of the return period.
+
+Example: If a flow of 500 m³/s has an exceedance probability of 0.02, there is a 2 % chance in any year that the largest flow is above it.
 
 ## Return period
 Also: recurrence interval, 100-year flood
 The average time between exceedances of a value, T = 1/p for annual exceedance probability p; the 100-year flood has a 1 % chance every year.
 
+Example: A rainfall with a 1 in 5 chance of being exceeded in any year has a return period of 5 years, but it can still be exceeded two years in a row.
+
 ## Frequency factor
 Also: frequency factors
 K_T in Q_T = x̄ + K_T·s, which turns the mean and standard deviation of annual maxima into the T-year value for a chosen distribution.
+
+Example: With a mean of 60 mm, a standard deviation of 18 mm and a Gumbel frequency factor of 2.592, the 50-year rainfall is 60 + 2.592 × 18 = 106.7 mm.
 
 ## Gumbel distribution
 Also: Gumbel, extreme value type I
 A distribution of annual maxima often used for floods and rainfall, with K₁₀₀ = 3.137.
 
+Example: With yearly maxima that have a mean of 40 mm and a standard deviation of 10 mm, the Gumbel distribution gives a 25-year value of 40 + 2.044 × 10 = 60.4 mm.
+
 ## Log-Pearson Type III
 Also: log-Pearson III, LP3
 The distribution of flood peaks whose logarithms follow a Pearson Type III distribution; the US standard for flood frequency (Bulletin 17C).
+
+Example: To use log-Pearson Type III, an engineer takes the logarithm of each year's peak flow, and then finds the mean, the standard deviation and the skew of the logarithms.
 
 ## Mann–Kendall test
 Also: Mann–Kendall, Mann-Kendall
 A test for a trend that counts rising and falling pairs of values over time, S = Σ sign(xⱼ − xᵢ), without assuming normality.
 
+Example: For the yearly values 2, 4 and 3, two pairs rise and one falls, so the Mann–Kendall test starts from S = 2 − 1 = 1.
+
 ## Sen's slope
 The median of the slopes between every pair of points in a series; a trend estimate robust to unusual values.
+
+Example: For the yearly values 1, 2 and 9, the slopes between the pairs are 1, 7 and 4, so Sen's slope is their median, 4 a year.
 
 ## Stationarity
 Also: stationary
 The assumption that a quantity's distribution does not change over time.
 
+Example: A pump's vibration readings show stationarity while their distribution stays the same from week to week; a slow rise as a bearing wears breaks it.
+
 ## Lognormal distribution
 Also: lognormal, log-normal
 A distribution whose logarithm is normal; positive and right-skewed, typical of concentrations and flood peaks.
 
+Example: Grain sizes in crushed rock often follow a lognormal distribution: most grains are small, a few are large, and a histogram of their logarithms is close to a bell.
+
 ## Geometric mean
 The exponential of the mean of the logarithms; the median of a lognormal distribution.
+
+Example: The geometric mean of 2, 4 and 32 µg/L is (2 × 4 × 32)^(1/3) = 6.35 µg/L, while the arithmetic mean is 12.7 µg/L.
 
 ## Detection limit
 Also: detection limits, censored value
 The lowest concentration a laboratory can measure reliably; values below it are reported as "less than" the limit.
 
+Example: If a laboratory's detection limit for lead is 1 µg/L, a sample with less than that is reported as "< 1 µg/L" and not as 0.
+
 ## Inverse distance weighting
 Also: IDW
 Interpolation as a weighted average of measured values with weights 1/d², so nearer points count more.
+
+Example: With inverse distance weighting, a borehole 0.5 km away gets the weight 1 / 0.5² = 4, and one 2 km away gets 1 / 2² = 0.25.
 
 ## Variogram
 Also: semivariance, semivariogram
 The semivariance γ(h) of a spatial quantity plotted against separation distance h; its nugget, sill and range describe how alike nearby places are.
 
+Example: A variogram of rainfall can show that gauges 2 km apart differ little, while gauges 50 km apart differ as much as any two gauges in the state.
+
 ## Nugget
 The variogram's value as the distance goes to zero: measurement error and very short-range variation.
 
+Example: If a variogram's line meets the vertical axis at 0.5 m², the nugget is 0.5 m².
+
 ## Kriging
-Spatial interpolation with weights chosen from a fitted variogram, giving an estimate and its error at every point.
+Spatial interpolation with weights chosen from a fitted variogram, giving an estimate at every point and a measure of how uncertain it is.
+
+Example: Kriging of 40 soil samples gives a map of the copper in a field, and a second map of how uncertain each estimate is.
 
 ## Gutenberg–Richter law
 Also: Gutenberg–Richter, b-value
 log₁₀ N = a − b M: the yearly number of earthquakes of at least magnitude M falls tenfold for each magnitude when b = 1.
 
+Example: By the Gutenberg–Richter law with b = 1, a region with 50 earthquakes a year of magnitude 4 or more has about 5 a year of magnitude 5 or more.
+
 ## Mark–recapture
 Also: capture–recapture, Lincoln–Petersen
 Estimating a population size by marking animals, recatching a sample and counting the marked ones: N̂ = M·C/R.
+
+Example: If 40 beetles are marked, and 10 of the 50 caught a week later have a mark, mark–recapture estimates 40 × 50 / 10 = 200 beetles.
 
 ## Shannon index
 Also: Shannon diversity, diversity index
 H = −Σ pᵢ ln pᵢ, a measure of species diversity that grows with the number of species and their evenness.
 
+Example: Four species in equal numbers give a Shannon index of ln 4 = 1.39; if one species has 85 % of the animals and the others 5 % each, it is 0.59.
+
 ## Nonresponse bias
 Also: nonresponse
 The error when the people who answer a survey differ from those who do not; a larger sample does not remove it.
+
+Example: If busy people seldom answer a survey about free time, nonresponse bias makes the average free time look too high.
 
 ## Stratified sample
 Also: stratified sampling, stratification
 A sample taken separately from groups (strata) of the population, so that each group is represented.
 
+Example: To ask 200 of a college's students, a stratified sample takes 50 at random from each of the four years.
+
 ## Weighting
 Also: survey weights, weighted
 Counting some survey answers more than others so the sample's mix of groups matches the population's.
+
+Example: If men are half of the town but 40 % of the replies, weighting counts each man's answer 0.50 / 0.40 = 1.25 times.
 
 ## Likert scale
 Also: Likert item, Likert items, Likert
 A survey question with ordered answers (strongly disagree to strongly agree); several items are added into a scale score.
 
+Example: "The instructions were clear", answered from 1 (strongly disagree) to 5 (strongly agree), is one item of a Likert scale.
+
 ## Cronbach's alpha
 Also: Cronbach alpha, internal consistency
 A measure of how consistently the items of a scale measure the same thing; α = k/(k − 1)(1 − Σsᵢ²/s_total²).
+
+Example: Three items with variances that add to 3.0 and totals with a variance of 6.0 give a Cronbach's alpha of 3/2 × (1 − 3.0 / 6.0) = 0.75.
 
 ## Reliability
 Also: test–retest reliability
 For a part, the probability that it is still working at a given age, R(t) = P(T > t). For a measurement, how consistently it gives the same result for the same thing.
 
+Example: For a measurement: five judges who give the same dive 7.5, 7.5, 7.0, 7.5 and 7.5 show good reliability. For a part: a pump with a reliability of 0.95 at 1,000 hours is still running then in about 95 of 100 cases.
+
 ## Validity
 How well a measure measures what it claims to: content, criterion and construct validity.
+
+Example: A driving test done only on paper has weak validity: it measures what people know about driving, not how they drive.
 
 ## Ceiling effect
 Also: floor effect
 Many scores at the top (or bottom) of a scale, so it cannot show further change for them.
 
+Example: If most guests give a hotel 10 out of 10, a ceiling effect hides whether the new breakfast made them happier.
+
 ## Cohen's d
 Also: standardized mean difference
 The difference between two means in units of their pooled standard deviation; about 0.2 small, 0.5 medium, 0.8 large.
 
+Example: Two glues with mean strengths of 52 and 50 N and a pooled standard deviation of 4 N have a Cohen's d of 2 / 4 = 0.5.
+
 ## Reverse causation
 The association that arises because the supposed effect actually causes the supposed cause.
 
+Example: People who use a cane fall more often; that is probably reverse causation, because falls lead people to use a cane.
+
 ## Simpson's paradox
 An association that appears in every group but reverses (or vanishes) when the groups are combined, because their mix differs.
+
+Example: A new recipe scores better than the old one with trained cooks and with beginners but worse in total, because mostly beginners tried it: Simpson's paradox.
 
 Picture: term-simpsons-paradox; says Each group of ten points slopes upward, while the dashed line fitted to all thirty points slopes downward.; credit Drawn by a program from calculated values
 
@@ -692,55 +910,83 @@ Picture: term-simpsons-paradox; says Each group of ten points slopes upward, whi
 Also: norms, norming
 The large reference group whose scores give the mean and standard deviation against which later scores are compared.
 
+Example: The norm group of a hand-strength test may be 2,000 healthy adults aged 20 to 40, so it says little about a child's score.
+
 ## Standard score
 Also: standard scores, T-score
 A score rescaled from a z-score to a fixed mean and standard deviation, such as 100 and 15, or 50 and 10 (T-scores).
+
+Example: A z-score of 0.5 becomes a standard score of 55 on a scale with mean 50 and standard deviation 10.
 
 ## Standard error of measurement
 Also: SEM
 How far an observed test score may be from the person's true score: SD √(1 − reliability).
 
+Example: With a standard deviation of 10 and a reliability of 0.84, the standard error of measurement is 10 × √0.16 = 4 points.
+
 ## Factor analysis
 A method that finds a few underlying factors explaining the correlations among many items or tests.
+
+Example: A factor analysis of 20 questions about a job may find two factors, such as pay and the people at work.
 
 ## Replication crisis
 Also: replication, reproducibility
 The finding, from repeating published studies, that many results in psychology and other fields do not hold up.
 
+Example: In the replication crisis, researchers repeated 100 published psychology experiments and found a significant effect again in fewer than half.
+
 ## p-hacking
 Also: p hacking
 Trying many analyses (outcomes, exclusions, covariates, stopping times) and reporting the one with p < 0.05, which inflates false positives.
 
+Example: Testing a diet on weight, sleep, mood and blood pressure, and reporting only the one with p < 0.05, is p-hacking.
+
 ## Preregistration
-Also: preregistered, registered report
+Also: preregistered
 Publishing a study's hypotheses, sample size and analysis before collecting the data.
+
+Example: In a preregistration, a team writes down that it will test 80 people on one memory score with a two-sided t-test, before anyone is tested.
 
 ## Publication bias
 Also: file-drawer problem
 The tendency for significant results to be published and non-significant ones not, which biases the published record.
 
+Example: If ten studies of a vitamin find nothing and only the one that found something is printed, publication bias makes the vitamin look useful.
+
 ## Overfitting
 Also: overfit, overfits
 A model fitting the noise of its training data, so it predicts new data worse than a simpler model would.
+
+Example: A curve that passes through all ten points of a noisy calibration, and swings wildly between them, is a case of overfitting.
 
 ## Training set
 Also: training data, test set, test data
 The data a model is fitted to; the test set is data kept back to measure how well it predicts.
 
+Example: Of 60 pump tests, 45 drawn at random are the training set that the model is fitted to; the other 15 show how well it predicts.
+
 ## Cross-validation
 Also: k-fold cross-validation, leave-one-out
 Estimating a model's prediction error by fitting it on part of the data and predicting the rest, in turn, over several splits.
+
+Example: With 50 rows and 5 folds, cross-validation fits the model 5 times, each time to 40 rows, and predicts the 10 rows it left out.
 
 ## Root mean squared error
 Also: RMSE
 The square root of the mean squared difference between predicted and actual values.
 
+Example: If four predicted delivery times miss by 3, −1, 2 and −2 minutes, the root mean squared error is √(18 / 4) = 2.12 minutes.
+
 ## Data leakage
 Also: leakage
 Information about the outcome or the test cases slipping into a model's training, so its test error looks better than reality.
 
+Example: Predicting whether a machine will fail from a column "repair cost" is data leakage: the cost is known only after the failure.
+
 ## Confusion matrix
 The table of a classifier's predictions against the actual classes: true and false positives and negatives.
+
+Example: A confusion matrix for 100 photos may show 18 cats found, 2 cats missed, 5 dogs called cats and 75 dogs called dogs.
 
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
@@ -748,111 +994,173 @@ Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false
 Also: positive predictive value of a classifier
 The share of the cases a classifier flags that are really positive, TP/(TP + FP).
 
+Example: If a scanner flags 25 bags and 5 of them hold a forbidden item, its precision is 5 / 25 = 0.20.
+
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## Recall (classification)
 Also: recall of a classifier
 The share of the real positives a classifier catches, TP/(TP + FN); sensitivity.
 
+Example: If 8 bags hold a forbidden item and a scanner flags 6 of them, its recall is 6 / 8 = 0.75.
+
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## F1 score
-Also: F1
 The harmonic mean of precision and recall, 2PR/(P + R).
+
+Example: A spam filter with a precision of 0.80 and a recall of 0.60 has an F1 score of 0.69, a little below the plain average of 0.70.
 
 ## Class imbalance
 Also: imbalanced classes
 One class being much rarer than the other, which makes accuracy a misleading measure.
 
+Example: With 3 failed parts among 10,000, the class imbalance is so strong that calling every part good is right 99.97 % of the time.
+
 ## Logistic regression
 A regression for a yes/no outcome that models the log-odds as a linear function of the predictors; also a classifier.
+
+Example: Logistic regression can estimate the chance that a patient is readmitted, a yes or no result, from age and blood pressure.
 
 ## Practical significance
 Whether a difference is large enough to matter, as against whether it is statistically significant.
 
+Example: A new route saves 4 seconds on a 40-minute trip; with thousands of trips that can be statistically significant, but it has no practical significance for the passengers.
+
 ## Naive Bayes
 A classifier that multiplies the prior odds by each feature's likelihood ratio, assuming the features are independent within each class.
+
+Example: A naive Bayes filter multiplies the prior odds of spam by one ratio for "winner" and another for "free", as if the two words were independent.
 
 ## Likelihood ratio
 Also: likelihood ratios
 P(evidence | one class)/P(evidence | the other): how many times more likely the evidence is under one class.
 
+Example: If a cough is in 60 % of patients with an illness and in 20 % of those without it, its likelihood ratio is 0.60 / 0.20 = 3.
+
 ## Prior probability
 Also: posterior probability
 The probability before the evidence (prior) and after it (posterior), linked by Bayes' rule.
 
+Example: If 1 % of parts are faulty, the prior probability of a fault is 0.01; after an alarm from a test that flags 95 % of faulty parts and 4 % of good ones, it is 0.19.
+
+## Anomaly
+Also: anomalies
+A value away from what is usual. In climate work, how far a temperature is from its long-term average for that place and time of year; in data science, a case that does not fit the pattern of the rest.
+
+Example: If the average July in a town is 24.0 °C and this July was 25.2 °C, this July has an anomaly of +1.2 °C.
+
 ## Anomaly detection
-Also: anomaly, anomalies
 Finding cases that do not fit the pattern of the rest: outliers in the data's terms.
+
+Example: In anomaly detection, a program watches a pump's vibration and marks the one hour in which it is five times its usual value.
 
 ## k-means
 Also: k-means clustering
-Clustering that assigns each point to the nearest of k centres and moves each centre to the mean of its points, repeatedly.
+Clustering that assigns each point to the nearest of k centers and moves each center to the mean of its points, repeatedly.
+
+Example: With k = 3, k-means can sort the houses of a city into three groups by floor area and age, once both are standardized.
 
 ## Availability
 The share of time a system works: MTBF/(MTBF + MTTR).
+
+Example: A printer that runs 95 hours between failures and takes 5 hours to repair has an availability of 95 / (95 + 5) = 0.95.
 
 ## Benchmark
 Also: benchmarking, benchmarks
 Measuring a system's performance on a fixed task, repeated so the result has a confidence interval.
 
+Example: A benchmark sorts the same million numbers 30 times and reports the mean time with its confidence interval.
+
 ## Sabermetrics
 The statistical analysis of baseball, judging players and strategies by the numbers that go with scoring and winning.
+
+Example: Sabermetrics asks whether a stolen base adds enough runs to be worth the risk of an out.
 
 ## On-base percentage
 Also: OBP
 The share of plate appearances in which a batter reaches base by a hit, a walk or being hit by a pitch.
 
+Example: With 100 hits, 40 walks and 5 hit-by-pitches in 400 at-bats and 5 sacrifice flies, the on-base percentage is 145 / 450 = .322.
+
 ## Batting average
 Also: AVG
 A batter's hits divided by at-bats; it ignores walks.
+
+Example: A player with 100 hits in 400 at-bats has a batting average of .250, however often the player walks.
 
 ## Regression to the mean
 Also: regression toward the mean
 The tendency of an extreme result, partly due to luck, to be followed by one closer to the average.
 
+Example: A student with the best score of the class on one test will often be a little lower on the next: regression to the mean.
+
 ## Pythagorean expectation
 Also: Pythagorean formula
 A team's expected win share from points scored (RS) and allowed (RA): RS^k/(RS^k + RA^k).
+
+Example: With k = 2, a team that scores 600 runs and allows 600 has a Pythagorean expectation of 0.500, or 81 wins in 162 games.
 
 ## Elo rating
 Also: Elo, Elo ratings
 A rating system in which the rating difference gives each side's expected score, and ratings move toward each result.
 
+Example: With K = 20, a player who beats an opponent with the same Elo rating gains 20 × (1 − 0.5) = 10 points.
+
 ## Win probability
 The chance that a team wins from a given score and time left, from a model of the rest of the game.
 
+Example: In a normal model, a tied game between equal teams gives each a win probability of 0.50, whatever time is left.
+
 ## Hot hand
 The idea that a player who has just succeeded is more likely to succeed on the next attempt; after the 2018 correction there is modest evidence for it.
+
+Example: If a 40 % shooter really had a hot hand, the shooter might make 50 % of the shots that follow three makes.
 
 ## Runs test
 Also: Wald–Wolfowitz runs test
 A test of whether a sequence has too few or too many runs (stretches of like outcomes) for independent trials.
 
+Example: The sequence win, win, loss, loss, loss, win has 3 runs; a runs test asks whether that is fewer or more than chance gives.
+
 ## Decimal odds
 The total returned per unit staked if an outcome happens; their reciprocal is the implied probability.
+
+Example: At decimal odds of 4.00, a $5 stake returns $20 in total if the outcome happens, a profit of $15.
 
 ## Implied probability
 The probability an offered price implies, 1/(decimal odds); the implied probabilities of all outcomes add to more than 1.
 
+Example: Decimal odds of 4.00 give an implied probability of 1 / 4.00 = 0.25.
+
 ## Bookmaker's margin
 Also: overround, vig
-The amount by which the implied probabilities of all outcomes exceed 1; it makes the expected value of a stake negative.
+The amount by which the implied probabilities of all outcomes exceed 1. Because of it, the expected value of a stake is usually negative.
+
+Example: Two outcomes at decimal odds of 1.90 each have implied probabilities that add to 1.053, so the bookmaker's margin is 5.3 %.
 
 ## Typical error
 The noise in one measurement of a test: the standard deviation of trial-to-trial differences divided by √2.
+
+Example: If the differences between two weighings of the same people have a standard deviation of 0.6 kg, the typical error is 0.6 / √2 = 0.42 kg.
 
 ## Smallest worthwhile change
 Also: SWC
 The smallest change in a measure that matters in practice, often 0.2 × the between-athlete standard deviation.
 
+Example: In a squad whose jump heights have a standard deviation of 6 cm, the smallest worthwhile change is about 0.2 × 6 = 1.2 cm.
+
 ## Indicator variable
 Also: indicator variables, dummy variable, dummy variables
-A column that is 1 for one category and 0 for another (flood coolant or dry, new electrode or old), so a category can go into a regression. Its coefficient is the difference between the categories at the same values of the other predictors.
+A column that is 1 for one category and 0 for another (flood coolant or dry, new electrode or old), so a category can go into a regression. Its coefficient is the difference between the categories at the same values of the other predictors, as long as it is in no interaction term. With one, the difference depends on the other predictor, and the coefficient gives it only where that predictor is 0.
+
+Example: In a model of fuel use, the indicator variable Tire is 0 for summer tires and 1 for winter tires; a coefficient of 0.4 means winter tires use 0.4 L/100 km more at the same speed.
 
 ## Interaction term
 Also: interaction terms
 The product of two predictors in a regression, so the effect of one can depend on the level of the other: in b₁x₁ + b₂x₂ + b₃x₁x₂ the slope of x₁ is b₁ + b₃x₂.
+
+Example: If a model of motor current has the interaction term 0.02·Speed·Load, each extra kilogram of load makes the current rise 0.02 A faster for each m/s of speed.
 
 Picture: term-interaction-lines; says As factor A goes from low to high, the two levels of factor B give parallel lines without interaction and crossing lines with interaction.; credit Drawn by a program from calculated values
 
@@ -860,54 +1168,80 @@ Picture: term-interaction-lines; says As factor A goes from low to high, the two
 Also: extra-sum-of-squares test
 A test of whether a group of terms adds anything to a regression: how much leaving them out raises the error sum of squares, per term, against the full model's error mean square.
 
+Example: Leaving two terms out raises SS error from 40 to 64, and the full model's MS error is 2.0, so the partial F-test gives F = (24 / 2) / 2.0 = 6.0.
+
 ## Polynomial regression
 A regression on x, x², and higher powers, to follow a curve with a peak or a valley. It is still fitted by ordinary least squares, because it is linear in its coefficients.
+
+Example: A pump is most efficient at a middle flow, so polynomial regression with flow and flow² can follow the rise and the fall of its efficiency.
 
 ## Nonlinear regression
 Also: nonlinear least squares
 Fitting a curve whose parameters do not enter as plain multipliers, such as y = a(1 − e^(−bx)), by searching for the parameter values that make the sum of squared residuals smallest.
 
+Example: Nonlinear regression fits V = a(1 − e^(−bt)) to the voltage of a charging capacitor; a is the final voltage and 1/b is the time constant.
+
 ## Main effect
 Also: main effects
-In a factorial experiment, the mean response at a factor's high level minus the mean at its low level, averaged over the other factors.
+In a factorial experiment, how the mean response changes with one factor's level, averaged over the other factors. With two levels, it is the mean at the high level minus the mean at the low level.
+
+Example: If the yield averages 82 % at high pressure and 75 % at low pressure, over all the temperatures tested, the main effect of pressure is 7 percentage points.
 
 Picture: term-interaction-lines; says As factor A goes from low to high, the two levels of factor B give parallel lines without interaction and crossing lines with interaction.; credit Drawn by a program from calculated values
 
 ## Coded variable
 Also: coded variables, coded units
-A factor's setting rescaled so its low level is −1 and its high level +1 (or, around a centre, (setting − centre)/half-range), so effects and coefficients of different factors can be compared.
+A factor's setting rescaled so its low level is −1 and its high level +1 (or, around a center, (setting − center)/half-range), so effects and coefficients of different factors can be compared.
+
+Example: For an oven run at 160 °C and 200 °C, the coded variable is (Temperature − 180)/20, so 190 °C becomes +0.5.
 
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
 
 ## Lenth's method
-A way to judge the effects of an unreplicated factorial with no error degrees of freedom: a pseudo standard error is worked out from the many small effects, and an effect larger than the margin of error it gives is judged active.
+A way to judge the effects of an unreplicated factorial with no error degrees of freedom: a pseudo standard error is worked out from the many small effects, and an effect whose size, plus or minus, is larger than the margin of error it gives is judged active.
+
+Example: A 2³ experiment run once gives the effects 0.2, −0.4, 0.3, 8.0, −0.5, 5.1 and 0.1; Lenth's method gives a margin of error of 1.69, so 8.0 and 5.1 are judged active.
 
 ## Fractional factorial design
 Also: fractional factorial, fractional factorials, half fraction
 A planned part (a half, a quarter …) of a two-level factorial's runs, chosen by generators, that estimates the main effects and low-order interactions at the price of aliasing some effects with others, ideally with higher-order interactions.
 
+Example: Seven factors at two levels have 128 combinations; a fractional factorial design can screen them in 16 planned runs.
+
 ## Defining relation
 The words (products of factor letters) whose column is +1 (or −1) in every run of a fractional factorial, such as I = ABCD. Multiplying an effect by them gives its aliases.
 
+Example: A half fraction of six factors built with F = ABCDE has the defining relation I = ABCDEF.
+
 ## Alias
 Also: aliases, aliased
-Two effects a fractional factorial cannot tell apart because their columns are the same: if A = BCD, the estimate of A is really A plus BCD.
+Two effects a fractional factorial cannot tell apart because their columns are the same, or the same with every sign reversed: if A = BCD, the estimate of A is really A plus BCD, and if A = −BCD, it is A minus BCD.
+
+Example: In a half fraction with I = ABCDEF, the alias of AB is CDEF, so the estimate labeled AB is really AB + CDEF.
 
 ## Resolution
 The length of the shortest word in a fraction's defining relation. Resolution III aliases main effects with two-factor interactions; IV keeps them clear of each other; V keeps two-factor interactions clear too.
+
+Example: A half fraction with I = ABCDEF has resolution VI: its main effects are aliased with five-factor interactions, which are usually negligible.
 
 ## Response surface
 Also: response surfaces, response surface methodology
 A model of the response as a curved surface over two or more factors, usually second order, fitted near the best settings to locate the optimum.
 
+Example: Hardness fitted from temperature, time, their squares and their product is a response surface, and its contour plot shows where the hardness peaks.
+
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
 
 ## Stationary point
-The settings where a fitted curve or surface is flat (every slope zero): a maximum, a minimum or a saddle point, told apart by the signs of the eigenvalues of B (the matrix of second-order coefficients, with half of each product's coefficient off the diagonal).
+The settings where a fitted curve or surface is flat (every slope zero): a maximum, a minimum or a saddle point, told apart by the signs of the eigenvalues of B (the matrix of second-order coefficients, with half of each product's coefficient off the diagonal). If an eigenvalue is 0, there may be no such point, or a whole line of them.
+
+Example: The curve ŷ = 20 + 12x − 1.5x² has slope 12 − 3x, so its stationary point is x = 4, a maximum where ŷ = 44.
 
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
 
 ## Central composite design
-A response-surface design: a two-level factorial, axial runs on each factor's axis at ±α, and several centre runs, so all the terms of a second-order model can be estimated.
+A response-surface design: a two-level factorial, axial runs on each factor's axis at ±α, and several center runs, so all the terms of a second-order model can be estimated.
+
+Example: For three factors, a central composite design with 8 corner runs, 6 axial runs and 6 center runs has 20 runs.
 
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values

@@ -1,0 +1,24 @@
+m5-introduction q1
+- The number of misprinted parts in a batch of 50 :: You find this by counting parts, and it can only be a whole number from 0 to 50.
+- The number of nozzle clogs in a week :: Clogs are counted one by one. There is no value between 2 clogs and 3 clogs.
+m5-introduction q2
+- The height of the density at 25.00, because that is the most likely diameter :: The height is probability per millimeter, and it can even be larger than 1. Think about which part of the picture stands for a probability.
+- 0.5, because half the shafts are above 25.00 and half below it :: Half above and half below is about the two sides of 25.00. The question asks about the one value itself.
+m5-introduction q4
+- Yes. f(x) is never negative, and 0.5 is below 1 :: Not being negative is one of the two rules, but a height below 1 is not the other one. Look at the whole area.
+- No. A density must be a curve, and this one is flat :: A density may be flat. The uniform distribution has a flat one.
+m5-introduction q6
+- The number of boards that take between 84 and 96 s :: The picture does not say how many boards were made, so the area cannot be a count.
+- The probability that a board takes exactly 90 s :: One exact time is a line with no width. The shaded part covers a whole range of times.
+m5-calculating q5
+- `X.cdf(x)`, the cumulative distribution function :: This adds up the area from the far left as far as x. The question asks about the other side.
+- `X.ppf(x)`, the percent point function :: This goes the other way: you give it a probability, and it gives back a value of x.
+m5-calculating q6
+- It is the probability that a block is exactly 10.000 mm long, which rounds to certain :: A probability is never larger than 1, and one exact length has no width.
+- It is an error. A density can never be larger than 1, so σ must be wrong :: The area under the curve must be 1. That puts no limit on the height at one point.
+m5-calculating q7
+- A cylinder has a 3 % chance of testing at exactly 25 MPa :: The statement is about X < 25, which is a range of strengths and not one exact value.
+- The mean strength of the cylinders is 3 % below 25 MPa :: The 0.03 is a probability. It does not say where the mean is.
+m5-calculating q8
+- q = 0.95, because 95 % of cables exceed that strength :: The Workbench takes q as the share of cables below the value, not above it.
+- q = 0.975, because the two tails share the other 5 % :: Only one side is asked about here, so there is no second tail to share with.

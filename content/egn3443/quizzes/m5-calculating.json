@@ -53,6 +53,7 @@
         "`X.ppf(x)`, the percent point function"
       ],
       "correct": [0],
+      "hints": ["", "This adds up the area from the far left as far as x. The question asks about the other side.", "", "This goes the other way: you give it a probability, and it gives back a value of x."],
       "explanation": "`sf` is 1 − `cdf`, the right tail. `cdf` is the left tail, `pdf` is the height of the curve (not a probability), and `ppf` goes the other way, from a probability to a value."
     },
     {
@@ -67,6 +68,7 @@
         "It is an error. A density can never be larger than 1, so σ must be wrong"
       ],
       "correct": [0],
+      "hints": ["", "A probability is never larger than 1, and one exact length has no width.", "", "The area under the curve must be 1. That puts no limit on the height at one point."],
       "explanation": "A density is probability per unit of x. With σ = 0.001 mm the curve is very narrow, so it must be very tall to enclose an area of 1. The probability of exactly 10.000 mm is 0; only intervals have probability."
     },
     {
@@ -81,6 +83,7 @@
         "The mean strength of the cylinders is 3 % below 25 MPa"
       ],
       "correct": [0],
+      "hints": ["", "", "The statement is about X < 25, which is a range of strengths and not one exact value.", "The 0.03 is a probability. It does not say where the mean is."],
       "explanation": "P(X < 25) is the share of cylinders below 25 MPa: 3 in 100 over the long run. It says nothing about how far below, about exactly 25 MPa (probability 0), or about the mean."
     },
     {
@@ -95,6 +98,7 @@
         "q = 0.50, because the median splits the cables evenly"
       ],
       "correct": [0],
+      "hints": ["", "The Workbench takes q as the share of cables below the value, not above it.", "Only one side is asked about here, so there is no second tail to share with.", ""],
       "explanation": "The quantile for q is the value with P(X ≤ x) = q. If 95 % exceed it, 5 % are below it, so q = 0.05. q = 0.95 would give the strength 95 % are below."
     }
   ]

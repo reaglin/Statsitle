@@ -37,9 +37,9 @@ public sealed class ExampleTabTests
             {
                 page.Path.Select(content.Package.FindItem("st.m2.central-tendency")!);
                 WpfHost.Pump();
-                Assert.Equal(2, page.ExampleTitles.Count);
+                Assert.Equal(3, page.ExampleTitles.Count); // the third is the writing lab's finished answer
                 Assert.Equal("One bad day: the mean moves, the median does not", page.ExampleTitles[0]);
-                Assert.Equal("Examples (2)", ((TabItem)page.ItemTabs.Items[1]).Header);
+                Assert.Equal("Examples (3)", ((TabItem)page.ItemTabs.Items[1]).Header);
                 Assert.Equal(Visibility.Visible, page.ExampleParts.Visibility);
                 // It opens on the worked example, which the Learn page's "The Example" describes.
                 Assert.Null(page.ExamplePageShowing);

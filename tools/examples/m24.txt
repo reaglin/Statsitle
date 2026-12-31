@@ -1,0 +1,14 @@
+Sabermetrics :: Sabermetrics asks whether a stolen base adds enough runs to be worth the risk of an out.
+On-base percentage :: With 100 hits, 40 walks and 5 hit-by-pitches in 400 at-bats and 5 sacrifice flies, the on-base percentage is 145 / 450 = .322.
+Batting average :: A player with 100 hits in 400 at-bats has a batting average of .250, however often the player walks.
+Regression to the mean :: A student with the best score of the class on one test will often be a little lower on the next: regression to the mean.
+Pythagorean expectation :: With k = 2, a team that scores 600 runs and allows 600 has a Pythagorean expectation of 0.500, or 81 wins in 162 games.
+Elo rating :: With K = 20, a player who beats an opponent with the same Elo rating gains 20 × (1 − 0.5) = 10 points.
+Win probability :: In a normal model, a tied game between equal teams gives each a win probability of 0.50, whatever time is left.
+Hot hand :: If a 40 % shooter really had a hot hand, the shooter might make 50 % of the shots that follow three makes.
+Runs test :: The sequence win, win, loss, loss, loss, win has 3 runs; a runs test asks whether that is fewer or more than chance gives.
+Decimal odds :: At decimal odds of 4.00, a $5 stake returns $20 in total if the outcome happens, a profit of $15.
+Implied probability :: Decimal odds of 4.00 give an implied probability of 1 / 4.00 = 0.25.
+Bookmaker's margin :: Two outcomes at decimal odds of 1.90 each have implied probabilities that add to 1.053, so the bookmaker's margin is 5.3 %.
+Typical error :: If the differences between two weighings of the same people have a standard deviation of 0.6 kg, the typical error is 0.6 / √2 = 0.42 kg.
+Smallest worthwhile change :: In a squad whose jump heights have a standard deviation of 6 cm, the smallest worthwhile change is about 0.2 × 6 = 1.2 cm.

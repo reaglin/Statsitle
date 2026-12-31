@@ -58,6 +58,7 @@
         "It cannot be known without flipping the coin many more times"
       ],
       "correct": [0],
+      "hints": ["", "Ask how the coin could know what it did on the last five flips.", "The question says that the coin is fair. Five flips that are over do not change it.", ""],
       "explanation": "The flips are independent, so the next one is heads with probability 0.5 whatever came before. Expecting heads to be \"due\" is the gambler's fallacy. The Law of Large Numbers does not work by correcting past runs; it works by swamping them with many more flips."
     },
     {
@@ -72,6 +73,7 @@
         "\"Valve sticking is very unlikely, so we can ignore it in maintenance planning.\""
       ],
       "correct": [0],
+      "hints": ["", "The 0.02 is the chance that a valve sticks during a year. It is not the share of the time that a valve is stuck.", "", "This leaves out how many valves the plant has, and what can happen when a relief valve sticks."],
       "explanation": "The first names the event (sticks during a year), turns 0.02 into a rate the manager can picture, and scales it to the plant: 150 × 0.02 = 3. The second confuses the chance of sticking in a year with the share of time stuck. The third is not a sentence about a probability. The fourth ignores the consequence: a relief valve that sticks can be dangerous, and 3 a year is not negligible."
     }
   ]

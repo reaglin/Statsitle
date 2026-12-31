@@ -109,7 +109,7 @@ In both, adding a predictor is one more name after the `~`, joined with `+`.
 
 ## Common mistakes
 
-- **Adding predictors to push R² up.** R² always rises. Judge by adjusted R² and by whether the predictor makes engineering sense. Module 12 shows how to choose.
+- **Adding predictors to push R² up.** R² never falls when you add one, and it nearly always rises. Judge by adjusted R² and by whether the predictor makes engineering sense. Module 12 shows how to choose.
 - **Reading a multiple-regression coefficient as the simple slope.** 0.671 is air flow's effect at a fixed water temperature, not its effect on its own.
 - **Too many predictors for too few rows.** With 21 observations, two predictors is about the limit.
 
@@ -121,7 +121,7 @@ On the **Exercise** tab, answer five practice questions on choosing between a si
 
 Brownlee recorded a third variable on the same 21 days: the **acid concentration** in the absorber. This example puts all three predictors in. It starts there: R² = **0.914**, adjusted R² = **0.898** and σ̂ = **3.243**, with the acid concentration's coefficient −0.152.
 
-1. **Change the selection to Backward.** It fits all three, drops the predictor with the largest p-value while that p is above 0.05, and stops. It drops the acid concentration (p = **0.344**). Plain R² falls a little, to **0.909**, as it always does when a predictor leaves. Adjusted R² rises slightly, to **0.899**, and σ̂ shrinks to **3.239**: the acid concentration did not earn its place. What is left is the Learn page's two-predictor model, ŷ = −50.36 + 0.671 × air flow + 1.295 × water temp.
+1. **Change the selection to Backward.** It fits all three, drops the predictor with the largest p-value while that p is above 0.05, and stops. It drops the acid concentration (p = **0.344**). Plain R² falls a little, to **0.909**; it can never rise when a predictor leaves. Adjusted R² rises slightly, to **0.899**, and σ̂ shrinks to **3.239**: the acid concentration did not earn its place. What is left is the Learn page's two-predictor model, ŷ = −50.36 + 0.671 × air flow + 1.295 × water temp.
 2. **Change the selection to Forward.** It starts from nothing and adds the best predictor at each step: air flow, then water temperature. It stops because adding the acid concentration would give p = 0.344. Here the two directions agree.
 
 The plot is of observed against predicted stack loss: the closer the points lie to the gray line, the better the model. Module 12 explains the selection in full.

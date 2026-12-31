@@ -1,0 +1,12 @@
+Overfitting :: A curve that passes through all ten points of a noisy calibration, and swings wildly between them, is a case of overfitting.
+Data leakage :: Predicting whether a machine will fail from a column "repair cost" is data leakage: the cost is known only after the failure.
+Confusion matrix :: A confusion matrix for 100 photos may show 18 cats found, 2 cats missed, 5 dogs called cats and 75 dogs called dogs.
+Precision (classification) :: If a scanner flags 25 bags and 5 of them hold a forbidden item, its precision is 5 / 25 = 0.20.
+Recall (classification) :: If 8 bags hold a forbidden item and a scanner flags 6 of them, its recall is 6 / 8 = 0.75.
+Class imbalance :: With 3 failed parts among 10,000, the class imbalance is so strong that calling every part good is right 99.97 % of the time.
+Naive Bayes :: A naive Bayes filter multiplies the prior odds of spam by one ratio for "winner" and another for "free", as if the two words were independent.
+Likelihood ratio :: If a cough is in 60 % of patients with an illness and in 20 % of those without it, its likelihood ratio is 0.60 / 0.20 = 3.
+k-means :: With k = 3, k-means can sort the houses of a city into three groups by floor area and age, once both are standardized.
+Independent events :: Two tosses of a fair coin are independent events, so the chance of two heads is 0.5 × 0.5 = 0.25.
+Availability :: A printer that runs 95 hours between failures and takes 5 hours to repair has an availability of 95 / (95 + 5) = 0.95.
+Benchmark :: A benchmark sorts the same million numbers 30 times and reports the mean time with its confidence interval.

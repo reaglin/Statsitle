@@ -58,7 +58,7 @@ This is why a positive **screening** result is followed by a second, more specif
 Many tests give a number (a blood level), and a **cut-off** turns it into positive or negative. Lowering the cut-off catches more sick people (higher sensitivity) but flags more healthy ones (lower specificity). The **ROC curve** (receiver operating characteristic) plots sensitivity against 1 − specificity for every cut-off.
 
 - A useless test lies on the diagonal; a perfect one goes through the top-left corner.
-- The **area under the curve** (AUC) summarises it: 0.5 is chance, 1.0 perfect, and above 0.8 is usually called good.
+- The **area under the curve** (AUC) summarizes it: 0.5 is chance, 1.0 perfect, and above 0.8 is usually called good.
 - The cut-off is chosen by weighing the cost of a missed case against the cost of a false alarm.
 
 Item 23.2 uses the same ideas, under other names (recall and precision), for computer classifiers.

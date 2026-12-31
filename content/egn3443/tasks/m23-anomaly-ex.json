@@ -2,7 +2,7 @@
   "id": "st.m23.anomaly.ex",
   "title": "Server temperatures: find the outliers",
   "analysis": "DescriptiveStatistics",
-  "intro": "Illustrative data, made up for this book. Forty readings of a server rack's inlet temperature (°C) over a day.\n\nGive the mean and standard deviation (two decimals), the upper fence Q₃ + 1.5 IQR (two decimals), and the number of outliers beyond the fences.\n\nIn the Workbench: **Descriptive statistics**, paste the values.",
+  "intro": "Illustrative data, made up for this book. Forty readings of a server rack's inlet temperature (°C) over a day.\n\nGive the mean and standard deviation (two decimals), the upper fence Q₃ + 1.5 IQR (two decimals), and the number of outliers beyond the fences. Find the quartiles by linear interpolation, as NumPy's percentile and R's quantile do (R's boxplot uses another rule).\n\nIn the Workbench: **Descriptive statistics**, paste the values.",
   "settings": {
     "Name": "Inlet temperature",
     "Sample": [

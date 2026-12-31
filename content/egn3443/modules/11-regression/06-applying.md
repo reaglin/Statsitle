@@ -43,7 +43,7 @@ A clear falling relation, roughly straight, with no wild points.
 [[results: st.m11.applying.eg]]
 
 - ŷ = 37.29 − 5.344 × weight: each 1,000 lb more, about 5.3 mpg less. The 95 % interval for the slope is −6.49 to −4.20 mpg per 1,000 lb.
-- t = −9.56 on 30 df, p < 0.0001 (the same as the F-test, F = 91.4): the relation is real.
+- t = −9.56 on 30 df, p < 0.0001 (the same as the F-test, F = 91.4): strong evidence of a relation.
 - R² = 0.753: weight explains about three quarters of the variation in fuel economy.
 - σ̂ = 3.05 mpg is the typical miss; about 95 % of cars are within ±6 mpg of the line (±2σ̂).
 - For a 3,000 lb car (x₀ = 3.0): ŷ₀ = 21.3 mpg, and one such car is expected to get between 14.9 and 27.6 mpg (95 % prediction interval).

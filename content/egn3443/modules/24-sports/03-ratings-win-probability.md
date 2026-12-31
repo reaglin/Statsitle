@@ -50,7 +50,7 @@ Real win-probability models (used by broadcasters and teams) are **logistic regr
 
 ## Winning a series
 
-A team that wins each game with probability p wins a **best-of-seven** series if it wins 4 games before the other does. That is the same as winning at least 4 of 7 games if all seven were played (item 4.4): P(X ≥ 4) with X binomial(7, p). For p = 0.6, the series is won with probability **0.71**: a longer series favours the better team more than a single game does.
+Suppose a team wins each game with the same probability p, whatever happened in the games before (independent games). It wins a **best-of-seven** series if it wins 4 games before the other does. That is the same as winning at least 4 of 7 games if all seven were played (item 4.4): P(X ≥ 4) with X binomial(7, p). For p = 0.6, the series is won with probability **0.71**: a longer series favors the better team more than a single game does.
 
 ## In Python and R
 
@@ -73,7 +73,7 @@ pbinom(3, 7, 0.6, lower.tail = FALSE)
 
 - **A win probability read as a prediction of the result.** 83 % means the trailing team wins about one time in six.
 - **The same σ for every sport**, or ignoring that the spread shrinks with time.
-- **Series probability as the game probability**: a 60 % team wins a seven-game series 71 % of the time.
+- **Series probability as the game probability**: a 60 % team wins a seven-game series 71 % of the time (if the games are independent).
 
 ## What to do next
 
@@ -81,9 +81,9 @@ On the **Exercise** tab, an American-football team trailing by 3 with 12 minutes
 
 [[example: Winning a best-of-seven series]]
 
-A team that wins each game with probability **0.6**: it wins at least 4 of 7, and so the series, with probability **0.71**.
+A team that wins each game with probability **0.6**, independently of the others: it wins at least 4 of 7, and so the series, with probability **0.71**.
 
 1. **Move p to 0.5**: an even series, 0.50. **0.55**: about 0.61, a small edge in each game grows in a series.
-2. **Back to 0.6, and set the trials to 1** (a single game, k = 1): 0.60. Then **3 trials, k = 2** (best of three): about 0.65. Longer series favour the better team.
+2. **Back to 0.6, and set the trials to 1** (a single game, k = 1): 0.60. Then **3 trials, k = 2** (best of three): about 0.65. Longer series favor the better team.
 
 [[try: st.m24.series.try Trials SuccessProbability=0.3..0.9 K | AtLeast Exactly Mean figure=1]]

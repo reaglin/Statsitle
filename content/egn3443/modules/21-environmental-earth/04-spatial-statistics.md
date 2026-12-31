@@ -53,7 +53,7 @@ The empirical semivariance of groundwater levels (m²) between pairs of wells, b
 [[results: st.m21.spatial.eg]]
 
 - **Nugget ≈ 1.59 m²**: even wells next to each other differ by about √(2 × 1.59) = 1.8 m in level, from measurement and very local effects.
-- **Slope ≈ 1.35 m² per km**: wells become less alike steadily with distance over these 4 km. The sill and range lie further out.
+- **Slope ≈ 1.35 m² per km**: wells become less alike steadily with distance over these 4 km. The line does not level off within 4 km, so these data do not show a sill or a range.
 - **Kriging** uses a variogram model fitted like this to choose the weights of the interpolation, and gives each estimate a **kriging variance**: a map of the uncertainty as well as of the values.
 
 [[see-example: 1]]
@@ -88,6 +88,6 @@ On the **Exercise** tab, practice questions on interpolation and the variogram.
 The groundwater semivariance by distance: nugget (intercept) **1.59 m²**, slope **1.35 m²/km**.
 
 1. **Change the first value** (the semivariance at 0.5 km) to 0.4. The intercept, the nugget, falls: the closest wells now agree much better, so less of the variation is noise.
-2. **Change the last value** (at 4 km) to 8. The line steepens: the variogram is still rising at 4 km, so the range lies further out.
+2. **Change the last value** (at 4 km) to 8. The line steepens: the variogram is still rising at 4 km, so the data show no sill and no range up to there.
 
 [[try: st.m21.variogram.try "@Variogram/Semivariance (m2)" | Equation Intercept Slope RSquared figure=1]]

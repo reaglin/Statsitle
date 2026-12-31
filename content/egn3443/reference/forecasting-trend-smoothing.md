@@ -14,7 +14,7 @@ autocorrelation) are Part II; these tools need only Part I.
 | Moving average (k periods) | (yₜ + yₜ₋₁ + … + yₜ₋ₖ₊₁)/k | k = 4 for quarters or 12 for months removes the season |
 | Simple exponential smoothing | Lₜ = α yₜ + (1 − α) Lₜ₋₁ | forecast for every future period = Lₜ; 0 < α < 1 |
 | Mean absolute error | MAE = (1/n) Σ \|yₜ − ŷₜ\| | compare methods on data they did not see |
-| Root mean squared error | RMSE = √((1/n) Σ (yₜ − ŷₜ)²) | penalises large misses more |
+| Root mean squared error | RMSE = √((1/n) Σ (yₜ − ŷₜ)²) | penalizes large misses more |
 
 **A forecast is a value and an interval.** The prediction interval widens the further t₀ is from the data.
 

@@ -1,0 +1,6 @@
+Type I error :: A water filter works as it should, but a test says that it does not, and the crew replaces it for nothing: that is a Type I error.
+Type II error :: A batch of bricks is too weak, but the test does not show it, and the bricks go to the building site: that is a Type II error.
+Chi-square test :: To see whether the choice of lunch depends on the shift, a chi-square test compares the number of each meal sold on each shift with the numbers expected if the shift made no difference.
+Paired samples :: Twelve filters weighed before and after use give paired samples, so the test looks at the 12 differences in mass.
+Power of a test :: If the power of a test is 0.80 for a shift of 5 kPa, the test would find a true shift of that size in about 80 of every 100 repeated studies.
+Practical significance :: A new route saves 4 seconds on a 40-minute trip; with thousands of trips that can be statistically significant, but it has no practical significance for the passengers.

@@ -42,11 +42,11 @@ where the top sum runs over successive residuals (i = 2 to n) and the bottom ove
 | well below 2 | positive autocorrelation: neighbors alike, long runs |
 | well above 2 | negative autocorrelation: residuals alternate in sign |
 
-How far below 2 is "well below" depends on n and the number of predictors; published tables give two bounds. For n = 20 and one predictor at α = 0.05 they are d_L = 1.20 and d_U = 1.41: below 1.20 the positive autocorrelation is significant, above 1.41 it is not, and between them the test cannot decide. A common rough rule: below about 1.5 deserves a look.
+How far below 2 is "well below" depends on n and the number of predictors; published tables give two bounds. For n = 20 and one predictor at α = 0.05 they are d_L = 1.20 and d_U = 1.41: below 1.20 the positive autocorrelation is significant, above 1.41 it is not, and between them the test cannot decide. A common rough rule: below about 1.5 deserves a look. A d near 2 is not proof of independence, because it compares only neighboring residuals.
 
 Two warnings. Durbin–Watson only means something when the **rows are in time (or collection) order**: shuffle the rows and d changes, though the fit does not. And when the rows are sorted by x, a **curved** relation also makes runs and a small d: the braking data of item 13.1 give d = 0.82, from curvature, not from time. Check linearity first.
 
-**When it fails:** the standard errors are too small, so the p-values are too small and the intervals too narrow: the data hold less information than n independent observations would.
+**When it fails:** the usual standard errors are wrong, and so are the p-values and intervals. Most often they are too small. That happens when neighboring errors are alike and x also changes slowly, as time does: the data then hold less information than n independent observations would. When x jumps up and down from row to row, the standard error of its slope can be too large instead.
 
 ## Normality of the errors
 
@@ -61,7 +61,7 @@ The **Shapiro–Wilk test** of Module 9 puts a number on it, applied to the **re
 | Assumption fails | Coefficients | Standard errors, p-values, intervals | Predictions |
 |---|---|---|---|
 | Linearity | biased | meaningless | wrong in parts of the range |
-| Independence | unbiased | too optimistic (too small) | intervals too narrow |
+| Independence | unbiased | wrong, often too small | intervals often too narrow |
 | Normality | unbiased | fine for large n | prediction intervals off |
 | Equal variance | unbiased | wrong | intervals wrong where the spread differs |
 
@@ -79,15 +79,15 @@ The line says the reading drifts by 0.122 kg per day (p < 0.0001). Now the assum
 
 [[figure: st.m13.assumptions.eg 2]]
 
-Here x is the day, so the fitted values increase with the day, and this plot is also the residuals **in time order**. The residuals come in runs: positive on days 1 to 3, negative on all ten days from 4 to 13, then positive on six of the last seven days. **Durbin–Watson = 0.77**, far below the bound 1.20 for n = 20: the errors of successive days are related (their lag-one correlation is 0.59). The reading wanders as well as drifting, so the 20 days hold less information than 20 independent readings, and the standard error of the drift rate, 0.0148 kg per day, is too small.
+Here x is the day, so the fitted values increase with the day, and this plot is also the residuals **in time order**. The residuals come in runs: positive on days 1 to 3, negative on all ten days from 4 to 13, then positive on six of the last seven days. **Durbin–Watson = 0.77**, far below the bound 1.20 for n = 20: neighboring residuals are alike (their lag-one correlation is 0.59). There are two possible reasons. The errors of successive days may be related, or the drift may bend, because here the rows are in order of x too. Adding day² as a second predictor raises Durbin–Watson to 1.38, so a bend may explain part of the runs, though perhaps not all. Either way, do not rely on the standard error of the drift rate, 0.0148 kg per day.
 
 [[figure: st.m13.assumptions.eg 3]]
 
-The Q–Q plot is close to its line, and Shapiro–Wilk gives W = 0.975 with p = 0.859: no evidence against normality. So one assumption fails and another holds; the checks are separate questions.
+The Q–Q plot is close to its line, and Shapiro–Wilk gives W = 0.975 with p = 0.859: no evidence against normality. So one check raises a doubt and another does not; the checks are separate questions.
 
 [[see-example: 1]]
 
-What to do? The engineer would look for the cause (temperature in the lab is a common one, and adding it as a predictor may remove the runs), or use a time-series method that models the autocorrelation, which is beyond this course.
+What to do? The engineer would first try a curve, and then look for the cause of any runs that remain (temperature in the lab is a common one, and adding it as a predictor may remove the runs), or use a time-series method that models the autocorrelation, which is beyond this course.
 
 ## In Python and R
 
@@ -135,7 +135,7 @@ On the **Exercise** tab, delivery times are fitted against route length. Find th
 
 [[example: The load cell: one assumption at a time]]
 
-This is the Learn page's Example: twenty daily readings of a 100 kg mass. It starts there: Durbin–Watson = **0.77**, far below the bound 1.20, while Shapiro–Wilk gives W = **0.975** and p = **0.86**. Independence fails; normality holds.
+This is the Learn page's Example: twenty daily readings of a 100 kg mass. It starts there: Durbin–Watson = **0.77**, far below the bound 1.20, while Shapiro–Wilk gives W = **0.975** and p = **0.86**. Independence is in doubt; nothing speaks against normality.
 
 1. **Change day 18's reading from 102.43 to 104.43 kg**, a slip of 2 kg in the log. Its point stands off the line of the Q–Q plot, and Shapiro–Wilk now rejects normality: W = **0.754**, p = **0.0002**. The standard error of the drift rate grows from 0.0148 to **0.0258** kg per day.
 2. **Look at Durbin–Watson: it has risen to 1.63**, as if the runs had gone. They have not: one large residual dominates both sums in the statistic. Deal with the outlier first, then read the other checks.

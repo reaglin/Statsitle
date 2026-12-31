@@ -103,14 +103,11 @@ public sealed class FlowTests
                 page.Path.Select(item);
                 WpfHost.Pump();
                 Assert.Same(item, page.CurrentItem);
-                // no Laboratory in the book: "–", and the page invites one; Review sums the item up
+                // the item's writing lab makes the Laboratory a step (4.0.0: every written item has one); Review sums the item up
                 Assert.Equal(Visibility.Visible, page.ReviewTab.Visibility);
-                Assert.Equal("Laboratory –", Words(page.LabTab));
-                Assert.Contains("No laboratory exercise for this item.", page.LabMarkdownShown, StringComparison.Ordinal);
-                Assert.Contains("you can contribute laboratory or other exercises from the Feedback tab (Contribute…)", page.LabMarkdownShown, StringComparison.Ordinal);
-                Assert.False(page.Flow.HasStep(LearningStep.Laboratory));
-                // a dash on a tab is said in words (in the path it means "in development")
-                Assert.Equal("Laboratory, nothing for this item", System.Windows.Automation.AutomationProperties.GetName(page.LabTab));
+                Assert.Equal("Laboratory", Words(page.LabTab));
+                Assert.Equal(Visibility.Visible, page.WordLab.Visibility); // and the "No laboratory exercise" page is put away
+                Assert.True(page.Flow.HasStep(LearningStep.Laboratory));
                 // Ctrl+3 is Exercise and Ctrl+4 Laboratory, in the flow's order; Ctrl+Shift+F the Feedback tab
                 Key(page, System.Windows.Input.Key.D3, ModifierKeys.Control);
                 Assert.Equal("Exercise", Words((TabItem)page.ItemTabs.SelectedItem));
@@ -156,10 +153,13 @@ public sealed class FlowTests
                 Assert.Same(example, page.ItemTabs.SelectedItem);
                 Assert.Equal(0, page.ExampleParts.SelectedIndex);
                 for (var k = 1; k < page.ExampleTitles.Count; k++) { Press(page.NextButton); Assert.Equal(k, page.ExampleParts.SelectedIndex); }
-                // the Laboratory has nothing on it, so Next passes over it
+
                 Assert.Equal("Next: Exercise ▸", page.NextButton.Content);
                 Press(page.NextButton);
                 Assert.Same(exercise, page.ItemTabs.SelectedItem);
+                Assert.Equal("Next: Laboratory ▸", page.NextButton.Content);
+                Press(page.NextButton);
+                Assert.Same(page.LabTab, page.ItemTabs.SelectedItem);
                 Assert.Equal("Next: Review ▸", page.NextButton.Content);
                 Press(page.NextButton);
                 Assert.Same(page.ReviewTab, page.ItemTabs.SelectedItem);
@@ -173,7 +173,7 @@ public sealed class FlowTests
                 Press(page.PreviousButton);
                 Assert.Same(item, page.CurrentItem);
                 Assert.Same(page.ReviewTab, page.ItemTabs.SelectedItem);
-                Assert.Equal("◂ Previous: Exercise", page.PreviousButton.Content);
+                Assert.Equal("◂ Previous: Laboratory", page.PreviousButton.Content);
                 // from a tab outside the flow, Previous goes back to the learning tab shown last
                 page.ItemTabs.SelectedItem = page.NotesTab;
                 WpfHost.Pump();
@@ -252,7 +252,16 @@ public sealed class FlowTests
                 Assert.Equal(0, page.ExampleStrip.Count);
                 Assert.DoesNotContain("Three questions", page.ReviewMarkdownShown, StringComparison.Ordinal);
                 Assert.Contains("## Check yourself", page.ReviewMarkdownShown, StringComparison.Ordinal);
+                Assert.DoesNotContain("Contributed by instructors", page.LabMarkdownShown, StringComparison.Ordinal);
+                // a module check has no laboratory: "–", and the page invites one
+                page.Path.Select(item.Module.Items.First(i => i.Kind == ItemKind.Assess));
+                WpfHost.Pump();
                 Assert.Equal("Laboratory –", Words(page.LabTab));
+                Assert.Contains("No laboratory exercise for this item.", page.LabMarkdownShown, StringComparison.Ordinal);
+                Assert.Contains("you can contribute laboratory or other exercises from the Feedback tab (Contribute…)", page.LabMarkdownShown, StringComparison.Ordinal);
+                Assert.False(page.Flow.HasStep(LearningStep.Laboratory));
+                // a dash on a tab is said in words (in the path it means "in development")
+                Assert.Equal("Laboratory, nothing for this item", System.Windows.Automation.AutomationProperties.GetName(page.LabTab));
             }
             finally { Close(open); }
         });

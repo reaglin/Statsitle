@@ -1,0 +1,47 @@
+m4-applying q1
+- Binomial :: This model is not wrong, but the question asks for the most specific name. Look at how many trials there are.
+- Geometric :: That model counts the tries until the first success. Here nobody tries again.
+
+m4-applying q2
+- Poisson :: A Poisson count has no fixed number of trials and no upper limit. Here the count cannot pass 30.
+- Hypergeometric :: That model is for draws without replacement from a lot with a known number of bad items. Here each bearing has its own chance of 0.12.
+
+m4-applying q3
+- Binomial :: A binomial count is out of a fixed number of trials. Look for an "out of how many" in the story.
+- Geometric :: That model counts tries until something happens. Here leaks are counted over a length and a time.
+
+m4-applying q4
+- Binomial :: The number of attempts is not set before the technician starts. It is what X counts.
+- Pascal (negative binomial) :: This is the general model for waiting until the r-th success. Ask what r is here, and whether that case has its own name.
+
+m4-applying q5
+- Binomial :: In a binomial the number of trials is fixed and the successes are counted. Here it is the other way around.
+- Geometric :: That model stops at the first success. The lab does not stop there.
+
+m4-applying q6
+- Binomial :: After each relay is taken out, the share of defective ones in the box changes. A binomial needs the same p every time.
+- Poisson :: A Poisson count has no upper limit. Here there are only 3 defective relays to find.
+
+m4-applying q7
+- Only the Poisson can be used, because the lot of 5,000 is large :: The size of the lot does not make a count Poisson. Here a fixed number of bolts is sampled.
+- It is geometric, because the inspector is looking for the first defect :: The inspector does not stop at the first defect. They take 20 bolts, whatever they find.
+
+m4-applying q10
+- "The plan works: it rejects almost every lot that is 10 % defective, so we can keep inspecting 10 parts per lot." :: Work out how often such a lot is rejected: 1 − 0.31. Ask whether that is almost every lot.
+- "31 % of the parts in the lots we accept are defective, so we should inspect more parts per lot." :: The 0.31 is a chance about whole lots, not a share of the parts. These lots have 5 defective parts in 50.
+
+m4-introduction q2
+- X can be any number between 0 and 10, such as 2.5 :: Think of what 2.5 leaking valves would look like in the batch.
+- X is the probability that any one valve leaks :: That probability is a number between 0 and 1. X is what the inspector writes down after the check.
+
+m4-introduction q5
+- P(X = 2) = 0.70 :: F adds up the probabilities of several values. This option has only one of them.
+- P(X > 2) = 0.70 :: F adds the probabilities from the smallest value upward. This option looks at the values on the other side.
+
+m4-pmf q1
+- 0.20, 0.30, 0.40, 0.20 :: No value is negative, but add the four and compare the total with what it must be.
+- 0.50, 0.40, −0.10, 0.20 :: The total is right, but look at each value on its own.
+
+m4-pmf q7
+- P(X = 1) only :: This is the chance of exactly one failure. "At least one" also covers two failures, three and so on.
+- P(X ≤ 1) :: This is "at most one", and it includes the months with no failure at all.

@@ -19,7 +19,7 @@ title: Two-level factorial and fractional factorial designs
 
 **Interaction AB:** half the difference between A's effect at high B and at low B. Read interactions before the main effects they involve.
 
-**Lenth's method** (one replicate, no error df): s₀ = 1.5·median|cⱼ|; PSE = 1.5·median{|cⱼ| : |cⱼ| < 2.5s₀}; ME = t(0.975, m/3)·PSE; SME = t(γ, m/3)·PSE, γ = (1 + 0.95^(1/m))/2; m = number of effects.
+**Lenth's method** (one replicate, no error df): s₀ = 1.5·median|cⱼ|; PSE = 1.5·median{|cⱼ| : |cⱼ| < 2.5s₀}; ME = t(0.975, m/3)·PSE; SME = t(γ, m/3)·PSE, γ = (1 + 0.95^(1/m))/2; m = number of effects. An effect is judged active when |cⱼ| > ME (or |cⱼ| > SME, judging all at once).
 
 **Fractional factorial 2^(k−p):** a 1/2^p fraction, 2^(k−p) runs; p generators (D = ABC); defining relation (I = ABCD) = the generators and all their products; the alias of an effect = the effect times each word (A × ABCD = BCD). **Resolution** = length of the shortest word: III (main effects aliased with two-factor interactions), IV (main effects clear of two-factor interactions; two-factor interactions aliased with each other), V (main effects and two-factor interactions clear of each other).
 

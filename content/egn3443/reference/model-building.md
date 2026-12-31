@@ -35,7 +35,7 @@ R's `step()` selects by AIC, not by p-values. Selection is exploratory: the chos
 | Residuals | a pattern appears without it | no change |
 | VIF | | very high, and another predictor carries the same information |
 
-Remove one predictor at a time: the others' p-values change when one leaves. Never choose by R², which always favors more predictors.
+Remove one predictor at a time: the others' p-values change when one leaves. Never choose by R², which never falls when a predictor is added.
 
 ## In the Workbench
 

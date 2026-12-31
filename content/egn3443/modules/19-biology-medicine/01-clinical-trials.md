@@ -6,7 +6,7 @@ objectives: [st.m19.o1]
 example: st.m19.trials.eg
 exercise: st.m19.trials.ex
 reference: [clinical-trials]
-terms: [Clinical trial, Randomisation, Blinding, Placebo, Number needed to treat]
+terms: [Clinical trial, Randomization, Blinding, Placebo, Number needed to treat]
 ---
 
 # Clinical trials
@@ -16,14 +16,14 @@ Does a new treatment work better than the standard one? A **clinical trial** ans
 ## The design
 
 - **A control group.** Patients on the new treatment are compared with patients on the standard treatment or a **placebo** (a dummy treatment). Without a control, recovery that would have happened anyway is credited to the drug.
-- **Randomisation.** Each patient is assigned to a group by chance, not by the doctor's choice. Then the groups differ only by chance in age, severity and everything else, measured or not, and a difference in outcome can be credited to the treatment. This is what an observational study cannot do (item 19.2).
+- **Randomization.** Each patient is assigned to a group by chance, not by the doctor's choice. Then the groups differ only by chance in age, severity and everything else, measured or not, and a difference in outcome can be credited to the treatment. This is what an observational study cannot do (item 19.2).
 - **Blinding.** In a **single-blind** trial the patients do not know which treatment they get; in a **double-blind** trial their doctors and the people who judge the outcome do not know either. Knowing changes how patients feel and how outcomes are judged.
 - **A primary outcome, fixed in advance.** Recovery within 30 days, say. The trial is **registered** with its outcome and its analysis before it starts, so the researchers cannot pick the outcome that happened to look best afterwards.
 - **A planned sample size.** Enough patients to detect the smallest benefit that matters, with high **power** (item 8.6).
 
 ## The Example: recovery on two treatments
 
-400 patients were randomised, 200 to each treatment, double-blind (illustrative data, made up for this book). Recovered within 30 days: **142 of 200 (71 %)** on the new treatment, **118 of 200 (59 %)** on the standard one.
+400 patients were randomized, 200 to each treatment, double-blind (illustrative data, made up for this book). Recovered within 30 days: **142 of 200 (71 %)** on the new treatment, **118 of 200 (59 %)** on the standard one.
 
 [[results: st.m19.trials.eg]]
 
@@ -38,7 +38,7 @@ Medicine reports the same result in its own measures:
 |---|---|---|
 | Absolute risk difference | p₁ − p₂ | 0.71 − 0.59 = 0.12 |
 | Relative risk (ratio) | p₁ / p₂ | 0.71 / 0.59 = 1.20: 20 % more recoveries |
-| Number needed to treat | 1 / (p₁ − p₂) | 1 / 0.12 ≈ 8.3: treat about 8 patients for one extra recovery |
+| Number needed to treat | 1 / (p₁ − p₂) | 1 / 0.12 ≈ 8.3, rounded up: treat about 9 patients for one extra recovery |
 
 The **number needed to treat** is what a doctor weighs against the treatment's cost and side effects.
 
@@ -51,7 +51,7 @@ Before the trial, the planners judged a rise from 59 % to 71 % the smallest wort
 n per group = (z_{α/2} + z_β)² [p₁(1 − p₁) + p₂(1 − p₂)] / (p₁ − p₂)²
 = (1.960 + 0.842)² × (0.71 × 0.29 + 0.59 × 0.41) / 0.12² = 7.85 × 0.448 / 0.0144 ≈ **245**.
 
-(Software gives a little more: about 247 with R's `power.prop.test`, 253 with statsmodels' arcsine method; the formulas differ slightly.) With 200 per group this trial had about **72 %** power for that rise: it found the difference, but a trial of this size would miss a real rise of 12 points about one time in four. A trial that is too small can miss a real benefit, and a "no significant difference" from it is not evidence that the treatment does not work (item 8.6).
+(Software gives a little more, because its formulas differ slightly: 246.8 with R's `power.prop.test` and 246.3 with statsmodels' arcsine method, so **247** per group with either.) With 200 per group this trial had about **72 %** power for that rise: it found the difference, but a trial of this size would miss a real rise of 12 points about one time in four. A trial that is too small can miss a real benefit, and a "no significant difference" from it is not evidence that the treatment does not work (item 8.6).
 
 ## In Python and R
 

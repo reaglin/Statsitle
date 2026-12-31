@@ -16,6 +16,7 @@
         "The list of the sample sizes that could be used to estimate the population mean"
       ],
       "correct": [0],
+      "hints": ["", "This describes the data of a single sample. Think about what changes when you take a new sample.", "This describes single items, such as one resistor at a time, and not a number calculated from a group of them.", ""],
       "explanation": "A sampling distribution belongs to a statistic. Each possible sample gives one x̄, and the sampling distribution is how those x̄ values are spread. The values inside one sample, or in the population, have distributions of their own, but they are not the sampling distribution."
     },
     {
@@ -30,6 +31,7 @@
         "Close to 25.00 mm, and much wider than σ = 0.05 mm"
       ],
       "correct": [0],
+      "hints": ["", "The center is right. But σ is the spread of single shafts, and each value in this histogram is an average of 20.", "Large and small shafts are both in the samples. Nothing here pushes the means to one side.", ""],
       "explanation": "The sample means center on μ = 25.00 mm. They are less spread than single shafts, by a factor √20 ≈ 4.47: their standard deviation is about 0.05/4.47 = 0.011 mm."
     },
     {
@@ -53,6 +55,7 @@
         "It tells her how many more samples she must take before she can use x̄"
       ],
       "correct": [0],
+      "hints": ["", "One sample can only estimate μ. Another sample would usually give a different number.", "The sampling distribution is about means of many samples, and not about single values inside one.", ""],
       "explanation": "One sample gives one x̄, and it misses μ by some amount. The sampling distribution, centered on μ with spread σ/√n, says how large that miss typically is. That is what confidence intervals (Module 7) and tests (Module 8) use. It does not tell her the exact value of μ."
     }
   ]

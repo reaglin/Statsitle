@@ -6,7 +6,7 @@ title: Theoretical and experimental probability, the Law of Large Numbers
 
 | | Theoretical (classical) | Experimental (empirical) |
 |---|---|---|
-| Formula | favourable outcomes ÷ possible outcomes | times the event happened ÷ trials |
+| Formula | favorable outcomes ÷ possible outcomes | times the event happened ÷ trials |
 | Needs | equally likely outcomes, a model | trials |
 | Result | exact | an estimate, different each run |
 

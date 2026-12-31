@@ -7,7 +7,7 @@ builds-on: st.m15.fractional
 example: st.m15.surface.eg
 exercise: st.m15.surface.ex
 reference: [response-surfaces]
-terms: [Stationarity, Response surface, Stationary point, Central composite design]
+terms: [Response surface, Stationary point, Central composite design]
 ---
 
 # Response surfaces
@@ -42,9 +42,9 @@ b = (b₁, b₂),  B = [ b₁₁  b₁₂/2 ; b₁₂/2  b₂₂ ].
 
 Note the **half** on the product's coefficient. The surface is flat (every slope zero) at the **stationary point**
 
-x_s = −½ B⁻¹ b,
+x_s = −½ B⁻¹ b   (when B has an inverse),
 
-where the predicted response is ŷ_s = b₀ + ½ x_sᵀ b. What kind of point it is depends on the **eigenvalues** of B: all negative, a **maximum**; all positive, a **minimum**; mixed signs, a **saddle**, a maximum one way and a minimum another (Montgomery, *Design and Analysis of Experiments*, §11.3, the canonical analysis). In one variable this is item 15.2's −b₁/(2b₂). A stationary point far outside the design region is an extrapolation: the surface there is a guess, and the next step is to run a new design near it.
+where the predicted response is ŷ_s = b₀ + ½ x_sᵀ b. What kind of point it is depends on the **eigenvalues** of B: all negative, a **maximum**; all positive, a **minimum**; mixed signs, a **saddle**, a maximum one way and a minimum another (Montgomery, *Design and Analysis of Experiments*, §11.3, the canonical analysis). If an eigenvalue is 0, B has no inverse, and the surface has either no stationary point or a whole line of them (a ridge). In one variable this is item 15.2's −b₁/(2b₂). A stationary point far outside the design region is an extrapolation: the surface there is a guess, and the next step is to run a new design near it.
 
 ## The Example: reaction yield around 180 °C and 45 minutes
 
@@ -113,7 +113,7 @@ The program's own code for the Example, with every result printed:
 - **Forgetting the ½ on the product term** when building B.
 - **Calling every stationary point an optimum.** Check the eigenvalues: it may be a minimum or a saddle.
 - **Trusting a stationary point outside the design region.** Move the design there and run again.
-- **Fitting the second-order model to a two-level design.** The squares need a third level: axial or center runs.
+- **Fitting the second-order model to a two-level design.** The squares need a third level. Center runs alone show only that the surface curves: they give the sum of the two squared terms, not each one. The axial runs separate them.
 
 ## What to do next
 

@@ -9,13 +9,13 @@ y = β₀ + β₁x₁ + … + β_kx_k + ε, with the errors ε:
 | Assumption (LINE) | How to check | If it fails |
 |---|---|---|
 | **L**inearity of the mean | residuals against ŷ and each predictor: no curve | coefficients biased; predictions wrong in parts of the range |
-| **I**ndependence | residuals in collection order; Durbin–Watson near 2 | standard errors too small; p-values and intervals too optimistic |
+| **I**ndependence | residuals in collection order; Durbin–Watson near 2 | standard errors wrong, often too small; p-values and intervals often too optimistic |
 | **N**ormality | normal Q–Q plot of the residuals; Shapiro–Wilk of the residuals (not of y) | matters little for coefficients when n is large; prediction intervals off |
 | **E**qual variance | residuals against ŷ: even band, no funnel | standard errors wrong; intervals wrong where the spread differs |
 
 ## Durbin–Watson
 
-d = Σᵢ₌₂ⁿ (eᵢ − eᵢ₋₁)² / Σᵢ₌₁ⁿ eᵢ², between 0 and 4, about 2(1 − r₁) with r₁ the lag-one correlation of the residuals. Near 2: independent; well below 2: positive autocorrelation; well above: negative. Bounds at α = 0.05 with one predictor: n = 20, d_L = 1.20, d_U = 1.41; n = 30, d_L = 1.35, d_U = 1.49. Only meaningful for rows in time (collection) order. A curved relation on rows sorted by x also lowers d.
+d = Σᵢ₌₂ⁿ (eᵢ − eᵢ₋₁)² / Σᵢ₌₁ⁿ eᵢ², between 0 and 4, about 2(1 − r₁) with r₁ the lag-one correlation of the residuals. Near 2: no sign that neighboring errors are related (not proof of independence); well below 2: positive autocorrelation; well above: negative. Bounds at α = 0.05 with one predictor: n = 20, d_L = 1.20, d_U = 1.41; n = 30, d_L = 1.35, d_U = 1.49. Only meaningful for rows in time (collection) order. A curved relation on rows sorted by x also lowers d.
 
 ## Shapiro–Wilk of the residuals
 

@@ -1,0 +1,24 @@
+m15-comparing q1
+- The errors are not normal, so only the p-values are in doubt :: Normality is about how the sizes of the errors are distributed. Here the sign depends on the load, and that is a different problem.
+- Nothing: residuals always alternate in sign around a fitted line :: When a model is right, the signs change in no particular order. Here they come in three blocks.
+m15-comparing q2
+- Model 2: it has the higher R², so it explains more of the variation :: R² cannot fall when terms are added, even useless ones. A slightly higher R² is expected here.
+- Model 2: more terms always predict new data better :: Extra terms can follow the noise in the data they were fitted to, and then they predict new data worse.
+m15-comparing q3
+- Fit A: nonlinear least squares is always more accurate than a transformation :: Neither method is better for every data set. It depends on how the errors spread, so read the residual plot.
+- Both are the same fit, so it does not matter which :: One makes the squared errors of y small, and the other those of ln y. They give different values of a and b.
+m15-comparing q6
+- Average the two predictions; the errors will cancel out :: Errors cancel when they lie in opposite directions. Nothing here says that one curve is too high and the other too low.
+- Both models are inadequate, because adequate models never disagree :: Adequate means that a model describes the data it was fitted to. Look at where the two models disagree.
+m15-comparing q7
+- A funnel, so the spread of strength grows as the concrete ages :: In a funnel, the points move away from zero on both sides toward one end. Check whether both signs appear at the oldest ages.
+- One outlier at the oldest age, and otherwise no pattern :: Cover the point at the oldest age and read the signs of the others from left to right.
+m15-fractional q2
+- I = ABCD, resolution IV :: The generator sets the column of E, so E must be in the relation. Multiply both sides of E = ABCD by E.
+- I = E, resolution I :: I is a column of +1's. The column of E is +1 in half of the runs and −1 in the other half.
+m15-fractional q3
+- ABC :: To find an alias, multiply the effect by the word ABCD. ABC is what D gives, not BC.
+- It has none :: In a half fraction, every effect shares its column with another one, because half of the runs were left out.
+m15-fractional q4
+- The main effect of A is large; the BC interaction cannot affect it :: This would need A and BC to have different columns. Multiply A by the word ABC to see whether they do.
+- Nothing, because a design with 4 runs estimates no effects :: Four runs still give a mean at high A and a mean at low A, and so an estimate. The question is what that estimate is made of.

@@ -14,8 +14,8 @@ title: Risk: expected value, standard deviation, Value at Risk
 | Normal VaR | VaR = −(μ + z_a σ), z₀.₀₅ = −1.645, z₀.₀₁ = −2.326 | assumes normal changes (light tails) |
 | Expected shortfall | ES = −E[X \| X ≤ the a quantile] | the average loss on the bad a of days |
 
-**Cautions:** probabilities in a scenario table must add to 1 and are judgements; daily returns have heavier tails than the
-normal, so normal VaR understates big losses; VaR is not the worst case.
+**Cautions:** probabilities in a scenario table must add to 1 and are judgments; daily returns have heavier tails than the
+normal, so a normal model can understate extreme losses (check the fit at the VaR's level); VaR is not the worst case.
 
 ## Python and R
 

@@ -14,7 +14,7 @@ title: Earthquake statistics: Gutenberg–Richter and Poisson occurrence
 
 A Poisson process has no memory: time since the last event does not change the chance of the next.
 
-**Real data:** the USGS earthquake catalogue (earthquake.usgs.gov/earthquakes/search).
+**Real data:** the USGS earthquake catalog (earthquake.usgs.gov/earthquakes/search).
 
 ## Python and R
 

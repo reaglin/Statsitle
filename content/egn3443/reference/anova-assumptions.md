@@ -17,7 +17,7 @@ title: Checking the assumptions of ANOVA
 | Shapiro–Wilk (residuals) | the residuals are normal | W, near 1 for normal data | small p: evidence against normality |
 | Levene (Brown–Forsythe) | σ₁² = … = σₖ² | one-way ANOVA F on zᵢⱼ = \|yᵢⱼ − median of group i\|, with k − 1 and N − k df | robust to non-normality: the one to decide by |
 | Bartlett | σ₁² = … = σₖ² | χ² on k − 1 df | more powerful for normal data, but rejects for non-normality too |
-| Kruskal–Wallis | all k groups have the same distribution | H = 12/(N(N + 1)) Σ Rᵢ²/nᵢ − 3(N + 1), χ² on k − 1 df (ties corrected) | the rank-based alternative to one-way ANOVA |
+| Kruskal–Wallis | all k groups have the same distribution | H = 12/(N(N + 1)) Σ Rᵢ²/nᵢ − 3(N + 1), χ² on k − 1 df; with ties, divide H by 1 − Σ(t³ − t)/(N³ − N), t the size of each set of ties | the rank-based alternative to one-way ANOVA |
 | Welch's ANOVA | μ₁ = … = μₖ, variances not assumed equal | wᵢ = nᵢ/sᵢ²; F* on k − 1 and an adjusted denominator df, (k² − 1)/(3Λ) with Λ = Σ(1 − wᵢ/Σwᵢ)²/(nᵢ − 1) | the remedy for unequal variances |
 
 ## Python and R

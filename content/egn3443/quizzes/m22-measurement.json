@@ -34,6 +34,7 @@
         "Alpha must have been miscalculated from the items"
       ],
       "correct": [0],
+      "hints": ["", "Alpha shows how well the items agree with each other. It cannot show what they measure.", "", "Nothing in the question points to a mistake in the calculation. An alpha of 0.88 is an ordinary value."],
       "explanation": "Alpha measures internal consistency (reliability). Criterion validity asks whether the score relates to outcomes it should predict. A scale can measure something consistently and still not be measuring job satisfaction."
     },
     {
@@ -43,6 +44,7 @@
       "prompt": "An anxiety questionnaire is given to the same 50 people twice, two weeks apart, and the two sets of scores correlate r = 0.85. Which property does this show?",
       "options": ["Content validity", "Test–retest reliability", "Criterion validity", "A ceiling effect in the scores"],
       "correct": [1],
+      "hints": ["Content validity asks whether the questions cover the whole idea. Comparing two dates does not check that.", "", "", "A ceiling effect is many scores at the top of the scale. The question does not say where the scores lie."],
       "explanation": "The same people measured twice should score alike if the trait is stable and the measure consistent. A test–retest correlation of 0.85 is good reliability."
     },
     {
@@ -57,6 +59,7 @@
         "Nothing: a high score is good"
       ],
       "correct": [0],
+      "hints": ["", "A floor effect is many scores at the lowest value. The question says nothing about pupils with no right answers.", "", "A high score is good for the pupil. The study needs to see whether the scores change."],
       "explanation": "When many people are at the top of the scale (a ceiling effect), those pupils cannot score higher, so any improvement among them is hidden. The test needs harder items to measure the program's effect."
     }
   ]

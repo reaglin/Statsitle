@@ -21,7 +21,7 @@ A 50 % shooter takes 20 shots, each independent of the others (no hot hand). The
 
 Classify each shot by the result of the shot before it, and compare the make rates: a 2 × 2 table and the chi-square test of independence (item 8.5).
 
-The Example: 400 shots by one player (illustrative data, made up for this book).
+The Example: 400 shots by one player, each with a shot before it (illustrative data, made up for this book). The first shot of a game has no shot before it, so it is not in the table.
 
 | | Made | Missed |
 |---|---|---|
@@ -46,7 +46,7 @@ Twenty shots, H = make, M = miss: **HHH MM H MMM HH M HHH MM H MM**: 10 makes, 1
 
 ## The 2018 correction
 
-Here is the trap. In a **finite** sequence of shots by a player with no hot hand at all, the share of makes that follow a make is, on average, **below** the player's make rate. (In 4 shots of a 50 % shooter, the expected share of makes after a make, averaged over the 14 of the 16 equally likely sequences in which some shot follows a make, is about 40 %, not 50 %.) The original studies compared the make rate after makes with the rate after misses and found them about equal, and concluded "no hot hand". But since chance alone would put the after-make rate *lower*, finding them equal is evidence that shooters do get a little hotter after makes. Miller and Sanjurjo re-analysed the original data with this correction and found a hot hand of meaningful size (they compared shooting after three makes with shooting after three misses).
+Here is the trap. In a **finite** sequence of shots by a player with no hot hand at all, the share of makes that follow a make is, on average, **below** the player's make rate. (In 4 shots of a 50 % shooter, the expected share of makes after a make, averaged over the 14 of the 16 equally likely sequences in which some shot follows a make, is about 40 %, not 50 %.) The original studies compared the make rate after makes with the rate after misses and found them about equal, and concluded "no hot hand". But since chance alone would put the after-make rate *lower*, finding them equal is evidence that shooters do get a little hotter after makes. Miller and Sanjurjo re-analyzed the original data with this correction and found a hot hand of meaningful size (they compared shooting after three makes with shooting after three misses).
 
 The lessons are general: (1) know what chance produces before you claim a pattern, and (2) check that your estimate is unbiased, even when it looks like a simple proportion.
 
@@ -76,7 +76,7 @@ pbinom(13, 20, 0.5, lower.tail = FALSE)
 
 ## What to do next
 
-On the **Exercise** tab, 600 free throws classified by the previous attempt: test for a hot hand.
+On the **Exercise** tab, 600 trips to the line for two free throws, with the second throw classified by the first: test for a hot hand.
 
 [[example: How many makes in 20 shots, by chance alone?]]
 

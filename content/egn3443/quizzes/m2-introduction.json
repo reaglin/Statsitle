@@ -16,6 +16,7 @@
         "Neither part: both are inferential statements"
       ],
       "correct": [0],
+      "hints": ["", "Most of the pour was not tested. Ask whether this statement only sums up the numbers that were measured.", "Both start from the 20 cylinders, but one part says something about concrete that was not tested.", ""],
       "explanation": "Descriptive statistics summarize the data in hand: the 20 cylinders. A statement about the whole pour, which was not all tested, is inferential statistics (Module 7)."
     },
     {

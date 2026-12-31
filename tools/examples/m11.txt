@@ -1,0 +1,7 @@
+Coefficient of determination :: If a line for the sag of a cable against temperature has R² = 0.81, temperature explains 81 % of the variation in the sag.
+Correlation :: The length and the weight of bars cut from the same steel rod have a correlation close to 1, because longer bars weigh more in nearly the same proportion.
+Residual :: A line predicts that a fan draws 18.2 kW, and it is measured at 17.5 kW, so the residual is 17.5 − 18.2 = −0.7 kW.
+Multiple regression :: A model that predicts the noise of a fan from its speed and its blade angle, each with its own coefficient, is a multiple regression.
+Root mean squared error :: If four predicted delivery times miss by 3, −1, 2 and −2 minutes, the root mean squared error is √(18 / 4) = 2.12 minutes.
+Prediction interval :: For one new pump at 50 % load, a line may give a 95 % prediction interval of 35 to 45 kW, while the confidence interval for the mean of such pumps is only 39 to 41 kW.
+Regression :: A regression of a spring's length on its load gives length = 60 + 0.25 × load, in mm and N, so the predicted length at 20 N is 65 mm.

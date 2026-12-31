@@ -16,6 +16,8 @@ The whole book stays free; there are no add-ons.
 3.6.0's What's new covers everything since 2.2.0): the tabs in flow order in three colored groups, Next and Previous, the Review,
 Resources and Feedback tabs, instructors' contributions, the new shortcuts and Neon's splash. The sections below are the 3.6.0 text.
 
+**4.0.0 (2026-12-31)** is the next update, on Learning Core 4.0.4, of the live 3.6.0. The sections below are the 4.0.0 text.
+
 Images for the listing are in `resources/images/store/` — see the README there for which file
 goes in which slot. Screenshots: the list at the end.
 
@@ -97,13 +99,15 @@ EVERY TOPIC
 
 Each item's tabs follow the way you learn, in three colored groups, and Next and Previous walk
 through them and on to the next item:
-  - Learn: the idea in plain words, with figures, key terms underlined (point at one for its
+  - Learn: the idea in plain words, in short pages, with figures, key terms underlined (point at one for its
     meaning, click it for the Glossary) and the Python and R
   - Example: examples to try, each with a figure that moves as you change the data, then the
     worked example with every result
-  - Laboratory: a place for laboratory work that instructors contribute
   - Exercise: a new case for you to work; type your answers and Statistics+ checks each one
-    against the value the analysis calculates, and names the common mistake when you make it
+    against the value the analysis calculates, and names the common mistake when you make it.
+    Questions come one at a time, with hints on the practice questions
+  - Laboratory: a short writing lab, where you explain an idea in your own words with its key
+    terms, beside a finished example; and laboratory work that instructors contribute
   - Review: what the item comes to, the outcomes it serves and the module check that asks
     about it
   - Reference: the formulas, the Python and R, and where to read more
@@ -114,6 +118,10 @@ through them and on to the next item:
   - Print: the whole module as text, to print or save (never the module check or the answers)
 
 Instructors' contributions appear on their tabs, credited to the instructor who wrote them.
+
+Each module has an Outcomes page: what you should be able to do, with a sample task and a good
+answer for every outcome, and the same one level higher. It also has its own Glossary, with an
+example for every term.
 
 Every module ends with a module check. My progress shows what you have done, what is left,
 which outcomes you have mastered and what to review. Each module's page lists its outcomes and
@@ -192,11 +200,12 @@ A PlusBook: a textbook for probability and statistics for engineers that is also
 Part I follows EGN3443 topic by topic: 14 modules, about 100 items
 Part II begins: advanced regression and the design of experiments (Module 15)
 Part III: statistics in medicine, business, the environment, social sciences, data science and sport
-Each topic's tabs in flow order, with Next and Previous: Learn, Example, Laboratory, Exercise, Review
+Previous and Next take you through every page, example, question, laboratory and review, like a book
 Examples to try: change the data and watch the figure and the results move
 Exercises checked against the value the analysis calculates, with the common mistakes named
-A module check at the end of every module, and mastery of each outcome
-My notes on any paragraph, and a Glossary with key terms underlined on every page
+A module check at the end of every module; every outcome with a sample task and a good answer
+Writing labs: explain an idea in your own words with its key terms, beside a finished example
+My notes on any paragraph, and a Glossary with an example for every term
 My progress: what is done, what is left, what to review, and time spent
 Several learners on one computer, each with a PIN-locked progress file and a recovery code
 Signed PDF progress reports, and a one-line result instructors check in the program
@@ -207,10 +216,26 @@ Nonlinear regression and two-level factorial designs with Lenth's method
 Writes the Python and R that reproduce every analysis
 Help beside every screen and every input; help and the path fold away, and every screen fits 1280 x 720
 Resources, Feedback and instructors' contributions on every item; no account, no telemetry
-Help > Send feedback: tell Dr. Ron Eaglin about a bug or an idea
 ```
 
 ## What's new in this version  [1500]
+
+```
+Version 4.0: read it like a book, and see what is expected of you.
+- Previous and Next take you through everything: each page of a lesson, every example, every
+  question, the laboratory and the review, then on to the next topic.
+- Lessons are in short pages. Questions come one at a time, with hints on the practice questions.
+- Writing labs: explain an idea in your own words with its key terms, beside a finished example.
+- An Outcomes page for every module: what you should be able to do, with a sample task and a
+  good answer, and the same one level higher.
+- A Glossary for every module, with an example for every term.
+- The Exercise tab now comes before the Laboratory tab (Ctrl+3 and Ctrl+4).
+- Reviewed for accuracy, module by module, with many corrections: conditions that a method needs
+  are now stated, and results are described with more care.
+- Modules 16-18 are still in development and come as free updates. Still free, no add-ons.
+```
+
+The 3.6.0 text:
 
 ```
 Version 3.6:

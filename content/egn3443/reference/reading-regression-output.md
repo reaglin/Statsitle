@@ -25,7 +25,7 @@ statsmodels' `fit.summary()` gives the same numbers: `coef`, `std err`, `t`, `P>
 | Question | Read |
 |---|---|
 | Which way, and how much per unit of x? | the slope, with its confidence interval |
-| Is there a relation at all? | the slope's p-value (= the F-test's in simple regression) |
+| Is there a linear relation at all? | the slope's p-value (= the F-test's in simple regression) |
 | How much of the variation is explained? | R² |
 | How far off is a prediction typically? | σ̂ |
 | What will one new unit at x₀ give? | the prediction interval at x₀ |
@@ -37,7 +37,7 @@ statsmodels' `fit.summary()` gives the same numbers: `coef`, `std err`, `t`, `P>
 2. The size, in the reader's units, with a plain range ("likely between …").
 3. How much it accounts for (R² as "about three quarters of the differences").
 4. A prediction for one case, with its spread.
-5. The limits: the range and source of the data; "associated with", not "causes", unless x was set in an experiment; any failed residual check.
+5. The limits: the range and source of the data; "associated with", not "causes", unless x was set in a well-designed experiment; any failed residual check.
 
 Leave out p-values and symbols, or put them in a technical appendix.
 

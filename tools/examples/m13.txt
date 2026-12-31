@@ -1,0 +1,2 @@
+Training set :: Of 60 pump tests, 45 drawn at random are the training set that the model is fitted to; the other 15 show how well it predicts.
+Cross-validation :: With 50 rows and 5 folds, cross-validation fits the model 5 times, each time to 40 rows, and predicts the 10 rows it left out.

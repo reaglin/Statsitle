@@ -43,6 +43,7 @@
         "99 % accuracy, so it is an excellent model"
       ],
       "correct": [0],
+      "hints": ["", "Accuracy counts every part that gets the right label, and the good parts get the right label too.", "The number of labels does not set the accuracy. The share of parts with the right label does.", ""],
       "explanation": "It is right on the 99 % good parts, so its accuracy is 0.99, yet its recall for defects is 0. With imbalanced classes, accuracy hides failure; precision and recall show it."
     },
     {
@@ -57,7 +58,8 @@
         "Nothing changes: the model itself is the same"
       ],
       "correct": [0],
-      "explanation": "A lower threshold flags more cases. More of the real positives are among them (recall up), and more false alarms too (precision down). The threshold is chosen by what each kind of error costs."
+      "hints": ["", "The cases added have lower probabilities than those flagged before. Think about how many of them will be false alarms.", "", "The probabilities are the same, but the flags are not. A case with 0.3 was not flagged before, and now it is."],
+      "explanation": "A lower threshold flags more cases. More of the real positives are among them, so recall goes up (it can never go down). The added cases are less certain, so more of them are false alarms, and precision usually goes down. The threshold is chosen by what each kind of error costs."
     }
   ]
 }

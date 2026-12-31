@@ -32,7 +32,7 @@
         "The model needs more predictors before it can be used"
       ],
       "correct": [0],
-      "explanation": "A closing date exists only for customers who have already cancelled: the predictor is known only after the outcome, so it gives the answer away and the model cannot predict cancellations in advance. Every predictor must be known at the time the prediction is made."
+      "explanation": "A closing date exists only for customers who have already canceled: the predictor is known only after the outcome, so it gives the answer away and the model cannot predict cancellations in advance. Every predictor must be known at the time the prediction is made."
     },
     {
       "id": "q3",
@@ -89,10 +89,10 @@
       "kind": "numeric",
       "objective": "st.m23.o5",
       "lookAgain": "st.m23.anomaly",
-      "prompt": "k-means with k = 2 on the values 1, 2, 9, 10, 11, starting from centres 1 and 11. After assigning each value to its nearer centre, what is the new second centre (the mean of the values assigned to 11)? Give it to one decimal.",
+      "prompt": "k-means with k = 2 on the values 1, 2, 9, 10, 11, starting from centers 1 and 11. After assigning each value to its nearer center, what is the new second center (the mean of the values assigned to 11)? Give it to one decimal.",
       "answer": 10.0,
       "tolerance": 0.05,
-      "explanation": "1 and 2 are nearer to 1; 9, 10 and 11 are nearer to 11. The new centres are the means: (1 + 2)/2 = 1.5 and (9 + 10 + 11)/3 = 10.0."
+      "explanation": "1 and 2 are nearer to 1; 9, 10 and 11 are nearer to 11. The new centers are the means: (1 + 2)/2 = 1.5 and (9 + 10 + 11)/3 = 10.0."
     },
     {
       "id": "q9",

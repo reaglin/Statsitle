@@ -78,13 +78,15 @@ Standardized residuals are on a scale like z-scores. For normal errors, about 95
 - r beyond ±2: worth a look (expect about one in twenty by chance);
 - r beyond ±3: an **outlier**. Check the record for an error before anything else.
 
+These limits are for larger samples. With n rows and p coefficients, no standardized residual can be beyond ±√(n − p). For the spring that is √(6 − 2) = 2, so even a wild reading could not pass the flag. In a small set, look at every reading, flagged or not.
+
 The program's normal Q–Q plot (item 13.2) plots the standardized residuals, so a point beyond ±3 on it is an outlier. Item 13.5 adds the question that matters more: does the point change the model?
 
 ## Reading the pattern
 
 | Pattern of the residuals | Diagnosis | First thing to try (item 13.6) |
 |---|---|---|
-| Random band, r mostly within ±2 | Model adequate | Nothing; report σ̂ |
+| Random band, r mostly within ±2 | No sign of a wrong form or unequal spread | Check the collection order and the Q–Q plot; then report σ̂ |
 | Curve or arch against ŷ or x | Wrong functional form | Transform x, or add a curved term |
 | Funnel against ŷ | Unequal variance | Transform y (often ln y) |
 | Runs in collection order | Dependent errors | Find the time-related cause; add it as a predictor |

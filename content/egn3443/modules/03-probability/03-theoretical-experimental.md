@@ -16,7 +16,7 @@ reference: [law-of-large-numbers, sample-spaces-and-counting]
 | | Theoretical | Experimental |
 |---|---|---|
 | **Where it comes from** | Reasoning about the sample space, before anything is done | Doing the experiment and counting |
-| **Formula** | favourable outcomes ÷ possible outcomes (equally likely) | times the event happened ÷ trials |
+| **Formula** | favorable outcomes ÷ possible outcomes (equally likely) | times the event happened ÷ trials |
 | **Needs** | A model you trust: a fair die, a well-shuffled deck | Trials, the more the better |
 | **Gives** | An exact value: 1/6 | An estimate that changes from run to run: 0.168, then 0.159, … |
 | **Engineering use** | Designs, codes, quick checks | Test records, failure logs, field data |

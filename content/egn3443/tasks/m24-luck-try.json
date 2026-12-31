@@ -2,7 +2,7 @@
   "id": "st.m24.luck.try",
   "title": "Pythagoras and luck: one team's close games",
   "analysis": "SimpleRegression",
-  "intro": "Illustrative data, made up for this book: the sizes and patterns are realistic, the teams and players are not real. The 30 teams' ln(W/L) against ln(RS/RA). Change one team's wins and watch its residual, the luck.",
+  "intro": "Illustrative data, made up for this book: the sizes and patterns are realistic, the teams and players are not real. The 30 teams' ln(W/L) against ln(RS/RA). Change one team's wins and watch the line and the fit.",
   "tables": [
     {
       "name": "League",

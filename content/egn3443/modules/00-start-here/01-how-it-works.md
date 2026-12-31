@@ -5,7 +5,6 @@ minutes: 20
 objectives: [st.m0.o1]
 quiz: quizzes/m0-how-it-works.json
 reference: [using-statistics-plus]
-terms: [F1 score]
 ---
 
 # How Statistics+ works
@@ -46,12 +45,12 @@ A module's mark says the same for the whole module, and two more: **★** master
 
 ## The tabs of an item
 
-Every item has the same tabs, in three colors. The green ones are for learning: use them in order, and **Next ▸** (top right) takes you through them and on to the next item; **◂ Previous** goes back. A tab marked **–** has nothing on it for this item, and Next passes over it. The blue ones are to look things up, and the yellow ones are your own notes and tools, for whenever you like.
+Every item has the same tabs, in three colors. The green ones are for learning: use them in order, and **Next ▸** (top right and at the foot of the page) takes you through every page, example, question and tab, then on to the next item; **◂ Previous** goes back. A tab marked **–** has nothing on it for this item, and Next passes over it. The blue ones are to look things up, and the yellow ones are your own notes and tools, for whenever you like.
 
 | Tab | Keys | What it is for |
 |---|---|---|
 | **Learn** | Ctrl+1 | The lesson: the idea, the formula, a small case worked by hand, and the Python and R |
-| **Example** | Ctrl+2 | Examples to try, each with a figure, and a worked analysis on an engineering dataset: the data, every result, the figures and the code |
+| **Example** | Ctrl+2 | Examples to try, each with a figure, and a worked analysis on an engineering dataset: the data, every result, the figures and the code. Last, a finished answer to a question like the Laboratory's |
 | **Exercise** | Ctrl+3 | Your turn: a new dataset to work, or questions to answer one at a time |
 | **Laboratory** | Ctrl+4 | Questions to answer in writing with the item's key terms. What you write is kept; it is not graded. Instructors who teach with the book may add work of their own |
 | **Review** | Ctrl+5 | What the item helps you do, and how to check yourself before the module check |

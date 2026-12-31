@@ -23,7 +23,7 @@ A test is given to a large, representative **norm group** (thousands of children
 
 ## The Example: a score of 120
 
-On a scale with mean 100 and standard deviation 15 (item 5.3):
+On a scale where the norm group's scores are normal with mean 100 and standard deviation 15 (item 5.3):
 
 [[figure: st.m22.psychometrics.eg 1]]
 
@@ -41,7 +41,7 @@ No test is perfectly reliable (item 22.2). The **standard error of measurement**
 
 ## Factor analysis: what the items measure
 
-An intelligence test has dozens of subtests: vocabulary, arithmetic, puzzles, memory. Their scores correlate with each other. **Factor analysis** asks how few underlying abilities, **factors**, could explain those correlations: one general ability with some specific ones, for example. Each subtest gets **loadings**, the correlations with each factor. It is how psychologists check that a scale measures one idea, or several (Part II covers it).
+An intelligence test has dozens of subtests: vocabulary, arithmetic, puzzles, memory. Their scores correlate with each other. **Factor analysis** asks how few underlying abilities, **factors**, could explain those correlations: one general ability with some specific ones, for example. Each subtest gets **loadings**, numbers that say how strongly it goes with each factor. (When the factors are not correlated with each other, a loading is the correlation between the subtest and the factor.) It is how psychologists check that a scale measures one idea, or several (Part II covers it).
 
 ## In Python and R
 
@@ -73,7 +73,7 @@ On the **Exercise** tab, a reading test normed to mean 500 and SD 100: a pupil's
 
 [[example: Norms: percentiles and scores]]
 
-A normed scale with mean **100** and SD **15**. A score of 120 is at the **91st percentile**; the 90th percentile is **119.2**.
+A normed scale: the norm group's scores are normal with mean **100** and SD **15**. A score of 120 is at the **91st percentile**; the 90th percentile is **119.2**.
 
 1. **Move the score (x) to 130**: z = 2.0, about the 98th percentile. Two standard deviations above the mean is rare.
 2. **Move it to 85**: z = −1, about the 16th percentile.

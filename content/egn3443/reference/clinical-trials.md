@@ -7,7 +7,7 @@ title: Clinical trials: design and measures
 | Design element | What it protects against |
 |---|---|
 | Control group (placebo or standard treatment) | crediting the treatment with recovery that would have happened anyway |
-| Randomisation | confounding: the groups differ only by chance in everything else |
+| Randomization | confounding: the groups differ only by chance in everything else |
 | Blinding (single, double) | expectations changing how patients feel and how outcomes are judged |
 | Registered primary outcome and analysis | choosing, after the fact, the outcome that looks best |
 | Planned sample size | a trial too small to detect a benefit that matters |

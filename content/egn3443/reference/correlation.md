@@ -10,7 +10,7 @@ n pairs (x, y). With the means x̄ and ȳ:
 - S_yy = Σ(y − ȳ)²
 - S_xy = Σ(x − x̄)(y − ȳ)
 
-**Correlation coefficient (Pearson's r):** r = S_xy / √(S_xx · S_yy), between −1 and +1. It has no units, and it is the same if x and y are swapped or their units changed.
+**Correlation coefficient (Pearson's r):** r = S_xy / √(S_xx · S_yy), between −1 and +1 (undefined if x or y does not vary). It has no units, and it is the same if x and y are swapped or their units changed.
 
 **Coefficient of determination:** R² = r² in simple linear regression: the share of the variation in y explained by the straight line.
 

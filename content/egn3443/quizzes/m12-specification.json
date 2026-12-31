@@ -25,6 +25,7 @@
         "No units, because b₁ is a pure number"
       ],
       "correct": [0],
+      "hints": ["", "Multiply this unit by a thickness in µm and see whether the result is in minutes.", "", "Then b₁ × thickness would be in µm, and it could not be added to a time in minutes."],
       "explanation": "Every term of the equation is in the response's units (minutes), so b₁ × thickness must be in minutes: b₁ is in minutes per µm. b₂ is in minutes per percent of humidity."
     },
     {
@@ -45,7 +46,7 @@
       "id": "q4",
       "kind": "choice",
       "objective": "st.m12.o1",
-      "prompt": "Which of these is **not** a multiple linear regression model that ordinary least squares can fit as written?",
+      "prompt": "Which of these is **not** a linear regression model that ordinary least squares can fit as written?",
       "options": [
         "y = β₀ + β₁√x₁ + β₂x₂ + ε",
         "y = β₀ + β₁/x + ε",
@@ -53,7 +54,8 @@
         "y = β₀·x^β₁ + ε"
       ],
       "correct": [3],
-      "explanation": "Linear means linear in the coefficients. √x₁, 1/x and x₁² are just new predictor columns, so the first three are linear models. In the last one β₁ is an exponent, so the model is not linear in its coefficients (taking logs of both sides would make it linear, with ln y as the response)."
+      "hints": ["", "You can calculate 1/x first and use it as a predictor column. Then look at how the β's enter the equation.", "The square of x₁ is one more predictor column. \"Linear\" is about the β's, not about the x's.", ""],
+      "explanation": "Linear means linear in the coefficients. √x₁, 1/x and x₁² are just new predictor columns, so the first three are linear models. In the last one β₁ is an exponent, so the model is not linear in its coefficients. Taking logs of both sides does not repair it, because the error ε is added to the power term. If the error multiplied it instead, ln y would be linear in ln x, but that is a different model."
     },
     {
       "id": "q5",
@@ -80,6 +82,7 @@
         "Its values follow a uniform distribution centered on zero"
       ],
       "correct": [0],
+      "hints": ["", "That would give a funnel in the residual plot, which is a sign that an assumption fails.", "", "A uniform distribution makes large errors as likely as small ones. The usual model has mostly small errors."],
       "explanation": "The LINE assumptions: the mean of Y is linear in the coefficients, the errors are independent, normally distributed, with equal variance σ² everywhere. Module 13 checks them with the residuals."
     }
   ]

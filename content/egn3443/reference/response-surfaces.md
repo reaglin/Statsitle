@@ -4,18 +4,18 @@ title: Response surfaces
 
 # Response surfaces
 
-**Second-order model (two coded factors):** ŷ = b₀ + b₁x₁ + b₂x₂ + b₁₁x₁² + b₂₂x₂² + b₁₂x₁x₂. Coded x = (setting − centre)/half-range.
+**Second-order model (two coded factors):** ŷ = b₀ + b₁x₁ + b₂x₂ + b₁₁x₁² + b₂₂x₂² + b₁₂x₁x₂. Coded x = (setting − center)/half-range.
 
 **In matrix form:** ŷ = b₀ + xᵀb + xᵀBx, with b = (b₁, b₂) and B = [ b₁₁  b₁₂/2 ; b₁₂/2  b₂₂ ].
 
 | Quantity | Formula |
 |---|---|
-| Stationary point | x_s = −½B⁻¹b |
+| Stationary point | x_s = −½B⁻¹b, when B has an inverse (no eigenvalue is 0) |
 | Response there | ŷ_s = b₀ + ½x_sᵀb |
 | Nature | eigenvalues of B: all < 0 maximum; all > 0 minimum; mixed saddle; one ≈ 0 ridge |
 | One variable | x_s = −b₁/(2b₁₁) |
 
-**Central composite design (k factors):** 2^k factorial runs at ±1, 2k axial runs at ±α (α = (2^k)^(1/4), 1.414 for k = 2, for a rotatable design), and n_c centre runs (3 to 6). For k = 2: 13 runs with 5 centre runs.
+**Central composite design (k factors):** 2^k factorial runs at ±1, 2k axial runs at ±α (α = (2^k)^(1/4), 1.414 for k = 2, for a rotatable design), and n_c center runs (3 to 6). For k = 2: 13 runs with 5 center runs.
 
 **Path of steepest ascent:** from a first-order fit ŷ = b₀ + b₁x₁ + b₂x₂, move in steps proportional to (b₁, b₂) until the response stops improving; then fit the second-order model there.
 

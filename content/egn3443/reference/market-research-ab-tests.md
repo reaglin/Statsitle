@@ -13,7 +13,7 @@ title: Market research: surveys and A/B tests
 | A/B test | two-proportion z-test of H₀: p_A = p_B (item 10.5) |
 | Lift | p_B − p_A (absolute) or (p_B − p_A)/p_A (relative), with its interval |
 
-**Design rules:** randomise the unit (customers, not page views); fix the sample size in advance and test once; one primary
+**Design rules:** randomize the unit (customers, not page views); fix the sample size in advance and test once; one primary
 metric; report the interval for the lift and judge whether it is worth having. The margin of error covers only sampling
 error, not who chose to answer or how the question was worded.
 
@@ -21,7 +21,7 @@ error, not who chose to answer or how the question was worded.
 
 | Task | Python | R |
 |---|---|---|
-| Survey interval | `statsmodels.stats.proportion.proportion_confint(222, 600, method="normal")` | `prop.test(222, 600, correct = FALSE)$conf.int` |
+| Survey interval | `statsmodels.stats.proportion.proportion_confint(222, 600, method="normal")` | `p <- 222/600; p + c(-1, 1) * qnorm(0.975) * sqrt(p*(1-p)/600)` (`prop.test` uses another formula, with slightly different limits) |
 | A/B test | `statsmodels.stats.proportion.proportions_ztest([x1, x2], [n1, n2])` | `prop.test(c(x1, x2), c(n1, n2), correct = FALSE)` |
 | Sample size per group | `statsmodels.stats.power.NormalIndPower().solve_power(effect_size, alpha=0.05, power=0.8)` | `power.prop.test(p1 = 0.12, p2 = 0.14, power = 0.8)` |
 

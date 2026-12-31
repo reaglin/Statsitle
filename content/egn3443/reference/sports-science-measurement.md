@@ -7,8 +7,8 @@ title: Sports science: reliability and the smallest worthwhile change
 | Quantity | Formula |
 |---|---|
 | Test–retest reliability | correlation of two trials of the same athletes (item 11.1) |
-| Typical error | SD(trial 2 − trial 1)/√2 |
-| Noise in a change between two tests | √2 × typical error |
+| Typical error | SD(trial 2 − trial 1)/√2 (independent, equally large errors) |
+| Noise in a change between two tests | √2 × typical error; about 95 % of changes from noise alone lie within ±1.96 times this |
 | Typical error of the mean of m trials | TE/√m |
 | Smallest worthwhile change | 0.2 × between-athlete SD (a small effect, item 22.3) |
 

@@ -16,6 +16,7 @@
         "Neither of them, because a parameter can never be calculated"
       ],
       "correct": [0],
+      "hints": ["", "How carefully the shafts were measured does not decide it. Ask which group of shafts the number describes.", "", "Usually nobody can measure every item, but sometimes it is done. Read what the log contains."],
       "explanation": "A parameter describes the whole population. The log covers every shaft, so its mean, 25.013 mm, is μ. The 40 hand-measured shafts are a sample, so 25.009 mm is a statistic, x̄, however carefully it was measured. A parameter is usually unknown, but here the population was measured in full."
     },
     {
@@ -53,6 +54,7 @@
         "The number N of items in the population being sampled"
       ],
       "correct": [0],
+      "hints": ["", "Taking a sample does not change the items in the population, so their mean stays where it is.", "", "N is the size of the population, and the question says that the population is the same each time."],
       "explanation": "μ, σ and N describe the population, which stays the same. Each new sample has different members, so its mean x̄ can be different. That variation is what the sampling distribution describes."
     },
     {
@@ -67,6 +69,7 @@
         "A change in the population mean μ since the records"
       ],
       "correct": [0],
+      "hints": ["", "Read what was done to the gauge that morning.", "", "The question says that the process has not changed, so μ is still the mean in the records."],
       "explanation": "A random sample from a calibrated gauge still misses μ by chance: that is sampling error, and it is expected. The question rules out bias, an arithmetic slip and a change in μ. When you cannot rule out a change, the sampling distribution (item 6.5) and the tests of Module 8 judge whether 6 MPa is more than chance would explain."
     }
   ]

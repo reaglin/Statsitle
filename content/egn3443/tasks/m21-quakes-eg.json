@@ -5,7 +5,7 @@
   "intro": "Illustrative data, made up for this book. For one region, log₁₀ of the yearly number of earthquakes of at least each magnitude M. The Gutenberg–Richter law log₁₀ N = a − bM is a straight line: the slope is −b.",
   "tables": [
     {
-      "name": "Catalogue",
+      "name": "Catalog",
       "columns": {
         "Magnitude": [
           3.0,
@@ -30,8 +30,8 @@
   ],
   "settings": {
     "Name": "Gutenberg–Richter",
-    "XColumn": "@Catalogue/Magnitude",
-    "YColumn": "@Catalogue/Log10 N per year",
+    "XColumn": "@Catalog/Magnitude",
+    "YColumn": "@Catalog/Log10 N per year",
     "Confidence": 0.95,
     "PredictAt": 7.0
   }

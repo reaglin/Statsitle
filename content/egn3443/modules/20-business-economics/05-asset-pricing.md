@@ -41,8 +41,8 @@ Beta is estimated by regressing the stock's excess return on the market's (Modul
 (Rᵢ − R_f) = α + β (R_m − R_f) + error
 
 - **β** (the slope): how much the stock moves when the market moves 1 %. β > 1: moves more than the market (technology stocks); β < 1: less (utilities, food).
-- **α** (the intercept): the average return beyond what beta explains. The CAPM says α = 0; a fund manager who earns α > 0 reliably has beaten the market.
-- **R²**: the share of the stock's variance that is market risk; 1 − R² is the company's own risk, which diversification removes.
+- **α** (the intercept): the average return beyond what beta explains. The CAPM says α = 0; a fund manager who earns α > 0 reliably does better than the fund's beta explains. That is not the same as a higher return than the market: with β = 0.6 and a small α, a fund can still earn less than the market.
+- **R²**: the share of the stock's variance that is market risk; 1 − R² is the rest. Most of it is usually the company's own risk, which diversification removes, but some can come from things that other stocks share, such as the industry.
 
 ## The Example: a technology stock
 
@@ -53,8 +53,8 @@ Twenty-four months of excess returns (%), the stock and the market index (illust
 [[results: st.m20.capm.eg]]
 
 - **β = 1.13** (95 % interval 0.86 to 1.40): the stock moves about 1.13 % for each 1 % of the market.
-- **α = 0.48 % a month**, with p = 0.46: not distinguishable from zero. Two years of data cannot show that this stock beats the market.
-- **R² = 0.78**: about three quarters of the stock's monthly variance is market risk; the other quarter is its own and could be diversified away.
+- **α = 0.48 % a month**, with p = 0.46: not distinguishable from zero. These two years do not show that the stock earned more than its beta explains.
+- **R² = 0.78**: about three quarters of the stock's monthly variance is market risk; the other quarter is not explained by the market. Most of it is probably the company's own and could be diversified away.
 
 [[see-example: 1]]
 

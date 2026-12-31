@@ -24,13 +24,15 @@ The Example: twenty athletes ran a timed 30 m sprint twice, a week apart (illust
 [[results: st.m24.science.eg]]
 
 - r = **0.96**: athletes keep their order closely from trial to trial; the test separates fast and slow athletes well.
-- The slope is close to 1 (0.93) and the trials agree on average (mean difference −0.006 s): no learning or fatigue effect between trials.
+- The slope is close to 1 (0.93) and the trials agree closely on average (mean difference −0.006 s, with a 95 % paired interval from −0.032 to 0.019 s): no clear sign of learning or fatigue between the trials, though a small effect is possible.
 
 ## The typical error
 
 The correlation says how well the test ranks athletes. To judge **one** athlete's change, what matters is the noise in one measurement, the **typical error**:
 
-typical error = SD of the trial-to-trial differences / √2.
+typical error = SD of the trial-to-trial differences / √2,
+
+if the errors of the two trials are independent and equally large.
 
 Here the SD of the differences is 0.054 s, so the typical error is **0.038 s**. A single sprint time is uncertain by about ±0.04 s (one typical error), and a change between two tests by about √2 × 0.038 ≈ 0.054 s.
 
@@ -38,7 +40,7 @@ Here the SD of the differences is 0.054 s, so the typical error is **0.038 s**. 
 
 What size of change matters? A common rule (from Hopkins's work in sports science) is **0.2 × the between-athlete standard deviation**: a "small" effect in Cohen's terms (item 22.3). The athletes' times have an SD of 0.188 s, so the smallest worthwhile change is **0.038 s**.
 
-The two numbers are about equal: the sprint test can only just detect a change that matters. A 0.04 s improvement could be real or noise. To be confident, the athlete needs several trials averaged (the typical error of a mean of m trials is TE/√m), or a more precise timing system (light gates rather than a hand-held stopwatch).
+This is much smaller than the noise in a change. If nothing real happens, about 95 % of the changes between two single tests lie within 1.96 × 0.054 = ±0.11 s. So one test before and one after cannot reliably show a change that matters: a 0.04 s improvement could be real or noise. To be confident, the athlete needs several trials averaged (the typical error of a mean of m independent trials is TE/√m), or a more precise timing system (light gates rather than a hand-held stopwatch).
 
 [[see-example: 1]]
 
@@ -66,7 +68,7 @@ sd(diff) / sqrt(2); 0.2 * sd(trial1); cor(trial1, trial2)
 ## Common mistakes
 
 - **A high correlation read as precision**: r says the test ranks athletes; the typical error says how noisy one score is.
-- **Any improvement reported as real**, without comparing it with the typical error.
+- **Any improvement reported as real**, without comparing it with the noise in a change, √2 × the typical error.
 - **One trial** where several averaged would cut the noise.
 - **The smallest worthwhile change ignored**: a real but tiny change may not matter.
 

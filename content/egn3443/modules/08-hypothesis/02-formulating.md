@@ -94,7 +94,7 @@ With data, `stats.ttest_1samp(x, mu0, alternative='greater')` in Python and `t.t
 
 ## What to do next
 
-The **Exercise** tab has six claims to turn into hypotheses, and questions on which tail to use.
+The **Exercise** tab has six questions on turning claims into hypotheses and choosing the tail.
 
 [[example: Resin cure time: the same data, three alternatives]]
 

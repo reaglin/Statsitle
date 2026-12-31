@@ -30,7 +30,7 @@ One season of a 30-team league (illustrative data, made up for this book):
 
 - Runs per game = −7.01 + 35.3 × OBP: each extra 0.010 of OBP is worth about **0.35 runs a game**, some 57 runs over a 162-game season.
 - r = 0.93, **R² = 0.87**: OBP alone accounts for most of the difference in run scoring between teams.
-- The exercise fits the same league's runs on **batting average**: compare its R². The moneyball insight was that OBP tracks runs better than AVG, while the market paid for AVG, so high-OBP, low-AVG hitters were cheap.
+- In the same season, **batting average** gives only R² = 0.59. The exercise makes the same comparison in another season. The moneyball insight was that OBP tracks runs better than AVG, while the market paid for AVG, so high-OBP, low-AVG hitters were cheap.
 
 ## Regression to the mean
 
@@ -68,13 +68,13 @@ summary(lm(runs ~ avg))$r.squared
 
 ## What to do next
 
-On the **Exercise** tab, another season of the same league: regress runs on batting average, and compare its R² with OBP's.
+On the **Exercise** tab, another season of the same league: regress runs on batting average, and compare its R² with OBP's in that same season.
 
 [[example: Regression to the mean: first half and second half]]
 
 Forty players' batting averages in the first and second half of a season. The slope of second half on first half is **0.43**, far below 1, and r = **0.42**: a player who hit **.320** in the first half is predicted to hit about **.280** in the second.
 
-1. **Change the best first half** (the 10th player, .325) to .400, with the same second half. The slope falls to **0.31**: one extreme point with an ordinary second half pulls the line down, a reminder to check influential points (item 13.5). Regression to the mean is the slope below 1 across all forty players, not this one point.
-2. **Watch the prediction at .320.** Move it toward .265 (the league's mean): the predicted second half approaches the mean too.
+1. **Change one of the two best first halves** (the 10th player, .325; the 35th has .325 too) to .400, with the same second half. The slope falls to **0.31**: one extreme point with an ordinary second half pulls the line down, a reminder to check influential points (item 13.5). Regression to the mean is the slope below 1 across all forty players, not this one point.
+2. **Put it back, and watch the prediction at .320.** Move it toward .265 (the first half's mean): the predicted second half moves toward the second half's mean, about .257.
 
 [[try: st.m24.regression-mean.try "@Halves/First half" PredictAt=0.2..0.4 | Equation Slope Correlation FittedAt figure=1]]

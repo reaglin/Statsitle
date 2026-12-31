@@ -21,6 +21,20 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
+## Round — 4.0.0 complete (Learning Core 4.0.4), 2026-12-31: every module written, and the accuracy audit
+
+Open `manual-test\Statistle.exe`. Ron answered round "4.0.0" below on 2026-12-31 (Module 1's writing is right). About 10 minutes, before the upload.
+
+1. Open **2.2**, Learn. At the **foot of the page** there is now a Previous and a Next, the same as at the top right. Press only the bottom **Next**: every page, each
+   example, the finished writing answer, the Exercise, the Laboratory, the Review, then 2.3.
+2. Under Module 8, press **Outcomes** and read two of them. Is the answer one you would accept?
+3. Under Module 19, press **Glossary**: each term has an example.
+4. Open **9.3**, Laboratory: write a sentence, go to 9.4 and back. It is still there.
+5. In a question with a **Hint** (Module 10 or 12), press it: it takes one answer away and says why.
+6. Open **12.4** (the pump), Exercise: the flow is now in m³/h; the numbers and answers are as before. Is that the right unit for this pump?
+
+---
+
 ## Round — 4.0.0 (Learning Core 4.0.3), 2026-12-30: the new window, and Module 1 as the pilot
 
 Open `manual-test\Statistle.exe`. This replaces round 3.6.1 below, which is skipped (Ron, 2026-12-30). Only Module 1 has the new writing

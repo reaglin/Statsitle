@@ -8,13 +8,13 @@ title: Flood and rainfall frequency analysis
 |---|---|
 | Exceedance probability | p = P(X > Q), X the annual maximum |
 | Return period | T = 1/p; the T-year event is the (1 − 1/T) quantile |
-| At least one T-year event in n years | 1 − (1 − 1/T)ⁿ |
+| At least one T-year event in n independent years | 1 − (1 − 1/T)ⁿ |
 | Frequency factor form | Q_T = x̄ + K_T · s |
 | Gumbel (EV I) | K_T = −(√6/π)[0.5772 + ln(ln(T/(T − 1)))]; K₁₀₀ = 3.137 |
 | Lognormal | Q_T = exp(μ + z₁₋₁/T · σ), μ and σ of ln Q (item 5.6) |
 | Log-Pearson III | log Q_T = mean(log Q) + K(T, skew) · sd(log Q); K from tables (Bulletin 17C) |
 
-**Data:** one maximum per year (independent values); check for trends first (item 21.2). Real data: USGS National Water
+**Data:** one maximum per year (usually close to independent; check it); check for trends too (item 21.2). Real data: USGS National Water
 Information System (waterdata.usgs.gov); rainfall frequency: NOAA Atlas 14.
 
 ## Python and R

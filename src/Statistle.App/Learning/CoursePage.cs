@@ -1112,7 +1112,7 @@ public sealed partial class CoursePage : UserControl
         ### The tabs of an item
 
         - **Learn** (Ctrl+1): the lesson: the idea, the formulas, a worked case, the Python and R. **▶ Try it on the Example tab** opens the example that goes with what you have just read.
-        - **Example** (Ctrl+2): examples to try, each with a figure: change the values and watch the results and the figure change. Then the worked example: the data, every result, the figures and the code (**Open in the Workbench** copies it to the calculator). With more than one, choose **Example 1**, **Example 2** … at the top. Nothing here counts toward your progress.
+        - **Example** (Ctrl+2): examples to try, each with a figure: change the values and watch the results and the figure change. Then the worked example: the data, every result, the figures and the code (**Open in the Workbench** copies it to the calculator). With more than one, choose **Example 1**, **Example 2** … at the top. Last, a finished answer to a question like the Laboratory's. Nothing here counts toward your progress.
         - **Exercise** (Ctrl+3): your turn: work out the results (by hand, or in Python or R) and press **Check my answers**, or answer the questions, one at a time. **Hint** takes away one wrong answer and says why; a module check has no hints.
         - **Laboratory** (Ctrl+4): questions to answer in writing with the item's key terms; what you write is kept, and it is not graded. Instructors who teach with the book may add work of their own. A tab marked **–** has nothing on it for this item.
         - **Review** (Ctrl+5): what the item helps you do, and how to check yourself before the module check; instructors' review questions when there are some.
@@ -1460,7 +1460,7 @@ public sealed partial class CoursePage : UserControl
         _read.IsEnabled = state != ItemState.Complete;
         _read.ToolTip = state == ItemState.Complete ? "This item is already complete" : "Marks this item complete. An item without an exercise is complete when you have read it.";
         _learnFooter.Text = item.Kind == ItemKind.Assess ? "The questions are on the Exercise tab (Ctrl+3)."
-            : item.Exercise is not null ? (ExampleCount(item) > 1 ? "Next: the Examples (Ctrl+2): the ones to try, then the worked one. Then your own Exercise (Ctrl+3)." : "Next: the worked Example (Ctrl+2), then your own Exercise (Ctrl+3).")
+            : item.Exercise is not null ? (ExampleCount(item) > 1 ? "After the lesson: the Examples (Ctrl+2): the ones to try, then the worked one. Then your own Exercise (Ctrl+3)." : "After the lesson: the worked Example (Ctrl+2), then your own Exercise (Ctrl+3).")
             : item.Quiz is not null ? (state == ItemState.Complete ? "Complete. Next ▸ goes on through this item to the next." : "When you have read the page, answer the questions on the Exercise tab (Ctrl+3).")
             : state == ItemState.Complete ? "Complete. Next ▸ goes on through this item to the next."
             : ExampleCount(item) > 0 ? "Try the Example tab (Ctrl+2) too. When you have read the page, press I have read this."

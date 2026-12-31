@@ -45,7 +45,7 @@
   "hints": [
     "Levene: for each value, its distance from its own group's median. Then run a one-way ANOVA on those distances; W is its F.",
     "Levene's p is the area above W under the F curve with k − 1 = 2 and N − k = 27 df: Python stats.f.sf(W, 2, 27), R pf(W, 2, 27, lower.tail = FALSE).",
-    "Kruskal–Wallis: rank all 30 values (1 = smallest, ties share the average rank); H = 12/(N(N + 1)) × Σ Rᵢ²/nᵢ − 3(N + 1), with Rᵢ the rank sum of group i. Compare H with χ² on k − 1 = 2 df.",
+    "Kruskal–Wallis: rank all 30 values (1 = smallest, ties share the average rank); H = 12/(N(N + 1)) × Σ Rᵢ²/nᵢ − 3(N + 1), with Rᵢ the rank sum of group i. This cycle-time table has 7 pairs of tied values, so divide H by 1 − Σ(t³ − t)/(N³ − N), with t = 2 for each pair. Compare the corrected H with χ² on k − 1 = 2 df.",
     "Welch's ANOVA: the Workbench gives Welch F, Welch denominator df and Welch p-value at the bottom of the results. R: oneway.test(y ~ g, var.equal = FALSE)."
   ]
 }

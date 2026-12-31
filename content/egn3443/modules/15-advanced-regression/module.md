@@ -32,7 +32,7 @@ This module has seven topics and a module check. Each topic has these lesson tab
 
 - **Learn** explains the idea, gives the formulas with their sources, works a case from its numbers, and shows the Python and R.
 - **Example** has an example to try: the Workbench's analysis on data, worked out again as you change a setting, with its figure. The last example is the item's worked example, with its data, every result and the program's own Python and R.
-- **Exercise** gives you new data to analyse (or, for two topics, questions). Use the Workbench, Python or R, type the answers, and press **Check my answers**. The item is complete when you pass.
+- **Exercise** gives you new data to analyze (or, for two topics, questions). Use the Workbench, Python or R, type the answers, and press **Check my answers**. The item is complete when you pass.
 - **Reference** has the formulas, the functions and where to read more.
 
 The Workbench (Ctrl+B) has what this module needs. **Multiple regression** now builds terms from columns: *speed^2* is a squared term and *feed\*coolant* an interaction, and **Terms to test together** runs the partial F-test; with every variable, its square and every product of two, it also finds the stationary point of a response surface. **Nonlinear regression** fits six curves by least squares. **Two-level factorial design** estimates the effects of a 2^k or fractional factorial, tests them, and lists the aliases. Ctrl+L brings you back to the Course.

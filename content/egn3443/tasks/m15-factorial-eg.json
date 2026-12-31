@@ -1,11 +1,11 @@
 {
   "id": "st.m15.factorial.eg",
-  "title": "Moulding shrinkage: a 2³ factorial with two replicates",
+  "title": "Molding shrinkage: a 2³ factorial with two replicates",
   "analysis": "FactorialDesign",
-  "intro": "An injection-moulded housing shrinks as it cools, and the shrinkage (%) must be small. Three factors were set at two levels each — barrel temperature 200 or 240 °C (A), injection pressure 60 or 90 MPa (B), hold time 4 or 8 s (C) — and all eight combinations were run twice, in random order: 16 runs. The rows are listed in standard order (A changes fastest).",
+  "intro": "An injection-molded housing shrinks as it cools, and the shrinkage (%) must be small. Three factors were set at two levels each — barrel temperature 200 or 240 °C (A), injection pressure 60 or 90 MPa (B), hold time 4 or 8 s (C) — and all eight combinations were run twice, in random order: 16 runs. The rows are listed in standard order (A changes fastest).",
   "tables": [
     {
-      "name": "Moulding",
+      "name": "Molding",
       "columns": {
         "Temperature": [
           200,
@@ -83,8 +83,8 @@
     }
   ],
   "settings": {
-    "Name": "Moulding shrinkage",
-    "Table": "@Moulding/",
+    "Name": "Molding shrinkage",
+    "Table": "@Molding/",
     "Factors": "Temperature, Pressure, Hold time",
     "Response": "Shrinkage",
     "Terms": "All",

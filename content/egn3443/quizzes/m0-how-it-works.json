@@ -29,6 +29,7 @@
         "It is locked until Module 0 is done"
       ],
       "correct": [0],
+      "hints": ["", "A complete item has a check mark. This circle is only half filled.", "An item that nobody has opened has an empty circle. Half of this one is filled.", ""],
       "explanation": "✓ is complete, ◐ is started, ○ is not started. Nothing in the Course is locked: modules recommend what to do first, but you can open any item."
     },
     {
@@ -43,6 +44,7 @@
         "Copy the Example's table into the Exercise and edit it there"
       ],
       "correct": [0],
+      "hints": ["", "The Example's table is there to read. It shows the analysis as it was worked, and you cannot type in it.", "The Exercise has its own data and asks for your results. It does not work with the Example's numbers.", ""],
       "explanation": "The Course shows the Example as it was worked. Open in the Workbench copies it to the calculator, where every input can be changed. Course (Ctrl+L) takes you back to the item."
     },
     {
@@ -57,6 +59,7 @@
         "Skip the item: it can never be completed after a wrong answer"
       ],
       "correct": [0],
+      "hints": ["", "This may find the number, but not the mistake, and the same mistake can come back in the module check.", "The Reference tab has formulas, functions and sources. It does not have the answers to exercises.", ""],
       "explanation": "The message tells you which way you are off, so look for the mistake: the formula, a value left out, n − 1 instead of n. Guessing teaches nothing, and the module check will ask you to do it yourself. You can try an exercise as often as you like."
     },
     {

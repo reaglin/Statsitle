@@ -52,7 +52,7 @@ The chi-square test of the table (item 8.5) says the flags are strongly associat
 
 ## Thresholds and the trade-off
 
-Most classifiers give each case a **score** (a probability of fraud), and a **threshold** turns it into a flag. A lower threshold flags more: recall rises, precision falls. Plotting recall against 1 − specificity for every threshold gives the **ROC curve** of item 19.3; the **precision–recall curve** is preferred when positives are rare. The threshold is chosen by the costs: a missed fraud against a customer annoyed by a blocked card.
+Most classifiers give each case a **score** (a probability of fraud), and a **threshold** turns it into a flag. A lower threshold flags more cases: recall rises or stays the same, and precision usually falls, because the added cases are less certain. Plotting recall against 1 − specificity for every threshold gives the **ROC curve** of item 19.3; the **precision–recall curve** is preferred when positives are rare. The threshold is chosen by the costs: a missed fraud against a customer annoyed by a blocked card.
 
 ## Logistic regression as a classifier
 

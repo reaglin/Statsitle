@@ -15,11 +15,11 @@ A bridge, a culvert, a levee or a storm sewer is designed for a flood it should 
 
 ## Annual maxima, exceedance and the return period
 
-- The data: one value per year, the **annual maximum** (peak flow, or the largest one-day rainfall). Using one value a year keeps the values independent.
+- The data: one value per year, the **annual maximum** (peak flow, or the largest one-day rainfall). One value a year avoids counting the same wet spell twice, so the values are usually close to independent. Check it, because wet and dry years can still come in groups.
 - The **exceedance probability** p of a flow Q: the chance that a year's maximum exceeds Q, p = P(X > Q).
 - The **return period** (recurrence interval) T = 1/p. The **100-year flood** has p = 0.01: it is the 0.99 quantile of the annual-maximum distribution.
 
-The 100-year flood is **not** a flood that comes once every hundred years. It has a 1 % chance every year. Over a 30-year mortgage the chance of at least one is 1 − 0.99³⁰ = **26 %**.
+The 100-year flood is **not** a flood that comes once every hundred years. It has a 1 % chance every year. Over a 30-year mortgage the chance of at least one is 1 − 0.99³⁰ = **26 %**, if the years are independent and the 1 % does not change.
 
 ## The Example: 25 years at a river gauge
 
@@ -51,7 +51,7 @@ The two models give 1,137 and 1,319 m³/s for the same 25 years. **The choice of
 
 ## Design storms
 
-Rainfall works the same way. The annual maximum rainfall of each **duration** (15 minutes, 1 hour, 24 hours) is fitted, and the T-year depths for every duration make the **intensity–duration–frequency (IDF)** curves a storm sewer is designed from. In the US the published IDF values are NOAA Atlas 14. Real annual peak flows are in the USGS National Water Information System (waterdata.usgs.gov).
+Rainfall works the same way. The annual maximum rainfall of each **duration** (15 minutes, 1 hour, 24 hours) is fitted, which gives the T-year depth for each duration. Depth divided by duration is the **intensity**: 10 mm in 15 minutes is 40 mm per hour. The T-year intensities plotted against duration are the **intensity–duration–frequency (IDF)** curves a storm sewer is designed from. In the US the published IDF values are NOAA Atlas 14. Real annual peak flows are in the USGS National Water Information System (waterdata.usgs.gov).
 
 ## In Python and R
 
@@ -78,7 +78,7 @@ mean(peaks) + K * sd(peaks)                                 # Gumbel
 ## Common mistakes
 
 - **"Once in a hundred years"**: it is a 1 % chance every year.
-- **Every flood of every year** rather than one maximum per year: the values are then not independent.
+- **Every flood of every year** rather than one maximum per year: floods of the same wet season often belong together, so the values are then not independent.
 - **A normal model** for skewed peaks.
 - **Extrapolating far beyond the record** without saying how uncertain it is: 25 years say little about the 500-year flood.
 
@@ -92,6 +92,6 @@ A lognormal model of the gauge's annual peaks, μ = **5.99**, σ = **0.51** (the
 
 1. **Set the probability to 0.98**: the 50-year flood, about **1,138 m³/s**. **0.90**: the 10-year flood, about **768 m³/s**.
 2. **Back to 0.99, and move σ to 0.70.** A more variable river: the 100-year flood grows far more than the median does. The spread, not the average, decides the extremes.
-3. **Move x to 1,500** and read P(X > x): the annual exceedance probability of a flow above the 100-year flood.
+3. **Keep σ at 0.70, and move x to 1,500.** P(X > x) is about **0.029**, or 1 year in 34. With σ at 0.51, 1,500 m³/s was above the 100-year flood. Now the 100-year flood is about 2,035 m³/s, and 1,500 is below it.
 
 [[try: st.m21.design-flood.try LogMu=5..7 LogSigma=0.2..1 X=100..3000 Probability | Quantile MoreThan Median figure=1]]

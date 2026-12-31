@@ -42,6 +42,6 @@
   "hints": [
     "Volume is y, diameter is x. The height column is not used in this exercise (Module 12 adds it as a second predictor).",
     "b₁ = S_xy / S_xx, b₀ = ȳ − b₁x̄, R² = SS regression / SS total, σ̂ = √(SS error / (n − 2)) with n = 31.",
-    "At x₀ = 15: ŷ₀ = b₀ + 15 b₁ ± t(0.025, 29) × σ̂ √(1 + 1/n + (x₀ − x̄)²/S_xx). In R the data are built in, with the diameter called Girth: fit <- lm(Volume ~ Girth, data = trees); predict(fit, data.frame(Girth = 15), interval = \"prediction\")."
+    "At x₀ = 15, the predicted volume is ŷ₀ = b₀ + 15 b₁, and the prediction interval is ŷ₀ ± t(0.025, 29) × σ̂ √(1 + 1/n + (x₀ − x̄)²/S_xx). In R the data are built in, with the diameter called Girth: fit <- lm(Volume ~ Girth, data = trees); predict(fit, data.frame(Girth = 15), interval = \"prediction\")."
   ]
 }

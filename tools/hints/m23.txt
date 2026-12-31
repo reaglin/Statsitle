@@ -1,0 +1,7 @@
+m23-classification q4
+- 1 % accuracy, since it misses every defect :: Accuracy counts every part that gets the right label, and the good parts get the right label too.
+- 50 % accuracy, since there are two labels :: The number of labels does not set the accuracy. The share of parts with the right label does.
+
+m23-classification q5
+- Both precision and recall rise together :: The cases added have lower probabilities than those flagged before. Think about how many of them will be false alarms.
+- Nothing changes: the model itself is the same :: The probabilities are the same, but the flags are not. A case with 0.3 was not flagged before, and now it is.

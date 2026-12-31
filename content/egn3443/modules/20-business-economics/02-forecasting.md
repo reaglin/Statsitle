@@ -97,7 +97,7 @@ On the **Exercise** tab, a town's electricity sales from 2010 to 2023: fit the t
 The store's sixteen quarters with the straight trend. It starts at quarter 17: ŷ = **320.9**, prediction interval **272.6 to 369.2**.
 
 1. **Move Predict at x₀ to 20** (the end of year 5). The forecast rises with the trend and the interval widens: the further from the data, the less sure.
-2. **Move it to 30.** Three years past the data. The interval is wider still, and the line now promises growth nobody has checked.
+2. **Move it to 30.** Three and a half years past the data. The interval is wider still, and the line now promises growth nobody has checked.
 3. **Back to 17**, and change quarter 16's sales (298.6) to 380: one strong quarter pulls the trend up and the forecast with it.
 
 [[try: st.m20.store.try "@Store/Sales ($k)" PredictAt=1..40 | Equation FittedAt NewLower NewUpper RSquared figure=1]]

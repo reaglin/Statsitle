@@ -2,7 +2,7 @@
   "id": "st.m15.surface.eg",
   "title": "Reaction yield: a central composite design",
   "analysis": "MultipleRegression",
-  "intro": "Thirteen runs of a reaction around the best conditions found so far (180 °C and 45 min): a 2² factorial at ±1, four axial runs at ±1.414 and five centre runs. The coded variables are x1 = (Temperature − 180)/10 and x2 = (Time − 45)/10. The second-order model Yield = b₀ + b₁x1 + b₂x2 + b₁₁x1² + b₂₂x2² + b₁₂x1x2 is fitted, and its stationary point found.",
+  "intro": "Thirteen runs of a reaction around the best conditions found so far (180 °C and 45 min): a 2² factorial at ±1, four axial runs at ±1.414 and five center runs. The coded variables are x1 = (Temperature − 180)/10 and x2 = (Time − 45)/10. The second-order model Yield = b₀ + b₁x1 + b₂x2 + b₁₁x1² + b₂₂x2² + b₁₂x1x2 is fitted, and its stationary point found.",
   "tables": [
     {
       "name": "CCD",

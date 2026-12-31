@@ -1,0 +1,1 @@
+F1 score :: A spam filter with a precision of 0.80 and a recall of 0.60 has an F1 score of 0.69, a little below the plain average of 0.70.

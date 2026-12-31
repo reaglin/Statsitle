@@ -13,7 +13,7 @@ title: Naive Bayes classification
 | Probability from odds | p = odds/(1 + odds) |
 | Laplace smoothing | (count + 1)/(total + number of words), so no rate is zero |
 
-The probabilities are too extreme when features are dependent; the ranking is usually good.
+The probabilities are often too extreme when features are dependent; the ranking is usually good.
 
 ## Python and R
 

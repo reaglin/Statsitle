@@ -14,7 +14,7 @@ terms: [Multiple regression, Training set, Cross-validation]
 
 ## Why the fit's own error is optimistic
 
-Every number so far (R², σ̂, the residuals) was computed on the same rows the model was fitted to. Least squares chose the coefficients to make **those** residuals small, so they flatter the model. Add any predictor, even a column of random numbers, and SS error falls and R² rises. A model with enough terms can follow the noise in its data as well as the signal: it is **overfitted**, and it predicts new data worse than its fit suggests.
+Every number so far (R², σ̂, the residuals) was computed on the same rows the model was fitted to. Least squares chose the coefficients to make **those** residuals small, so they flatter the model. Add any predictor, even a column of random numbers, and SS error cannot rise: nearly always it falls, and R² rises. A model with enough terms can follow the noise in its data as well as the signal: it is **overfitted**, and it predicts new data worse than its fit suggests.
 
 The question an engineer asks of a model is "how far off will its **next** prediction be?". The honest way to answer is to test it on rows it has **not seen**. **Cross-validation** is the family of methods that do this with the data you have.
 
@@ -45,7 +45,7 @@ It mirrors how a model is used (fitted once, then applied to new cases) and need
 
 k = 5 or 10 is usual. Every row is used for testing once and for training k − 1 times, so k-fold uses the data much better than one split, and its estimate is steadier. It costs k fits.
 
-Statistics+ cuts the folds as **contiguous blocks** of rows in table order (rows 1–4, 5–8, … for n = 20 and k = 5), like scikit-learn's KFold without shuffling, so its result can be reproduced exactly. (When k does not divide n, the two put the one-row-larger folds at opposite ends, so their results can differ slightly; the Code tab writes the program's own folds.) If the table is sorted by a predictor or by time, contiguous folds make each fold a separate stretch of the data, and the model must extrapolate to it. Shuffle the rows first if that is not the question you mean to ask.
+Statistics+ cuts the folds as **contiguous blocks** of rows in table order (rows 1–4, 5–8, … for n = 20 and k = 5), like scikit-learn's KFold without shuffling, so its result can be reproduced exactly. (When k does not divide n, the two put the one-row-larger folds at opposite ends, so their results can differ slightly; the Code tab writes the program's own folds.) If the table is sorted by a predictor or by time, contiguous folds make each fold a separate stretch of the data. The model must then extrapolate to the first and last folds, and fill a gap for the folds between them. If the order of the rows does not matter for the question, shuffle them first. If the model will be used to forecast, do not shuffle: fit it to the earlier rows and test it on later ones.
 
 ## Leave-one-out cross-validation (LOOCV)
 
@@ -114,7 +114,7 @@ The table also records the wind speed. Add it: set **Predictor columns** to *HDD
 | HDD, Occupancy | 0.9774 | 0.9747 | 12.44 | 13.68 | 14.49 |
 | HDD, Occupancy, Wind | 0.9787 | 0.9748 | 12.05 | 14.12 | 14.60 |
 
-Adding Wind raised R² and lowered the in-sample RMSE, as adding any column must. Adjusted R² barely moved. But both cross-validated errors **rose**: the extra coefficient fitted noise in these 20 days and made the predictions of unseen days worse. Wind's own p-value is 0.32. The simpler model is the better one to use.
+Adding Wind raised R² and lowered the in-sample RMSE, as adding a column nearly always does (R² cannot fall). Adjusted R² barely moved. But both cross-validated errors **rose**: the extra coefficient fitted noise in these 20 days and made the predictions of unseen days worse. Wind's own p-value is 0.32. The simpler model is the better one to use.
 
 ## In Python and R
 
@@ -148,7 +148,7 @@ The Example's **Code** tab writes the whole calculation, the folds and the hold-
 
 ## Common mistakes
 
-- **Judging a model by its in-sample error.** It always looks better than the model will do.
+- **Judging a model by its in-sample error.** It is usually lower than the error on new data.
 - **Trusting one hold-out split of a small data set.** Change the seed and see how much it moves.
 - **Comparing models by R².** R² never falls when a term is added. Compare by cross-validated RMSE (or adjusted R²).
 - **Letting the test rows leak into the choice.** If you try many models and keep the one with the best test RMSE, that RMSE is optimistic too.

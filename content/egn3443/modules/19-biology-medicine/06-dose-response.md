@@ -28,7 +28,7 @@ The proper fit is **logistic regression** by maximum likelihood (Part II), which
 
 ## The Example: Bliss's beetles
 
-A classic published data set (Bliss, 1935): flour beetles exposed for five hours to carbon disulphide gas at eight doses (log₁₀ mg per litre), with the numbers tested and killed.
+A classic published data set (Bliss, 1935): flour beetles exposed for five hours to carbon disulphide gas at eight doses (log₁₀ mg per liter), with the numbers tested and killed.
 
 [[data: st.m19.dose.eg]]
 
@@ -37,7 +37,7 @@ A classic published data set (Bliss, 1935): flour beetles exposed for five hours
 [[results: st.m19.dose.eg]]
 
 - logit = −63.25 + **35.82** × log₁₀(dose), R² = 0.960: the logit scale straightens the curve well.
-- log₁₀(LD50) = 63.25 / 35.82 = **1.766**, so **LD50 = 10^1.766 = 58.3 mg per litre**. (Bliss's beetles breathed the gas, so strictly this is an **LC50**, a lethal *concentration*: LD50 is used for a dose given to each animal, LC50 for a concentration in air or water.)
+- log₁₀(LD50) = 63.25 / 35.82 = **1.766**, so **LD50 = 10^1.766 = 58.3 mg per liter**. (Bliss's beetles breathed the gas, so strictly this is an **LC50**, a lethal *concentration*: LD50 is used for a dose given to each animal, LC50 for a concentration in air or water.)
 - The steep slope means a small change in dose moves the kill rate a long way: from 10 % to 90 % killed between about 1.70 and 1.83 on the log scale.
 
 A maximum-likelihood logistic fit of the same data gives log₁₀(LD50) ≈ 1.77, very close: the empirical-logit line is a good quick estimate here.
@@ -83,7 +83,7 @@ On the **Exercise** tab, a pesticide tested on water fleas at six concentrations
 
 Bliss's beetles: logit = −63.25 + **35.82** × log₁₀(dose), R² = **0.960**, LD50 = 10^(63.25/35.82) ≈ **58.3 mg/L**.
 
-1. **Change the first group's logit** (−2.108, 6 of 59 killed) to −4 (as if almost none were killed). The line steepens to a slope of **41.92**, yet log₁₀(LD50) = 74.43/41.92 = **1.776** barely moves from 1.766: the slope changes how fast the kill rate rises, not where it reaches half.
-2. **Put it back**, and change the logit at the fifth dose (52 of 63 killed, 1.519) to 0. The line flattens a little (slope **34.96**) and R² drops to **0.907**: that point no longer sits on the line. log₁₀(LD50) = 61.91/34.96 = **1.771**, still close. The LD50 is the best-determined number in a bioassay.
+1. **Change the first group's logit** (−2.108, 6 of 59 killed) to −4 (as if almost none were killed). The line steepens to a slope of **41.92**, yet log₁₀(LD50) = 74.43/41.92 = **1.776** barely moves from 1.766. The halfway point depends on the intercept and the slope together, and here both changed in step, so their ratio stayed almost the same.
+2. **Put it back**, and change the logit at the fifth dose (52 of 63 killed, 1.519) to 0. The line flattens a little (slope **34.96**) and R² drops to **0.907**: that point no longer sits on the line. log₁₀(LD50) = 61.91/34.96 = **1.771**, still close. In both trials the slope moved more than the LD50, which lies in the middle of the doses tested.
 
 [[try: st.m19.beetles.try @Beetles/Logit | Equation Intercept Slope RSquared figure=1]]

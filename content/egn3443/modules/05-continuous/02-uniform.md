@@ -18,7 +18,7 @@ A **uniform** random variable is equally likely to fall anywhere between a small
 
 - a moment is **random within a cycle**: the wait for a signal that changes every 60 s, the position of a rotating part when a sensor reads it;
 - an **error is spread evenly**: the error from rounding a reading to the nearest 1 mm is anywhere from −0.5 to +0.5 mm;
-- only the **limits are known**: "the delivery comes between 8:00 and 8:30", with no reason to favour any time;
+- only the **limits are known**: "the delivery comes between 8:00 and 8:30", with no reason to favor any time;
 - a **simulation** needs random numbers: most simulations start from random numbers that are uniform on 0 to 1.
 
 X ~ U(a, b), with two parameters, the limits a and b.

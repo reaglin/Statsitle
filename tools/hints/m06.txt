@@ -1,0 +1,18 @@
+m6-introduction q1
+- The distribution of the individual values inside one sample from the population :: This describes the data of a single sample. Think about what changes when you take a new sample.
+- The distribution of the individual values in the whole population being studied :: This describes single items, such as one resistor at a time, and not a number calculated from a group of them.
+m6-introduction q2
+- Close to 25.00 mm, and about as wide as σ = 0.05 mm :: The center is right. But σ is the spread of single shafts, and each value in this histogram is an average of 20.
+- Well above 25.00 mm, and much narrower than σ = 0.05 mm :: Large and small shafts are both in the samples. Nothing here pushes the means to one side.
+m6-introduction q4
+- It tells her the exact value of the population mean μ from her one sample :: One sample can only estimate μ. Another sample would usually give a different number.
+- It tells her which of the values in her one sample are measurement errors :: The sampling distribution is about means of many samples, and not about single values inside one.
+m6-parameters q1
+- 25.009 mm, because it was measured by hand and is more careful :: How carefully the shafts were measured does not decide it. Ask which group of shafts the number describes.
+- Neither of them, because a parameter can never be calculated :: Usually nobody can measure every item, but sometimes it is done. Read what the log contains.
+m6-parameters q4
+- The population mean μ of all the items being sampled :: Taking a sample does not change the items in the population, so their mean stays where it is.
+- The number N of items in the population being sampled :: N is the size of the population, and the question says that the population is the same each time.
+m6-parameters q5
+- Bias from the gauge, which must be read too low :: Read what was done to the gauge that morning.
+- A change in the population mean μ since the records :: The question says that the process has not changed, so μ is still the mean in the records.

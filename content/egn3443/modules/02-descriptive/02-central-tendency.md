@@ -24,7 +24,7 @@ x̄ = Σxᵢ / n
 - xᵢ is the i-th value, and Σ means "add them all up".
 - n is the number of values.
 
-The mean is the **balance point** of the data: if each value were a weight on a ruler, the ruler would balance at x̄. It uses every value, which makes it the best estimate of the population mean μ when the data are roughly symmetric. It also means a single extreme value can pull it a long way.
+The mean is the **balance point** of the data: if each value were a weight on a ruler, the ruler would balance at x̄. It uses every value, which makes it a good estimate of the population mean μ when the data are roughly symmetric with no far values. It also means a single extreme value can pull it a long way.
 
 ## The median: the middle value
 
@@ -63,8 +63,8 @@ One unusual day moved the mean far above four of the five values. The median did
 | Shape of the data | How they compare |
 |---|---|
 | Symmetric | mean ≈ median (≈ mode) |
-| Long tail of large values (positively skewed) | mean > median |
-| Long tail of small values (negatively skewed) | mean < median |
+| Long tail of large values (positively skewed) | usually mean > median |
+| Long tail of small values (negatively skewed) | usually mean < median |
 
 So comparing the mean and the median is a quick test of shape. Item 2.4 makes this precise.
 

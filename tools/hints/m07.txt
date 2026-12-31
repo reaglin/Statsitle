@@ -1,0 +1,24 @@
+m7-introduction q1
+- 412 MPa is the estimator; the sample mean is the estimate of μ :: The two words are the wrong way round. One of them names a rule, and the other names the number that comes out of it.
+- 412 MPa is the parameter μ, because it was measured :: It comes from 15 bars. The parameter describes all the bars of this steel.
+m7-introduction q2
+- Every sample gives an x̄ exactly equal to μ, whatever its size :: Samples differ, so their means differ too. The word is about what happens over many samples.
+- Its variance is the smallest of all the possible estimators :: This is about how closely the estimates lie together. That property has another name.
+m7-introduction q3
+- B: a larger variance means it covers more of the possible values of μ :: μ is one fixed number. A larger variance means that the estimates are scattered further from it.
+- Either one: unbiased estimators are equally good, whatever their variance :: Unbiased only says where the estimates are centered. Think about how far a single estimate may land from there.
+m7-interpreting q1
+- 95 % of the cylinders made from this mix are between 31.2 and 34.6 MPa :: The interval is for the mean of the mix. Single cylinders vary much more than that.
+- 95 % of samples of 14 cylinders will have a mean between 31.2 and 34.6 MPa :: The interval is centered on the mean of this sample. Other samples do not gather around that number.
+m7-interpreting q3
+- The 99 % interval is narrower: more confidence means a more precise estimate :: Confidence and precision are not the same thing. Think about how many standard errors you must go out to be surer.
+- They are the same width, because they come from the same sample :: The sample gives the same mean and the same standard error, but the interval has one more ingredient.
+m7-interpreting q5
+- Intervals calculated with a mistake, such as z used in place of t :: The simulation used the same calculation for every interval, red or blue.
+- Samples taken from a different population, with a different mean :: There is only one population here, and the vertical line is its mean.
+m7-interpreting q6
+- The claim is supported, because 250 h is close to the interval's upper end of 246 h :: Being close to the end is not enough. Check whether 250 is one of the plausible values.
+- The claim is proved false: the true mean is certainly below 246 h :: The interval is 95 % confident, not certain. The method misses the true mean now and then.
+m7-interpreting q7
+- "The 95 % confidence interval is (18.4, 21.0), computed from the sample of morning trips on the corridor." :: This is correct, but the city cannot use it: it has no unit and does not mention the target.
+- "95 % of the morning trips take between 18.4 and 21.0 minutes, so the 20-minute target is met." :: The interval is about the mean trip and not about single trips. Also check where 20 lies in it.
