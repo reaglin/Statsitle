@@ -136,7 +136,9 @@ share of resamples with maximum 19.6: 0.64
 ```
 
 ```r
-set.seed(18)          # times as on the Learn page
+times <- c(1.2, 1.5, 1.8, 2.1, 2.2, 2.6, 2.9, 3.1, 3.4, 3.8,
+           4.1, 4.4, 5.0, 5.6, 6.3, 7.2, 8.5, 10.4, 13.9, 19.6)
+set.seed(18)
 medians <- replicate(10000, median(sample(times, replace = TRUE)))
 sd(medians)                                # about 0.83
 quantile(medians, c(0.025, 0.975))         # about 2.8 and 6.0
