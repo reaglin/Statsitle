@@ -1,0 +1,15 @@
+{
+  "id": "st.m16.oven.try",
+  "title": "The oven's temperature in the long run",
+  "analysis": "ContinuousDistribution",
+  "intro": "A controlled oven returns to 180 °C while noise pushes it about. In the long run its temperature is normal with mean 180 °C and standard deviation σ/√(2κ) = 2 °C.",
+  "settings": {
+    "Name": "Oven temperature (°C)",
+    "Family": "Normal",
+    "Mu": 180,
+    "Sigma": 2,
+    "X": 183,
+    "X2": null,
+    "Probability": 0.95
+  }
+}

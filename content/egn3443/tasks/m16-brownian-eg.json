@@ -1,0 +1,15 @@
+{
+  "id": "st.m16.brownian.eg",
+  "title": "The robot after 100 steps",
+  "analysis": "ContinuousDistribution",
+  "intro": "A robot's position error is a random walk of steps of +1 mm or −1 mm with probability ½. After 100 steps it is approximately normal with mean 0 and standard deviation √100 = 10 mm (the central limit theorem). About 95.4 % of the robots are between −20 and +20 mm. The normal is an approximation here: the walk itself lands only on even numbers.",
+  "settings": {
+    "Name": "Error after 100 steps (mm)",
+    "Family": "Normal",
+    "Mu": 0,
+    "Sigma": 10,
+    "X": -20,
+    "X2": 20,
+    "Probability": 0.975
+  }
+}

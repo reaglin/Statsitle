@@ -1,0 +1,14 @@
+{
+  "id": "st.m16.next-alarm.try",
+  "title": "The time to the next alarm",
+  "analysis": "ContinuousDistribution",
+  "intro": "Alarms from two stations form a Poisson process at 0.8 per hour. The time X to the next one, in hours, is exponential with rate 0.8.",
+  "settings": {
+    "Name": "Time to the next alarm",
+    "Family": "Exponential",
+    "Rate": 0.8,
+    "X": 2,
+    "X2": null,
+    "Probability": 0.5
+  }
+}

@@ -49,10 +49,12 @@ public sealed class ReadinessTests
             // after the outcomes, before the items
             Assert.True(md.IndexOf("## What you will be able to do", StringComparison.Ordinal) < md.IndexOf("## The courses these outcomes meet", StringComparison.Ordinal));
             Assert.True(md.IndexOf("## The courses these outcomes meet", StringComparison.Ordinal) < md.IndexOf("## The items in this module", StringComparison.Ordinal));
-            // Part III meets the same guides; Part II's Module 15 (its pilot) does, Modules 16-18 in development say nothing yet.
+            // Part III meets the same guides; so do Part II's Modules 15 and 16 (written 2026-12-31). A module in development says nothing yet.
             Assert.Contains("## The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 24)), StringComparison.Ordinal);
             Assert.Contains("## The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 15)), StringComparison.Ordinal);
-            Assert.DoesNotContain("The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 16)), StringComparison.Ordinal);
+            Assert.Contains("## The courses these outcomes meet", page.ModuleMarkdown(content.Package.Modules.Single(m => m.Number == 16)), StringComparison.Ordinal);
+            Assert.All(content.Package.Modules.Where(m => m.Status == ModuleStatus.ComingLater),
+                m => Assert.DoesNotContain("The courses these outcomes meet", page.ModuleMarkdown(m), StringComparison.Ordinal));
         });
     }
 
@@ -97,8 +99,10 @@ public sealed class ReadinessTests
                 // The book's widgets print as text: no [[…]] left.
                 Assert.DoesNotContain("[[", md, StringComparison.Ordinal);
 
-                // A module in development prints only a notice.
+                // A module in development prints only a notice. Module 16 is written now, so this test's own copy of it is set back.
                 var m16 = content.Package.Modules.Single(m => m.Number == 16);
+                Assert.Null(ModulePrint.Notice(m16, CoursePrint.Options(content, _ => null)));
+                m16.Status = ModuleStatus.ComingLater;
                 Assert.Equal("*Module 16 is still being written, so there is nothing of it to print yet.*", ModulePrint.Notice(m16, CoursePrint.Options(content, _ => null)));
             }
             finally { window.Close(); }

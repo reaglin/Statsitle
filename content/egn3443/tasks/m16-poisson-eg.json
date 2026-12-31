@@ -1,0 +1,12 @@
+{
+  "id": "st.m16.poisson.eg",
+  "title": "Alarms in one shift",
+  "analysis": "DiscreteDistribution",
+  "intro": "A pumping station gives alarms as a Poisson process at 0.5 per hour. X is the number of alarms in an 8-hour shift: Poisson with mean λt = 0.5 × 8 = 4. The value of interest is k = 6: P(X ≤ 6) = 0.8893, so more than 6 alarms come in about 11 % of the shifts. The program's Python and R below give the exact probabilities. The simulation is on the Learn page.",
+  "settings": {
+    "Name": "Alarms in a shift",
+    "Family": "Poisson",
+    "Rate": 4,
+    "K": 6
+  }
+}

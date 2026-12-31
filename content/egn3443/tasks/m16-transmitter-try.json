@@ -1,0 +1,15 @@
+{
+  "id": "st.m16.transmitter.try",
+  "title": "The error of a transmitter after 16 months",
+  "analysis": "ContinuousDistribution",
+  "intro": "The error of a pressure transmitter is a Wiener process with drift 0.02 kPa per month and noise 0.05 kPa per √month. After 16 months it is normal with mean 0.32 kPa and standard deviation 0.20 kPa.",
+  "settings": {
+    "Name": "Error after 16 months (kPa)",
+    "Family": "Normal",
+    "Mu": 0.32,
+    "Sigma": 0.2,
+    "X": 0.5,
+    "X2": null,
+    "Probability": 0.95
+  }
+}

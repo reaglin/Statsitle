@@ -221,6 +221,24 @@ The reference numbers below were computed once, at build time, with scipy 1.18.1
 
 The book's Module 15 data are illustrative (made up, labelled so on the module page). Montgomery's filtration data and the NIST data sets are used only in the tests, as published reference cases.
 
+## Part II · Module 16: stochastic processes (2026-12-31)
+
+No new analysis (Ron, 2026-12-31: the advanced examples are done in Python or R). Each lesson has a complete Python program with the output it printed (numpy 2.5.5, scipy 1.18.1, seed 16) and the same work in base R, which has not been run (no R on the building machine). The pictures are drawn by `tools/drawings/m16_stochastic.py`. The Poisson, geometric, binomial, exponential, normal and lognormal probabilities come from the analyses above.
+
+| Item | Formula | Source | Python | R |
+|---|---|---|---|---|
+| n-step probabilities | pₙ = p₀Pⁿ | Ross, *Introduction to Probability Models*, Ch. 4 | `np.linalg.matrix_power(P, n)` | `p %*% P`, n times |
+| Steady state, mean return time | πP = π, Σπ_j = 1; 1/π_j. One solution when irreducible (finite chain); pₙ → π also needs aperiodic | Ross Ch. 4 | `np.linalg.lstsq` on Pᵀ − I with a row of ones | `qr.solve` |
+| P from counts | p̂_ij = n_ij/n_i· (maximum likelihood); independence of today and tomorrow by the χ² test | Anderson and Goodman (1957), *Annals of Mathematical Statistics* 28, 89–110 | `counts / counts.sum(axis=1, keepdims=True)` | `counts / rowSums(counts)` |
+| Poisson process: counts, gaps, merging, thinning | N(t) ~ Poisson(λt); gaps exponential(λ); λ₁ + λ₂; pλ | Ross Ch. 5 | `rng.exponential(1/lam)`, `cumsum` | `rexp(n, lam)`, `cumsum` |
+| Random walk, Wiener process with drift | Var Sₙ = na²; X(t) ~ N(x₀ + μt, σ²t) | Ross Ch. 10 | `rng.normal(0, np.sqrt(dt))`, `cumsum` | `rnorm(n, 0, sqrt(dt))`, `cumsum` |
+| P(max over [0, T] > a) for a Wiener process with drift from 0 (16.3's 0.246) | Φ((μT − a)/(σ√T)) + e^(2μa/σ²)Φ((−a − μT)/(σ√T)) | standard first-passage result (reflection principle) | `stats.norm.cdf` | `pnorm` |
+| Euler–Maruyama | X + a(X)Δt + b(X)√Δt Z | Higham (2001), *SIAM Review* 43, 525–546 | a loop over the steps | a loop over the steps |
+| Mean-reverting process | mean θ + (x₀ − θ)e^(−κt), variance σ²(1 − e^(−2κt))/(2κ) | Kloeden and Platen (1992) | numpy | base R |
+| Geometric Brownian motion | ln X(t) ~ N(ln x₀ + (μ − σ²/2)t, σ²t); mean x₀e^(μt), median x₀e^((μ − σ²/2)t) | Ross Ch. 10; Kloeden and Platen (1992) | `stats.lognorm(s, scale=np.exp(m))` | `plnorm` |
+
+The book's Module 16 data are illustrative (made up, labeled so on the module page).
+
 ## Part III · Additional Applications of Statistics (Modules 19–24, 2026-11-23)
 
 Part III adds **no new analysis**: every Example and Exercise is answered by an analysis above (Simple and Multiple regression,

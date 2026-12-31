@@ -7,7 +7,7 @@ builds-on: st.m4.poisson
 example: st.m4.applying.eg
 quiz: quizzes/m4-applying.json
 reference: [which-distribution, binomial-distribution, poisson-distribution]
-terms: [Discrete distribution]
+terms: [Discrete distribution, Memoryless property]
 ---
 
 # Applying discrete distributions

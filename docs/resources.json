@@ -189,7 +189,7 @@
         "st.m16"
       ],
       "items": [
-        "st.m4.poisson", "st.m4.check"
+        "st.m4.poisson", "st.m4.check", "st.m16.poisson", "st.m16.check"
       ],
       "title": "Poisson distribution",
       "publisher": "Penn State",

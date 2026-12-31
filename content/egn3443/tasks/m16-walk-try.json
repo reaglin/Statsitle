@@ -1,0 +1,13 @@
+{
+  "id": "st.m16.walk.try",
+  "title": "Steps up in a walk of 20",
+  "analysis": "DiscreteDistribution",
+  "intro": "In a random walk of n = 20 steps of 1 mm, the number of steps up, U, is binomial with p = 0.5. The position is 2U − 20 mm, so U = 13 is +6 mm.",
+  "settings": {
+    "Name": "Steps up",
+    "Family": "Binomial",
+    "Trials": 20,
+    "SuccessProbability": 0.5,
+    "K": 12
+  }
+}
