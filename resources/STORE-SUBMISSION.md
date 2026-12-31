@@ -20,8 +20,9 @@ An update of the live 3.6.0 (Ron, 2026-12-31: Day 1 of the version 4 releases). 
 | Listing copy and notes for certification | ☑ `STORE-LISTING.md`, and below |
 | Screenshots | ☑ 2026-12-31: `resources/images/store/screenshots-4.0/` |
 | `.msixupload` | ☑ 2026-12-31: `artifacts\store-4.0.0\Statistle_4.0.0.0_x64_bundle.msixupload` (102,592,188 bytes), with Modules 16–18 and About Outcomes; read back: identity, 4.0.0.0, all 896 content files the same as the book's, no debug files. 834 tests pass. (The 09:21 package without Modules 16–18 is in `artifacts\superseded\`.) |
-| WACK, upload, the word to submit | ⚠️ **Ron** |
-| The rest of the submission | ☐ Claude, with Ron's word |
+| WACK, upload, the word to submit | ☑ 2026-12-31: Ron (WACK PASS 12:39, on the 11:57 package) |
+| The rest of the submission | ☑ 2026-12-31: listing, What's new, 20 features, ten screenshots, testing information; read back after saving. **Submitted (Submission 5), in certification** |
+| When it is live | ☐ site page, `apps.json`, tag `v4.0.0` |
 
 ## Where each item stands — 3.6.0, an update on Learning Core 3.6.3 (2026-12-18)
 

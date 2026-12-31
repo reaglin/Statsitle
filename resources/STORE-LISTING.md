@@ -44,7 +44,8 @@ Statistics+ for engineers
 Statistics+ is a PlusBook: a textbook for probability and statistics for engineers that is also
 a program. Each topic has a lesson, examples to try that redraw as you change them, an exercise
 the program checks, a reference page and your own notes. Part I follows EGN3443 topic by topic;
-Part II begins with advanced regression and the design of experiments; Part III shows statistics
+Part II adds advanced regression, the design of experiments, stochastic processes, reliability
+and Bayesian statistics; Part III shows statistics
 at work in medicine, business, the environment, the social sciences, data science and sport.
 Print any module. The Workbench calculates every analysis, explains every number and writes the
 Python and R. Free, offline, no account.
@@ -199,7 +200,7 @@ course it follows. Tell us what you think with Help > Send feedback.
 ```
 A PlusBook: a textbook for probability and statistics for engineers that is also a program
 Part I follows EGN3443 topic by topic: 14 modules, about 100 items
-Part II begins: advanced regression and the design of experiments (Module 15)
+Part II: advanced regression and experiments, stochastic processes, reliability, Bayesian and computational statistics
 Part III: statistics in medicine, business, the environment, social sciences, data science and sport
 Previous and Next take you through every page, example, question, laboratory and review, like a book
 Examples to try: change the data and watch the figure and the results move
@@ -228,7 +229,7 @@ Version 4.0: read it like a book, and see what is expected of you.
 - Lessons are in short pages. Questions come one at a time, with hints on the practice questions.
 - Writing labs: explain an idea in your own words with its key terms, beside a finished example.
 - An Outcomes page for every module: what you should be able to do, with a sample task and a
-  good answer, and the same one level higher.
+  good answer, and the same one level higher. About Outcomes says what each level means.
 - A Glossary for every module, with an example for every term.
 - The Exercise tab now comes before the Laboratory tab (Ctrl+3 and Ctrl+4).
 - Reviewed for accuracy, module by module, with many corrections: conditions that a method needs
