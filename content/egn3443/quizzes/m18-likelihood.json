@@ -1,0 +1,77 @@
+{
+  "id": "st.m18.likelihood.quiz",
+  "title": "Maximum likelihood with complete and censored data",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m18.o2",
+      "prompt": "Ten solenoid valves are tested for 800 hours. Six fail, at 150, 280, 390, 510, 620 and 750 hours. Four are still running at 800 hours. The life is exponential. What is the maximum-likelihood estimate of the **mean life**, in hours? Give a whole number.",
+      "answer": 983,
+      "tolerance": 1,
+      "unit": "h",
+      "explanation": "The failures add to 2700 h, and the four running valves add 4 × 800 = 3200 h: 5900 h in all. λ̂ = 6/5900, so the mean life is 5900/6 = 983 h. The failures alone would give 450 h."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m18.o2",
+      "prompt": "For the same valves (6 failures, 5900 hours on test), what is the approximate **standard error of λ̂**, per 1000 hours? Give three decimals.",
+      "answer": 0.415,
+      "tolerance": 0.002,
+      "unit": "per 1000 h",
+      "explanation": "λ̂ = 6/5900 = 0.001017 per hour, or 1.017 per 1000 h. SE = λ̂/√(number of failures) = 1.017/√6 = 0.415 per 1000 h. The running valves add time, but only the six failures count under the root."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m18.o2",
+      "prompt": "Four weights are 50.2, 49.7, 50.5 and 49.6 g. The model is normal. What is the **maximum-likelihood** estimate of σ, in grams? Give three decimals.",
+      "answer": 0.367,
+      "tolerance": 0.002,
+      "unit": "g",
+      "explanation": "The mean is 50.0, and the squared deviations add to 0.04 + 0.09 + 0.25 + 0.16 = 0.54. Maximum likelihood divides by n: σ̂ = √(0.54/4) = 0.367 g. Dividing by n − 1 gives s = 0.424 g."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m18.o2",
+      "prompt": "Use Python or R. Ten bearings are tested for 1500 hours. Six fail, at 420, 650, 810, 990, 1120 and 1310 hours, and four are still running at 1500 hours. Fit a Weibull distribution by maximum likelihood with the four times censored. What is the fitted **shape β̂**? Give two decimals.",
+      "answer": 2.16,
+      "tolerance": 0.02,
+      "explanation": "Minimize minus the log-likelihood, with ln f(x) for the six failures and ln R(1500) for the four running bearings. The result is β̂ = 2.16 and η̂ = 1521 h. Leaving out the four gives a shape of 3.42 and a scale of 986 h; counting them as failures gives 3.56 and 1260 h."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m18.o2",
+      "prompt": "Why do programs maximize the log-likelihood and not the likelihood itself?",
+      "options": [
+        "The logarithm removes the effect of any outliers from the data",
+        "The logarithm turns the likelihood into a probability of the parameter",
+        "The logarithm gives a larger estimate, which corrects for the bias",
+        "The logarithm turns a product into a sum, and the peak stays in place"
+      ],
+      "correct": [3],
+      "hints": ["Every reading still adds its own term, so an unusual one still counts.", "A statement about the probability of a parameter needs a prior. Taking a logarithm does not supply one.", "", ""],
+      "explanation": "The likelihood is a product of n densities, which soon becomes too small for a computer to hold. Its logarithm is a sum. Because the logarithm always rises when its argument rises, both have their peak at the same parameter value."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m18.o2",
+      "prompt": "In a fatigue test, 5 of 12 specimens have not failed when the machine is needed for other work. The analyst enters their running times as failure times. What happens to the estimated mean life?",
+      "options": [
+        "It is too long, because the five specimens add more time on test",
+        "It is too short, because the five would have lasted longer than that",
+        "It is right on average, but its standard error becomes too large",
+        "It does not change, because the running times are in the data either way"
+      ],
+      "correct": [1],
+      "hints": ["Look at the count as well as the time. The five also add five failures that did not happen.", "", "", "The times are the same, but what is said about them is different. Compare 5 failures more with none."],
+      "explanation": "A specimen still running at time c has a life longer than c. Entering c as a failure time replaces an unknown longer life by a shorter one, so the mean life is estimated too short. Censoring tells the likelihood exactly what is known: the life is above c."
+    }
+  ]
+}

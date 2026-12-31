@@ -1,0 +1,19 @@
+{
+  "id": "st.m18.trips.data",
+  "title": "Pump trips in eight months",
+  "analysis": "DescriptiveStatistics",
+  "intro": "Illustrative data, made up for this book. The number of trips of a new pump in each of its first eight months.",
+  "settings": {
+    "Name": "Trips per month",
+    "Sample": [
+      3,
+      1,
+      4,
+      2,
+      2,
+      5,
+      1,
+      3
+    ]
+  }
+}

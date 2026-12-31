@@ -211,7 +211,7 @@
         "st.m23"
       ],
       "items": [
-        "st.m23.bayes", "st.m23.check"
+        "st.m18.bayesian", "st.m23.bayes", "st.m18.check", "st.m23.check"
       ],
       "title": "Seeing Theory on Bayesian inference",
       "publisher": "Brown University",

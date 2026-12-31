@@ -1,0 +1,45 @@
+{
+  "id": "st.m18.pumps.data",
+  "title": "Twelve pumps on a life test",
+  "analysis": "DescriptiveStatistics",
+  "intro": "Illustrative data, made up for this book. Hours on test for twelve pumps. Failed is 1 for a pump that failed at that time, and 0 for a pump still running when the test ended at 2000 hours.",
+  "tables": [
+    {
+      "name": "Pumps",
+      "columns": {
+        "Hours": [
+          310,
+          540,
+          720,
+          890,
+          1050,
+          1230,
+          1480,
+          1790,
+          2000,
+          2000,
+          2000,
+          2000
+        ],
+        "Failed": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Pump life test",
+    "Column": "@Pumps/Hours"
+  }
+}

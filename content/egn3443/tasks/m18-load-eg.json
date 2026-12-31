@@ -1,0 +1,15 @@
+{
+  "id": "st.m18.load.eg",
+  "title": "The load on a bracket: lognormal",
+  "analysis": "ContinuousDistribution",
+  "intro": "An illustrative load model: the median is 280 MPa, and the standard deviation of ln(load) is 0.12.",
+  "settings": {
+    "Name": "Load (MPa)",
+    "Family": "LogNormal",
+    "LogMu": 5.634789603169249,
+    "LogSigma": 0.12,
+    "X": 400,
+    "X2": null,
+    "Probability": 0.95
+  }
+}

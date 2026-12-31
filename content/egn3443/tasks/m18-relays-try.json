@@ -1,0 +1,29 @@
+{
+  "id": "st.m18.relays.try",
+  "title": "Five relay lives: the exponential fitted",
+  "analysis": "ContinuousDistribution",
+  "intro": "Illustrative data, made up for this book. Hours to failure of five relays, with the exponential fitted by maximum likelihood.",
+  "tables": [
+    {
+      "name": "Relays",
+      "columns": {
+        "Hours": [
+          120,
+          340,
+          80,
+          460,
+          200
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Relay life",
+    "Family": "Exponential",
+    "Source": "FittedToData",
+    "Column": "@Relays/Hours",
+    "X": 500,
+    "X2": null,
+    "Probability": 0.1
+  }
+}

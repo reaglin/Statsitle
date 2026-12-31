@@ -1245,3 +1245,129 @@ A response-surface design: a two-level factorial, axial runs on each factor's ax
 Example: For three factors, a central composite design with 8 corner runs, 6 axial runs and 6 center runs has 20 runs.
 
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
+
+## Bayesian inference
+Learning about an unknown parameter by starting from a prior distribution and updating it with data by Bayes' rule. The result is a posterior distribution.
+
+Example: A lab knows from earlier meters that the drift is usually small; Bayesian inference combines that knowledge with five readings of a new meter.
+
+## Prior distribution
+Also: prior distributions
+The probability distribution that describes what is known about a parameter before the data are used.
+
+Example: Before any test of a new pump, records of similar pumps suggest about 2 failures a year; Gamma(4, 2) is a prior distribution that says so.
+
+Picture: m18-bayes-update; says Three curves over the defect rate p. The posterior is the narrowest, and its peak lies between the peaks of the likelihood and the prior.; credit Drawn by Claude in Python
+
+## Posterior distribution
+Also: posterior distributions
+The probability distribution of a parameter after the data are used: the prior multiplied by the likelihood, divided by the total so that it adds to 1.
+
+Example: With a Beta(1, 9) prior and 2 faulty sensors in 10, the posterior distribution is Beta(3, 17), with mean 0.15.
+
+Picture: m18-bayes-update; says Three curves over the defect rate p. The posterior is the narrowest, and its peak lies between the peaks of the likelihood and the prior.; credit Drawn by Claude in Python
+
+## Likelihood function
+Also: likelihood functions
+The probability (or density) of the observed data, read as a function of the parameter. It is not a probability distribution of the parameter.
+
+Example: For 3 heads in 10 flips, the likelihood function is 120p³(1 − p)⁷; it is 0.117 at p = 0.5 and highest, 0.267, at p = 0.3.
+
+Picture: m18-bayes-update; says Three curves over the defect rate p. The posterior is the narrowest, and its peak lies between the peaks of the likelihood and the prior.; credit Drawn by Claude in Python
+
+## Conjugate prior
+Also: conjugate priors
+A prior whose posterior is the same kind of distribution with new parameters, so the update is simple arithmetic. A beta prior for a proportion is one.
+
+Example: A Beta(2, 8) prior and 1 success in 5 trials give Beta(3, 12) by adding counts; no integral is needed, because the beta is a conjugate prior for a proportion.
+
+## Beta distribution
+Also: beta distributions
+A continuous distribution on 0 to 1 with two shape parameters a and b and mean a/(a + b). It is often used as the prior for a proportion.
+
+Example: The beta distribution Beta(8, 2) has mean 0.8 and puts most of its probability between 0.5 and 1; it could describe a success rate that is probably high.
+
+## Gamma distribution
+Also: gamma distributions
+A continuous distribution above 0 with a shape a and a rate b, and mean a/b. It is often used as the prior for the rate of a Poisson count.
+
+Example: The gamma distribution with shape 9 and rate 3 has mean 3 and standard deviation 1; it could describe a rate of about 3 calls an hour.
+
+## Credible interval
+Also: credible intervals
+An interval that holds a stated share of the posterior probability, such as 95 %. It is a statement about the parameter, given the model, the prior and the data.
+
+Example: If the posterior for a mean length is normal with mean 40.0 mm and standard deviation 0.1 mm, the 95 % credible interval is 39.8 to 40.2 mm.
+
+Picture: m18-pump-trips; says The prior curve is wide and the posterior curve is narrower, with its middle 95 % shaded from 1.6 to 3.6 trips a month.; credit Drawn by Claude in Python
+
+## Maximum likelihood
+Also: maximum-likelihood
+A way to estimate parameters: take the values under which the observed data are most probable.
+
+Example: Four lamps last 900, 1100, 1300 and 700 hours; for an exponential life, maximum likelihood gives a failure rate of 4/4000 = 0.001 per hour.
+
+Picture: m18-loglikelihood; says Two log-likelihood curves with the same peak. The curve for 50 relays falls steeply on both sides, and the curve for 5 relays is much flatter.; credit Drawn by Claude in Python
+
+## Log-likelihood
+The natural logarithm of the likelihood function. It is a sum in place of a product, and it peaks at the same parameter value.
+
+Example: Three independent readings with densities 0.1, 0.2 and 0.05 have likelihood 0.001 and log-likelihood ln 0.001 = −6.91.
+
+Picture: m18-loglikelihood; says Two log-likelihood curves with the same peak. The curve for 50 relays falls steeply on both sides, and the curve for 5 relays is much flatter.; credit Drawn by Claude in Python
+
+## Observed information
+Minus the second derivative of the log-likelihood at its peak: how sharp the peak is. One over its square root is an approximate standard error.
+
+Example: If the log-likelihood of a mean has second derivative −25 at its peak, the observed information is 25 and the standard error is 1/√25 = 0.2.
+
+Picture: m18-loglikelihood; says Two log-likelihood curves with the same peak. The curve for 50 relays falls steeply on both sides, and the curve for 5 relays is much flatter.; credit Drawn by Claude in Python
+
+## Monte Carlo simulation
+Also: Monte Carlo method, Monte Carlo
+Estimating a probability, a mean or another result by drawing random inputs many times and counting or averaging what happens.
+
+Example: To find how often a bus misses a train, a Monte Carlo simulation draws a random travel time and a random departure 10 000 times and counts the misses.
+
+Picture: m18-monte-carlo-error; says The running estimate of a failure probability wanders below 1000 draws and settles on the known answer as the draws grow.; credit Drawn by Claude in Python
+
+## Random seed
+The number that starts a computer's random-number formula. The same seed in the same program gives the same draws, so a result can be repeated.
+
+Example: Two students start their simulations with the random seed 7 in the same program and get the same 1000 numbers.
+
+## Tolerance stack
+Also: tolerance stacks
+The variation of a total length or a clearance that comes from adding the variations of the parts that make it up.
+
+Example: Five washers of 2.00 mm, each with standard deviation 0.02 mm and independent, make a tolerance stack of 10.00 mm with standard deviation 0.02 × √5 = 0.045 mm.
+
+## Bootstrap
+Also: bootstrapping
+A way to find the standard error or an interval of almost any statistic by drawing many new samples, with replacement, from the one sample you have. The values must be independent.
+
+Example: A lab has 15 corrosion depths and wants an error for their median; the bootstrap draws thousands of new samples of 15 from those same depths.
+
+Picture: m18-bootstrap-means; says A histogram of 10 000 bootstrap means, with dashed lines at 3.7 and 7.6 hours that mark the percentile interval.; credit Drawn by Claude in Python
+
+## Resample
+Also: resamples, resampling
+A new sample of the same size, drawn with replacement from the values of the original sample.
+
+Example: From the readings 4, 7 and 9, one resample is 7, 7, 4: three values, with the 7 drawn twice and the 9 not at all.
+
+## Bootstrap standard error
+Also: bootstrap standard errors
+The standard deviation of a statistic over many resamples. It estimates how much the statistic would vary from one real sample to the next.
+
+Example: If the medians of 2000 resamples have a standard deviation of 0.6 mm, the bootstrap standard error of the median is 0.6 mm.
+
+Picture: m18-bootstrap-means; says A histogram of 10 000 bootstrap means, with dashed lines at 3.7 and 7.6 hours that mark the percentile interval.; credit Drawn by Claude in Python
+
+## Percentile interval
+Also: percentile intervals
+A bootstrap interval made of percentiles of the resampled statistics: the 2.5th and the 97.5th for 95 %.
+
+Example: Of 1000 bootstrap means in order, about 25 lie below 11.8 and 25 above 13.1, so the 95 % percentile interval is 11.8 to 13.1.
+
+Picture: m18-bootstrap-means; says A histogram of 10 000 bootstrap means, with dashed lines at 3.7 and 7.6 hours that mark the percentile interval.; credit Drawn by Claude in Python

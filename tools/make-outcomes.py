@@ -93,7 +93,7 @@ book = {}
 for folder in manifest['modules']:
     mod = front(os.path.join(CONTENT, folder, 'module.md'))
     if mod.get('status') == 'coming-later':
-        continue   # Part II's Modules 16-18, still to be written: no table on their pages until they are
+        continue   # Part II's Modules 16 and 17, still to be written: no table on their pages until they are
     book[mod['id']] = mod['outcomes']
 listed = {oid for outs in book.values() for oid, _ in outs}
 if set(MAP) - listed or listed - set(MAP):
@@ -120,7 +120,7 @@ page = ['## How the outcomes meet the statewide course guides (W.13)', '',
         'Statistics for Engineers** (5 state universities, the engineering equivalent; its guide published 2026-12-01). The mapping is',
         'written by hand in `tools/outcome_guides.py` (STA3032 read from the EGN3443 column, with its own exceptions listed there);',
         "`tools/make-outcomes.py` checks it against the content and writes `content/egn3443/outcome-map.json`, each module page's",
-        "table *The courses these outcomes meet*. Part II's Module 15 is mapped; Modules 16-18 are in development and not mapped yet.", '',
+        "table *The courses these outcomes meet*. Part II's Modules 15 and 18 are mapped; Modules 16 and 17 are in development and not mapped yet.", '',
         '*A PlusBook accompanies a real course* (Ron, 2026-11-30): a guide outcome the book does not meet is listed for the instructor,',
         'who steers the course; it is not a fault the book must close.', '']
 for code, i in ((E, 0), (S, 1), (T, 2)):

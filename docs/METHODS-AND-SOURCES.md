@@ -221,6 +221,23 @@ The reference numbers below were computed once, at build time, with scipy 1.18.1
 
 The book's Module 15 data are illustrative (made up, labelled so on the module page). Montgomery's filtration data and the NIST data sets are used only in the tests, as published reference cases.
 
+## Part II · Module 18: Bayesian and computational statistics (2026-12-31)
+
+No new analysis (Ron, 2026-12-31): the lessons work these methods in Python and R. Every Python program on the pages was run with numpy 2.5.5 and scipy 1.18.1, and the output on the page is what it printed (seed 18). The R was read, not run: R is not installed on the machine that built the module.
+
+| Item | Formula | Python | R | Source |
+|---|---|---|---|---|
+| Beta–binomial update | Beta(a, b) and k of n → Beta(a + k, b + n − k) | `stats.beta(a + k, b + n - k)` | `qbeta`, `pbeta` | Gelman et al., *Bayesian Data Analysis*, 3rd ed. (2013), Ch. 2 |
+| Gamma–Poisson update | Gamma(a, b) and k events in time t → Gamma(a + k, b + t), b the rate | `stats.gamma(a + k, scale=1/(b + t))` | `qgamma(shape, rate)` | the same |
+| Normal mean, σ known | w₀ = 1/s₀², w = n/σ²; mean (w₀m₀ + w·x̄)/(w₀ + w), sd 1/√(w₀ + w) | arithmetic | arithmetic | the same |
+| Maximum likelihood | maximize Σ ln f(xᵢ; θ); SE = 1/√(−ℓ″(θ̂)) | `optimize.minimize_scalar`, `optimize.minimize` | `optimize`, `optim(hessian = TRUE)` | M&R Ch. 7; Lawless (2003) |
+| Right-censored lifetimes | add Σ ln R(cⱼ; θ); exponential λ̂ = r/T, SE λ̂/√r | the same; checked against `weibull_min.fit(CensoredData(…), floc=0)`: shape 1.620518, scale 1823.070 | `optim` | Lawless (2003) |
+| Monte Carlo error | s/√N; √(p̂(1 − p̂)/N); N = 1.96²p(1 − p)/E² | `default_rng(18)` | `set.seed(18)` | the central limit theorem (Module 6); JCGM 101:2008 |
+| Bootstrap | the sd of the statistic over B resamples; the 2.5th and 97.5th percentiles | `rng.choice(x, (B, n), replace=True)`, `np.percentile` | `sample(x, replace = TRUE)`, `quantile` | Efron (1979); Efron and Tibshirani (1993), Ch. 6 and 13 |
+| Percentile interval's coverage | exponential population, mean, 95 %: n = 5: 0.780, 10: 0.850, 20: 0.894, 50: 0.927 (4000 samples, 1000 resamples each, seed 18) | `tools/drawings/m18_coverage.py` | — | simulated for the book |
+
+The book's Module 18 data are illustrative (made up, labeled so on the module page).
+
 ## Part III · Additional Applications of Statistics (Modules 19–24, 2026-11-23)
 
 Part III adds **no new analysis**: every Example and Exercise is answered by an analysis above (Simple and Multiple regression,

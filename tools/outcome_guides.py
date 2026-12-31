@@ -17,7 +17,7 @@ COURSES = [
     {"code": T, "title": "Probability and Statistics for Engineers", "guide": "https://floridacourserepo.com/courses/sta3032/guide"},
 ]
 
-# The three guides for every part. Part II's Module 15 (its pilot) is mapped; Modules 16-18 (in development) when written.
+# The three guides for every part. Part II's Modules 15 and 18 are mapped; Modules 16 and 17 (in development) when written.
 PARTS = {"Part I": [E, S, T], "Part II": [E, S, T], "Part III": [E, S, T]}
 
 # Each guide's outcomes as the guide numbers them ("optional n" for its optional outcomes, "topic n" for a topic the guide lists
@@ -133,6 +133,10 @@ MAP = {
     "st.m15.o3": (["9", "optional 1"], ["5"]),
     "st.m15.o4": (["12", "optional 2"], ["topic 1"]),
     "st.m15.o5": (["optional 2"], []),
+    "st.m18.o1": (["optional 5"], []),
+    "st.m18.o2": (["6"], []),
+    "st.m18.o3": (["optional 4"], []),
+    "st.m18.o4": ([], []),
     "st.m19.o1": (["12"], ["topic 1"]),
     "st.m19.o2": (["1"], ["2"]),
     "st.m19.o3": (["1"], ["2"]),
@@ -207,5 +211,5 @@ MAP3 = {oid: (e, s, sta3032(oid, e)) for oid, (e, s) in MAP.items()}
 PART_TWO_NOTE = ("Part II's Module 15 (its pilot, written 2026-12-01) brings design of experiments (EGN3443 12 and optional 2; "
                  "STA3032 optional 3) and advanced regression (EGN3443 optional 1). Still thin, and taught in Part II's Modules 16-18 "
                  "when they are written (in development): statistical process control and reliability (EGN3443 13, 14; STA3032 optional 4; "
-                 "Module 17), joint distributions (EGN3443 4; Module 17), Monte Carlo simulation and Bayesian statistics (optional 4, 5; "
-                 "Module 18).")
+                 "Module 17), joint distributions (EGN3443 4; Module 17). Module 18 (written 2026-12-31) brings maximum likelihood (6), "
+                 "Monte Carlo simulation (optional 4) and Bayesian statistics (optional 5); its bootstrap is the book's own.")
