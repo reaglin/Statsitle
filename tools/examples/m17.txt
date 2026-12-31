@@ -1,0 +1,20 @@
+Covariance :: For a set of pipes, the covariance of length and mass is 0.8 kg·m; in centimeters and kilograms it is 80 kg·cm, although the pipes are the same.
+Covariance matrix :: For the speed, the current and the temperature of a motor, the covariance matrix has 3 rows and 3 columns: three variances and three different covariances, each written twice.
+Bivariate normal distribution :: The left and right wheel loads of many trucks can follow a bivariate normal distribution, because a heavy truck usually loads both wheels more.
+Mahalanobis distance :: A person 190 cm tall who weighs 55 kg has a large Mahalanobis distance from a group of adults, although each number alone is found in the group.
+Principal component :: For twelve temperatures in one furnace, the first principal component may be close to their average, since the whole furnace warms and cools together.
+Control chart :: A bakery plots the mean mass of five loaves every half hour on a control chart, and checks the oven only when the chart signals.
+Common-cause variation :: On a day with no accidents and no rain, a bus still takes between 24 and 28 minutes; that is common-cause variation.
+Special-cause variation :: A bus that takes 55 minutes because a bridge is closed shows special-cause variation.
+Control limits :: The daily water use of a plant has been stable for a month, and its data give control limits of 410 and 470 m³; a day at 495 m³ calls for a search for a leak.
+Western Electric rules :: Eight daily readings in a row are above the center line, all of them inside the limits; by the Western Electric rules this is a signal.
+Specification limits :: A drawing says 40.0 ± 0.2 mm, so the specification limits are 39.8 and 40.2 mm, whichever machine makes the part.
+Process capability :: The specification is 12 g wide and the standard deviation of a stable process is 1.5 g, so its process capability is Cp = 12/(6 × 1.5) = 1.33.
+System reliability :: A flashlight needs its battery (0.98) and its lamp (0.99) for a night, so its system reliability is 0.98 × 0.99 = 0.970 if they fail independently.
+Redundancy :: A truck with two wheels on each side of an axle can often reach a workshop after one tire fails; that is redundancy.
+k-out-of-n system :: A bridge held by six cables that is safe with any five of them is a 5-out-of-6 system.
+Mean time between failures :: A copier ran 6000 hours in all and failed 4 times, so its estimated mean time between failures is 1500 hours.
+Common-cause failure :: Two servers back each other up, but both stand in one room, and a failed air conditioner stops both: a common-cause failure.
+Standard uncertainty :: Nine weighings of a sample have a standard deviation of 0.6 mg, so the standard uncertainty of their mean is 0.6/√9 = 0.2 mg.
+Uncertainty propagation :: The side of a square plate is known to 1 %; uncertainty propagation gives 2 % for its area.
+Uncertainty budget :: In an uncertainty budget for a flow rate, the stopwatch gives 5 % of the variance and the tank level 95 %, so a better stopwatch would be wasted money.

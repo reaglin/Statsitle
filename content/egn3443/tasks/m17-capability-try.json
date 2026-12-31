@@ -1,0 +1,15 @@
+{
+  "id": "st.m17.capability.try",
+  "title": "Blocks against the specification",
+  "analysis": "ContinuousDistribution",
+  "intro": "The length of a block is normal with mean 50.02 mm and standard deviation 0.0172 mm. The specification is 49.94 to 50.06 mm; the shaded area is the share of blocks that meet it.",
+  "settings": {
+    "Name": "Block length",
+    "Family": "Normal",
+    "Mu": 50.02,
+    "Sigma": 0.0172,
+    "X": 49.94,
+    "X2": 50.06,
+    "Probability": 0.95
+  }
+}

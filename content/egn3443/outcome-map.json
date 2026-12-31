@@ -81,11 +81,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -148,11 +148,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -169,7 +169,7 @@
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      },
      {
       "course": "STA3032",
@@ -188,11 +188,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -205,11 +205,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -222,11 +222,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -239,11 +239,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -260,11 +260,11 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    }
@@ -571,7 +571,7 @@
      },
      {
       "course": "STA3032",
-      "what": "1: Describe and summarize engineering data"
+      "what": "1: Describe and summarise engineering data"
      }
     ]
    },
@@ -1427,6 +1427,72 @@
     ]
    }
   ],
+  "st.m17": [
+   {
+    "outcome": "st.m17.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "4: Joint and marginal distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "10: Correlation analysis"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m17.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "13: Statistical process control"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m17.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "14: Reliability engineering"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 3: Advanced reliability"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m17.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "4: Joint and marginal distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 4: Monte Carlo simulation"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
+     }
+    ]
+   }
+  ],
   "st.m19": [
    {
     "outcome": "st.m19.o1",
@@ -1906,7 +1972,7 @@
      },
      {
       "course": "STA2023",
-      "what": "1: Visualize and summarize data"
+      "what": "1: Visualise and summarise data"
      },
      {
       "course": "STA3032",

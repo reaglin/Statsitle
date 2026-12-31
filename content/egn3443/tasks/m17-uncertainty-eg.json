@@ -1,0 +1,15 @@
+{
+  "id": "st.m17.uncertainty.eg",
+  "title": "The heat, with its uncertainty",
+  "analysis": "ContinuousDistribution",
+  "intro": "What is known about the heat P, described by a normal distribution: mean 8360 W and standard deviation 139 W, the standard uncertainty found in Example 1 with r = 0.9 (illustrative). P(X > 8000) is the chance that the heat meets a requirement of 8000 W.",
+  "settings": {
+    "Name": "Heat (W)",
+    "Family": "Normal",
+    "Mu": 8360,
+    "Sigma": 139,
+    "X": 8000,
+    "X2": null,
+    "Probability": 0.95
+  }
+}

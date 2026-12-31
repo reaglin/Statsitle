@@ -166,15 +166,17 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m16.o1` | Model a system that evolves over time as a Markov chain or a Poisson process, and find its long-run behaviour | **none** | — | 0 / 0 |
+| `st.m16.o1` | Model a system that evolves over time as a Markov chain or a Poisson process, and find its long-run behavior | **none** | — | 0 / 0 |
 | `st.m16.o2` | Describe the Wiener process (Brownian motion) and the idea of stochastic calculus for systems driven by noise | **none** | — | 0 / 0 |
 
 ## Module 17: "Multivariate and Reliability Analysis"
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m17.o1` | Analyse several correlated measurements together with multivariate models, and monitor a process with quality-control charts | **none** | — | 0 / 0 |
-| `st.m17.o2` | Find the reliability of a system from its components, and propagate the uncertainty of inputs to a result | **none** | — | 0 / 0 |
+| `st.m17.o1` | Summarize several correlated measurements by their mean vector, covariance matrix and correlation matrix, and use the Mahalanobis distance to find an unusual combination | 17.1 Several measurements together | — | 3 / 7 |
+| `st.m17.o2` | Calculate the limits of a control chart, read its signals, and compare a stable process with its specification by Cp and Cpk | 17.2 Control charts and capability | — | 3 / 7 |
+| `st.m17.o3` | Calculate the reliability of series, parallel, k-out-of-n and mixed systems, over time for exponential parts, and judge when independence fails | 17.3 System reliability | — | 2 / 8 |
+| `st.m17.o4` | Propagate the uncertainty of measured inputs to a calculated result, with correlation where it exists, and check the result by simulation | 17.4 Uncertainty propagation | — | 2 / 7 |
 
 ## Module 18: "Bayesian and Computational Statistics"
 
@@ -187,7 +189,7 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m19.o1` | Explain how a clinical trial uses randomisation, blinding and a planned sample size, and compare two treatments' outcome rates | 19.1 Clinical trials | 1 | 2 / 0 |
+| `st.m19.o1` | Explain how a clinical trial uses randomization, blinding and a planned sample size, and compare two treatments' outcome rates | 19.1 Clinical trials | 1 | 2 / 0 |
 | `st.m19.o2` | Calculate incidence, prevalence, relative risk and the odds ratio from a study's 2 × 2 table, and explain confounding | 19.2 Epidemiology | 1 | 2 / 0 |
 | `st.m19.o3` | Find a diagnostic test's predictive values from its sensitivity, specificity and the prevalence with Bayes' rule, and read an ROC curve | 19.3 Diagnostic tests | 1 | 2 / 0 |
 | `st.m19.o4` | Estimate a survival curve with the Kaplan–Meier method, and describe time to an event with the hazard and a parametric model | 19.4 Survival analysis | 1 | 1 / 0 |
@@ -203,7 +205,7 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 | `st.m20.o3` | Calculate inflation from a price index, and fit and read a Taylor rule for a central bank's policy rate | 20.3 Monetary policy | 1 | 2 / 0 |
 | `st.m20.o4` | Measure the risk of a decision with the expected value, the standard deviation and the Value at Risk | 20.4 Risk and uncertainty | 1 | 2 / 0 |
 | `st.m20.o5` | Estimate a stock's beta and alpha by regression, and explain diversification with the variance of a portfolio | 20.5 Asset pricing | 1 | 2 / 0 |
-| `st.m20.o6` | Design and analyse market research: a survey's margin of error and an A/B test of two conversion rates | 20.6 Market research and A/B testing | 1 | 1 / 0 |
+| `st.m20.o6` | Design and analyze market research: a survey's margin of error and an A/B test of two conversion rates | 20.6 Market research and A/B testing | 1 | 1 / 0 |
 
 ## Module 21: "Environmental and Earth Sciences"
 
@@ -222,8 +224,8 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 |---|---|---|---|---|
 | `st.m22.o1` | Plan a survey sample, report a poll's margin of error, and explain the errors it does not cover (coverage, nonresponse, wording) | 22.1 Survey design and polling | 1 | 2 / 0 |
 | `st.m22.o2` | Build a scale from Likert items and judge its reliability with Cronbach's alpha and its validity | 22.2 "Measurement: Likert scales, reliability and validity" | — | 1 / 5 |
-| `st.m22.o3` | Analyse a two-group psychology experiment, report the effect size, and read and write an APA results line | 22.3 Experiments in psychology | 1 | 2 / 0 |
-| `st.m22.o4` | Tell correlation from causation in observational data, and recognise confounding and Simpson's paradox | 22.4 Correlation, causation and confounding | 1 | 2 / 0 |
+| `st.m22.o3` | Analyze a two-group psychology experiment, report the effect size, and read and write an APA results line | 22.3 Experiments in psychology | 1 | 2 / 0 |
+| `st.m22.o4` | Tell correlation from causation in observational data, and recognize confounding and Simpson's paradox | 22.4 Correlation, causation and confounding | 1 | 2 / 0 |
 | `st.m22.o5` | Turn a raw test score into a z-score, a standard score and a percentile against norms, and explain the idea of factor analysis | 22.5 "Psychometrics: scores, norms and percentiles" | 1 | 2 / 0 |
 | `st.m22.o6` | Explain the replication crisis, p-hacking and preregistration, and plan a study with enough power | 22.6 The replication crisis | 1 | 1 / 0 |
 
@@ -231,7 +233,7 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m23.o1` | Judge a predictive model on data it has not seen, with a training and test split and cross-validation, and recognise overfitting | 23.1 "Learning from data: training, testing and cross-validation" | 1 | 2 / 0 |
+| `st.m23.o1` | Judge a predictive model on data it has not seen, with a training and test split and cross-validation, and recognize overfitting | 23.1 "Learning from data: training, testing and cross-validation" | 1 | 2 / 0 |
 | `st.m23.o2` | Read a classifier's confusion matrix and calculate accuracy, precision, recall and the F1 score, and explain logistic regression as a classifier | 23.2 Classification and its measures | — | 2 / 5 |
 | `st.m23.o3` | Run and read an online A/B test at scale, including the traps of peeking and many metrics, and judge practical significance | 23.3 Online experiments | 1 | 1 / 0 |
 | `st.m23.o4` | Classify with naive Bayes by combining a prior with the evidence of several features | 23.4 Naive Bayes | 1 | 2 / 0 |
@@ -251,7 +253,7 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 ## Totals
 
-119 outcomes; 137 graded exercises, 210 module-check questions and 220 practice questions
+121 outcomes; 137 graded exercises, 220 module-check questions and 249 practice questions
 list one of them (an exercise counts once for each outcome its item lists).
 
 ## How the outcomes meet the statewide course guides (W.13)
@@ -274,28 +276,28 @@ who steers the course; it is not a fault the book must close.
 | 1 | Probability theory | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3` |
 | 2 | Discrete probability distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m20.o4`, `st.m21.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
 | 3 | Continuous probability distributions | `st.m1.o2`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m21.o1`, `st.m21.o3`, `st.m22.o5` |
-| 4 | Joint and marginal distributions | `st.m20.o5` |
+| 4 | Joint and marginal distributions | `st.m17.o1`, `st.m17.o4`, `st.m20.o5` |
 | 5 | Sampling distributions and the CLT | `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2` |
 | 6 | Point estimation | `st.m7.o1` |
 | 7 | Confidence intervals | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m9.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m23.o6` |
 | 8 | Hypothesis testing | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
 | 9 | Simple and multiple linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m15.o1`, `st.m15.o3`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m24.o2` |
-| 10 | Correlation analysis | `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
+| 10 | Correlation analysis | `st.m17.o1`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
 | 11 | Analysis of variance | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o5` |
 | 12 | Design of experiments | `st.m15.o4`, `st.m19.o1` |
-| 13 | Statistical process control | `st.m1.o5`, `st.m23.o5` |
-| 14 | Reliability engineering | `st.m19.o4`, `st.m23.o6` |
+| 13 | Statistical process control | `st.m1.o5`, `st.m17.o2`, `st.m23.o5` |
+| 14 | Reliability engineering | `st.m17.o3`, `st.m19.o4`, `st.m23.o6` |
 | 15 | Statistical software | `st.m0.o2` |
 | 16 | Communicating statistical results | `st.m0.o3`, `st.m2.o5`, `st.m7.o5`, `st.m11.o5` |
 | optional 1 | Advanced regression | `st.m12.o5`, `st.m13.o1`, `st.m13.o4`, `st.m13.o5`, `st.m15.o1`, `st.m15.o2`, `st.m15.o3`, `st.m19.o6`, `st.m23.o2` |
 | optional 2 | Advanced ANOVA and DOE | `st.m14.o4`, `st.m15.o4`, `st.m15.o5` |
-| optional 3 | Advanced reliability | **none** |
-| optional 4 | Monte Carlo simulation | `st.m3.o3` |
+| optional 3 | Advanced reliability | `st.m17.o3` |
+| optional 4 | Monte Carlo simulation | `st.m3.o3`, `st.m17.o4` |
 | optional 5 | Bayesian statistics | **none** |
 | optional 6 | Nonparametric statistics | `st.m9.o5`, `st.m21.o2`, `st.m24.o4` |
 | topic 1 | Introduction: descriptive statistics, population and sample | `st.m1.o1`, `st.m1.o4`, `st.m1.o5`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m6.o1` |
 
-Gaps, left to the instructor: optional 3 (Advanced reliability); optional 5 (Bayesian statistics).
+Gaps, left to the instructor: optional 5 (Bayesian statistics).
 
 ### STA2023 · Elementary Statistics
 
@@ -327,9 +329,9 @@ Every outcome of this guide is met.
 | 7 | Hypothesis tests and the two errors | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
 | 8 | Fit a regression model and judge its adequacy | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m13.o3`, `st.m13.o4`, `st.m13.o5`, `st.m15.o2`, `st.m15.o3`, `st.m19.o6`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m23.o2`, `st.m24.o2` |
 | optional 1 | Multiple regression | `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m15.o1` |
-| optional 2 | Joint distributions, covariance and correlation | `st.m20.o5`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
+| optional 2 | Joint distributions, covariance and correlation | `st.m17.o1`, `st.m17.o4`, `st.m20.o5`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
 | optional 3 | ANOVA for designed experiments | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o4`, `st.m14.o5`, `st.m15.o4`, `st.m15.o5`, `st.m19.o1` |
-| optional 4 | Statistical process control and reliability | `st.m1.o5`, `st.m19.o4`, `st.m23.o5`, `st.m23.o6` |
+| optional 4 | Statistical process control and reliability | `st.m1.o5`, `st.m17.o2`, `st.m17.o3`, `st.m19.o4`, `st.m23.o5`, `st.m23.o6` |
 | optional 5 | Analysis with software | `st.m0.o2` |
 | optional topic 6 | Nonparametric methods | `st.m9.o5`, `st.m21.o2`, `st.m24.o4` |
 

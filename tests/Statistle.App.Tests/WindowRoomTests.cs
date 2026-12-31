@@ -51,7 +51,8 @@ public sealed class WindowRoomTests
             // Part II: Module 15 is written (its pilot, 2026-12-01), so the part counts its items; Modules 16-18 are still in development.
             Assert.Contains("items complete", parts[1].Detail, StringComparison.Ordinal);
             Assert.NotEmpty(parts[1].Children[0].Module!.Items);
-            Assert.All(parts[1].Children.Skip(1), m => { Assert.Equal("In development", m.Detail); Assert.Empty(m.Module!.Items); });
+            Assert.Equal(5, parts[1].Children.Single(m => m.Module!.Number == 17).Module!.Items.Count);   // Module 17 written 2026-12-31
+            Assert.All(parts[1].Children.Skip(1).Where(m => m.Module!.Number != 17), m => { Assert.Equal("In development", m.Detail); Assert.Empty(m.Module!.Items); });
             Assert.Contains("items complete", parts[2].Detail, StringComparison.Ordinal);
             Assert.All(parts, p => Assert.True(content.PartPages.ContainsKey(p.Header), p.Header));
             // W.2: My progress, Hand in a report, My notes, the Glossary and the Workbench (the book's tool), in PlusBook Tools.
