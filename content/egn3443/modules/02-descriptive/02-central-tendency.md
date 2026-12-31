@@ -12,7 +12,7 @@ terms: [Sample mean, Median, Mode]
 
 # Measures of central tendency
 
-A measure of central tendency is one number that stands for a typical value of the data. There are three: the **mean**, the **median** and the **mode**. Each answers a slightly different question, and they agree only when the data are symmetric.
+A measure of central tendency is one number that stands for a typical value of the data. There are three: the **mean**, the **median** and the **mode**. Each answers a slightly different question, and they are close together when the data are roughly symmetric.
 
 ## The mean: the arithmetic average
 
@@ -39,7 +39,7 @@ Half the values are at or below the median, and half are at or above it. The med
 
 The mode is the value that occurs most often. A dataset can have one mode, several modes (each occurring equally often), or none, when every value occurs once.
 
-With measured data such as lengths or strengths, values rarely repeat exactly, so the mode is often not useful. It is the only measure of center for **categorical** data: if a plant logs the cause of each breakdown (electrical, hydraulic, mechanical), the mode is the most common cause. A mean of "hydraulic" makes no sense.
+With measured data such as lengths or strengths, values rarely repeat exactly, so the mode is often not useful. It is the only measure of center for categories with no order: if a plant logs the cause of each breakdown (electrical, hydraulic, mechanical), the mode is the most common cause. A mean of "hydraulic" makes no sense.
 
 ## A worked case by hand
 
@@ -101,7 +101,7 @@ print(stats.mode(x, keepdims=False).mode)  # 25.0
 x <- c(25.1, 24.9, 25.0, 25.2, 24.8, 25.0, 25.3, 25.0, 24.9, 25.1)
 mean(x)     # 25.03
 median(x)   # 25
-tab <- table(x); names(tab)[tab == max(tab)]   # "25": base R has no mode function
+tab <- table(x); names(tab)[tab == max(tab)]   # "25": base R has no function for the statistical mode
 ```
 
 The full script for the Example, which prints every result with its label, is under "The same in Python and R" on the Example tab:

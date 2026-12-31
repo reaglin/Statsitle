@@ -77,7 +77,7 @@
       "lookAgain": "st.m3.theoretical-experimental",
       "prompt": "Counting every possible hand, 2012 of the C(52, 3) = 22 100 three-card hands total 21, so the theoretical probability is 2012/22 100 = 0.0910. The simulation gave 0.093. Which statement is right?",
       "options": [
-        "They agree: 0.002 is well inside question 6's band, and more hands would bring them closer",
+        "They agree: 0.002 is well inside question 6's band, and more hands would usually bring them closer",
         "The simulation is wrong: a fair simulation of 1000 hands should match the theory, 0.0910, to the third decimal",
         "The theory is wrong: the simulation is what really happened, so 0.093 should replace the counted 0.0910",
         "They agree for now, but running more hands would make the next ones come out below 0.0910, to balance the excess"

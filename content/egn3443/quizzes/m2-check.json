@@ -81,13 +81,13 @@
       "lookAgain": "st.m2.distribution",
       "prompt": "A sample of fatigue lives of a part has skewness −1.4. In its box plot, which is true?",
       "options": [
-        "The whisker toward the small values is longer: the long tail is on the low side of the box",
+        "The long tail is on the low side of the box: a longer low whisker, low outliers, or both",
         "The whisker toward the large values is longer: the long tail is on the high side",
         "Both whiskers are the same length, and the median is in the middle of the box",
         "The mean must be above the median"
       ],
       "correct": [0],
-      "explanation": "Negative skewness means a long tail of small values: a few parts that failed early. The box plot shows it as a long whisker (and possibly outliers) on the low side. The mean is pulled below the median, not above it."
+      "explanation": "Negative skewness means a long tail of small values: a few parts that failed early. The box plot shows it as a long whisker, outliers, or both, on the low side. The mean is pulled below the median, not above it."
     },
     {
       "id": "q8",

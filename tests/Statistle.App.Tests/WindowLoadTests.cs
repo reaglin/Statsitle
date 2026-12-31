@@ -33,7 +33,7 @@ public class WindowLoadTests
 
             // App.OnStartup has run in the host and opened nothing: no window of the program's own is showing.
             WpfHost.Pump();
-            Assert.DoesNotContain(System.Windows.Application.Current.Windows.Cast<System.Windows.Window>(), w => w.IsVisible);
+            Assert.Equal("", string.Join(", ", System.Windows.Application.Current.Windows.Cast<System.Windows.Window>().Where(w => w.IsVisible).Select(w => $"{w.GetType().Name} \"{w.Title}\"")));   // names the window left open
         });
     }
 

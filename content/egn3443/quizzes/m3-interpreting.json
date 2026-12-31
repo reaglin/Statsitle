@@ -16,7 +16,7 @@
         "The alarm is right 98 % of the time"
       ],
       "correct": [0],
-      "explanation": "\"For 98 % of real leaks\" fixes the leak and asks about the alarm: P(alarm | leak). What an operator needs after an alarm, P(leak | alarm), is a different number, and needs Bayes' theorem."
+      "explanation": "\"For 98 % of real leaks\" fixes the leak and asks about the alarm: P(alarm | leak). What an operator needs after an alarm, P(leak | alarm), is a different question, usually with a different answer, and needs Bayes' theorem."
     },
     {
       "id": "q2",
@@ -57,7 +57,7 @@
       "prompt": "A levee is designed for the \"100-year flood\": a flood that high has a probability of **0.01** in any one year, independently from year to year. What is the probability that at least one such flood happens in the next **30 years**? Give it to three decimals or more.",
       "answer": 0.2603,
       "tolerance": 0.001,
-      "explanation": "Use the complement: no such flood in 30 years has probability 0.99³⁰ = 0.7397, so P(at least one) = 1 − 0.7397 = 0.2603. Adding 0.01 thirty times gives 0.30, which counts years with two floods twice."
+      "explanation": "Use the complement: no such flood in 30 years has probability 0.99³⁰ = 0.7397, so P(at least one) = 1 − 0.7397 = 0.2603. Adding 0.01 thirty times gives 0.30, which counts a 30-year period with two flood years twice."
     },
     {
       "id": "q6",

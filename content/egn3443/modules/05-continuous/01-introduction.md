@@ -6,7 +6,7 @@ objectives: [st.m5.o1]
 example: st.m5.introduction.eg
 quiz: quizzes/m5-introduction.json
 reference: [probability-density-function]
-terms: [Continuous distribution, Cumulative distribution function, Probability density function, ROC curve]
+terms: [Continuous distribution, Cumulative distribution function, Probability density function]
 ---
 
 # Introduction to continuous distributions
@@ -63,7 +63,7 @@ It rises from 0 to 1 as x moves from the smallest value to the largest. It answe
 A maintenance task takes X hours, with density f(x) = x/2 for 0 ≤ x ≤ 2 (a ramp: long times are more likely than short ones) and 0 elsewhere.
 
 1. **Is it a valid density?** f(x) is never negative. The area under it is a triangle with base 2 and height f(2) = 1: ½ × 2 × 1 = **1**. Yes.
-2. **The CDF:** the area to the left of x is a smaller triangle with base x and height x/2, so F(x) = ½ × x × x/2 = **x²/4**.
+2. **The CDF:** the area to the left of x is a smaller triangle with base x and height x/2, so F(x) = ½ × x × x/2 = **x²/4** for 0 ≤ x ≤ 2.
 3. **At most 1 hour:** P(X ≤ 1) = F(1) = 1/4 = **0.25**.
 4. **More than 1 hour:** P(X > 1) = 1 − 0.25 = **0.75**.
 5. **Between 0.5 and 1.5 hours:** F(1.5) − F(0.5) = 2.25/4 − 0.25/4 = **0.50**.
@@ -83,7 +83,7 @@ The **CDF** is a smooth S-shaped curve. At 84 s it has climbed to 0.1587: about 
 
 [[results: st.m5.introduction.eg]]
 
-The area between 84 and 96 s is F(96) − F(84) = 0.8413 − 0.1587 = **0.6827**: about 68 % of boards take between 84 and 96 s. The density at 84 s, 0.0403 per second, is a height, not a probability.
+The area between 84 and 96 s is F(96) − F(84) = 0.8413 − 0.1587 = **0.6827** (from unrounded values): about 68 % of boards take between 84 and 96 s. The density at 84 s, 0.0403 per second, is a height, not a probability.
 
 [[see-example: 1]]
 

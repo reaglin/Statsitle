@@ -87,7 +87,7 @@ Then **check the fit**. A model can always be fitted; the question is whether it
 
 1. **The histogram with the fitted density** (figure 3 in the Workbench). Does the curve follow the bars, especially in the tails?
 2. **The Q–Q plot** (figure 4): the sorted data against the values the model predicts at the same positions. If the model fits, the points lie near a **straight line**. A bend at either end says the tails are wrong.
-3. **The Q–Q correlation r**, how straight that plot is. Near 1 (0.98 or more for 20 to 50 values) the family suits the data. **Compare families on the same data: the larger r fits better.**
+3. **The Q–Q correlation r**, how straight that plot is. Near 1 (0.98 or more for 20 to 50 values) the family suits the data. **Compare families on the same data: the larger r usually fits better, but a difference in the third decimal decides nothing.**
 4. The **Kolmogorov–Smirnov D**, the largest gap between the data's cumulative proportion and the fitted CDF. Smaller is better. (The Workbench gives no p-value for it: with fitted parameters the usual one is too large.)
 
 When two families fit almost equally well, take the **simpler** one, and let the physics decide: a part that wears out is not exponential, however the numbers fall.
@@ -123,7 +123,9 @@ The exponential puts its peak at 0. It expects 1 − e^(−0.001046 × 200) = 19
 ```python
 import numpy as np
 from scipy import stats
-data = np.array([456, 1645, 1441, 651, 992])            # … all 30 lives
+data = np.array([456, 1645, 1441, 651, 992, 927, 1232, 1496, 377, 203,
+                 1613, 904, 1438, 55, 921, 1357, 612, 2045, 1827, 212,
+                 193, 1060, 2008, 831, 593, 889, 206, 601, 911, 993])
 beta, loc, eta = stats.weibull_min.fit(data, floc=0)    # β̂ and η̂ (loc fixed at 0)
 X = stats.weibull_min(beta, scale=eta)
 print(X.sf(500))                                        # reliability R(500)
@@ -132,7 +134,9 @@ print(np.corrcoef(X.ppf(p), np.sort(data))[0, 1])       # Q–Q correlation r
 ```
 
 ```r
-data <- c(456, 1645, 1441, 651, 992)                    # … all 30 lives
+data <- c(456, 1645, 1441, 651, 992, 927, 1232, 1496, 377, 203,
+          1613, 904, 1438, 55, 921, 1357, 612, 2045, 1827, 212,
+          193, 1060, 2008, 831, 593, 889, 206, 601, 911, 993)
 fit <- MASS::fitdistr(data, "weibull")                  # close to the ML values
 beta <- fit$estimate["shape"]; eta <- fit$estimate["scale"]
 1 - pweibull(500, beta, eta)                            # R(500)
@@ -150,7 +154,7 @@ Choose **Continuous distribution**. For a typed model, set **Distribution** to *
 
 ## Communicating the result
 
-A good report names the model and why, shows the evidence for the fit, and answers the question in the problem's terms: "The seal lives fit a Weibull with β̂ = 1.72 and η̂ = 1067 h (Q–Q r = 0.983, against 0.930 for the exponential). The seals wear out. 76 % reach 500 hours; to keep failures in service below 10 %, replace them at about 290 hours, the B10 life."
+A good report names the model and why, shows the evidence for the fit, and answers the question in the problem's terms: "The seal lives fit a Weibull with β̂ = 1.72 and η̂ = 1067 h (Q–Q r = 0.983, against 0.930 for the exponential). The seals wear out. 76 % reach 500 hours; to keep failures in service below 10 %, replace them by 287 hours, the B10 life."
 
 ## Common mistakes
 

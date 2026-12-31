@@ -533,7 +533,7 @@ The probability that a person with a positive test has the condition; it depends
 Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## ROC curve
-Also: ROC, area under the curve, AUC
+Also: ROC, area under the ROC curve, AUC
 A plot of sensitivity against 1 − specificity for every cut-off of a test; the area under it measures how well the test separates the groups.
 
 ## Survival function
@@ -667,7 +667,7 @@ A measure of how consistently the items of a scale measure the same thing; α = 
 
 ## Reliability
 Also: test–retest reliability
-How consistently a measure gives the same result for the same thing.
+For a part, the probability that it is still working at a given age, R(t) = P(T > t). For a measurement, how consistently it gives the same result for the same thing.
 
 ## Validity
 How well a measure measures what it claims to: content, criterion and construct validity.

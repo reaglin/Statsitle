@@ -76,14 +76,14 @@
         "No variation: the mean is still within the tolerance"
       ],
       "correct": [0],
-      "hints": ["", "Common-cause variation is there all the time. This change came at one moment.", "A measurement error would go up and down. This change came once and stayed.", ""],
+      "hints": ["", "Common-cause variation is there all the time. This change came at one moment.", "Random measurement error would go up and down. This change came once and stayed.", ""],
       "explanation": "A sudden shift that stays is the sign of a specific, assignable event (a changed drill, a new setting): a special cause. It is found and removed. Common-cause variation is the steady random spread present all the time."
     },
     {
       "id": "q7",
       "kind": "choice",
       "objective": "st.m1.o5",
-      "prompt": "Two suppliers deliver resistors labeled 100 Ω, with a tolerance of ±2 Ω. Both have a mean of 100.0 Ω. Supplier A's standard deviation is 0.5 Ω and supplier B's is 1.5 Ω. Which is true?",
+      "prompt": "Two suppliers deliver resistors labeled 100 Ω, with a tolerance of ±2 Ω. Both have a mean of 100.0 Ω. Supplier A's standard deviation is 0.5 Ω and supplier B's is 1.5 Ω. Both vary in a bell shape. Which is true?",
       "options": [
         "Supplier B will deliver more outside 98 to 102 Ω",
         "Both deliver the same share outside the tolerance, because the means are equal",

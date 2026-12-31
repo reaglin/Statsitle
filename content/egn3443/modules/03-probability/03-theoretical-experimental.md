@@ -25,7 +25,7 @@ When there is a good model, the theoretical value is exact. When there is not (h
 
 ## The Law of Large Numbers
 
-As the number of trials grows, the experimental probability gets closer and closer to the theoretical probability.
+As the number of trials grows, the experimental probability tends to get closer and closer to the theoretical probability.
 
 With a few trials it can be far off. The computer flipped a fair coin 20 times and got 13 heads, an experimental probability of 0.65:
 

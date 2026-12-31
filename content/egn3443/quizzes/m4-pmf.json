@@ -58,7 +58,7 @@
       "id": "q6",
       "kind": "numeric",
       "objective": "st.m4.o1",
-      "prompt": "A random variable has the CDF F(0) = 0.20, F(1) = 0.50, F(2) = 0.85, F(3) = 1.00. What is P(X = 2)? Give it to two decimals.",
+      "prompt": "A random variable that takes only the values 0, 1, 2 and 3 has the CDF F(0) = 0.20, F(1) = 0.50, F(2) = 0.85, F(3) = 1.00. What is P(X = 2)? Give it to two decimals.",
       "answer": 0.35,
       "tolerance": 0.005,
       "explanation": "Each probability is a step of the CDF: P(X = 2) = F(2) − F(1) = 0.85 − 0.50 = 0.35. F(2) itself is P(X ≤ 2)."

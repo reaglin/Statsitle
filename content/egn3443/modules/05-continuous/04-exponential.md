@@ -57,7 +57,7 @@ An electronic control module fails at random at a rate of λ = 0.0002 per hour (
 2. **Still working at the mean life:** R(5000) = e^(−0.0002 × 5000) = e^(−1) = **0.3679**. Only 37 % reach the mean.
 3. **Memoryless:** a module has run 3000 hours. The chance it runs another 2000 is P(X > 2000) = e^(−0.4) = **0.6703**, the same as for a new one. The 3000 hours do not enter.
 4. **The median life:** ln 2/0.0002 = **3466 hours**: half the modules fail before it.
-5. **The Poisson view:** the number of failures in 2000 hours is Poisson with mean λt = 0.4, so P(no failure) = e^(−0.4) = 0.6703, the same as R(2000).
+5. **The Poisson view:** if each failed module is replaced at once, the number of failures in 2000 hours is Poisson with mean λt = 0.4, so P(no failure) = e^(−0.4) = 0.6703, the same as R(2000).
 
 [[see-example: 1]]
 

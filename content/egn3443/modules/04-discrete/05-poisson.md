@@ -46,7 +46,7 @@ A weld has on average λ = 2 flaws per 10 m. Let X be the number of flaws in a 1
 2. **One flaw:** P(X = 1) = e⁻² × 2¹ / 1! = **0.2707**.
 3. **Two flaws:** P(X = 2) = e⁻² × 2² / 2! = 0.135335 × 2 = **0.2707**.
 4. **At most two:** P(X ≤ 2) = 0.135335 + 0.270671 + 0.270671 = **0.6767**.
-5. **Three or more:** P(X ≥ 3) = 1 − 0.676676 = **0.3233**. There is no other way: X has no upper limit to add up to.
+5. **Three or more:** P(X ≥ 3) = 1 − 0.676676 = **0.3233**. This is the practical way: X has no upper limit to add up to.
 6. **A 5 m seam:** λ = 1, so P(no flaws) = e⁻¹ = **0.3679**.
 
 [[see-example: 1]]
@@ -99,7 +99,7 @@ ppois(2, lam)          # P(X ≤ 2) = 0.4232
 ## Common mistakes
 
 - Using the rate per hour for a question about an 8-hour shift. Scale λ first.
-- Trying to add P(X ≥ k) term by term. It never ends; use 1 − P(X ≤ k − 1).
+- Trying to add P(X ≥ k) term by term. The list never ends; use 1 − P(X ≤ k − 1).
 - Using the Poisson when events are not independent, such as failures that cause more failures, or arrivals that come in groups.
 - Using the Poisson for a count out of a fixed n with a large p: use the binomial.
 

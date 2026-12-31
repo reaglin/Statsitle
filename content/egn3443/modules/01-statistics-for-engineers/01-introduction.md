@@ -41,7 +41,7 @@ Suppose a concrete supplier's last cylinder test came in at 28 MPa, below the 30
 | **Parameter** | A number describing the population, usually unknown; Greek letters | the mean strength of the whole deck, μ |
 | **Statistic** | A number calculated from the sample; Latin letters | the mean of the 20 cylinders, x̄ |
 
-A statistic **estimates** a parameter. x̄ = 32.3 MPa from 20 cylinders is our best estimate of μ, but μ is not exactly 32.3 MPa: another 20 cylinders would give a slightly different x̄.
+A statistic **estimates** a parameter. x̄ = 32.3 MPa from 20 cylinders is our best estimate of μ, but μ is almost certainly not exactly 32.3 MPa: another 20 cylinders would usually give a slightly different x̄.
 
 **Types of data.** A variable is either
 
@@ -109,7 +109,7 @@ The **Example** tab has the supplier's last ten tests to try. Then answer the vo
 
 [[example: One low cylinder: is the concrete bad?]]
 
-This is the supplier's question from the Learn page, with the last ten cylinder tests. The last one came in at **28 MPa**, below the 30 MPa design strength. It starts there: across all ten, the mean is **31.30 MPa** and the standard deviation **2.06 MPa**. Three of the ten tests (29.1, 29.4 and 28.0 MPa) are below 30 MPa, so a low test is part of this supplier's normal variation.
+This is the supplier's question from the Learn page, with the last ten cylinder tests. The last one came in at **28 MPa**, below the 30 MPa design strength. It starts there: across all ten, the mean is **31.30 MPa** and the standard deviation **2.06 MPa**. Three of the ten tests (29.1, 29.4 and 28.0 MPa) are below 30 MPa, so a low test is not unusual for this supplier.
 
 1. **Change the 28.0 to 31.0**, an ordinary day. The mean moves only to **31.60 MPa**: one test out of ten changes the picture very little.
 2. **Change it to 22.0.** The mean falls to **30.70 MPa** and the standard deviation jumps to **3.50 MPa**, while the median stays at **31.40 MPa**. A result this far from the rest is a different question: what happened to that cylinder, or that batch?

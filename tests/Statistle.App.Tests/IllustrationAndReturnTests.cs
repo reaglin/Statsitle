@@ -59,7 +59,9 @@ public sealed class IllustrationAndReturnTests
             WpfHost.Run(() =>
             {
                 Environment.SetEnvironmentVariable("STATISTLE_CONTENT", Egn3443());
-                var workspace = new ViewModels.WorkspaceViewModel(new WorkspaceSafetyTests.FakeDialogs(), Path.Combine(folder, "autosave"));
+                var dialogs = new WorkspaceSafetyTests.FakeDialogs();
+                dialogs.Answers.Enqueue(ViewModels.UnsavedChoice.Discard);
+                var workspace = new ViewModels.WorkspaceViewModel(dialogs, Path.Combine(folder, "autosave"));
                 var window = new MainWindow(workspace) { WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000, ShowInTaskbar = false, ShowActivated = false };
                 try
                 {
@@ -89,6 +91,7 @@ public sealed class IllustrationAndReturnTests
                 finally
                 {
                     window.Close();
+                    Assert.False(window.IsVisible);   // the copied task is unsaved work: a "Cancel" would leave the window open for the next test
                     Environment.SetEnvironmentVariable("STATISTLE_CONTENT", null);
                 }
             });

@@ -57,7 +57,7 @@ Every question about a discrete X is answered by adding the right bars. Read the
 | more than k | P(X > k) | 1 − P(X ≤ k) |
 | from k to k₂ inclusive | P(k ≤ X ≤ k₂) | F(k₂) − F(k − 1) |
 
-The **complement rule**, P(X ≥ k) = 1 − P(X ≤ k − 1), saves work when the other side has fewer bars, and is the only way when X has no upper limit (Poisson).
+The **complement rule**, P(X ≥ k) = 1 − P(X ≤ k − 1), saves work when the other side has fewer bars, and is the practical way when X has no upper limit (Poisson).
 
 ## A worked case by hand
 
@@ -73,7 +73,7 @@ The number of defects X on a circuit board has this PMF (the Example's data):
 4. **From one to three defects:** P(1 ≤ X ≤ 3) = 0.30 + 0.15 + 0.08 = **0.53**.
 5. **The CDF:** F(0) = 0.40, F(1) = 0.70, F(2) = 0.85, F(3) = 0.93, F(4) = 0.98, F(5) = 1.00.
 
-Going back from the CDF to the PMF: each probability is a step of the staircase, f(x) = F(x) − F(x − 1). For example f(2) = 0.85 − 0.70 = 0.15.
+Going back from the CDF to the PMF: each probability is a step of the staircase: for whole-number values, f(x) = F(x) − F(x − 1). For example f(2) = 0.85 − 0.70 = 0.15.
 
 [[see-example: 1]]
 
@@ -118,7 +118,7 @@ cumsum(p)                      # the CDF: 0.40 0.70 0.85 0.93 0.98 1.00
 ## Common mistakes
 
 - Reading "fewer than 3" as P(X ≤ 3). It is P(X ≤ 2).
-- For "at least 1", adding every bar from 1 up instead of using 1 − P(X = 0). Both are right, but the long way invites slips, and with no upper limit it is impossible.
+- For "at least 1", adding every bar from 1 up instead of using 1 − P(X = 0). Both are right, but the long way invites slips, and with no upper limit the list never ends.
 - Accepting a table without checking that it adds to 1.
 - Treating the CDF value F(x) as the probability of exactly x.
 

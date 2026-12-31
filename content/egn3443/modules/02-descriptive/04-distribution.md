@@ -58,7 +58,7 @@ The Example tab has the times to repair twenty breakdowns of a packaging machine
 
 [[figure: st.m2.distribution.eg 1]]
 
-Most repairs take one to two hours, and a few take four to six. The mean is 2.00 h, the median is 1.55 h, and the skewness is 1.82: strongly positively skewed. In the box plot, the median (1.55 h) is closer to Q1 (1.08 h) than to Q3 (2.28 h), the whisker on the side of the long repairs is about four times as long as the other, and the two longest repairs (4.5 h and 6.2 h) show as outliers beyond the upper fence of 4.08 h:
+Half the repairs take one to two hours, and a few take four to six. The mean is 2.00 h, the median is 1.55 h, and the skewness is 1.82: strongly positively skewed. In the box plot, the median (1.55 h) is closer to Q1 (1.08 h) than to Q3 (2.28 h), the whisker on the side of the long repairs is about four times as long as the other, and the two longest repairs (4.5 h and 6.2 h) show as outliers beyond the upper fence of 4.08 h:
 
 [[figure: st.m2.distribution.eg 2]]
 

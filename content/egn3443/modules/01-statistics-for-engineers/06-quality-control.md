@@ -37,7 +37,7 @@ Reading it:
 
 - Q1 = 119.35 N·m and Q3 = 120.90 N·m, so IQR = 1.55 N·m.
 - Lower fence = 119.35 − 1.5 × 1.55 = **117.025 N·m**; upper fence = 120.90 + 1.5 × 1.55 = **123.225 N·m**.
-- The torque of **104.5 N·m** is far below the lower fence: an outlier. A nut 15 N·m short of target could work loose, so the engineer pulls that wheel and finds out why (a cross-threaded nut, a slipping socket).
+- The torque of **104.5 N·m** is far below the lower fence: an outlier. A nut 15.5 N·m short of target could work loose, so the engineer pulls that wheel and finds out why (a cross-threaded nut, a slipping socket).
 - The outlier drags the mean (119.25 N·m) below the median (120.20 N·m) and inflates the standard deviation to 4.20 N·m. Without it, the other fourteen nuts have a mean of 120.30 N·m and a standard deviation of only 1.05 N·m. The skewness, −3.49, also comes almost entirely from the one nut.
 
 ## 2. Statistical process control (SPC)
@@ -71,7 +71,7 @@ Textbooks on quality control estimate the spread for these charts in other ways 
 
 ## 3. Reliability and failure analysis
 
-The distributions of item 1.4 predict failures. If a component fails at random at a rate of λ = 0.5 failures per year, the number of failures in a year is Poisson, and the chance of a year with no failure is e^(−0.5) = 0.61. If 2 % of a supplier's relays are defective, the chance that a panel of 10 relays has none is 0.98¹⁰ = 0.82 (binomial). Module 5 adds the exponential and Weibull distributions for times to failure.
+The distributions of item 1.4 predict failures. If a component fails at random, and is replaced each time, at a rate of λ = 0.5 failures per year, the number of failures in a year is Poisson, and the chance of a year with no failure is e^(−0.5) = 0.61. If 2 % of a supplier's relays are defective, the chance that a panel of 10 relays has none is 0.98¹⁰ = 0.82 (binomial). Module 5 adds the exponential and Weibull distributions for times to failure.
 
 ## 4. Acceptance sampling
 
@@ -114,7 +114,7 @@ Python may print the fences with a long tail of digits, such as 117.024999999999
 ## Common mistakes
 
 - Deleting an outlier from the record without investigating it. It may be the most important data point you have.
-- Working out control limits from data that include special causes, which makes the limits too wide to catch anything.
+- Working out control limits from data that include special causes, which can make the limits too wide to catch real problems.
 - Confusing control limits with specification limits.
 - Judging a lot by a sample that was not taken at random.
 

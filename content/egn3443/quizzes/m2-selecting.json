@@ -51,10 +51,10 @@
       "objective": "st.m2.o5",
       "prompt": "Twenty sensor replies had a median of 188.5 ms, Q1 = 178.5 ms, Q3 = 202.75 ms, and two outliers at 410 and 1240 ms. Which statement is best for the plant's operations manager?",
       "options": [
-        "\"About 190 ms is typical, and half take 180 to 200 ms. Two of 20 took 0.4 s and 1.2 s; those should set the alarm timeout.\"",
+        "\"About 190 ms is typical, and half take 179 to 203 ms. Two of 20 took 0.4 s and 1.2 s; those should set the alarm timeout.\"",
         "\"The mean response time was 252.7000 ms with a standard deviation of 238.0652 ms, over the twenty replies polled.\"",
         "\"The skewness is 4.16 and the excess kurtosis is 17.85, so the data are not normal and need a transformation.\"",
-        "\"Response times are fine: the median is under 200 ms, and half of the replies take between 180 and 200 ms.\""
+        "\"Response times are fine: the median is under 200 ms, and half of the replies take between 179 and 203 ms.\""
       ],
       "correct": [0],
       "explanation": "The first statement gives a typical value and a spread in plain words and units, names the unusual values, and says what they mean for the reader. The second uses measures that do not suit skewed data, with too many digits. The third is for a statistician. The fourth hides the slow replies, which matter most."

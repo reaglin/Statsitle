@@ -58,7 +58,7 @@
         "Strongly skewed"
       ],
       "correct": [0],
-      "explanation": "A skewness between −0.5 and 0.5 is read as about symmetric, and the mean and median agree. No sample is exactly symmetric, so a small positive value does not mean skew."
+      "explanation": "A skewness between −0.5 and 0.5 is read as about symmetric, and the mean and median agree. Few samples are exactly symmetric, so a small positive value does not mean skew."
     },
     {
       "id": "q5",

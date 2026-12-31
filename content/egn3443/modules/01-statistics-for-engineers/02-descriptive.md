@@ -26,7 +26,7 @@ This item shows each kind once. Module 2 spends a full item on each.
 ## Center: mean and median
 
 - The **mean** is the arithmetic average: x̄ = Σxᵢ / n. It uses every value, so one extreme value pulls it.
-- The **median** is the middle value once the data are sorted. With an even n, it is the average of the two middle values. Extreme values do not move it.
+- The **median** is the middle value once the data are sorted. With an even n, it is the average of the two middle values. Extreme values hardly move it.
 - The **mode** is the most frequent value. For measured data, values rarely repeat, so it is mostly used for counts and categories.
 
 ## Spread: range, variance, standard deviation

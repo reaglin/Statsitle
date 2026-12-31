@@ -35,7 +35,7 @@ P(A | B) is the probability of A **when B is known to have happened**. Knowing B
 
 P(A | B) = P(A ∩ B) / P(B), when P(B) > 0
 
-P(A | B) and P(B | A) are different numbers: each divides the same overlap by a different event.
+P(A | B) and P(B | A) are usually different numbers: each divides the same overlap by a different event.
 
 ## 4. The multiplication rule: A and B
 

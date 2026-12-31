@@ -14,7 +14,7 @@ terms: [Normal distribution, Percentile, Standard deviation, Variance, z-score]
 
 ## The bell curve
 
-The **normal** (or Gaussian) distribution is the symmetric bell curve. It describes measurements that vary around a target because of many small, independent effects added together: dimensions of machined parts, fill volumes, strengths, measurement errors. Module 6 shows a second reason it matters: the mean of a sample is close to normal even when single values are not.
+The **normal** (or Gaussian) distribution is the symmetric bell curve. It describes measurements that vary around a target because of many small, independent effects added together: dimensions of machined parts, fill volumes, strengths, measurement errors. Module 6 shows a second reason it matters: the mean of a large enough sample is close to normal even when single values are not.
 
 X ~ N(μ, σ²) has two parameters:
 
@@ -71,7 +71,7 @@ The last one runs the z-score backwards. The 95th percentile is μ + 1.645σ; th
 Bags of cement are filled to a mean of μ = 50 kg with σ = 0.8 kg, normally distributed.
 
 1. **A bag under 49 kg:** z = (49 − 50)/0.8 = −1.25. P(X < 49) = Φ(−1.25) = **0.1056**. About one bag in ten is under 49 kg.
-2. **Between 49 and 51 kg:** z₁ = −1.25, z₂ = (51 − 50)/0.8 = 1.25. P = Φ(1.25) − Φ(−1.25) = 0.8944 − 0.1056 = **0.7887**.
+2. **Between 49 and 51 kg:** z₁ = −1.25, z₂ = (51 − 50)/0.8 = 1.25. P = Φ(1.25) − Φ(−1.25) = 0.8944 − 0.1056 = **0.7887** (from unrounded values).
 3. **Over 51.5 kg:** z = 1.5/0.8 = 1.875. P(X > 51.5) = 1 − Φ(1.875) = **0.0304**.
 4. **The weight 95 % of bags are below:** Φ(z) = 0.95 gives z = 1.645, so x = 50 + 1.645 × 0.8 = **51.32 kg**.
 

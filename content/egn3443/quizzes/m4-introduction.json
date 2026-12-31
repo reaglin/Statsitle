@@ -17,7 +17,7 @@
         "The number of tests until the first chip fails"
       ],
       "correct": [0, 2, 4],
-      "explanation": "Cracked welds, cars and tests are counted: 0, 1, 2, … They are discrete. A time and a strength are measured and can take any value in an interval, so they are continuous (Module 5)."
+      "explanation": "Cracked welds, cars and tests are counted in whole numbers. They are discrete. A time and a strength are measured and can take any value in an interval, so they are continuous (Module 5)."
     },
     {
       "id": "q2",

@@ -132,7 +132,7 @@
       "kind": "choice",
       "objective": "st.m1.o5",
       "lookAgain": "st.m1.quality",
-      "prompt": "Two lathes turn shafts with a tolerance of 20.00 ± 0.06 mm. Both are centered on 20.00 mm. Lathe A's standard deviation is 0.01 mm and lathe B's 0.03 mm. What does this mean for quality?",
+      "prompt": "Two lathes turn shafts with a tolerance of 20.00 ± 0.06 mm. Both are centered on 20.00 mm. Lathe A's standard deviation is 0.01 mm and lathe B's 0.03 mm. Both vary in a bell shape. What does this mean for quality?",
       "options": [
         "Lathe B makes more out of tolerance: its ±3s spread (±0.09 mm) exceeds the ±0.06 mm tolerance",
         "Both make the same share of good shafts: both are centered on 20.00 mm, and the centering decides conformance",

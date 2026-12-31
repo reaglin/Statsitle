@@ -40,7 +40,7 @@ Numerical data can be **continuous** (any value in a range: 50.13 mm) or **discr
 - With the mean, report the **standard deviation**.
 - With the median, report the **IQR** (or the quartiles Q1 and Q3).
 - Add the **range** (or the minimum and maximum) when the extremes matter: the lowest strength in a batch, the longest outage.
-- Use the **coefficient of variation** to compare spread between things measured on different scales.
+- Use the **coefficient of variation** to compare spread between things measured on different scales. Use it only for quantities with a true zero, such as length or strength, not for temperatures in °C or °F.
 
 ## Consider the context and the audience
 
@@ -122,7 +122,7 @@ On the **Example** tab, Example 1 lets you delete the two slow replies and compa
 
 These are the twenty response times of the Learn page. It starts there: the mean is **252.7 ms**, the median **188.5 ms**, the standard deviation **238 ms** and the IQR **24.25 ms**, with **410 and 1240 ms** as outliers.
 
-1. **Delete the 1240 and the 410.** With 18 replies the mean is **189.1 ms** and the median **187.0 ms**: close together, as for roughly symmetric data. The standard deviation falls to **16.3 ms**, while the IQR changes only to **19.75 ms**. The fences tighten, and **233 ms** is now marked as an outlier.
+1. **Delete the 1240 and the 410.** With 18 replies the mean is **189.1 ms** and the median **187.0 ms**: close together, although the skewness is still 1.11 because of the 233. The standard deviation falls to **16.3 ms**, while the IQR changes only to **19.75 ms**. The fences tighten, and **233 ms** is now marked as an outlier.
 2. **Put the 410 back.** The mean jumps to **200.7 ms** and the standard deviation to **53.1 ms**; the median moves only to **188.0 ms**. One slow reply is enough to make the mean and the standard deviation the wrong summary.
 3. **Back to the start** puts all twenty back. In a report, keep the slow replies and say so: they are a finding, not noise.
 

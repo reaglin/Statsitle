@@ -71,14 +71,14 @@ Check: the deviations column adds to 0. If yours does not, the mean is wrong.
 ## Two more measures you will see
 
 - The **interquartile range**, IQR = Q3 − Q1, is the width of the middle half of the data. Like the median, it ignores the extremes, so it is the measure of spread to use with skewed data. The box in a box plot is the IQR.
-- The **coefficient of variation**, CV = 100 % × s / x̄, gives the spread as a percentage of the mean. It compares spread between things on different scales: a CV of 1 % on bolt lengths and 5 % on concrete strengths says the concrete varies more, relative to its size.
+- The **coefficient of variation**, CV = 100 % × s / x̄, gives the spread as a percentage of the mean. It compares spread between things on different scales: a CV of 1 % on bolt lengths and 5 % on concrete strengths says the concrete varies more, relative to its size. Use it only for quantities with a true zero, such as length or strength, not for temperatures in °C or °F.
 
 ## Choosing and interpreting
 
 | Use | When |
 |---|---|
 | Standard deviation | Numerical data, roughly symmetric. The usual choice, and what later modules need |
-| Variance | In calculations (variances add; standard deviations do not). Rarely reported alone, since its unit is squared |
+| Variance | In calculations (the variances of independent quantities add; standard deviations do not). Rarely reported alone, since its unit is squared |
 | Range | A quick look, or very small samples |
 | IQR | Skewed data or data with outliers; report it with the median |
 | CV | Comparing spread between datasets with different means or units |

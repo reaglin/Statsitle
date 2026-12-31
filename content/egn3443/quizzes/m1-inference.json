@@ -40,7 +40,7 @@
       "objective": "st.m1.o3",
       "prompt": "A test of H₀: μ = 25.000 mm against H₁: μ ≠ 25.000 mm gives p = 0.0639. The engineer chose α = 0.05. What is the correct conclusion?",
       "options": [
-        "Do not reject H₀: no evidence that the mean differs from 25.000 mm",
+        "Do not reject H₀: not enough evidence that the mean differs from 25.000 mm",
         "Accept H₀: the test proves that the mean is exactly 25.000 mm",
         "Reject H₀: the data show that the mean is not 25.000 mm",
         "The test failed, because p is not exactly equal to α = 0.05"
