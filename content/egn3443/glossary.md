@@ -12,14 +12,20 @@ The claim a test looks for evidence of, such as "the mean strength is above 50 M
 
 Example: For a machine set to 25.000 mm, the alternative hypothesis is that the mean is no longer 25.000 mm.
 
+Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
+
 ## Analysis of variance
 Also: ANOVA
 A test of whether the means of three or more groups differ, made by comparing the variation between the groups with the variation within them.
+
+Picture: term-anova-spread; says Brackets compare the range of eight observations in group A with the distance between the lowest and highest group means, and a dashed line marks the overall mean.; credit Drawn by a program from calculated values
 
 ## Bimodal
 A distribution with two peaks, often a sign that the data come from two different sources mixed together.
 
 Example: Shaft diameters from two machines with different settings can be bimodal, with one peak at 24.96 mm and one at 25.04 mm.
+
+Picture: term-histogram-shapes; says Three histograms show a long right tail, a symmetric peak, and two distinct peaks.; credit Drawn by a program from calculated values
 
 ## Box plot
 Also: box plots, boxplot, boxplots
@@ -27,8 +33,12 @@ A picture of the five-number summary: a box from the first to the third quartile
 
 Example: Three box plots side by side show at a glance which of three machines has the widest spread.
 
+Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
+
 ## Central limit theorem
 The rule that the sampling distribution of the sample mean is close to normal for a large enough sample, whatever the shape of the population (as long as its variance is finite), with standard error σ/√n.
+
+Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
 ## Chi-square test
 Also: chi-square tests, chi-squared test
@@ -37,6 +47,8 @@ A test that compares counts with the counts expected: goodness of fit to stated 
 ## Coefficient of determination
 Also: R², R-squared
 The share of the variation in the response that a regression explains, from 0 (none) to 1 (all of it).
+
+Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
 ## Coefficient of variation
 Also: CV
@@ -50,33 +62,49 @@ An interval calculated from a sample by a method that gives intervals containing
 
 Example: From 16 housings, the 95 % confidence interval for the day's mean bore is 24.9997 to 25.0083 mm.
 
+Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence intervals contain the true mean of 50, and the dashed interval falls entirely below it.; credit Drawn by a program from calculated values
+
 ## Confidence level
 Also: confidence levels
 The share of samples whose interval would contain the true value, such as 95 %: 1 − α.
+
+Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence intervals contain the true mean of 50, and the dashed interval falls entirely below it.; credit Drawn by a program from calculated values
 
 ## Continuous distribution
 Also: continuous distributions, continuous random variable, continuous random variables
 A model for a quantity that can take any value in a range, such as a length or a time; probabilities are areas under its density.
 
+Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the shaded area of 0.841 under the normal density to the point (1, 0.841) on the cumulative curve.; credit Drawn by a program from calculated values
+
 ## Correlation
 Also: correlation coefficient, Pearson correlation
 A number from −1 to 1 that says how closely two measurements follow a straight line together; it does not say that one causes the other.
+
+Picture: term-correlation-panels; says Four sets of 40 points show correlations of 0.95, 0.50, 0.00, and −0.90 in reading order.; credit Drawn by a program from calculated values
 
 ## Critical value
 Also: critical values
 The value of a test statistic at the edge of the rejection region, from the test's distribution and α.
 
+Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
+
 ## Cumulative distribution function
 Also: CDF
 The probability that a random variable is at most x, P(X ≤ x), for every x.
+
+Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the shaded area of 0.841 under the normal density to the point (1, 0.841) on the cumulative curve.; credit Drawn by a program from calculated values
 
 ## Degrees of freedom
 Also: df
 The number of values free to vary once the estimates in a statistic are fixed, such as n − 1 for a sample variance; it picks which t, χ² or F distribution to use.
 
+Picture: term-t-and-normal; says The t curve with 2 degrees of freedom has a lower peak and heavier tails than the t curve with 10 degrees of freedom and the standard normal curve.; credit Drawn by a program from calculated values
+
 ## Discrete distribution
 Also: discrete distributions, discrete random variable, discrete random variables
 A model for a count, such as defects in a batch, that gives the probability of each value.
+
+Picture: term-binomial-and-poisson; says On the same probability scale, the binomial bars peak at 3 and the Poisson bars peak equally at 2 and 3.; credit Drawn by a program from calculated values
 
 ## Effect size
 How big a difference is, apart from whether it is statistically significant: the difference in means itself, or Cohen's d (the difference divided by the standard deviation).
@@ -92,9 +120,13 @@ The continuous distribution of the time between events that happen at a steady r
 Also: F test, F statistic
 A test that compares two variances (or, in ANOVA and regression, two mean squares) by their ratio.
 
+Picture: term-anova-spread; says Brackets compare the range of eight observations in group A with the distance between the lowest and highest group means, and a dashed line marks the overall mean.; credit Drawn by a program from calculated values
+
 ## Factorial design
 Also: factorial designs, factorial experiment
 An experiment that runs every combination of the levels of two or more factors, so their interactions can be seen.
+
+Picture: term-interaction-lines; says As factor A goes from low to high, the two levels of factor B give parallel lines without interaction and crossing lines with interaction.; credit Drawn by a program from calculated values
 
 ## Histogram
 Also: histograms
@@ -102,11 +134,15 @@ A bar chart of how many values fall in each of a row of equal bins: the shape of
 
 Example: A histogram of 20 cycle times, with a bar for every 2 seconds, shows that most cycles take between 42 and 46 seconds.
 
+Picture: term-histogram-shapes; says Three histograms show a long right tail, a symmetric peak, and two distinct peaks.; credit Drawn by a program from calculated values
+
 ## Hypothesis test
 Also: hypothesis tests, hypothesis testing, significance test
 A rule for deciding, from a sample, whether the data are strong enough evidence against a null hypothesis.
 
 Example: To check whether a machine is still centered on 25.000 mm, an engineer measures 16 parts and does a hypothesis test on their mean.
+
+Picture: term-p-value-area; says Under the null hypothesis, the shaded area to the right of z = 1.8 gives a one-sided p-value of 0.036.; credit Drawn by a program from calculated values
 
 ## Independent events
 Two events where knowing one happened does not change the probability of the other: P(A and B) = P(A)·P(B).
@@ -117,6 +153,8 @@ The spread of the middle half of the data: the third quartile minus the first.
 
 Example: If the first quartile is 80 mm and the third is 90 mm, the interquartile range is 10 mm.
 
+Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
+
 ## Kurtosis
 How heavy the tails of a distribution are compared with a normal distribution.
 
@@ -124,18 +162,26 @@ How heavy the tails of a distribution are compared with a normal distribution.
 Also: least-squares, ordinary least squares, OLS
 The way regression chooses its line: the one that makes the sum of the squared residuals as small as possible.
 
+Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
+
 ## Level of significance
 Also: significance level
 The probability of a Type I error that a test allows, often 0.05; reject the null hypothesis when the p-value is below it.
 
 Example: With a level of significance of 0.05, a p-value of 0.0639 is not small enough to reject the null hypothesis.
 
+Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
+
 ## Margin of error
 The half-width of a confidence interval: how far the estimate may be from the true value at the stated confidence.
+
+Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence intervals contain the true mean of 50, and the dashed interval falls entirely below it.; credit Drawn by a program from calculated values
 
 ## Sample mean
 Also: sample means, arithmetic mean, average
 The sum of the values divided by how many there are; the balance point of the data.
+
+Picture: term-mean-median-mode-skew; says On a right-skewed lognormal curve the mode is 0.70, the median is 1.00, and the mean is 1.20.; credit Drawn by a program from calculated values
 
 ## Median
 Also: medians
@@ -143,10 +189,14 @@ The middle value when the data are in order (the average of the two middle value
 
 Example: For repair times of 2, 3, 3, 4 and 28 hours the median is 3 hours, while the mean is 8 hours.
 
+Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
+
 ## Mode
 The value, or the bin, that occurs most often.
 
 Example: If a shift records 14 scratches, 6 dents and 3 cracks, the mode of the defect types is "scratch".
+
+Picture: term-mean-median-mode-skew; says On a right-skewed lognormal curve the mode is 0.70, the median is 1.00, and the mean is 1.20.; credit Drawn by a program from calculated values
 
 ## Multiple regression
 Also: multiple linear regression
@@ -162,11 +212,15 @@ The symmetric, bell-shaped continuous distribution set by its mean μ and standa
 
 Example: Fill volumes with a mean of 500 mL and a standard deviation of 4 mL follow a normal distribution, so about 95 % of the bottles hold 492 to 508 mL.
 
+Picture: term-normal-rule; says The shaded normal curve contains about 68%, 95%, and 99.7% of its area within one, two, and three standard deviations of the mean, respectively.; credit Drawn by a program from calculated values
+
 ## Null hypothesis
 Also: null hypotheses, H0
 The claim of no effect or no difference that a test assumes and tries to find evidence against.
 
 Example: For a machine set to 25.000 mm, the null hypothesis is that the mean is still 25.000 mm.
+
+Picture: term-p-value-area; says Under the null hypothesis, the shaded area to the right of z = 1.8 gives a one-sided p-value of 0.036.; credit Drawn by a program from calculated values
 
 ## Outlier
 Also: outliers
@@ -174,11 +228,15 @@ A value far from the rest of the data, often taken as one beyond 1.5 IQR outside
 
 Example: Among wheel nuts tightened to about 120 N·m, one at 104.5 N·m is an outlier, and someone should look at that wheel.
 
+Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
+
 ## p-value
 Also: p-values, p value, p values
 The probability, if the null hypothesis were true, of a result at least as extreme as the one observed. A small p-value says the data would be unusual if the null hypothesis were true.
 
 Example: A p-value of 0.0639 means that, if the machine were on target, a result at least this far off would still come up about 6 times in 100.
+
+Picture: term-p-value-area; says Under the null hypothesis, the shaded area to the right of z = 1.8 gives a one-sided p-value of 0.036.; credit Drawn by a program from calculated values
 
 ## Paired samples
 Also: paired data, paired t-test, paired t test
@@ -190,21 +248,29 @@ A number that describes a whole population, such as μ or σ; it is estimated fr
 
 Example: The mean strength of all the concrete in a deck, μ, is a parameter: nobody can test every cubic meter, so it is estimated.
 
+Picture: term-confidence-intervals-20; says Nineteen of twenty 95% confidence intervals contain the true mean of 50, and the dashed interval falls entirely below it.; credit Drawn by a program from calculated values
+
 ## Percentile
 Also: percentiles, quantile, quantiles
 The value below which a stated share of the data lie: the 90th percentile has 90 % of the data below it.
 
 Example: If the 95th percentile of the response times is 1.8 seconds, 95 of every 100 requests are answered faster than that.
 
+Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
+
 ## Poisson distribution
 The discrete distribution of the number of events in a fixed interval when they happen independently at a steady rate λ; its mean and variance are both λ.
 
 Example: Calls to a help desk that come at random, 3 an hour on average, follow a Poisson distribution; an hour with no call has probability 0.0498.
 
+Picture: term-binomial-and-poisson; says On the same probability scale, the binomial bars peak at 3 and the Poisson bars peak equally at 2 and 3.; credit Drawn by a program from calculated values
+
 ## Binomial distribution
 The discrete distribution of the number of successes in n independent trials, each with the same probability p.
 
 Example: The number of faulty chips among 20, when each has a 5 % chance of being faulty, follows a binomial distribution with a mean of 1.
+
+Picture: term-binomial-and-poisson; says On the same probability scale, the binomial bars peak at 3 and the Poisson bars peak equally at 2 and 3.; credit Drawn by a program from calculated values
 
 ## Population
 Also: populations
@@ -216,13 +282,19 @@ Example: To judge a shipment of 10,000 bolts, the population is all 10,000, not 
 Also: statistical power
 The probability that a test rejects a false null hypothesis: 1 − β. It grows with the sample size and the size of the effect.
 
+Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
+
 ## Prediction interval
 Also: prediction intervals
 A range that will contain one new observation with a stated probability; wider than the confidence interval for the mean.
 
+Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
+
 ## Probability density function
 Also: density function
 The curve of a continuous distribution; the probability of a range is the area under it.
+
+Picture: term-density-and-cumulative; says A dashed line at z = 1 connects the shaded area of 0.841 under the normal density to the point (1, 0.841) on the cumulative curve.; credit Drawn by a program from calculated values
 
 ## Random variable
 Also: random variables
@@ -234,9 +306,13 @@ Example: The number of faulty chips in a sample of 20 is a random variable: it c
 Also: linear regression, simple linear regression, regression line
 A model that predicts a response from one or more predictors, fitted by least squares.
 
+Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
+
 ## Residual
 Also: residuals
 An observed value minus the value the model predicts for it. Their pattern shows whether the model fits.
+
+Picture: term-regression-bands; says A rising least-squares line with R² = 0.953 runs through 15 points, with one vertical residual and a 95% confidence band inside a wider 95% prediction band.; credit Drawn by a program from calculated values
 
 ## Sample
 Also: samples
@@ -248,11 +324,15 @@ Example: Twenty cylinders cast while a bridge deck is poured are a sample of the
 Also: sampling distributions
 The distribution of a statistic, such as the sample mean, over all the samples that could be taken.
 
+Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
+
 ## Skewness
 Also: skew, skewed
 How lopsided a distribution is; it is named by its long tail (right-skewed has the long tail to the right).
 
 Example: Repair times usually have positive skewness: most repairs are quick, and a few take very long.
+
+Picture: term-histogram-shapes; says Three histograms show a long right tail, a symmetric peak, and two distinct peaks.; credit Drawn by a program from calculated values
 
 ## Standard deviation
 Also: standard deviations, sample standard deviation, SD
@@ -260,9 +340,13 @@ The typical distance of the values from their mean, in the data's own units: the
 
 Example: Slumps of 75, 80, 85, 90 and 95 mm have a mean of 85 mm and a standard deviation of 7.91 mm.
 
+Picture: term-normal-rule; says The shaded normal curve contains about 68%, 95%, and 99.7% of its area within one, two, and three standard deviations of the mean, respectively.; credit Drawn by a program from calculated values
+
 ## Standard error
 Also: standard errors, SE
 The standard deviation of a statistic over repeated samples, such as σ/√n for the mean: how much the estimate wobbles.
+
+Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
 ## Statistic
 Also: sample statistic
@@ -274,6 +358,8 @@ Example: The mean of 20 tested cylinders, x̄ = 32.3 MPa, is a statistic; anothe
 Also: t distribution, Student's t
 The bell-shaped distribution, wider than the normal, used when σ is estimated by s; its shape depends on the degrees of freedom.
 
+Picture: term-t-and-normal; says The t curve with 2 degrees of freedom has a lower peak and heavier tails than the t curve with 10 degrees of freedom and the standard normal curve.; credit Drawn by a program from calculated values
+
 ## t-test
 Also: t-tests, t test, t tests
 A test of means that uses the t-distribution because σ is estimated from the data.
@@ -284,13 +370,19 @@ The number a test calculates from the sample (z, t, χ², F) and compares with i
 
 Example: A mean 0.004 mm above target with a standard error of 0.002 mm gives a test statistic of t = 2.00.
 
+Picture: term-p-value-area; says Under the null hypothesis, the shaded area to the right of z = 1.8 gives a one-sided p-value of 0.036.; credit Drawn by a program from calculated values
+
 ## Type I error
 Also: Type I errors
 Rejecting a null hypothesis that is true: a false alarm. Its probability is α.
 
+Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
+
 ## Type II error
 Also: Type II errors
 Failing to reject a null hypothesis that is false: a missed effect. Its probability is β.
+
+Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
 ## Uniform distribution
 A distribution where every value in a range is equally likely.
@@ -309,6 +401,8 @@ Also: z-scores, z score, standardized value
 How many standard deviations a value is from the mean: (x − μ)/σ.
 
 Example: When the mean is 500 mL and the standard deviation is 4 mL, a bottle with 492 mL has a z-score of −2.
+
+Picture: term-normal-rule; says The shaded normal curve contains about 68%, 95%, and 99.7% of its area within one, two, and three standard deviations of the mean, respectively.; credit Drawn by a program from calculated values
 
 ## Econometrics
 Regression and the other methods of statistics applied to economic data, which are usually observational rather than from experiments.
@@ -420,15 +514,23 @@ An observational study that compares the past exposure of people with a disease 
 Also: confounding, confounders
 A third variable related to both the exposure and the outcome, which can make an association look stronger or weaker than it is.
 
+Picture: term-simpsons-paradox; says Each group of ten points slopes upward, while the dashed line fitted to all thirty points slopes downward.; credit Drawn by a program from calculated values
+
 ## Sensitivity
 The share of people with a condition whom a test correctly flags as positive.
+
+Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## Specificity
 The share of people without a condition whom a test correctly clears as negative.
 
+Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
+
 ## Positive predictive value
 Also: PPV, predictive value
 The probability that a person with a positive test has the condition; it depends on the prevalence (Bayes' rule).
+
+Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## ROC curve
 Also: ROC, area under the curve, AUC
@@ -438,6 +540,8 @@ A plot of sensitivity against 1 − specificity for every cut-off of a test; the
 Also: survival curve
 S(t) = P(T > t), the share still free of the event at time t.
 
+Picture: term-survival-curves; says The estimated surviving share reaches zero for B at month 20 and remains at 0.40 for A at month 24, with ticks showing censoring.; credit Drawn by a program from calculated values
+
 ## Hazard
 Also: hazard rate
 The rate at which the event happens at time t among those who have not yet had it.
@@ -446,9 +550,13 @@ The rate at which the event happens at time t among those who have not yet had i
 Also: censored
 Knowing only part of a value: that a time to an event is longer than the follow-up (the study ended or the subject left first), or, for a value below a detection limit, only that it is smaller.
 
+Picture: term-survival-curves; says The estimated surviving share reaches zero for B at month 20 and remains at 0.40 for A at month 24, with ticks showing censoring.; credit Drawn by a program from calculated values
+
 ## Kaplan–Meier estimate
 Also: Kaplan–Meier, Kaplan-Meier
 The step-shaped estimate of a survival function from data with censoring, multiplying (1 − events/at risk) at each event time.
+
+Picture: term-survival-curves; says The estimated surviving share reaches zero for B at month 20 and remains at 0.40 for A at month 24, with ticks showing censoring.; credit Drawn by a program from calculated values
 
 ## Hardy–Weinberg equilibrium
 Also: Hardy–Weinberg, Hardy-Weinberg
@@ -578,6 +686,8 @@ The association that arises because the supposed effect actually causes the supp
 ## Simpson's paradox
 An association that appears in every group but reverses (or vanishes) when the groups are combined, because their mix differs.
 
+Picture: term-simpsons-paradox; says Each group of ten points slopes upward, while the dashed line fitted to all thirty points slopes downward.; credit Drawn by a program from calculated values
+
 ## Norm group
 Also: norms, norming
 The large reference group whose scores give the mean and standard deviation against which later scores are compared.
@@ -632,13 +742,19 @@ Information about the outcome or the test cases slipping into a model's training
 ## Confusion matrix
 The table of a classifier's predictions against the actual classes: true and false positives and negatives.
 
+Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
+
 ## Precision (classification)
 Also: positive predictive value of a classifier
 The share of the cases a classifier flags that are really positive, TP/(TP + FP).
 
+Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
+
 ## Recall (classification)
 Also: recall of a classifier
 The share of the real positives a classifier catches, TP/(TP + FN); sensitivity.
+
+Picture: term-confusion-matrix; says The table shows 80 true positives, 20 false negatives, 30 false positives, and 170 true negatives, yielding sensitivity of 0.80, specificity of 0.85, and precision of 0.73.; credit Drawn by a program from calculated values
 
 ## F1 score
 Also: F1
@@ -738,6 +854,8 @@ A column that is 1 for one category and 0 for another (flood coolant or dry, new
 Also: interaction terms
 The product of two predictors in a regression, so the effect of one can depend on the level of the other: in b₁x₁ + b₂x₂ + b₃x₁x₂ the slope of x₁ is b₁ + b₃x₂.
 
+Picture: term-interaction-lines; says As factor A goes from low to high, the two levels of factor B give parallel lines without interaction and crossing lines with interaction.; credit Drawn by a program from calculated values
+
 ## Partial F-test
 Also: extra-sum-of-squares test
 A test of whether a group of terms adds anything to a regression: how much leaving them out raises the error sum of squares, per term, against the full model's error mean square.
@@ -753,9 +871,13 @@ Fitting a curve whose parameters do not enter as plain multipliers, such as y = 
 Also: main effects
 In a factorial experiment, the mean response at a factor's high level minus the mean at its low level, averaged over the other factors.
 
+Picture: term-interaction-lines; says As factor A goes from low to high, the two levels of factor B give parallel lines without interaction and crossing lines with interaction.; credit Drawn by a program from calculated values
+
 ## Coded variable
 Also: coded variables, coded units
 A factor's setting rescaled so its low level is −1 and its high level +1 (or, around a centre, (setting − centre)/half-range), so effects and coefficients of different factors can be compared.
+
+Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
 
 ## Lenth's method
 A way to judge the effects of an unreplicated factorial with no error degrees of freedom: a pseudo standard error is worked out from the many small effects, and an effect larger than the margin of error it gives is judged active.
@@ -778,8 +900,14 @@ The length of the shortest word in a fraction's defining relation. Resolution II
 Also: response surfaces, response surface methodology
 A model of the response as a curved surface over two or more factors, usually second order, fitted near the best settings to locate the optimum.
 
+Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
+
 ## Stationary point
 The settings where a fitted curve or surface is flat (every slope zero): a maximum, a minimum or a saddle point, told apart by the signs of the eigenvalues of B (the matrix of second-order coefficients, with half of each product's coefficient off the diagonal).
 
+Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
+
 ## Central composite design
 A response-surface design: a two-level factorial, axial runs on each factor's axis at ±α, and several centre runs, so all the terms of a second-order model can be estimated.
+
+Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values

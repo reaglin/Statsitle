@@ -24,7 +24,8 @@ for i, part in enumerate(parts):
     term = part.split("\n", 1)[0][3:].strip()
     if part.startswith("## ") and term in wanted:
         body = re.sub(r"\n+Example: [^\n]*", "", part).rstrip("\n")
-        parts[i] = f"{body}\n\nExample: {wanted.pop(term)}\n"
+        body, _, after = body.partition("\n\nPicture: ")   # the picture's line comes last
+        parts[i] = f"{body}\n\nExample: {wanted.pop(term)}\n" + (f"\nPicture: {after}\n" if after else "")
 if wanted:
     raise SystemExit("not in the glossary: " + ", ".join(wanted))
 GLOSSARY.write_bytes("\n".join(parts).replace("\n", newline).encode("utf-8"))

@@ -322,7 +322,7 @@ packaged when every module has the new writing.
 | X.5 | A question's figure is in its `figure`, not its prompt (14 questions; two figures to compare are `figure: task n, other n`) | done, tested |
 | X.6 | **Module 1 written as the pilot**: 5 outcome guides, 6 writing labs, 28 term examples (`tools/examples/m01.txt`), hints on its 16 practice questions | ⚠️ Ron: is this writing right for the book? |
 | X.7 | The other modules: 108 outcome guides, 122 writing labs, 165 term examples, hints on 112 practice questions (`learning-cli check content/egn3443 --v4` counts them) | after X.6 |
-| X.8 | 19 glossary drawings from Astra (`..\docs\V4-GLOSSARY-DRAWINGS-1.md`), then placed as `Picture:` lines | waits for Astra |
+| X.8 | 19 glossary drawings from Astra (`..\docs\V4-GLOSSARY-DRAWINGS-1.md`), then placed as `Picture:` lines | done 2026-12-31: 64 terms have one (`tools/add_drawings.py`) |
 | X.9 | The book's own `NotesPanel` is kept: highlighting (a color without a note) needs the core's | to do |
 | X.10 | Checks: 832 tests pass; they run in 4 parts at once in about 90 seconds. No UX review yet | UX review before release |
 
