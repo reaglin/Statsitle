@@ -21,7 +21,7 @@ version says it cannot check and offers the Store page — that is expected.
 
 ---
 
-## Round — 4.0.0 complete (Learning Core 4.0.4), 2026-12-31: every module written, and the accuracy audit
+## Round — 4.0.0 complete (Learning Core 4.0.5), 2026-12-31: every module written, and the accuracy audit
 
 Open `manual-test\Statistle.exe`. Ron answered round "4.0.0" below on 2026-12-31 (Module 1's writing is right). About 10 minutes, before the upload.
 
@@ -35,6 +35,8 @@ Open `manual-test\Statistle.exe`. Ron answered round "4.0.0" below on 2026-12-31
 7. Open **12.4** (the pump), Exercise: the flow is now in m³/h; the numbers and answers are as before. Is that the right unit for this pump?
 8. **New: Modules 16, 17 and 18** (Part II is complete). Open **16.1**, Learn, and press Next through the pages, the examples and the exercise. The work is
    done with Python or R in the lesson, not on the Workbench. Then open **17.4** and **18.1** the same way. Is it clear what to type and what to answer?
+9. **New: About Outcomes.** Under any module, press **Outcomes**. **About Outcomes** is first in the list: press it. It gives the six levels, what each one means,
+   and other words for it. Are the words right?
 
 ---
 

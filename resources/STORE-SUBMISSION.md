@@ -8,7 +8,7 @@ Everything Partner Center asks for that is not listing copy. Listing text is in
 Modelled on SMADA's `resources/STORE-SUBMISSION.md` — the two apps are the same kind of
 offline desktop calculator on the same Partner Center account, so most answers are identical.
 
-## Where each item stands — 4.0.0, an update on Learning Core 4.0.4 (2026-12-31)
+## Where each item stands — 4.0.0, an update on Learning Core 4.0.5 (2026-12-31)
 
 An update of the live 3.6.0 (Ron, 2026-12-31: Day 1 of the version 4 releases). Same identity; whole book free, no add-ons.
 

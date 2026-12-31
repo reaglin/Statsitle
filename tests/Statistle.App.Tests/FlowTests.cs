@@ -406,6 +406,9 @@ public sealed class FlowTests
                 Assert.Null(page.CurrentItem);
                 Assert.NotNull(page.OutcomesView.Selected);
                 Assert.NotEmpty(page.OutcomesView.Topics);
+                page.OutcomesView.ShowAbout();   // Learning Core 4.0.5 (Ron, 2026-12-31): what the levels mean, first in the list
+                WpfHost.Pump();
+                Assert.True(page.OutcomesView.ShowsAbout);
             }
             finally
             {

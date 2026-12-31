@@ -16,7 +16,7 @@ The whole book stays free; there are no add-ons.
 3.6.0's What's new covers everything since 2.2.0): the tabs in flow order in three colored groups, Next and Previous, the Review,
 Resources and Feedback tabs, instructors' contributions, the new shortcuts and Neon's splash. The sections below are the 3.6.0 text.
 
-**4.0.0 (2026-12-31)** is the next update, on Learning Core 4.0.4, of the live 3.6.0. The sections below are the 4.0.0 text.
+**4.0.0 (2026-12-31)** is the next update, on Learning Core 4.0.5, of the live 3.6.0. The sections below are the 4.0.0 text.
 
 Images for the listing are in `resources/images/store/` — see the README there for which file
 goes in which slot. Screenshots: the list at the end.

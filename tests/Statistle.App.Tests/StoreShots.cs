@@ -157,6 +157,12 @@ public sealed class StoreShots
                 WpfHost.Pump();
                 Shot(name + "-example");
             }
+            LearningPath.Choose(page.Path.NodeOf(factorial.Module)!.Children.Single(c => c.IsModuleOutcomes));
+            WpfHost.Pump();
+            Shot("look-outcomes");
+            page.OutcomesView.ShowAbout();
+            WpfHost.Pump();
+            Shot("look-about-outcomes");
             page.Path.Select(factorial);
             WpfHost.Pump();
             page.ItemTabs.SelectedItem = page.PrintTab;

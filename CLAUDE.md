@@ -96,7 +96,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 > (LearningCore `docs/MIGRATING-TO-NEXT-CORE.md`, Exceptions); the core checks `[[illustration: …]]`, quiz tags too. Strict gate 0, fair
 > quizzes, 0 warnings, 830 tests. ⚠️ Ron: hand-test round 3.6.1 (`manual-test\Statistle.exe`); the msixupload waits for his review (plan
 > "3.6.1 on Learning Core 3.6.6"; U.3 asks whether to move to the core's view).
-> **4.0.0 on Learning Core 4.0.4 (2026-12-31, branch `core-4`; replaces 3.6.1):** the core's lesson, quiz and Glossary in the Course; Next and
+> **4.0.0 on Learning Core 4.0.5 (2026-12-31, branch `core-4`; replaces 3.6.1):** the core's lesson, quiz and Glossary in the Course; Next and
 > Previous go through everything (`CoursePage.Stops.cs`); Exercise before Laboratory; **every module has the v4 writing** (Ron approved Module 1's,
 > 2026-12-31). The whole book has had the accuracy audit (plan X.11–X.12). `Centre` in a task's `result` is the calculator's name for a value: never
 > respell it. Package and submission: `resources/STORE-SUBMISSION.md`.
