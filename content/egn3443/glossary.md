@@ -1246,6 +1246,105 @@ Example: For three factors, a central composite design with 8 corner runs, 6 axi
 
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
 
+## Stochastic process
+Also: stochastic processes
+A collection of random variables, one for each time, that describes a system which chance moves as time passes.
+
+Example: The number of trucks waiting at a gate at each minute of a day is a stochastic process: chance changes it from minute to minute.
+
+## Markov chain
+Also: Markov chains
+A system that moves among a set of states in steps, where the probability of the next state depends only on the present state and not on how the system got there.
+
+Example: A traffic light camera that is on or off each hour is a Markov chain if a camera that is off now has the same chance of being on next hour, however long it has been off.
+
+## Transition matrix
+Also: transition matrices
+The table of the probabilities of going from each state (its rows) to each state (its columns) in one step. Each row adds to 1.
+
+Example: A printer that jams with probability 0.05 and is cleared with probability 0.45 in an hour has the transition matrix with rows 0.95, 0.05 and 0.45, 0.55.
+
+## Steady state
+Also: steady-state
+The state probabilities that one more step of a Markov chain does not change. When every state can be reached from every other, they are also the long-run shares of the steps spent in each state.
+
+Example: A printer that jams with probability 0.05 and is cleared with probability 0.45 in an hour has the steady state 0.90 ready and 0.10 jammed.
+
+## Absorbing state
+Also: absorbing states
+A state of a Markov chain that is never left once it is entered.
+
+Example: For a light bulb that is not replaced, burned out is an absorbing state.
+
+## Mean return time
+The average number of steps from one visit to a state to the next one. In the steady state it is 1 divided by the long-run share of the steps spent in that state.
+
+Example: A machine that is under repair on 4 % of the days in the long run has a mean return time of 1/0.04 = 25 days to the state under repair.
+
+## Poisson process
+Also: Poisson processes
+A stream of events that come one at a time, at a constant average rate, and independently in intervals that do not overlap. The counts are Poisson and the times between events are exponential.
+
+Example: Cosmic-ray hits on a detector at 2 per minute are close to a Poisson process: a 5-minute count is Poisson with mean 10, and the mean gap is half a minute.
+
+## Memoryless property
+Also: memoryless
+The property of an exponential (or geometric) waiting time that the time already waited does not change the distribution of the time still to wait.
+
+Example: If calls come at random every 10 minutes on average and none has come for 25 minutes, the memoryless property says that the mean time still to wait is 10 minutes.
+
+## Thinning
+Also: thinned
+Keeping each event of a stream with the same probability, independently of the others. A thinned Poisson process is a Poisson process with its rate multiplied by that probability.
+
+Example: If 12 cars an hour pass a gate at random and each is an electric car with probability 0.25, thinning gives electric cars at 3 an hour.
+
+## Random walk
+Also: random walks
+The running sum of independent random steps. With steps of mean 0, its standard deviation grows with the square root of the number of steps.
+
+Example: A surveyor's rounding errors of +1 mm or −1 mm add up to a random walk: after 25 readings the standard deviation of the total is 5 mm.
+
+## Wiener process
+Also: Wiener processes, Brownian motion
+A continuous random path that starts at 0, whose changes over intervals that do not overlap are independent and normal, with mean 0 and variance equal to the length of the interval. It is the limit of a random walk with very many very small steps.
+
+Example: A Wiener process has standard deviation 1 at time 1 and 3 at time 9.
+
+## Independent increments
+Also: independent increment
+The property of a process that its changes over time intervals that do not overlap are independent of each other.
+
+Example: If the rain that falls on Monday says nothing about the rain on Tuesday, the total rainfall of the week has independent increments from day to day.
+
+## Drift rate
+The mean change of a process in a unit of time: the trend that is left when the noise averages out.
+
+Example: If scales read 0.3 g more each month on average, the drift rate of their error is 0.3 g per month.
+
+## Stochastic differential equation
+Also: stochastic differential equations
+An equation for how a system changes in a very short time, with a part that the state decides and a part that a Wiener process adds.
+
+Example: dV = 2(5 − V) dt + 0.1 dW is a stochastic differential equation for a voltage that is pulled toward 5 V while noise moves it.
+
+## Euler–Maruyama method
+Also: Euler–Maruyama
+A way to simulate a stochastic differential equation in small time steps Δt: each step adds the drift times Δt and the noise size times √Δt times a new standard normal number.
+
+Example: With drift 3 per hour, noise 2 per √hour, Δt = 0.01 hour and the normal number 0.5, one step of the Euler–Maruyama method adds 0.03 + 2 × 0.1 × 0.5 = 0.13.
+
+## Geometric Brownian motion
+A process whose growth and noise are both in proportion to its size, so that its logarithm is a Wiener process with drift. At a fixed time it is lognormal, with its mean above its median.
+
+Example: The price of steel can be modeled as geometric Brownian motion: a change of 5 % is then as likely at 500 dollars a ton as at 900.
+
+## Mean-reverting process
+Also: mean-reverting, Ornstein–Uhlenbeck process
+A process that is pulled back toward a level, more strongly the further away it is, while noise moves it. Its spread settles at a fixed size.
+
+Example: The speed of a car on cruise control is close to a mean-reverting process: hills and wind push it off 100 km/h, and the control brings it back.
+
 ## Bayesian inference
 Learning about an unknown parameter by starting from a prior distribution and updating it with data by Bayes' rule. The result is a posterior distribution.
 

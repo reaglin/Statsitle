@@ -1,0 +1,15 @@
+{
+  "id": "st.m16.culture.try",
+  "title": "A culture after 10 hours",
+  "analysis": "ContinuousDistribution",
+  "intro": "A culture starts at 1.0 g/L and grows as geometric Brownian motion with μ = 0.10 per hour and σ = 0.30 per √hour. After 10 hours ln X is normal with mean 0.55 and standard deviation 0.9487, so X is lognormal.",
+  "settings": {
+    "Name": "Concentration after 10 h (g/L)",
+    "Family": "LogNormal",
+    "LogMu": 0.55,
+    "LogSigma": 0.9487,
+    "X": 1,
+    "X2": null,
+    "Probability": 0.5
+  }
+}

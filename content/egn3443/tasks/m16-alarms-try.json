@@ -1,0 +1,12 @@
+{
+  "id": "st.m16.alarms.try",
+  "title": "Alarms from two stations in one shift",
+  "analysis": "DiscreteDistribution",
+  "intro": "Two stations give alarms at 0.5 and 0.3 per hour, independently. X is the number of alarms from both in an 8-hour shift: Poisson with mean 0.8 × 8 = 6.4.",
+  "settings": {
+    "Name": "Merged alarms",
+    "Family": "Poisson",
+    "Rate": 6.4,
+    "K": 10
+  }
+}

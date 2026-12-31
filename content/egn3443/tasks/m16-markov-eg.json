@@ -1,0 +1,36 @@
+{
+  "id": "st.m16.markov.eg",
+  "title": "Does tomorrow's state depend on today's?",
+  "analysis": "ChiSquareTest",
+  "intro": "Illustrative data, made up for this book. A filter press was inspected on 401 mornings in a row. The table counts the 400 moves from one morning to the next: the rows are the state today (clean, fouled, blocked), the columns the state tomorrow. If tomorrow did not depend on today, a Markov chain would add nothing to three fixed probabilities. The chi-square test of independence (item 8.5) checks that. The result, χ² = 213.5 on 4 degrees of freedom, says that today's state matters very much.",
+  "tables": [
+    {
+      "name": "Moves",
+      "columns": {
+        "Clean tomorrow": [
+          204,
+          12,
+          25
+        ],
+        "Fouled tomorrow": [
+          34,
+          85,
+          2
+        ],
+        "Blocked tomorrow": [
+          3,
+          24,
+          11
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Filter press, today and tomorrow",
+    "Test": "Independence",
+    "Alpha": 0.05,
+    "CountsTable": "@Moves/",
+    "RowNames": "Clean, Fouled, Blocked",
+    "Correction": "None"
+  }
+}

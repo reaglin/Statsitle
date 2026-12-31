@@ -1,0 +1,98 @@
+{
+  "id": "st.m16.noise.quiz",
+  "title": "Systems driven by noise",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m16.o4",
+      "prompt": "The temperature of a tank follows dX = 0.2(60 − X) dt + 1.5 dW, with X in °C and t in minutes. It is **55 °C** now. Make one Euler–Maruyama step with **Δt = 0.25 minute** and the random number **Z = −0.6**. What is the new X? Give two decimals.",
+      "answer": 54.8,
+      "tolerance": 0.005,
+      "unit": "°C",
+      "explanation": "Drift part: 0.2 × (60 − 55) × 0.25 = 0.25. Noise part: 1.5 × √0.25 × (−0.6) = 1.5 × 0.5 × (−0.6) = −0.45. New X = 55 + 0.25 − 0.45 = 54.80 °C."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m16.o4",
+      "prompt": "For the same tank, dX = 0.2(60 − X) dt + 1.5 dW, what is the **standard deviation** of the temperature in the long run? Use the formula, or simulate it in Python or R to check. Give two decimals.",
+      "answer": 2.37,
+      "tolerance": 0.006,
+      "unit": "°C",
+      "explanation": "The process is mean-reverting with κ = 0.2 and σ = 1.5, so the long-run standard deviation is σ/√(2κ) = 1.5/√0.4 = 2.37 °C."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m16.o4",
+      "prompt": "The daily demand at a new water plant starts at 50 ML and follows dX = 0.08X dt + 0.20X dW, with t in years. What is the **median** demand after 5 years? Give one decimal.",
+      "answer": 67.5,
+      "tolerance": 0.06,
+      "unit": "ML",
+      "explanation": "The median of geometric Brownian motion is x₀e^((μ − σ²/2)t) = 50 × e^((0.08 − 0.02) × 5) = 50 × e^0.3 = 67.5 ML. The mean is higher, 50 × e^0.4 = 74.6 ML."
+    },
+    {
+      "id": "q4",
+      "kind": "choice",
+      "objective": "st.m16.o4",
+      "prompt": "In a simulation, a student writes `X = X + a*dt + b*dt*Z` where the noise should have √Δt. What happens as Δt is made smaller?",
+      "options": [
+        "The noise grows without limit, and X leaves the range of the plot",
+        "Nothing changes, because Δt and √Δt are equal when both are small",
+        "The noise fades out, and X follows the drift almost without any randomness",
+        "The drift fades out, and X becomes a random walk with no trend at all"
+      ],
+      "correct": [2],
+      "hints": ["That would need larger steps of noise. For a small number, Δt is smaller than √Δt.", "", "", "The drift term a·dt is written correctly, so the trend is right for any small Δt."],
+      "explanation": "With T/Δt steps, each with noise variance b²Δt², the total variance is b²TΔt, which goes to 0 with Δt. With √Δt the variance of a step is b²Δt, and the total stays at b²T."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m16.o4",
+      "prompt": "A stock of bacteria follows geometric Brownian motion with μ = 0.05 and σ = 0.40 per √day. The mean of many simulated runs rises, but most single runs fall. Which explanation is right?",
+      "options": [
+        "The program has an error: the mean and most of the runs must go the same way",
+        "σ²/2 is more than μ, so the median falls while a few large runs raise the mean",
+        "The random numbers are not normal, so the mean of the runs cannot be trusted",
+        "The time step is too large, and with smaller steps every run would rise as well"
+      ],
+      "correct": [1],
+      "hints": ["The mean and the median are the same for a symmetric distribution. This one has a long right tail.", "", "", "The size of the noise is part of the model. Smaller steps do not take it away."],
+      "explanation": "The median follows e^((μ − σ²/2)t) and μ − σ²/2 = 0.05 − 0.08 = −0.03, so the typical run falls. The mean follows e^(0.05t) and rises, carried by a few runs that become very large."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m16.o4",
+      "prompt": "A controller holds the pressure in a line near 6 bar, and noise disturbs it all the time. Which model fits best over a long time?",
+      "options": [
+        "A Wiener process that starts at 6 bar, with a drift of zero",
+        "A geometric Brownian motion that starts at 6 bar, with no growth",
+        "A Poisson process whose rate is 6 events in each hour",
+        "A mean-reverting process with a level of 6 bar"
+      ],
+      "correct": [3],
+      "hints": ["Its variance is σ²t. Ask what that means for the pressure after a month.", "", "A Poisson process counts events. The pressure is a quantity that moves up and down.", ""],
+      "explanation": "The controller pulls the pressure back, so its spread stays limited. That is what the mean-reverting process does. The variance of a Wiener process grows without limit, even with zero drift."
+    },
+    {
+      "id": "q7",
+      "kind": "choice",
+      "objective": "st.m16.o4",
+      "prompt": "What does **one** simulated path of a system driven by noise tell you?",
+      "options": [
+        "One thing that could happen: you need many paths to describe the chances",
+        "What will happen, as long as the time step of the simulation is small",
+        "The mean of the system, because the noise cancels out along the path",
+        "The most likely course: the single path that comes true most often"
+      ],
+      "correct": [0],
+      "hints": ["", "A small step makes the calculation accurate. The random numbers are still only one set of many.", "Along one path the noise adds up. Its standard deviation grows with √t in a Wiener process.", ""],
+      "explanation": "Another seed gives another path. Probabilities, means and medians come from many paths, or from an exact formula where there is one."
+    }
+  ]
+}

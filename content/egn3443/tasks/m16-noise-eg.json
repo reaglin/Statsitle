@@ -1,0 +1,15 @@
+{
+  "id": "st.m16.noise.eg",
+  "title": "The price of copper in four years",
+  "analysis": "ContinuousDistribution",
+  "intro": "Illustrative numbers, not a forecast. The price of copper is 9.00 dollars per kg today and is modeled as geometric Brownian motion with growth μ = 0.04 per year and noise σ = 0.25 per √year. After 4 years ln X is normal with mean ln 9 + (0.04 − 0.25²/2) × 4 = 2.2322 and standard deviation 0.25 × √4 = 0.5, so X is lognormal. The mean price is 9e^(0.16) = 10.56 dollars, but the median is 9e^(0.035) = 9.32. A cable project that can pay at most 15 dollars per kg goes over its budget with probability 0.171.",
+  "settings": {
+    "Name": "Copper price in 4 years ($/kg)",
+    "Family": "LogNormal",
+    "LogMu": 2.2322,
+    "LogSigma": 0.5,
+    "X": 9,
+    "X2": 15,
+    "Probability": 0.95
+  }
+}

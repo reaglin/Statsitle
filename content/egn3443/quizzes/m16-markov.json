@@ -1,0 +1,90 @@
+{
+  "id": "st.m16.markov.quiz",
+  "title": "Markov chains",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m16.o1",
+      "prompt": "An air compressor is loaded, idle or in fault, watched once an hour. A loaded compressor is loaded an hour later with probability 0.70, idle with 0.25 and in fault with 0.05. An idle one is loaded with 0.40 and idle with 0.60. One in fault is loaded with 0.50 and still in fault with 0.50. It is loaded now. What is the probability that it is in fault **two hours** from now? Give three decimals.",
+      "answer": 0.06,
+      "tolerance": 0.0005,
+      "explanation": "Add the ways to get there: loaded, loaded, fault: 0.70 × 0.05 = 0.035. Loaded, idle, fault: 0.25 × 0 = 0. Loaded, fault, fault: 0.05 × 0.50 = 0.025. The sum is 0.060, the entry of P² in row loaded and column fault."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m16.o1",
+      "prompt": "An air compressor is loaded, idle or in fault, watched once an hour. A loaded compressor is loaded an hour later with probability 0.70, idle with 0.25 and in fault with 0.05. An idle one is loaded with 0.40 and idle with 0.60. One in fault is loaded with 0.50 and still in fault with 0.50. On what share of the hours is it in fault **in the long run**? Use Python or R, or solve πP = π by hand. Give three decimals.",
+      "answer": 0.058,
+      "tolerance": 0.0006,
+      "explanation": "The balance for fault is 0.50 π_fault = 0.05 π_loaded, so π_fault = 0.1 π_loaded. The balance for idle is 0.40 π_idle = 0.25 π_loaded, so π_idle = 0.625 π_loaded. The shares add to 1: 1.725 π_loaded = 1, so π_loaded = 0.580, π_idle = 0.362 and π_fault = 0.058."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m16.o1",
+      "prompt": "For the same compressor, what is the **mean return time** to fault: the mean number of hours from one hour in fault to the next hour in fault? Give one decimal.",
+      "answer": 17.25,
+      "tolerance": 0.35,
+      "unit": "hours",
+      "explanation": "The mean return time is 1/π_fault. With π_fault = 0.05797 it is 17.25 hours. (With the rounded 0.058 you get 17.24.) It includes the times when the fault simply lasts another hour."
+    },
+    {
+      "id": "q4",
+      "kind": "choice",
+      "objective": "st.m16.o1",
+      "prompt": "A valve is good, sticking or stuck, checked once a week. What does the **Markov property** say about a valve that is sticking this week?",
+      "options": [
+        "Next week it will be sticking again, because a state never changes by itself",
+        "Its chance of being stuck next week does not depend on how long it has been sticking",
+        "It has the same chance of being stuck next week as a valve that is good",
+        "In the long run it is sticking for one third of the weeks, one share for each state"
+      ],
+      "correct": [1],
+      "hints": ["The states do change, by chance, from week to week. The transition matrix says how likely each change is.", "", "", "The long-run shares come from the transition probabilities. They are equal only for special matrices."],
+      "explanation": "The next state depends on the present state only. The weeks already spent in it do not matter. If the records show that they do, the model needs more states, such as sticking, first week and sticking, longer."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m16.o1",
+      "prompt": "A sensor is new, aged or dead. A dead sensor is never replaced, so its row is 0, 0, 1. The other rows let every sensor reach dead in the end. What is the long-run probability of dead?",
+      "options": [
+        "1/3, one part for each of the three states",
+        "0, since a new sensor cannot stay dead",
+        "It never settles, as in a chain with a cycle",
+        "1, whatever state the sensor starts in"
+      ],
+      "correct": [3],
+      "hints": ["Equal shares would need moves out of every state. Look at the row 0, 0, 1 again.", "Ask what can happen to a sensor after it is dead. The row 0, 0, 1 has the answer.", "", ""],
+      "explanation": "Dead is an absorbing state: the chain cannot leave it. Each step brings some chance of getting there, so in the long run the probability of being there goes to 1. The useful question is how long it takes."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m16.o1",
+      "prompt": "A robot arm goes from pick to place and from place to pick in strict turn, one move each step. It is at pick now. What is true in the long run?",
+      "options": [
+        "It spends half of the steps in each state, but the probability of pick keeps jumping between 0 and 1",
+        "It has no steady state, since π would have to be 0 in both of its states",
+        "The probability of pick settles at 0.5 after a number of steps, from any start",
+        "It spends more steps at pick, because that is where it started, however long it runs"
+      ],
+      "correct": [0],
+      "hints": ["", "Try π = (0.5, 0.5) in πP = π. The shares must also add to 1, so both cannot be 0.", "Follow the arm by hand: where is it after 2 steps, after 4, after 100?", ""],
+      "explanation": "The chain can reach every state, so π = (0.5, 0.5) exists and is the share of steps in each state. But the chain is tied to a cycle of two: after an even number of steps the arm is at pick for certain. The probabilities never settle."
+    },
+    {
+      "id": "q7",
+      "kind": "numeric",
+      "objective": "st.m16.o1",
+      "prompt": "A radio link is good or bad, checked every second. A good link turns bad in the next second with probability 0.02. A bad link turns good with probability 0.38. What share of the time is it bad in the long run? Give two decimals.",
+      "answer": 0.05,
+      "tolerance": 0.0005,
+      "explanation": "With two states, π_bad = a/(a + b) = 0.02/(0.02 + 0.38) = 0.02/0.40 = 0.05."
+    }
+  ]
+}

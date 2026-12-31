@@ -1,0 +1,12 @@
+{
+  "id": "st.m16.worn-days.try",
+  "title": "Days until a worn pump leaves the state worn",
+  "analysis": "DiscreteDistribution",
+  "intro": "A worn pump leaves the state worn on any day with probability 0.20, whatever happened before. X, the number of the day on which it leaves, is geometric.",
+  "settings": {
+    "Name": "Days worn",
+    "Family": "Geometric",
+    "SuccessProbability": 0.2,
+    "K": 3
+  }
+}

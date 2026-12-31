@@ -1,0 +1,91 @@
+{
+  "id": "st.m16.poisson.quiz",
+  "title": "Poisson processes",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m16.o2",
+      "prompt": "Two production lines send parts to one rework bench as independent Poisson processes: line A at **1.5 parts per hour**, line B at **0.9 parts per hour**. Each part needs a welder with probability **0.25**, independent of the others. What is the **mean number of parts that need a welder** in a 5-hour shift? Give one decimal.",
+      "answer": 3.0,
+      "tolerance": 0.05,
+      "unit": "parts",
+      "explanation": "Merge: 1.5 + 0.9 = 2.4 parts per hour. Thin: 0.25 × 2.4 = 0.6 per hour. In 5 hours the mean is 0.6 × 5 = 3.0."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m16.o2",
+      "prompt": "Two production lines send parts to one rework bench as independent Poisson processes: line A at **1.5 parts per hour**, line B at **0.9 parts per hour**. Each part needs a welder with probability **0.25**, independent of the others. What is the probability that **at most 1** part needs a welder in a 5-hour shift? Give three decimals.",
+      "answer": 0.199,
+      "tolerance": 0.0006,
+      "explanation": "The count is Poisson with mean 0.25 × 2.4 × 5 = 3. P(X ≤ 1) = e^(−3)(1 + 3) = 4e^(−3) = 0.199. In the Workbench: Discrete distribution, Poisson, with λ = 3 and k = 1."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m16.o2",
+      "prompt": "Two production lines send parts to one rework bench as independent Poisson processes: line A at **1.5 parts per hour**, line B at **0.9 parts per hour**. Each part needs a welder with probability **0.25**, independent of the others. What is the **standard deviation** of the number of parts that need a welder in a 5-hour shift? Give two decimals.",
+      "answer": 1.73,
+      "tolerance": 0.006,
+      "unit": "parts",
+      "explanation": "For a Poisson count the variance equals the mean, here 3. The standard deviation is √3 = 1.73 parts."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m16.o2",
+      "prompt": "Two production lines send parts to one rework bench as independent Poisson processes: line A at **1.5 parts per hour**, line B at **0.9 parts per hour**. Each part needs a welder with probability **0.25**, independent of the others. What is the probability that the bench waits **more than 1 hour** for the next part of **either** line? Give three decimals.",
+      "answer": 0.091,
+      "tolerance": 0.0006,
+      "explanation": "The merged rate is 2.4 parts per hour. The gap is exponential, so P(T > 1) = e^(−2.4 × 1) = 0.091. Whether a part needs a welder does not matter here."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m16.o2",
+      "prompt": "The daily numbers of breakdowns in a plant have a mean of 2.1 and a variance of 7.8. What does this say about a Poisson process with one constant rate?",
+      "options": [
+        "It fits well, because the variance is larger than the mean",
+        "It fits, but the rate must be the variance, 7.8 per day",
+        "It does not fit: the counts vary much more than it allows",
+        "Nothing, since a Poisson count has no variance to compare"
+      ],
+      "correct": [2],
+      "hints": ["Compare the two numbers. What must the variance of a Poisson count be?", "", "", "A Poisson count does have a variance, and its formula is very simple."],
+      "explanation": "For a Poisson count the variance equals the mean. A variance of almost four times the mean is a sign that breakdowns come in groups or that the rate changes."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m16.o2",
+      "prompt": "An inspector looks at the parts of a Poisson stream. Which rule leaves a stream that is again a Poisson process?",
+      "options": [
+        "Keep each part with probability 0.1, by a new random draw for each",
+        "Keep every tenth part, so that exactly one in ten is taken",
+        "Keep a part only if the one before it was not kept",
+        "Keep the first part of each hour, and leave out the others"
+      ],
+      "correct": [0],
+      "hints": ["", "With this rule, a part that was just kept means that the next nine are not. Are the kept parts independent?", "", "This rule uses the clock. It can never keep two parts in one hour."],
+      "explanation": "Thinning keeps each event with the same probability, independently of the others. The other three rules make the kept parts depend on each other or on the clock."
+    },
+    {
+      "id": "q7",
+      "kind": "choice",
+      "objective": "st.m16.o2",
+      "prompt": "Two pumping stations both stop when the power fails. Can you add the rates of their alarms and treat the merged alarms as a Poisson process?",
+      "options": [
+        "Yes, because the rates of two streams can always be added",
+        "Yes, as long as both stations have the same alarm rate",
+        "No, because a merged stream never has a constant rate",
+        "No, because one power failure sets off alarms at both"
+      ],
+      "correct": [3],
+      "hints": ["The mean counts add. The Poisson process needs one more condition on the two streams.", "Equal rates are not needed. Ask how the two streams affect each other.", "", ""],
+      "explanation": "The mean number of alarms still adds. But the merged stream is a Poisson process only when the two streams are independent, and here one cause gives two alarms at almost the same moment."
+    }
+  ]
+}

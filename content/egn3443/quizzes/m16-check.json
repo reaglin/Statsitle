@@ -1,0 +1,131 @@
+{
+  "id": "st.m16.check.quiz",
+  "title": "Module 16 check: stochastic processes",
+  "passThreshold": 0.8,
+  "practice": false,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m16.o1",
+      "lookAgain": "st.m16.markov",
+      "prompt": "A conveyor is running or stopped, watched every minute. A running conveyor stops in the next minute with probability 0.05. A stopped one runs again with probability 0.45. In the long run, on what share of the minutes is it stopped? Give two decimals.",
+      "answer": 0.1,
+      "tolerance": 0.0005,
+      "explanation": "π_stopped = a/(a + b) = 0.05/(0.05 + 0.45) = 0.10: in the long run it is stopped in one minute out of ten."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m16.o1",
+      "lookAgain": "st.m16.markov",
+      "prompt": "A Markov chain has two states, A and B. From A it stays in A with probability 0.8 and goes to B with 0.2. From B it goes to A with 0.3 and stays in B with 0.7. It is in A now. What is the probability that it is in B **after two steps**? Give two decimals.",
+      "answer": 0.3,
+      "tolerance": 0.0005,
+      "explanation": "A, A, B: 0.8 × 0.2 = 0.16. A, B, B: 0.2 × 0.7 = 0.14. The sum is 0.30, the entry of P² in row A and column B."
+    },
+    {
+      "id": "q3",
+      "kind": "choice",
+      "objective": "st.m16.o1",
+      "lookAgain": "st.m16.markov",
+      "prompt": "A pump is checked once a day. Its Markov chain has a steady state with π = 0.04 for failed. What does this mean?",
+      "options": [
+        "A pump that works today fails tomorrow with probability 0.04",
+        "A pump that has failed stays failed for 0.04 of a day",
+        "About 4 % of the pumps of this type never fail at all",
+        "From one failed day to the next takes 25 days on average"
+      ],
+      "correct": [3],
+      "explanation": "The mean return time is 1/π = 1/0.04 = 25 days. The steady state is a long-run share of days. It is not the chance of failing tomorrow from a given state."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m16.o2",
+      "lookAgain": "st.m16.poisson",
+      "prompt": "Calls reach a control room as a Poisson process at 3 per hour. What is the probability that **no call** comes in the next **30 minutes**? Give three decimals.",
+      "answer": 0.223,
+      "tolerance": 0.0006,
+      "explanation": "The mean count in half an hour is 3 × 0.5 = 1.5, so P(no call) = e^(−1.5) = 0.223."
+    },
+    {
+      "id": "q5",
+      "kind": "numeric",
+      "objective": "st.m16.o2",
+      "lookAgain": "st.m16.poisson",
+      "prompt": "Trucks reach a gate as a Poisson process at 4 per hour, and vans at 2 per hour, independent of the trucks. Each vehicle is picked for a weight check with probability 0.30, independent of the others. What is the **mean number of checks in 5 hours**? Give one decimal.",
+      "answer": 9.0,
+      "tolerance": 0.05,
+      "unit": "checks",
+      "explanation": "Merge: 4 + 2 = 6 vehicles per hour. Thin: 0.30 × 6 = 1.8 checks per hour. In 5 hours the mean is 1.8 × 5 = 9.0."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m16.o2",
+      "lookAgain": "st.m16.poisson",
+      "prompt": "Failures of a server form a Poisson process with a mean gap of 40 days. The last failure was 60 days ago. What is the mean time from today to the next failure?",
+      "options": [
+        "0 days, because the failure is already late",
+        "40 days, the same as just after a failure",
+        "20 days, the 60 days less the mean gap",
+        "100 days, the 60 days and the mean gap"
+      ],
+      "correct": [1],
+      "explanation": "The gaps are exponential, and the exponential has no memory. The 60 quiet days do not change what comes next, as long as the rate has stayed the same."
+    },
+    {
+      "id": "q7",
+      "kind": "numeric",
+      "objective": "st.m16.o3",
+      "lookAgain": "st.m16.brownian",
+      "prompt": "The error of a gauge is a Wiener process with drift 0.3 µm per day and noise 0.8 µm per √day, starting at 0. What is the **standard deviation** of the error after 4 days? Give one decimal.",
+      "answer": 1.6,
+      "tolerance": 0.05,
+      "unit": "µm",
+      "explanation": "The standard deviation is σ√t = 0.8 × √4 = 1.6 µm. The drift moves the mean, to 1.2 µm, and does not change the spread."
+    },
+    {
+      "id": "q8",
+      "kind": "numeric",
+      "objective": "st.m16.o3",
+      "lookAgain": "st.m16.brownian",
+      "prompt": "A robot's position error is a random walk with independent steps of mean 0. After 100 steps its standard deviation is 5 mm. What is it after **400 steps**? Give one decimal.",
+      "answer": 10.0,
+      "tolerance": 0.05,
+      "unit": "mm",
+      "explanation": "The standard deviation grows with √n. Four times as many steps give √4 = 2 times the standard deviation: 10 mm."
+    },
+    {
+      "id": "q9",
+      "kind": "choice",
+      "objective": "st.m16.o4",
+      "lookAgain": "st.m16.noise",
+      "prompt": "A level follows dX = 2(10 − X) dt + 3 dW. `Z` is a new standard normal number. Which line is one Euler–Maruyama step?",
+      "options": [
+        "`X = X + 2*(10 - X)*dt + 3*sqrt(dt)*Z`",
+        "`X = X + 2*(10 - X)*sqrt(dt) + 3*dt*Z`",
+        "`X = 10 + 2*(10 - X)*dt + 3*sqrt(dt)`",
+        "`X = 2*(10 - X)*dt + 3*sqrt(dt)*Z`"
+      ],
+      "correct": [0],
+      "explanation": "The step starts from the present X, adds the drift times Δt, and adds the noise size times √Δt times a new normal number."
+    },
+    {
+      "id": "q10",
+      "kind": "choice",
+      "objective": "st.m16.o4",
+      "lookAgain": "st.m16.noise",
+      "prompt": "A quantity follows geometric Brownian motion, dX = 0.10X dt + 0.40X dW. How do its mean and its median compare after some time?",
+      "options": [
+        "They are the same, because the noise has a mean of zero",
+        "The median is higher, since most of the paths grow fast",
+        "The mean is higher, since a few paths become very large",
+        "They cannot be compared, because every path is random"
+      ],
+      "correct": [2],
+      "explanation": "The mean is x₀e^(0.10t). The median is x₀e^((0.10 − 0.08)t) = x₀e^(0.02t), which is lower. X is lognormal, with a long right tail that raises the mean."
+    }
+  ]
+}

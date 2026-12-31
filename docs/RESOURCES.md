@@ -180,7 +180,7 @@
   - *Publisher: OpenIntro · Cost: Free*
   - Compare data collection and simulation approaches to deciding whether observed differences can be explained by chance.
 - **[Poisson distribution](https://online.stat.psu.edu/stat414/Lesson12)** (`stats-poisson-distribution`)
-  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`*
+  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`, `st.m16.poisson`, `st.m16.check`*
   - Decide whether the exercise counts events in a fixed interval and relate its rate to the distribution parameter.
 
 #### Interactive Simulations & Online Tools
@@ -214,7 +214,7 @@
 #### Open Textbooks & OER
 
 - **[Poisson distribution](https://online.stat.psu.edu/stat414/Lesson12)** (`stats-poisson-distribution`)
-  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`*
+  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`, `st.m16.poisson`, `st.m16.check`*
   - Decide whether the exercise counts events in a fixed interval and relate its rate to the distribution parameter.
 
 #### Interactive Simulations & Online Tools
@@ -245,7 +245,7 @@
 #### Open Textbooks & OER
 
 - **[Poisson distribution](https://online.stat.psu.edu/stat414/Lesson12)** (`stats-poisson-distribution`)
-  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`*
+  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`, `st.m16.poisson`, `st.m16.check`*
   - Decide whether the exercise counts events in a fixed interval and relate its rate to the distribution parameter.
 
 #### Interactive Simulations & Online Tools
@@ -584,7 +584,7 @@
 #### Open Textbooks & OER
 
 - **[Poisson distribution](https://online.stat.psu.edu/stat414/Lesson12)** (`stats-poisson-distribution`)
-  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`*
+  - *Publisher: Penn State · Cost: Free · Items: `st.m4.poisson`, `st.m4.check`, `st.m16.poisson`, `st.m16.check`*
   - Decide whether the exercise counts events in a fixed interval and relate its rate to the distribution parameter.
 - **[Forecasting principles and practice](https://otexts.com/fpp3/)** (`stats-forecasting-principles-and-practice`)
   - *Publisher: OTexts · Cost: Free · Items: `st.m20.forecasting`, `st.m21.trends`, `st.m20.check`, `st.m21.check`*
