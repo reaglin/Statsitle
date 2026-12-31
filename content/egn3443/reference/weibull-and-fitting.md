@@ -38,7 +38,7 @@ Shape β, scale η (the characteristic life, in the units of X).
 |---|---|
 | Histogram with the fitted density | the curve follows the bars, also in the tails |
 | Q–Q plot: sorted data against the model's quantiles at (i − 0.5)/n | points near a straight line |
-| Q–Q correlation r | near 1 (0.98 or more for 20 to 50 values); the larger r of two families fits better |
+| Q–Q correlation r | near 1 (0.98 or more for 20 to 50 values); the larger r of two families usually fits better, but a difference in the third decimal decides nothing |
 | Kolmogorov–Smirnov D | the largest gap between the data's cumulative proportion and the fitted CDF; smaller is better |
 
 ## Python and R
