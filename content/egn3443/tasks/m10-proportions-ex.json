@@ -30,10 +30,10 @@
       { "value": 0.00583, "says": "That p-value comes from the unpooled z. The test uses the pooled standard error." }
     ],
     "CiLower": [
-      { "result": "CiUpper", "scale": -1, "says": "Check the order: the interval is for p₁ − p₂, seal A minus seal B, and seal A fails less often, so both ends are negative." }
+      { "result": "CiUpper", "scale": -1, "says": "Check the order: the interval is for p₁ − p₂, seal A minus seal B. The estimate is negative and the margin is smaller than its size, so both ends are negative." }
     ],
     "CiUpper": [
-      { "result": "CiLower", "scale": -1, "says": "Check the order: the interval is for p₁ − p₂, seal A minus seal B, and seal A fails less often, so both ends are negative." }
+      { "result": "CiLower", "scale": -1, "says": "Check the order: the interval is for p₁ − p₂, seal A minus seal B. The estimate is negative and the margin is smaller than its size, so both ends are negative." }
     ]
   },
   "hints": [

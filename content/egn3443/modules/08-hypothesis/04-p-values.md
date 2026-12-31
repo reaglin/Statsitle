@@ -28,7 +28,7 @@ The smaller the p-value, the stronger the evidence against H₀: a small p means
 
 ## The significance level α
 
-**α** is the largest p-value at which you will reject H₀. It is chosen **before** the data, from the cost of a false alarm (a Type I error, item 8.6):
+**α** is the line a p-value must fall below for you to reject H₀. It is chosen **before** the data, from the cost of a false alarm (a Type I error, item 8.6):
 
 | α | When |
 |---|---|
@@ -48,7 +48,7 @@ A test gives z = 1.80.
 |---|---|---|
 | μ > μ₀ | 1 − Φ(1.80) = 1 − 0.9641 = **0.0359** | reject |
 | μ < μ₀ | Φ(1.80) = **0.9641** | do not reject: the sample points the other way |
-| μ ≠ μ₀ | 2 × 0.0359 = **0.0719** | do not reject |
+| μ ≠ μ₀ | 2 × 0.03593 = **0.0719** | do not reject |
 
 The same number gives three different p-values. The tail is part of the question (item 8.2).
 
@@ -63,11 +63,11 @@ The same number gives three different p-values. The tail is part of the question
 
 Ten percent of a maker's sensors fail in their first year. A customer suspects a new batch is worse: 31 of 250 failed, p̂ = 0.124. H₀: p = 0.10, H₁: p > 0.10. Check first: np₀ = 25 and n(1 − p₀) = 225 are both at least 10, so z is close to normal.
 
-The standard error under H₀ is √(0.10 × 0.90/250) = 0.0190, so z = (0.124 − 0.10)/0.0190 = **1.26**.
+The standard error under H₀ is √(0.10 × 0.90/250) = 0.0190, so z = (0.124 − 0.10)/0.01897 = 1.265, shown as **1.26**.
 
 [[figure: st.m8.p-values.eg 1]]
 
-The shaded tail is the rejection region, z > 1.645 (its area is α = 0.05). The p-value is a different area: everything to the right of the orange vertical line at the observed z = 1.26, which is **0.1030**. The line falls short of the shaded region.
+The shaded tail is the rejection region, z > 1.645 (its area is α = 0.05). The p-value is a different area: everything to the right of the orange vertical line at the observed z, which is **0.1030** (worked out from the unrounded z). The line falls short of the shaded region.
 
 [[results: st.m8.p-values.eg]]
 

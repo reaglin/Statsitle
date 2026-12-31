@@ -40,7 +40,7 @@ The **10 % condition**: when you sample without replacement from a small populat
 ## Equal variances (for the pooled t only)
 
 - **The variance ratio**, larger s² over smaller s². The course's rule of thumb: above about 2 to 3, treat the variances as unequal. (The same rule as in Module 9.)
-- **Levene's test:** H₀ is equal variances. It uses each value's distance from its sample's **median**, so a single far value moves it little: it is robust. A small p says the variances differ.
+- **Levene's test:** H₀ is equal variances. It uses each value's distance from its sample's **median**, so it is less sensitive to far values than tests that use the mean. A very far value can still affect it. A small p says the variances differ.
 - **When it fails, or when in doubt:** use Welch. Welch costs very little when the variances are equal, which is why it is the safe default.
 
 ## Proportions: the success–failure condition
@@ -69,7 +69,7 @@ Read the checks at the bottom of the results:
 - **Variance ratio:** s_A = 0.0538 and s_B = 0.0579, so s_B²/s_A² = 1.16, far under 2.
 - **Levene:** p = 0.725. No evidence that the variances differ.
 
-The parts were molded in random order on one press, and parts from different supplier lots have nothing to do with each other: the samples are independent. Every assumption of the pooled t holds. It gives t = −3.32 with 22 degrees of freedom and p = 0.0031: supplier B's resin shrinks more, by 0.029 to 0.123 percentage points (the 95 % interval for μ_A − μ_B is −0.123 to −0.029). With n₁ = n₂, Welch's t is the same number, −3.32, with ν = 21.88; when the checks pass, the two tests agree.
+The parts were molded in random order on one press, and parts from different supplier lots have nothing to do with each other: the samples can be treated as independent. The checks show no strong evidence against the pooled t's assumptions, so it is reasonable here (a check cannot prove an assumption). It gives t = −3.32 with 22 degrees of freedom and p = 0.0031: supplier B's resin shrinks more, by 0.029 to 0.123 percentage points (the 95 % interval for μ_A − μ_B is −0.123 to −0.029). With n₁ = n₂, Welch's t is the same number, −3.32, with ν = 21.88; when the checks pass, the two tests agree.
 
 [[figure: st.m10.assumptions.eg 2]]
 
@@ -104,7 +104,7 @@ The Code tab writes Levene's test by hand in R, so no extra package is needed.
 - **Reading Shapiro–Wilk backwards.** A small p says *not* normal.
 - **Checking the two columns of a paired design.** For the paired t, check the differences.
 - **The success–failure check with the wrong counts.** It needs the expected successes and failures in **each** sample, four numbers, not just x₁ and x₂.
-- **Deleting a far value to make a check pass.** Find out why it is far. A typing error is corrected; a real but unusual value stays, and the rank test handles it.
+- **Deleting a far value to make a check pass.** Find out why it is far. A typing error is corrected; a real but unusual value stays. The rank test is less affected by it, but it compares the distributions, not the means.
 
 ## What to do next
 

@@ -61,7 +61,7 @@ A bare "not significant" would end the project. The interval says otherwise. The
 
 **How many sensors would tell?** The margin of the interval is 1.96 × √(p₁(1 − p₁)/n + p₂(1 − p₂)/n) with n sensors per adhesive. To make it ±0.02 with rates near the pilot's 7 % and 4 %:
 
-n = 1.96² × (0.07 × 0.93 + 0.04 × 0.96)/0.02² = 3.8416 × 0.1035/0.0004 = 994 sensors per adhesive.
+n = 1.95996² × (0.07 × 0.93 + 0.04 × 0.96)/0.02² = 3.84144 × 0.1035/0.0004 = 993.97, rounded up to 994 sensors per adhesive.
 
 **The written conclusion:**
 
@@ -78,7 +78,7 @@ z = (p1 - p2) / np.sqrt(pooled * (1 - pooled) * (1 / n1 + 1 / n2))
 print(z, 2 * stats.norm.sf(abs(z)))                                  # z = 1.6116, p = 0.107
 se = np.sqrt(p1 * (1 - p1) / n1 + p2 * (1 - p2) / n2)
 print(p1 - p2 + np.array([-1, 1]) * stats.norm.ppf(0.975) * se)      # -0.0064 to 0.0664
-print(stats.norm.ppf(0.975)**2 * (0.07 * 0.93 + 0.04 * 0.96) / 0.02**2)   # n = 994 per group
+print(stats.norm.ppf(0.975)**2 * (0.07 * 0.93 + 0.04 * 0.96) / 0.02**2)   # 993.98: 994 per group
 ```
 
 ```r

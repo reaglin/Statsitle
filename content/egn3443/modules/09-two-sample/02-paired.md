@@ -26,7 +26,7 @@ where d̄ is the mean of the differences, s_d their standard deviation (with n �
 
 ## Why pairing helps
 
-Units differ from each other, often much more than the treatment changes them. Pumps of different sizes draw 15 kW or 25 kW; the retrofit saves well under 1 kW on average. A test on two independent samples sees all that pump-to-pump variation in s₁ and s₂, and the small effect is lost in it. Subtracting within each pair removes the unit-to-unit variation: only the change is left.
+Units differ from each other, often much more than the treatment changes them. Pumps of different sizes draw 15 kW or 25 kW; the retrofit saves well under 1 kW on average. A test on two independent samples sees all that pump-to-pump variation in s₁ and s₂, and the small effect is lost in it. Subtracting within each pair removes what the two measurements of a unit share. That helps when they rise and fall together (a positive correlation), as they usually do for one unit measured twice.
 
 ## A worked case by hand
 
@@ -93,7 +93,7 @@ Choose **Two-sample test**, set **Test** to *Paired samples (paired t)* and **Da
 
 ## Common mistakes
 
-- **Treating paired data as independent.** If each value in one column belongs with one value in the other (the same unit, the same day, the same operator), use the paired test. The independent tests throw the pairing away and usually miss the effect.
+- **Treating paired data as independent.** If each value in one column belongs with one value in the other (the same unit, the same day, the same operator), use the paired test. The independent tests ignore the pairing, so their standard error is wrong. It is usually too large, and the effect is missed.
 - **Pairing data that are not paired.** Two separate groups of different units have no natural pairs; sorting them and subtracting is meaningless.
 - **The wrong n.** n is the number of pairs, and the degrees of freedom are n − 1, not 2n − 2.
 - **The order of subtraction.** Decide d = before − after (or after − before) first, and write H₁ to match.

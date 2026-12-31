@@ -23,7 +23,7 @@ Every test's p-value is calculated under assumptions. When they fail, the p-valu
 | Pooled t | Also **equal variances**, σ₁² = σ₂² |
 | Paired t | The pairs are independent of each other; the **differences** are roughly normal |
 | F-test for two variances | Both populations **normal**. It is very sensitive to non-normality |
-| Mann–Whitney, Wilcoxon | Random, independent observations; no normality needed (item 9.5) |
+| Mann–Whitney, Wilcoxon | Random, independent observations; no normality needed. Wilcoxon also needs differences that are symmetric around their center (item 9.5) |
 
 Independence and random sampling come from **how the data were collected**: no test on the numbers can check them. Read the description of the study. Normality and equal variances can be checked on the data.
 
@@ -47,7 +47,7 @@ Two filling heads are compared for consistency. Head 1: n₁ = 10, s₁ = 3.0 g.
 2. The upper critical value at α = 0.05, two-sided, is F(0.025; 9, 11) = 3.588. 4.00 is beyond it.
 3. p = 2 × P(F > 4.00) with F on 9 and 11 df = **0.034** < 0.05. Reject H₀: head 1 is less consistent.
 
-Put the larger variance on top if you like (then only the upper tail matters), but keep it matched to H₁ and to the order of the samples.
+A two-sided p-value is twice the **smaller** of the two tails. With the larger variance on top that is nearly always the upper tail (the exception is an F very close to 1). Whichever you put on top, keep it matched to H₁ and to the order of the samples.
 
 [[see-example: 1]]
 
@@ -115,6 +115,6 @@ This is the Learn page's worked F-test: head 1 with 10 fills and s₁ = 3.0 g, h
 
 1. **Move head 2's standard deviation to 2.0 g.** The variance ratio falls to 9/4 = **2.25**, inside the critical values, and p = **0.206**: not rejected, though the rule of thumb (a ratio above 2 to 3) would already call it unequal.
 2. **Now move both sizes to 30.** The same ratio, 2.25, is now beyond the critical value **2.101**, and p = **0.033**. With more fills the F-test can tell a smaller difference in spread.
-3. **Put the sizes back to 10 and 12, and make both standard deviations 1.5 g.** F = **1.00**, right at the center, and p = **0.98**: no evidence at all.
+3. **Put the sizes back to 10 and 12, and make both standard deviations 1.5 g.** F = **1.00**, equal sample variances, and p = **0.98**: no evidence at all.
 
 [[try: st.m9.heads.try SampleSd=0.5..5 SampleSize=3..40 Sample2Sd=0.5..5 Sample2Size=3..40 | Statistic RejectionRegion PValue Decision figure=1]]

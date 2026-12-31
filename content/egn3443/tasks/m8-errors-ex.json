@@ -2,7 +2,7 @@
   "id": "st.m8.errors.ex",
   "title": "Relief valve opening pressure",
   "analysis": "OneSampleTest",
-  "intro": "Pressure-relief valves should open at **150 kPa**. The opening pressure of single valves has σ = 5 kPa. For each lot, a technician tests **n = 10** valves and runs a two-sided z-test of H₀: μ = 150 at α = 0.05. A lot that opens at **154 kPa** on average is a safety concern.\n\nFind the power of the test when the true mean is 154 kPa, and the smallest number of valves that gives a power of at least **0.90** there. Give the power to three decimals or more; the sample size is a whole number. (This lot's mean, 151.8 kPa, changes neither answer.)",
+  "intro": "Pressure-relief valves should open at **150 kPa**. The opening pressures of single valves are independent and normally distributed, with σ = 5 kPa whatever the mean. For each lot, a technician tests **n = 10** valves and runs a two-sided z-test of H₀: μ = 150 at α = 0.05. A lot that opens at **154 kPa** on average is a safety concern.\n\nFind the power of the test when the true mean is 154 kPa, and the smallest number of valves that gives a power of at least **0.90** there. Give the power to three decimals or more; the sample size is a whole number. (This lot's mean, 151.8 kPa, changes neither answer.)",
   "settings": {
     "Name": "Relief valves",
     "TestKind": "MeanSigmaKnown",

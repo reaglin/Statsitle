@@ -14,7 +14,7 @@ terms: [Degrees of freedom, p-value, Sampling distribution, Standard deviation, 
 
 ## What a test statistic is
 
-A **test statistic** turns the sample into one number that says how far it lies from H₀, measured in **standard errors**:
+A **test statistic** turns the sample into one number that says how far it lies from H₀. For the z and t tests of this item, it is measured in **standard errors**:
 
 test statistic = (estimate − value in H₀) / standard error of the estimate
 
@@ -48,13 +48,13 @@ It is close to standard normal when np₀ and n(1 − p₀) are both at least 10
 
 ## A worked case by hand
 
-A buffer solution should have pH 7.00. Five readings: 7.08, 7.12, 6.98, 7.10, 7.07. σ is unknown, so this is a t-test of H₀: μ = 7.00 against H₁: μ ≠ 7.00.
+A buffer solution should have pH 7.00. Five readings: 7.08, 7.12, 6.98, 7.10, 7.07. The readings are independent and close to normal. σ is unknown, so this is a t-test of H₀: μ = 7.00 against H₁: μ ≠ 7.00.
 
 1. **Mean:** x̄ = 35.35/5 = **7.07**.
 2. **Standard deviation:** the deviations are 0.01, 0.05, −0.09, 0.03, 0.00; their squares add to 0.0116, so s² = 0.0116/4 = 0.0029 and s = **0.0539**.
 3. **Standard error:** s/√n = 0.0539/√5 = **0.0241**.
-4. **t** = (7.07 − 7.00)/0.0241 = **2.91**, with df = 5 − 1 = **4**.
-5. **p-value:** 2 × P(T₄ ≥ 2.91) = **0.0438**. Below 0.05: reject H₀; the buffer reads above 7.00.
+4. **t** = (7.07 − 7.00)/0.02408 = 2.907, or **2.91**, with df = 5 − 1 = **4**.
+5. **p-value:** 2 × P(T₄ ≥ 2.907) = **0.0438**. Below 0.05: reject H₀; the buffer reads above 7.00.
 
 Had the analyst used z for the same 2.91, the two-sided p-value would be 0.0037, more than ten times smaller. With only 4 degrees of freedom the difference between z and t is large.
 

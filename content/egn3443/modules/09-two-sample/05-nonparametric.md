@@ -29,8 +29,8 @@ The price: when the data really are normal, a rank test is slightly less powerfu
 
 1. Rank all n₁ + n₂ values together (ties get the average of their ranks).
 2. Add the ranks of sample 1: R₁.
-3. U₁ = R₁ − n₁(n₁ + 1)/2, and U₂ = n₁n₂ − U₁. U₁ counts, over all n₁n₂ pairs of one value from each sample, how often the sample 1 value is the larger.
-4. Under H₀, U has mean n₁n₂/2 and standard deviation √(n₁n₂(n₁ + n₂ + 1)/12) (without ties). For moderate samples, z = (|U₁ − n₁n₂/2| − 0.5) / SD is close to standard normal; the 0.5 is the **continuity correction**, because U moves in whole steps.
+3. U₁ = R₁ − n₁(n₁ + 1)/2, and U₂ = n₁n₂ − U₁. U₁ counts, over all n₁n₂ pairs of one value from each sample, how often the sample 1 value is the larger (a tie counts one half).
+4. Under H₀, U has mean n₁n₂/2 and standard deviation √(n₁n₂(n₁ + n₂ + 1)/12) (without ties). For moderate samples, (U₁ − n₁n₂/2) / SD is close to standard normal. For a two-sided p-value, use z = (|U₁ − n₁n₂/2| − 0.5) / SD and double the area above it. The 0.5 is the **continuity correction**, because U moves in whole steps. (If U₁ is within 0.5 of the mean, take z = 0, so p = 1.)
 
 **By hand.** The set time (hours) of two adhesives: A = 3.1, 4.6, 2.8, 5.9 and B = 5.2, 7.4, 6.1, 4.9, 8.3.
 
@@ -47,10 +47,12 @@ R₁ = 1 + 2 + 3 + 6 = 12, so U₁ = 12 − 4 × 5/2 = 12 − 10 = **2** and U�
 
 For pairs:
 
+The test assumes that, under H₀, the differences are independent and symmetric around 0.
+
 1. Find each difference d and drop any that are exactly 0.
-2. Rank the **sizes** |d|, from 1 (the smallest) to n.
+2. Rank the **sizes** |d|, from 1 (the smallest) to n (ties get the average of their ranks).
 3. Add the ranks of the positive differences, W⁺, and of the negative ones, W⁻. They add to n(n + 1)/2.
-4. Under H₀, W⁺ has mean n(n + 1)/4 and SD √(n(n + 1)(2n + 1)/24), and z = (W⁺ − n(n + 1)/4)/SD.
+4. Under H₀, W⁺ has mean n(n + 1)/4 and SD √(n(n + 1)(2n + 1)/24) (without ties), and z = (W⁺ − n(n + 1)/4)/SD.
 
 ## The Example: two control screens
 
@@ -66,7 +68,7 @@ The differences old − new are 1.3, −0.1, 1.9, 0.8, 1.5, 0.7, 1.2, 9.3, 0.9 a
 
 The statistic shown is the smaller sum, W = 1 (as scipy reports it for a two-sided test; R's `wilcox.test` itself reports V = W⁺ = 54, and the Code tab's R turns that into the smaller sum, 55 − 54 = 1). z = (54 − 27.5)/9.811 = 2.70 and p = 0.0069: the new screen is faster.
 
-The paired t-test on the same data gives t = 2.20 and p = 0.055, **not** significant. The one 9.3 s difference inflates s_d so much that it hides nine steady improvements. Shapiro–Wilk on the differences gives p = 0.00002: the t-test's assumption plainly fails here, so the Wilcoxon result is the one to report.
+The paired t-test on the same data gives t = 2.20 and p = 0.055, **not** significant. The one 9.3 s difference inflates s_d so much that it hides nine steady improvements. Shapiro–Wilk on the differences gives p = 0.00002: the t-test's assumption plainly fails here, so the rank test is the better choice. It asks a slightly different question, though: whether the differences are centered on 0, not whether their mean is 0. The one 9.3 s value also makes the symmetry doubtful. A **sign test** needs no symmetry and only counts: 9 of 10 operators were faster, and p = 2 × 11/1024 = 0.021. It agrees.
 
 ## In Python and R
 

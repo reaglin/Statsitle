@@ -14,7 +14,7 @@ terms: [Confidence interval, Confidence level, Critical value, Degrees of freedo
 
 ## The shape of every interval
 
-Every confidence interval in this course has the same three parts:
+Every two-sided interval for a mean, and the hand formula for a proportion (item 7.4), has the same three parts:
 
 estimate ± critical value × standard error
 
@@ -85,7 +85,7 @@ A test rig drained a tank twelve times and recorded the time in seconds. σ is n
 
 [[results: st.m7.means.eg]]
 
-x̄ = 40.975 s and s = 1.890 s, so the standard error is 1.890 / √12 = 0.5455 s. With t(0.025, 11) = 2.201 the margin of error is 1.201 s, and the 95 % interval runs from 39.77 to 42.18 s. "We are 95 % confident that the mean drain time of this rig is between 39.8 and 42.2 seconds."
+x̄ = 40.975 s and s = 1.890 s, so the standard error is 1.8897 / √12 = 0.5455 s. With t(0.025, 11) = 2.201 the margin of error is 1.201 s, and the 95 % interval runs from 39.77 to 42.18 s. "We are 95 % confident that the mean drain time of this rig is between 39.8 and 42.2 seconds."
 
 ## One-sided bounds
 

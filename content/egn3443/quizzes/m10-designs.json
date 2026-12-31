@@ -30,7 +30,7 @@
         "Repeated measures on 57 shafts"
       ],
       "correct": [2],
-      "explanation": "Different shafts on each lathe, chosen separately: no shaft from lathe 1 has a partner on lathe 2. The samples are independent, and the different sizes (25 and 32) confirm it. Dropping shafts to make pairs would invent a pairing that does not exist."
+      "explanation": "Different shafts on each lathe, chosen separately: no shaft from lathe 1 has a partner on lathe 2. The samples are independent. Dropping shafts to make pairs would invent a pairing that does not exist."
     },
     {
       "id": "q3",
@@ -73,15 +73,15 @@
       "id": "q6",
       "kind": "choice",
       "objective": "st.m10.o1",
-      "prompt": "Fourteen compressors were measured for noise (dBA) before and after a silencer was fitted. An analyst ran Welch's test on the 14 'before' and 14 'after' values as if they were independent. What is the likely effect?",
+      "prompt": "Fourteen compressors were measured for noise (dBA) before and after a silencer was fitted. A compressor that was loud before is also one of the louder ones after. An analyst ran Welch's test on the 14 'before' and 14 'after' values as if they were independent. What is the likely effect?",
       "options": [
         "The p-value is too small, so a difference may be claimed that is not real",
         "The p-value is unchanged, because the two tests use the same means",
-        "The SE stays large, so a real effect may be missed",
+        "The SE is too large, so a real effect may be missed",
         "The test cannot be run, because Welch needs different sample sizes"
       ],
       "correct": [2],
-      "explanation": "Compressors differ in loudness much more than the silencer changes one. The paired test removes that by subtracting within each compressor; Welch's test keeps it in s₁ and s₂, so the standard error is large, t small and p large. The test loses power and may miss a real reduction."
+      "explanation": "Compressors differ in loudness, and each one's two readings rise and fall together. The paired test removes that by subtracting within each compressor; Welch's test keeps it in s₁ and s₂, so the standard error is large, t small and p large. The test loses power and may miss a real reduction."
     },
     {
       "id": "q7",

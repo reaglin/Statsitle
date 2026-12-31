@@ -23,7 +23,7 @@ and, as n grows, the shape of its distribution gets closer and closer to **norma
 
 x̄ ≈ Normal(μ, σ/√n) for large n
 
-The first two facts hold for every n. Only the normal shape needs n to be large enough.
+The first two facts hold for every n, when the n values are independent and the variance is finite. Only the normal shape needs n to be large enough.
 
 ## When it applies
 
@@ -34,7 +34,7 @@ The first two facts hold for every n. Only the normal shape needs n to be large 
 | Skewed (times, lifetimes, incomes) | n of about **30 or more** |
 | Very skewed, or with extreme outliers | n can need to be much larger than 30 |
 
-The samples must also be **random** and **independent**: one item's value must not affect another's. When sampling without replacement, keep n under about 10 % of the population.
+The samples must also be **random** and **independent**: one item's value must not affect another's. When sampling without replacement, keep n under about 10 % of the population; σ/√n is then a good approximation (it is a little too large).
 
 "n ≥ 30" is a rule of thumb, not a law. The more skewed the population, the larger n has to be.
 
@@ -52,13 +52,13 @@ The difference from Module 5 is the **denominator**: a single value divides by �
 
 The lifetimes of a type of LED driver are skewed to the right, with mean μ = 50 000 hours and standard deviation σ = 20 000 hours. A test lab runs n = 64 drivers. What is the probability that their mean lifetime is below 46 000 hours?
 
-1. **Can the CLT be used?** The population is skewed, but n = 64 ≥ 30, and the drivers are independent. Yes.
+1. **Can the CLT be used?** The population is skewed, but n = 64 is well over 30 and the drivers are independent. We take the normal approximation to be good enough here; a very skewed population could need a larger n.
 2. **Mean of x̄:** the mean of x̄ is μ = **50 000 h**.
 3. **Standard error:** σ/√n = 20 000/√64 = 20 000/8 = **2500 h**.
 4. **z:** (46 000 − 50 000)/2500 = **−1.60**.
 5. **Probability:** P(x̄ < 46 000) = Φ(−1.60) = **0.0548**.
 
-Only about 5 % of test runs of 64 drivers would average under 46 000 hours. For one driver, z would be (46 000 − 50 000)/20 000 = −0.20, and a single driver lasts under 46 000 hours far more often than that. (That single-driver probability cannot be read from Φ, though: the lifetimes are skewed, not normal. Only the mean of many is normal.)
+Only about 5 % of test runs of 64 drivers would average under 46 000 hours. For one driver, z would be (46 000 − 50 000)/20 000 = −0.20. The probability for a single driver cannot be read from Φ, though: the lifetimes are skewed, not normal, and we would need their own distribution. Only the mean of many is close to normal.
 
 [[see-example: 1]]
 

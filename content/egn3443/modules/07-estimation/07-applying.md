@@ -34,7 +34,7 @@ This is the course's battery example (Bonus 7-1 in Module 7 on the course websit
 
 [[figure: st.m7.applying.data 1]]
 
-The histogram is roughly symmetric, with no outliers; capacities run from 73.5 to 76.3 kWh. With n = 30 the CLT applies anyway.
+The histogram is roughly symmetric, with no outliers; capacities run from 73.5 to 76.3 kWh. With n = 30 and no long tail, the mean is close to normal, so a t interval is reasonable.
 
 **Step 3.** σ is unknown, so the interval is a t interval with 29 degrees of freedom.
 
@@ -44,7 +44,7 @@ The histogram is roughly symmetric, with no outliers; capacities run from 73.5 t
 
 [[results: st.m7.applying.eg]]
 
-x̄ = 74.863 kWh and s = 0.802 kWh, so the standard error is 0.802 / √30 = 0.1465 kWh. With t(0.025, 29) = 2.045 the margin of error is 0.300 kWh, and the 95 % interval runs from **74.56 to 75.16 kWh**.
+x̄ = 74.863 kWh and s = 0.802 kWh, so the standard error is 0.8024 / √30 = 0.1465 kWh. With t(0.025, 29) = 2.045 the margin of error is 0.300 kWh, and the 95 % interval runs from **74.56 to 75.16 kWh**.
 
 **Step 5.** "We are 95 % confident that the mean capacity of this battery model is between 74.56 and 75.16 kWh." The rated 75 kWh is inside the interval, so the data are consistent with the rating: they do not show that the mean falls short. The sample mean is 0.14 kWh below 75, but a difference that small is within what sampling alone produces.
 

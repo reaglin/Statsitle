@@ -62,7 +62,7 @@
       },
       {
         "result": "WilsonLower",
-        "says": "That is Wilson's score interval (what R's prop.test gives). This exercise asks for the course's formula, p̂ − z√(p̂(1 − p̂)/n)."
+        "says": "That is Wilson's score interval (what R's prop.test gives with correct = FALSE). This exercise asks for the course's formula, p̂ − z√(p̂(1 − p̂)/n)."
       }
     ],
     "Upper": [
@@ -72,7 +72,7 @@
       },
       {
         "result": "WilsonUpper",
-        "says": "That is Wilson's score interval (what R's prop.test gives). This exercise asks for the course's formula, p̂ + z√(p̂(1 − p̂)/n)."
+        "says": "That is Wilson's score interval (what R's prop.test gives with correct = FALSE). This exercise asks for the course's formula, p̂ + z√(p̂(1 − p̂)/n)."
       }
     ]
   },

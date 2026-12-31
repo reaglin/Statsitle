@@ -64,7 +64,7 @@ holds for 95 % of samples. That is the **95 % confidence interval** for μ, x̄ 
 
 1. **Shape:** np = 400 × 0.05 = 20 and n(1 − p) = 380 are both at least 10, so p̂ is close to normal.
 2. **Standard error:** √(0.05 × 0.95 / 400) = √0.00011875 = **0.0109**.
-3. **P(p̂ ≥ 0.07):** z = (0.07 − 0.05) / 0.0109 = 1.84, and P(Z ≥ 1.84) = 1 − 0.9671 = **0.033**. About one lot in thirty shows 7 % defective or more when the true rate is 5 %.
+3. **P(p̂ ≥ 0.07):** z = (0.07 − 0.05) / 0.0109 = 1.84, and P(Z ≥ 1.84) = 1 − 0.9671 = **0.033**. By this approximation, about one lot in thirty shows 7 % defective or more when the true rate is 5 %. (Counting exactly, with the binomial distribution, gives 0.048, about one lot in twenty-one. The normal curve is a quick approximation, and it is least exact in the tails.)
 4. **The middle 95 % of p̂:** 0.05 ± 1.96 × 0.0109 = 0.05 ± 0.0214, from **0.0286 to 0.0714**.
 
 [[see-example: 1]]
@@ -77,7 +77,7 @@ A wire's tensile strength has μ = 520 MPa and σ = 24 MPa. Samples of n = 36 pi
 
 [[results: st.m7.sampling-clt.eg]]
 
-The standard error is 24 / √36 = 4 MPa, six times smaller than σ. The range 512 to 528 MPa is μ ± 2 standard errors, so it holds the sample mean with probability 0.9545. The middle 95 % is μ ± 1.96 × 4, from 512.16 to 527.84 MPa. With n = 36 ≥ 30, the CLT makes these probabilities good even if single strengths are not normal.
+The standard error is 24 / √36 = 4 MPa, six times smaller than σ. The range 512 to 528 MPa is μ ± 2 standard errors, so it holds the sample mean with probability 0.9545. The middle 95 % is μ ± 1.96 × 4, from 512.16 to 527.84 MPa. With n = 36, the CLT makes these good approximations even if single strengths are not normal, unless they are very skewed.
 
 ## Seeing the CLT: means of a skewed population
 
@@ -125,7 +125,7 @@ On the **Exercise** tab, a known share of a supplier's cable assemblies fail a t
 
 [[example: Defective connectors: the spread of p̂]]
 
-This is the Learn page's worked case: p = 0.05 defective, lots of n = 400. It starts there: the standard error of p̂ is **0.0109**, P(p̂ ≥ 0.07) = **0.0332**, and the middle 95 % runs from **0.0286 to 0.0714**.
+This is the Learn page's worked case: p = 0.05 defective, lots of n = 400, with the normal approximation. It starts there: the standard error of p̂ is **0.0109**, P(p̂ ≥ 0.07) = **0.0332**, and the middle 95 % runs from **0.0286 to 0.0714**.
 
 1. **Change n to 1600**, four times 400. The standard error halves to **0.0054**, the middle 95 % narrows to **0.0393 to 0.0607**, and a lot showing 7 % or more becomes very unlikely: **0.0001**.
 2. **Change n to 100.** The standard error is **0.0218** and P(p̂ ≥ 0.07) = **0.1794**. But np = 5 is under 10: the Condition line warns that the normal curve is a poor model here.

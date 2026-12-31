@@ -46,13 +46,13 @@ E[estimator] = parameter
 
 Unbiased does not mean that one estimate is right. A single x̄ is almost never exactly μ. It means the estimator does not lean high or low: over many samples its errors average out to zero.
 
-(The standard deviation s is slightly biased low, because a square root does not carry an average through. The bias is small, and s is used anyway.)
+(The standard deviation s is biased low, because a square root does not carry an average through. For roughly normal data the bias is small unless n is very small, and s is used anyway.)
 
 ## Efficient: close every time
 
 Two unbiased estimators can still differ a lot. One may land close to the parameter almost every time, the other far away on either side. The one with the **smaller variance** is the more **efficient** estimator.
 
-For data from a normal population, the sample mean and the sample median are both unbiased for μ. But the median's variance is about π/2 ≈ 1.57 times the mean's. The mean is the more efficient estimator: the median needs about 57 % more data to be as precise. (With outliers or a heavy-tailed population the median can win, which is why Module 2 recommends it for skewed data.)
+For data from a normal population, the sample mean and the sample median are both unbiased for μ. But in large samples the median's variance is about π/2 ≈ 1.57 times the mean's. The mean is the more efficient estimator: the median needs about 57 % more data to be as precise. (With outliers or a heavy-tailed population the median can win, which is why Module 2 recommends it for skewed data.)
 
 The spread of an estimator is measured by its **standard error**, its standard deviation. For the sample mean it is σ/√n, estimated by s/√n.
 

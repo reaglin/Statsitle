@@ -26,7 +26,7 @@ SE = √(p̂(1 − p̂) / n)
 
 p̂ ± z(α/2) · √(p̂(1 − p̂) / n)
 
-A proportion interval always uses **z**, never t. There is no separate s to estimate: the spread of 0s and 1s is fixed by p̂ itself.
+This interval uses **z**, not t. There is no separate s to estimate: the spread of 0s and 1s is fixed by p̂ itself.
 
 **When it works.** The normal approximation needs enough successes and failures. Check that
 
@@ -56,7 +56,7 @@ An inspector X-rayed 400 welds from a production line, and 26 showed porosity.
 
 [[results: st.m7.proportions.eg]]
 
-p̂ = 26 / 400 = 0.065, and n·p̂ = 26 is well above 10. The standard error is √(0.065 × 0.935 / 400) = 0.0123, the margin of error 1.960 × 0.0123 = 0.0242, and the 95 % interval runs from 0.0408 to 0.0892: between about 4 % and 9 % of the line's welds have porosity.
+p̂ = 26 / 400 = 0.065, and n·p̂ = 26 is well above 10. The standard error is √(0.065 × 0.935 / 400) = 0.0123, the margin of error 1.960 × 0.01233 = 0.0242, and the 95 % interval runs from 0.0408 to 0.0892: between about 4 % and 9 % of the line's welds have porosity.
 
 ## Wilson's score interval
 

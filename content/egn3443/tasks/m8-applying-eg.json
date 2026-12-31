@@ -2,7 +2,7 @@
   "id": "st.m8.applying.eg",
   "title": "Unplanned shutdowns by weekday",
   "analysis": "ChiSquareTest",
-  "intro": "A plant logged **110** unplanned shutdowns over a year, by the weekday they happened. If shutdowns do not depend on the day, each weekday should get one fifth of them: 22. Is there evidence that some days have more?",
+  "intro": "A plant logged **110** unplanned shutdowns over a year, by the weekday they happened. The plant runs the same hours each weekday, and the shutdowns are independent. If they do not depend on the day, each weekday should get one fifth of them: 22. Is there evidence that some days have more?",
   "settings": {
     "Name": "Shutdowns by weekday",
     "Test": "GoodnessOfFit",

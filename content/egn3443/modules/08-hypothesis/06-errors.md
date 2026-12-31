@@ -21,7 +21,7 @@ A test decides from a sample, so it can be wrong in two ways:
 | **Reject H₀** | **Type I error** (false positive). Probability α | correct. Probability 1 − β, the **power** |
 | **Do not reject H₀** | correct. Probability 1 − α | **Type II error** (false negative). Probability β |
 
-- **α = P(Type I error)** = P(reject H₀ when H₀ is true). You choose it.
+- **α = P(Type I error)** = P(reject H₀ when H₀ is true). You choose it. (When a test uses an approximation, as the z-test for a proportion does, the real probability is only close to the α you chose.)
 - **β = P(Type II error)** = P(do not reject H₀ when H₀ is false). It depends on how false H₀ is.
 - **Power = 1 − β**: the probability the test detects a real difference.
 
@@ -77,7 +77,7 @@ Heat-treated pins should have mean hardness 100 HRB, σ = 10. A test of H₀: μ
 
 ## The Example: concrete strength
 
-A mix specified at 4000 psi (σ = 300 psi) is tested with n = 9 cylinders, H₁: μ < 4000, α = 0.05. If the mix were really 3750 psi:
+A mix specified at 4000 psi (strengths close to normal, σ = 300 psi whatever the mean) is tested with n = 9 cylinders, H₁: μ < 4000, α = 0.05. If the mix were really 3750 psi:
 
 [[results: st.m8.errors.eg]]
 

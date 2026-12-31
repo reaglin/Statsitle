@@ -39,7 +39,7 @@
       "prompt": "Two batches of a coating are compared for dry-film thickness. The difference of the sample means is x̄₁ − x̄₂ = 4.2 µm, H₀ says the difference is 0, and the standard error of the difference is 1.75 µm. What is the test statistic? Give it to two decimals.",
       "answer": 2.4,
       "tolerance": 0.005,
-      "explanation": "Every two-sample statistic is (observed difference − difference under H₀) / SE = (4.2 − 0) / 1.75 = 2.40. The data lie 2.4 standard errors above what H₀ predicts. Whether that is a t or a z, and with how many degrees of freedom, depends on how the SE was found."
+      "explanation": "The statistic for a difference is (observed difference − difference under H₀) / SE = (4.2 − 0) / 1.75 = 2.40. The data lie 2.4 standard errors above what H₀ predicts. Whether that is a t or a z, and with how many degrees of freedom, depends on how the SE was found."
     },
     {
       "id": "q4",

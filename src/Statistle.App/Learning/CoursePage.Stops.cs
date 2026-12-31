@@ -55,7 +55,11 @@ public sealed partial class CoursePage
         _flow.Say = text => Status?.Invoke(text);
         _learn.PageChanged += () => { FitLearnFooter(); _flow.Update(); };
         _quiz.After = () => _flow.After(LearningStep.Exercise);
+        _quiz.BeforeTab = () => _flow.Before(LearningStep.Exercise);
         _quiz.QuestionChanged += () => _flow.Update();
+        // 4.0.0 (Ron, 2026-12-31): Previous and Next at the foot of every learning tab; questions one at a time have their own
+        _flow.TurnsItself = step => step == LearningStep.Exercise && OnQuestions && _quiz.StopCount > 1;
+        _flow.AddBars(_learnPager);
         _outcomes.Open = item => _path.Select(item);
         _wordLab.OpenTerm = entry => OpenGlossary()?.ShowTerm(entry);
         _wordLab.ShowExample = () => OpenExample(_exampleTitles.Count);

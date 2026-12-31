@@ -2,7 +2,7 @@
   "id": "st.m6.cylinders.try",
   "title": "Concrete cylinders: change n",
   "analysis": "SamplingDistribution",
-  "intro": "Concrete strengths have mean μ = 4200 psi and standard deviation σ = 350 psi. A quality engineer averages the strengths of n test cylinders.",
+  "intro": "Concrete strengths are normally distributed with mean μ = 4200 psi and standard deviation σ = 350 psi. A quality engineer averages the strengths of n test cylinders.",
   "settings": {
     "Name": "Cylinders",
     "Statistic": "SampleMean",

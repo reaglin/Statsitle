@@ -9,7 +9,7 @@
       "kind": "choice",
       "objective": "st.m8.o1",
       "lookAgain": "st.m8.formulating",
-      "prompt": "A regulation requires the mean lead level in a water system to be **below 15 ppb**. The utility must show that its water complies. Which hypotheses should it test?",
+      "prompt": "A water utility sets itself a goal: a mean lead level **below 15 ppb** in its system. It wants evidence that it meets the goal. Which hypotheses should it test?",
       "options": [
         "H₀: μ = 15 against H₁: μ < 15",
         "H₀: μ < 15 against H₁: μ = 15",
@@ -17,7 +17,7 @@
         "H₀: x̄ = 15 against H₁: x̄ < 15"
       ],
       "correct": [0],
-      "explanation": "Compliance is what the utility must show, so it goes in H₁: μ < 15, and H₀ holds the equals sign at the limit. The burden of proof is on the claim that needs evidence. Hypotheses are about μ, never the sample mean x̄."
+      "explanation": "Meeting the goal is what the utility wants to show, so it goes in H₁: μ < 15, and H₀ holds the equals sign at the limit. The burden of proof is on the claim that needs evidence. Hypotheses are about μ, never the sample mean x̄."
     },
     {
       "id": "q2",
@@ -121,7 +121,7 @@
         "With 5000 bolts the test is unreliable, so the p-value should be ignored altogether"
       ],
       "correct": [0],
-      "explanation": "With n = 5000 the standard error is tiny, so even 0.01 mm is detected. Significance says the offset is real, not that it matters: it is 2 % of the tolerance on one side. A small p is not a large effect, and a large n makes a test more reliable, not less."
+      "explanation": "With n = 5000 the standard error is tiny, so even 0.01 mm is detected. Significance is strong evidence that there is an offset. It does not say that the offset matters: it is 2 % of the tolerance on one side. A small p is not a large effect, and a large n makes a test more reliable, not less."
     },
     {
       "id": "q10",

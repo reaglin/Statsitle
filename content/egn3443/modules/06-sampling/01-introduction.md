@@ -31,7 +31,7 @@ Keep two distributions apart:
 | Center | μ | μ (the same) |
 | Spread | σ | σ/√n, the **standard error** |
 
-The sample mean averages out the high and low values in the sample, so it varies **less** than single values do. Item 6.3 proves the σ/√n; here it is enough to see it happen.
+The sample mean averages out the high and low values in the sample, so it varies **less** than single values do. (The table is for samples of independent values.) Item 6.3 proves the σ/√n; here it is enough to see it happen.
 
 ## A worked case by hand
 

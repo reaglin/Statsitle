@@ -39,7 +39,7 @@ In each office, one window gets film A and the other gets film B, and you record
 
 In every kind, the test works on the **differences** within the pairs, d = (group 1 value) − (group 2 value), and asks whether their mean μ_d is 0. With n pairs, that is a one-sample t-test on the n differences, with n − 1 degrees of freedom.
 
-A pair with a missing value cannot be used: drop the whole pair. Twenty "before" readings and eighteen "after" readings give 18 pairs, not 20.
+A pair with a missing value cannot be used: drop the whole pair, and ask why it is missing: if the reason is linked to the outcome, the remaining pairs can mislead. Twenty "before" readings and eighteen "after" readings give 18 pairs, not 20.
 
 ## Why pairing helps
 
@@ -61,9 +61,9 @@ The mean difference is d̄ = −7.1 kWh/m² with s_d = 3.41, so t = −7.1 / (3.
 
 ## Misreading the design
 
-**Paired data treated as independent.** Put the same twenty numbers into Welch's test as two independent samples and you get t = −1.05 with ν = 17.40 and p = 0.308: no evidence at all. The house-to-house variation stays in the standard error (s = 13.6 and 16.5 kWh/m² for the two columns, against s_d = 3.41 for the differences) and buries a saving of 7 kWh/m². The independent test is not wrong in its arithmetic; it answers a less precise question than the design allows, so it loses power and misses real effects.
+**Paired data treated as independent.** Put the same twenty numbers into Welch's test as two independent samples and you get t = −1.05 with ν = 17.40 and p = 0.308: no evidence at all. The house-to-house variation stays in the standard error (s = 13.6 and 16.5 kWh/m² for the two columns, against s_d = 3.41 for the differences) and buries a saving of 7 kWh/m². The independent test is not wrong in its arithmetic; but its standard error ignores that the two houses of a pair are alike. Here that makes it too large, and a real effect is missed. (When the values of a pair move in opposite directions, it would be too small.)
 
-**Independent data treated as paired.** Two separate groups of units have no natural partners. Sorting both columns and subtracting smallest from smallest invents pairs: the differences mean nothing, and the paired test's p-value is wrong. Different sizes (40 and 50) are a sure sign that the samples are independent.
+**Independent data treated as paired.** Two separate groups of units have no natural partners. Sorting both columns and subtracting smallest from smallest invents pairs: the differences mean nothing, and the paired test's p-value is wrong. Decide from how the data were collected, not from the sizes: different sizes suggest separate groups, but a paired study with missing values has them too.
 
 **Pairing that does not pair.** Pairing helps only when the two members of a pair are alike in what drives the outcome. Matching houses on their color would not reduce the variation of heating energy, and would cost degrees of freedom (n − 1 instead of n₁ + n₂ − 2) for nothing.
 

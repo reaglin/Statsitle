@@ -40,14 +40,14 @@ Item 8.6 treats the two errors in full.
 
 ## The words of a test
 
-- **Test statistic:** how far the sample lies from H₀, in standard errors. For a mean with σ known, z = (x̄ − μ₀)/(σ/√n), where μ₀ is the value H₀ states.
+- **Test statistic:** one number that says how far the sample lies from H₀. For a z-test or a t-test it is counted in standard errors: for a mean with σ known, z = (x̄ − μ₀)/(σ/√n), where μ₀ is the value H₀ states.
 - **p-value:** the probability, **if H₀ were true**, of a test statistic at least as far from H₀ as the one observed. A small p-value means the sample would be surprising under H₀.
 - **Significance level α:** the risk of a Type I error you accept, chosen **before** the data are seen; usually 0.05.
 - **Decision:** if p < α, reject H₀. If p ≥ α, do not reject H₀.
 
 ## A worked case by hand
 
-A lab checks its balance with a 100.000 g standard mass. The balance's readings have σ = 0.5 g. A technician weighs the mass n = 4 times and gets a mean of x̄ = 100.6 g. Is the balance reading high, or is this chance?
+A lab checks its balance with a 100.000 g standard mass. The balance's readings are independent and normally distributed, with σ = 0.5 g. A technician weighs the mass n = 4 times and gets a mean of x̄ = 100.6 g. Is the balance reading high, or is this chance?
 
 1. **Hypotheses:** H₀: μ = 100 (the balance is right); H₁: μ ≠ 100 (it is off, either way).
 2. **α = 0.05**, chosen before weighing.
@@ -58,7 +58,7 @@ A lab checks its balance with a 100.000 g standard mass. The balance's readings 
 
 ## The Example: fuel injectors
 
-A batch of injectors meant to flow 250 mL/min was tested: 16 injectors, mean 253.3 mL/min, σ = 6 mL/min known from years of records.
+A batch of injectors meant to flow 250 mL/min was tested; single flows are close to normal: 16 injectors, mean 253.3 mL/min, σ = 6 mL/min known from years of records.
 
 [[results: st.m8.foundations.eg]]
 

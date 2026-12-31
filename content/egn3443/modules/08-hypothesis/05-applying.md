@@ -53,7 +53,7 @@ df = 6 − 1 = 5. The critical value χ²(0.05, 5) is 11.07, and P(χ² ≥ 4.2)
 
 ## The Example: unplanned shutdowns by weekday
 
-A plant had 110 unplanned shutdowns in a year. If the day does not matter, each weekday expects 110/5 = 22.
+A plant had 110 unplanned shutdowns in a year. It runs the same hours on each of the five weekdays, and one shutdown does not cause another. If the day does not matter, each weekday expects 110/5 = 22.
 
 [[results: st.m8.applying.eg]]
 
@@ -134,7 +134,7 @@ The Example tab does this with the die's counts. For the shutdowns, press **Open
 - Expected counts from equal shares when H₀ states other proportions, or Eᵢ = n/k in a contingency table. Use n × pᵢ, and (row total × column total)/n.
 - Dividing by O instead of E.
 - df = k (or r × c − 1). Goodness of fit has k − 1; independence (r − 1)(c − 1).
-- Using a chi-square test on measurements. It is for counts.
+- Using one of these two tests on measurements. Both are for counts. (A different chi-square test, on normal measurements, tests a variance.)
 
 ## What to do next
 

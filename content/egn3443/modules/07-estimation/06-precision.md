@@ -59,7 +59,7 @@ A road agency wants the mean compressive strength of a new mix within **±4 MPa*
 2. n = (1.645 × 12 / 4)² = (4.935)² = 24.35.
 3. Round **up**: **n = 25** cylinders.
 
-To halve the margin to ±2 MPa: n = (1.645 × 12 / 2)² = 97.40, so 98 cylinders. Halving E needs about four times the data.
+To halve the margin to ±2 MPa: n = (1.64485 × 12 / 2)² = 97.40, so 98 cylinders. Halving E needs about four times the data.
 
 [[see-example: 1]]
 
@@ -77,7 +77,7 @@ A city wants the share of residents who would use a new bike lane within ±0.03 
 
 [[results: st.m7.precision.proportion]]
 
-n = (1.960 / 0.03)² × 0.5 × 0.5 = 1067.07, so **1068 people**. This is why opinion polls of about a thousand people quote "±3 percentage points". Had an earlier study shown p near 0.1, n = (1.960 / 0.03)² × 0.1 × 0.9 = 384.15, so 385 would do.
+n = (1.95996 / 0.03)² × 0.5 × 0.5 = 1067.07, so **1068 people**. This is why opinion polls of about a thousand people quote "±3 percentage points". Had an earlier study shown p near 0.1, n = (1.95996 / 0.03)² × 0.1 × 0.9 = 384.15, so 385 would do.
 
 ## In Python and R
 
@@ -99,7 +99,7 @@ ceiling((z / 0.03)^2 * 0.5 * 0.5)                      # 1068
 
 [[code: st.m7.precision.eg]]
 
-The Workbench's **Sample size** uses z, as the course's formula does. When σ will be estimated by s and the answer is small (under about 30), the t interval from those n observations will come out a little wider than E; add a few observations to be safe.
+The Workbench's **Sample size** uses z, as the course's formula does. When σ will be estimated by s and the answer is small (under about 30), the t interval from those n observations tends to come out a little wider than E, because t is larger than z. How wide depends on the s you find, so add a few observations to be safe.
 
 ## Common mistakes
 

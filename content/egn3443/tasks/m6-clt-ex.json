@@ -2,7 +2,7 @@
   "id": "st.m6.clt.ex",
   "title": "Repair times at a service desk",
   "analysis": "SamplingDistribution",
-  "intro": "The time to close a repair ticket at a service desk is skewed to the right: most tickets close quickly, a few take hours. Over the past year the times have had mean **μ = 12 minutes** and standard deviation **σ = 9 minutes**. Each day a supervisor averages the times of a random sample of **n = 36** tickets.\n\nThe population is not normal, but n = 36 is at least 30, so the Central Limit Theorem lets you treat x̄ as normal. Find the mean of the sampling distribution of x̄, its standard error, and the probability that a day's sample mean is **10 minutes or less**. Give the mean and standard error to two decimals and the probability to three decimals or more.",
+  "intro": "The time to close a repair ticket at a service desk is skewed to the right: most tickets close quickly, a few take hours. Over the past year the times have had mean **μ = 12 minutes** and standard deviation **σ = 9 minutes**. Each day a supervisor averages the times of a random sample of **n = 36** tickets.\n\nThe population is not normal, but n = 36 is at least 30, the rule of thumb of item 6.3. For this exercise, take the normal approximation to be good enough. Find the mean of the sampling distribution of x̄, its standard error, and the probability that a day's sample mean is **10 minutes or less**. Give the mean and standard error to two decimals and the probability to three decimals or more.",
   "settings": {
     "Name": "Repair times, n = 36",
     "Statistic": "SampleMean",

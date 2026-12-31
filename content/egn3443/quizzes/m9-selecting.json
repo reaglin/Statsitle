@@ -44,10 +44,10 @@
       "id": "q5",
       "kind": "choice",
       "objective": "st.m9.o5",
-      "prompt": "Nine drivers each rate the comfort of two seat designs on a scale from 1 to 10. Does one design rate higher? Which test?",
+      "prompt": "Nine drivers each brake from the same speed with two brake-pad materials, and the stopping distances are measured. The nine differences are symmetric around their center, but a few are very large in both directions, so they are clearly not normal. Does one material stop shorter? Which test?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [5],
-      "explanation": "Paired: each driver rates both seats. The ratings are ordinal (a 7 is not exactly one unit more than a 6) and only nine pairs, so normality of the differences is doubtful. The Wilcoxon signed-rank test, the rank test for paired data, fits."
+      "explanation": "Paired: each driver uses both materials. The differences are not normal and there are only nine, so the paired t-test's assumption fails. They are symmetric, which is what the Wilcoxon signed-rank test needs, so the rank test for paired data fits."
     },
     {
       "id": "q6",
@@ -71,10 +71,10 @@
       "id": "q8",
       "kind": "choice",
       "objective": "st.m9.o1",
-      "prompt": "Ten cylinders from a concrete truck are cured in a moist room and ten **other** cylinders from another truck are cured in the field. The strengths look normal, but the field-cured standard deviation is twice the moist-room one. Which test compares the mean strengths?",
+      "prompt": "Twenty concrete cylinders, each from a different batch, are divided at random: ten are cured in a moist room and the ten **others** in the field. The strengths look normal, but the field-cured standard deviation is twice the moist-room one. Which test compares the mean strengths?",
       "options": ["Two-sample z-test", "Pooled t-test", "Welch t-test", "Paired t-test", "Mann–Whitney U test", "Wilcoxon signed-rank test", "F-test for two variances", "Two-proportion z-test"],
       "correct": [2],
-      "explanation": "Independent samples (different cylinders from different trucks, so no pairs), σ unknown, normal data, and clearly unequal spreads (an SD twice the other is a variance ratio of 4, above the course's 2 to 3). Welch's t-test does not assume equal variances; the pooled test does."
+      "explanation": "Independent samples (different cylinders in each group, chosen at random, so no pairs), σ unknown, normal data, and clearly unequal spreads (an SD twice the other is a variance ratio of 4, above the course's 2 to 3). Welch's t-test does not assume equal variances; the pooled test does."
     }
   ]
 }

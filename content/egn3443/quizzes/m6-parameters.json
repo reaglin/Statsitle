@@ -29,7 +29,7 @@
         { "left": "σ", "right": "Population standard deviation (a parameter)" },
         { "left": "p̂", "right": "Sample proportion (a statistic)" }
       ],
-      "explanation": "Greek letters (μ, σ, and p for a proportion) are parameters of the population. Latin letters and hats (x̄, s, p̂) are statistics calculated from a sample."
+      "explanation": "μ and σ describe the population: they are parameters. x̄ and p̂ are calculated from a sample: they are statistics. (The population's proportion p and size N are parameters too, although they are Latin letters.)"
     },
     {
       "id": "q3",
@@ -53,13 +53,13 @@
         "The number N of items in the population being sampled"
       ],
       "correct": [0],
-      "explanation": "μ, σ and N describe the population, which stays the same. Each new sample has different members, so its mean x̄ is different. That variation is what the sampling distribution describes."
+      "explanation": "μ, σ and N describe the population, which stays the same. Each new sample has different members, so its mean x̄ can be different. That variation is what the sampling distribution describes."
     },
     {
       "id": "q5",
       "kind": "choice",
       "objective": "st.m6.o1",
-      "prompt": "An engineer samples 50 welds and finds a mean strength 6 MPa below the plant's long-run mean μ. The gauge was calibrated that morning and the welds were picked at random. What is the most likely cause of the 6 MPa difference?",
+      "prompt": "An engineer samples 50 welds and finds a mean strength 6 MPa below the plant's long-run mean μ. The gauge was calibrated that morning and the welds were picked at random. The arithmetic has been checked, and the process has not changed. What explains the 6 MPa difference?",
       "options": [
         "Sampling error: the chance of which welds were picked",
         "Bias from the gauge, which must be read too low",
@@ -67,7 +67,7 @@
         "A change in the population mean μ since the records"
       ],
       "correct": [0],
-      "explanation": "A random sample from a calibrated gauge still misses μ by chance: that is sampling error, and it is expected. Whether 6 MPa is more than chance would explain is a question for the sampling distribution (item 6.5) and for the tests of Module 8. Nothing in the question points to bias, an arithmetic slip, or a change in μ."
+      "explanation": "A random sample from a calibrated gauge still misses μ by chance: that is sampling error, and it is expected. The question rules out bias, an arithmetic slip and a change in μ. When you cannot rule out a change, the sampling distribution (item 6.5) and the tests of Module 8 judge whether 6 MPa is more than chance would explain."
     }
   ]
 }

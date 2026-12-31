@@ -83,7 +83,7 @@ The shaded area is the rejection region, now all in the upper tail: t above t(0.
 
 **The interval.** The Workbench gives the two-sided 95 % interval for μ_manual − μ_robot, 1.95 to 5.96 s, whatever H₁ is. Its lower end is above 0, so a one-sided test at 0.05 rejects as well. (A one-sided test at α can reject while the two-sided (1 − α) interval still holds 0; the interval matches it exactly only at 1 − 2α, here 90 %.)
 
-**Faster by how much?** Suppose the robot pays for itself only if it saves more than 3 s per assembly. Set **Hypothesized difference (Δ₀)** to 3: t = (3.955 − 3)/0.932 = 1.03 and p = 0.162. The data show the robot is faster, but **not** that it is more than 3 s faster: the interval's lower end, 1.95 s, is below 3. That is a different decision from "it is faster", and item 10.6 builds on it.
+**Faster by how much?** Suppose the robot pays for itself only if it saves more than 3 s per assembly. Set **Hypothesized difference (Δ₀)** to 3: t = (3.955 − 3)/0.932 = 1.03 and p = 0.162. The data show the robot is faster, but **not** that it is more than 3 s faster: the matching one-sided bound (the lower end of the 90 % interval) is 3.955 − 1.768 × 0.932 = 2.31 s, below 3. That is a different decision from "it is faster", and item 10.6 builds on it.
 
 ## In Python and R
 
@@ -113,7 +113,7 @@ scipy's `ttest_ind` has no Δ₀ argument; subtracting Δ₀ from the first samp
 - **Pooling by habit.** Pool only when the checks support equal variances; otherwise Welch.
 - **n₁ + n₂ degrees of freedom.** The pooled test has n₁ + n₂ − 2, the paired test n − 1 with n the number of pairs.
 - **A one-sided test chosen after seeing the data.** It doubles the real Type I error rate.
-- **Reading "faster" as "faster by enough".** Rejecting H₀: μ₁ − μ₂ = 0 says only that there is a difference; test against Δ₀, or read the interval, for "by at least Δ₀".
+- **Reading "faster" as "faster by enough".** Rejecting H₀: μ₁ − μ₂ = 0 says only that there is a difference; test against Δ₀, or read the lower end of the 1 − 2α interval, for "by more than Δ₀".
 
 ## What to do next
 

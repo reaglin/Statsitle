@@ -31,7 +31,7 @@
       { "value": 60, "says": "That is R₁, the rank sum of crew A. Subtract n₁(n₁ + 1)/2 = 45 to get U₁." }
     ],
     "PValue": [
-      { "value": 0.01327, "says": "That is the exact p-value, which Python's mannwhitneyu and R's wilcox.test give by default for small samples. The exercise asks the normal approximation: method='asymptotic' in Python, exact = FALSE in R." },
+      { "value": 0.01327, "says": "That is the exact p-value, which R's wilcox.test gives by default for samples this small without ties. The exercise asks the normal approximation: method='asymptotic' in Python, exact = FALSE in R." },
       { "value": 0.01431, "says": "You left out the continuity correction. Subtract 0.5 from |U₁ − 45| before dividing by √150." },
       { "scale": 0.5, "says": "That is a one-tailed p-value. H₁ is two-sided, so double the tail." },
       { "value": 0.1522, "says": "That is the p-value of Welch's t-test on these times. The exercise asks the Mann–Whitney test, which ranks the data." }

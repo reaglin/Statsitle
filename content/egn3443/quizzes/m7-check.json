@@ -24,7 +24,7 @@
       "kind": "choice",
       "objective": "st.m7.o1",
       "lookAgain": "st.m7.introduction",
-      "prompt": "For a normal population, the sample mean and the sample median are both unbiased estimators of μ, and the median's variance is about 1.57 times the mean's. What does this say?",
+      "prompt": "For large samples from a normal population, the sample mean and the sample median are both unbiased estimators of μ, and the median's variance is about 1.57 times the mean's. What does this say?",
       "options": [
         "The mean is the more efficient estimator: from the same n it lands closer to μ, on average, than the median",
         "The median is the more efficient estimator, because its larger variance covers more values",
@@ -43,14 +43,14 @@
       "answer": 10,
       "tolerance": 0.005,
       "unit": "L",
-      "explanation": "σ/√n = 90 / √81 = 90 / 9 = 10.00 L. With n = 81, the central limit theorem makes the sample mean close to normal, mean 320 L and standard deviation 10 L, although single households' demand is skewed."
+      "explanation": "σ/√n = 90 / √81 = 90 / 9 = 10.00 L. With n = 81, the central limit theorem makes the sample mean close to normal (unless the skew is extreme), mean 320 L and standard deviation 10 L, although single households' demand is skewed."
     },
     {
       "id": "q4",
       "kind": "choice",
       "objective": "st.m7.o2",
       "lookAgain": "st.m7.sampling-clt",
-      "prompt": "Times between failures of a pump are strongly skewed to the right. An engineer has n = 60 of them and builds a t interval for the mean. Why is that reasonable?",
+      "prompt": "Times between failures of a pump are skewed to the right, with no extreme values. An engineer has n = 60 independent times and builds a t interval for the mean. Why is that reasonable?",
       "options": [
         "By the CLT, the mean of 60 values is close to normal, even if single times are skewed",
         "The central limit theorem makes the 60 failure times themselves normal once n is above 30",
@@ -58,7 +58,7 @@
         "It is not reasonable: an interval for a mean needs the data to be normal at every sample size"
       ],
       "correct": [0],
-      "explanation": "The CLT is about the sample mean: for large n it is approximately normal, whatever the population's shape. The data keep their skew. With a small sample from a skewed population, the interval would not be reliable."
+      "explanation": "The CLT is about the sample mean: for large n it is approximately normal, whatever the population's shape. The data keep their skew. (A population with a very long tail can need more than 60.) With a small sample from a skewed population, the interval would not be reliable."
     },
     {
       "id": "q5",
@@ -101,7 +101,7 @@
       "kind": "choice",
       "objective": "st.m7.o4",
       "lookAgain": "st.m7.precision",
-      "prompt": "An engineer's 95 % interval for a mean is too wide to be useful. She can afford **four times** as many measurements as she took. If s stays about the same, what happens to the margin of error?",
+      "prompt": "An engineer's 95 % interval for a mean is too wide to be useful. She can afford **four times** as many measurements as she took. She already has about 30, and s stays about the same. What happens to the margin of error?",
       "options": [
         "It is about halved, because the standard error falls with √n, and √4 is 2",
         "It falls to about a quarter, because the standard error falls with n",

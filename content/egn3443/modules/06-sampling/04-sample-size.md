@@ -60,7 +60,7 @@ A larger n reduces **sampling error** only. It does nothing for bias: a miscalib
 
 ## The Example: concrete cylinders, n = 4 and n = 16
 
-A ready-mix plant's concrete strengths have μ = 4200 psi and σ = 350 psi. The light curve is the population of single cylinders; the dark curve is the sampling distribution of the mean of **n = 4** cylinders, SE = 350/√4 = 175 psi:
+A ready-mix plant's concrete strengths are close to normal, with μ = 4200 psi and σ = 350 psi, and the cylinders are independent. The light curve is the population of single cylinders; the dark curve is the sampling distribution of the mean of **n = 4** cylinders, SE = 350/√4 = 175 psi:
 
 [[figure: st.m6.sample-size.n4 1]]
 
@@ -112,7 +112,7 @@ On the **Exercise** tab, a lab quadruples the number of wire specimens it tests.
 
 [[example: Concrete cylinders: four times n, half the standard error]]
 
-This is the Learn page's Example: concrete with μ = 4200 psi and σ = 350 psi, and the mean of n = 16 cylinders. It starts there: the standard error is **87.5 psi**, and the middle 95 % of sample means runs from **4028.5 to 4371.5 psi**.
+This is the Learn page's Example: normally distributed concrete strengths with μ = 4200 psi and σ = 350 psi, and the mean of n = 16 cylinders. It starts there: the standard error is **87.5 psi**, and the middle 95 % of sample means runs from **4028.5 to 4371.5 psi**.
 
 1. **Change n to 64**, four times 16. The standard error halves to **43.75 psi**, and the middle 95 % narrows to **4114.3 to 4285.7 psi**. The dark curve gets narrower and taller.
 2. **Change n to 4**, a quarter of 16. The standard error doubles to **175 psi**: **3857.0 to 4543.0 psi**.

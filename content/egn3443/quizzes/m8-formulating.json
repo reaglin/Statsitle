@@ -40,11 +40,11 @@
       "options": [
         "H₀: p = 0.06 against H₁: p < 0.06",
         "H₀: p < 0.06 against H₁: p = 0.06",
-        "H₀: μ = 0.06 against H₁: μ < 0.06",
+        "H₀: p̂ = 0.06 against H₁: p̂ < 0.06",
         "H₀: p = 0.06 against H₁: p > 0.06"
       ],
       "correct": [0],
-      "explanation": "The parameter is a proportion p (a share of welds), not a mean. The improvement is what needs evidence, so it goes in H₁: p < 0.06; H₀ keeps the equals sign at the historical rate."
+      "explanation": "The parameter is the population proportion p (a share of welds). The sample proportion p̂ is a statistic, known once the data are in, so no hypothesis is about it. The improvement is what needs evidence, so it goes in H₁: p < 0.06; H₀ keeps the equals sign at the historical rate."
     },
     {
       "id": "q4",

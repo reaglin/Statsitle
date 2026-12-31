@@ -48,11 +48,11 @@ For the ovens, d = 1.1 / 1.804 = 0.61. As a rough guide (Cohen, 1988): about 0.2
 
 ## Statistical and practical significance
 
-**Statistically significant** means p < α: the difference is probably real. **Practically significant** means it is large enough to matter: compare it, or better the whole confidence interval, with a tolerance, a specification or a cost. The two can disagree either way:
+**Statistically significant** means p < α: the data are strong evidence of a difference. **Practically significant** means it is large enough to matter: compare it, or better the whole confidence interval, with a tolerance, a specification or a cost. The two can disagree either way:
 
 | | Practically important | Not important |
 |---|---|---|
-| **p < α** | act on it | real but too small to matter (large samples) |
+| **p < α** | act on it | a difference, but too small to matter (large samples) |
 | **p ≥ α** | possibly important, data too few: collect more | no evidence of a difference that matters |
 
 ## The Example: resistors from two suppliers
@@ -61,7 +61,7 @@ Five hundred resistors from each supplier, rated 100 Ω ± 5 %:
 
 [[results: st.m9.interpreting.eg]]
 
-p = 0.0398 < 0.05: the difference is statistically significant. But the interval says the true difference is between 0.0065 and 0.2735 Ω, at most about 0.27 % of the nominal value, against a tolerance of ±5 Ω. Cohen's d = 0.13 is small. With 500 parts per sample, the test can detect a difference far too small to matter. The buyer should choose on price or delivery, not on this difference.
+p = 0.0398 < 0.05: the difference is statistically significant. But the interval says the true difference is between 0.0065 and 0.2735 Ω, at most about 0.27 % of the nominal value, against a tolerance of ±5 Ω. Cohen's d = 0.13 is small. With 500 parts per sample, the test can detect a difference that is very small beside the tolerance. Before choosing on price or delivery, the buyer should also compare the share of each supplier's parts outside the limits.
 
 [[figure: st.m9.interpreting.eg 1]]
 
@@ -73,7 +73,7 @@ A good report says, in this order:
 2. The test and why: "Welch's t-test, because the spreads differed (7.1 and 14.2 MPa); Shapiro–Wilk showed no departure from normality."
 3. The result with its numbers: "t = 2.37, ν = 9.80, p = 0.040."
 4. The size, with its interval: "Alloy A was stronger by 13.05 MPa on average (95 % CI 0.75 to 25.35 MPa; d = 1.21)."
-5. The meaning: "The difference is real, but the interval is wide: it may be less than 1 MPa. More coupons would pin it down before the alloy is specified on strength."
+5. The meaning: "There is evidence of a difference, but the interval is wide: it may be less than 1 MPa. More coupons would pin it down before the alloy is specified on strength."
 
 Give p as a number (p = 0.040), not only "p < 0.05". Say whether the test was one- or two-sided, and decide that before seeing the data: halving a two-sided p after the fact doubles the real Type I error rate.
 
@@ -83,7 +83,7 @@ Give p as a number (p = 0.040), not only "p < 0.05". Say whether the test was on
 from scipy import stats
 res = stats.ttest_ind_from_stats(100.12, 1.05, 500, 99.98, 1.10, 500, equal_var=False)
 print(res)                       # t = 2.0586, p = 0.0398
-# The interval: (x̄₁ − x̄₂) ± t(0.975, ν) × SE, as on the Code tab
+# The interval: (x̄₁ − x̄₂) ± t(0.025, ν) × SE, as on the Code tab
 ```
 
 ```r

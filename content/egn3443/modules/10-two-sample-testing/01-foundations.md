@@ -28,7 +28,9 @@ Module 8 compared one sample with a fixed number: a specification, a legal limit
 
 Here μ_d is the mean of the differences within pairs, p₁ and p₂ are the population proportions (the share defective, the share that pass), and p̂₁ = x₁/n₁ and p̂₂ = x₂/n₂ are the sample proportions: x items with the attribute out of n.
 
-## The shape of every two-sample statistic
+## The shape of a statistic for a difference
+
+The t and z tests of a difference have one shape. (Tests of spread, such as F and Levene's, have their own formulas.)
 
 statistic = (observed difference − difference under H₀) / standard error of the difference
 
@@ -47,7 +49,7 @@ Topic 1 of Module 10 on the course website (reaglin.github.io/EGN3443) gives six
 
 ## Which group is 1, and which direction
 
-Name the groups first and keep the order. With group 1 the old process, p̂₁ − p̂₂ > 0 means the old process has the higher rate; swap the names and every difference, statistic and interval changes sign.
+Name the groups first and keep the order. With group 1 the old process, p̂₁ − p̂₂ > 0 means the old process has the higher rate; swap the names and the difference, its t or z, and its interval change sign (change the sign of Δ₀ and the direction of H₁ too).
 
 H₁ is one of three:
 

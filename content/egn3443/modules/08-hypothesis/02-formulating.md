@@ -39,7 +39,7 @@ Some books write a one-tailed H₀ as μ ≤ μ₀ (against μ > μ₀). The tes
 
 1. *"The bolts have a mean breaking load of at least 25 kN."* A buyer wants to know whether they fall short. Parameter μ, value 25. H₀: μ = 25; H₁: **μ < 25** (lower tail).
 2. *"No more than 2 % of the chips are defective."* An auditor checks whether the rate is higher. Parameter p, value 0.02. H₀: p = 0.02; H₁: **p > 0.02** (upper tail).
-3. *"The filling machine puts 500 mL in each bottle."* Overfilling wastes product and underfilling breaks the law, so both matter. H₀: μ = 500; H₁: **μ ≠ 500** (two tails).
+3. *"The filling machine puts a mean of 500 mL in the bottles."* Overfilling wastes product and underfilling cheats the customer, so both matter. H₀: μ = 500; H₁: **μ ≠ 500** (two tails).
 4. *"The new firmware cuts the mean boot time below the old 8.4 s."* The developer must show an improvement. H₀: μ = 8.4; H₁: **μ < 8.4**.
 
 In 1 and 2 the claim itself goes in H₀ and is given the benefit of the doubt. In 4 the claim is what must be shown, so it goes in H₁: the burden of proof is on whoever wants to change the status quo.

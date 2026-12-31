@@ -31,7 +31,7 @@ A complete statement has five parts:
 
 ## Statistical and practical significance
 
-**Statistically significant** means the difference is too large to be chance alone. **Practically significant** means it is large enough to matter: to the tolerance, the cost, the safety margin. They are different questions.
+**Statistically significant** means p < α: a difference this large would be unusual if only chance were at work. It is evidence, not proof. **Practically significant** means it is large enough to matter: to the tolerance, the cost, the safety margin. They are different questions.
 
 - With a **large n**, the standard error is tiny, and a difference too small to matter becomes statistically significant.
 - With a **small n**, a difference that matters can fail to be significant (low power, item 8.6).
@@ -42,13 +42,13 @@ For a table of counts the size of the effect is **Cramér's V**:
 
 V = √( χ² / (n × (min(r, c) − 1)) )
 
-It runs from 0 (no association) to 1 (each row fixes the column). About 0.1 is weak, 0.3 moderate, 0.5 strong.
+It runs from 0 (no association) to 1 (the variable with more categories fixes the other one). About 0.1 is weak, 0.3 moderate, 0.5 strong.
 
 ## A worked case: one report
 
 The Example of item 8.3, written up:
 
-> A one-sample t-test compared the mean coating thickness of 12 panels with the 50 µm target (H₀: μ = 50, H₁: μ ≠ 50, α = 0.05). The mean was 52.1 µm (s = 3.0 µm), so t = 2.42 with 11 degrees of freedom, p = 0.034. We reject H₀: the line is laying down about 2 µm more than its target. The specification is 50 ± 5 µm, so the offset uses 40 % of the tolerance on one side; the line should be adjusted at the next stop. A Type I error is possible (at most 5 %), and its cost here is one unnecessary adjustment.
+> A one-sample t-test compared the mean coating thickness of 12 panels with the 50 µm target (H₀: μ = 50, H₁: μ ≠ 50, α = 0.05). The mean was 52.1 µm (s = 3.0 µm), so t = 2.42 with 11 degrees of freedom, p = 0.034. We reject H₀: the line is laying down about 2 µm more than its target. The specification is 50 ± 5 µm, so the offset uses 40 % of the tolerance on one side; the line should be adjusted at the next stop. A Type I error is possible (the test gives a false alarm in 5 % of samples from a line that is on target), and its cost here is one unnecessary adjustment.
 
 [[see-example: 1]]
 
@@ -94,7 +94,7 @@ sqrt(unname(test$statistic) / (sum(tab) * (min(dim(tab)) - 1)))   # Cramér's V 
 
 ## Communicating error risk
 
-- After **rejecting**, the risk is a Type I error; its probability, if H₀ was true, is α.
+- After **rejecting**, the risk is a Type I error; its probability, if H₀ is true, is α (or close to it, when the test uses an approximation).
 - After **not rejecting**, the risk is a Type II error; give the power against the smallest difference that matters (item 8.6). "Not significant, with a power of 0.30" says the test could hardly have found anything.
 - Do not hide behind α: give the p-value, so a reader with a different α can decide for themselves.
 

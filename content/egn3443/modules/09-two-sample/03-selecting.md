@@ -18,9 +18,9 @@ A problem never says "use Welch". You read how the data were collected and what 
 Ask them in this order.
 
 1. **What is compared?** Means of a measurement (strength, time, diameter) are the usual case. **Spreads** (repeatability, consistency) are compared with the F-test for two variances (item 9.4). **Proportions** (the share defective, the share that pass) use the two-proportion z-test, which Module 10 teaches.
-2. **Independent or paired?** If each value in one sample belongs with one value in the other (the same unit measured twice, before and after, the same specimen on two machines, matched left and right), the data are **paired**. If the two samples are separate groups of units, they are **independent**.
+2. **Independent or paired?** If each value in one sample belongs with one value in the other (the same unit measured twice, before and after, the same specimen on two machines, matched left and right), the data are **paired**. If the two samples are separate groups of units, chosen independently, they are **independent**.
 3. **Is σ known?** Only when long process history gives the population standard deviations, and the samples are reasonably large, use the **z-test**. Otherwise (the usual case) use a **t-test**.
-4. **Are the assumptions reasonable?** The t-tests assume each sample (or the differences, for pairs) comes from a roughly normal population. With small samples that are clearly skewed or have extreme values, use the **rank test** instead (item 9.5). For independent samples, the pooled t also assumes equal variances; if you cannot assume that, use **Welch**.
+4. **Are the assumptions reasonable?** The t-tests assume each sample (or the differences, for pairs) comes from a roughly normal population. With small samples that are clearly skewed or have extreme values, use the **rank test** instead (item 9.5). For pairs, the Wilcoxon test also needs differences that are roughly symmetric around their center. For independent samples, the pooled t also assumes equal variances; if you cannot assume that, use **Welch**.
 
 ## Two checks you will see quoted
 
@@ -40,7 +40,7 @@ Neither check proves the assumption holds, and with small samples both miss real
 | Independent samples, σ unknown, variances may differ | Welch t (the safe default) | ν by Welch–Satterthwaite |
 | Paired measurements, differences roughly normal | Paired t | df = n − 1 (n pairs) |
 | Independent samples, far from normal, small n | Mann–Whitney U | rank sums |
-| Paired measurements, differences far from normal, small n | Wilcoxon signed-rank | ranks of the differences |
+| Paired measurements, differences far from normal but roughly symmetric, small n | Wilcoxon signed-rank | ranks of the differences |
 | Two variances (spreads) | F-test | F = s₁²/s₂², df = n₁ − 1 and n₂ − 1 |
 | Two proportions | Two-proportion z (Module 10) | pooled p̂ |
 
@@ -68,7 +68,7 @@ On the **Exercise** tab, eight short cases ask you to choose the test. They are 
 This is the Learn page's second case, with means added: supplier 1's 20 bolts average **41.0 kN** (s = 1.8), supplier 2's 35 bolts **37.0 kN** (s = 4.2). It starts with Welch's test: t = **4.90** on **50.11** df, p below **0.0001**. With samples this large and a difference this clear, the choice hardly matters.
 
 1. **Change the test to the pooled t.** t = **4.04** with **53** df and p = **0.0002**. Pooling mixes a small and a large spread, so the standard error is wrong, but the decision stands.
-2. **Change the test back to Welch's t and move the sizes to 5 and 6 bolts.** Now t = **2.11** on **7.02** df and p = **0.073**: not rejected.
+2. **Change the test back to Welch's t and move the sizes to 5 and 6 bolts.** Now t = **2.11** on **7.02** df and p = **0.072**: not rejected.
 3. **Change the test to the two-sample z**, using the sample standard deviations as if they were σ. The same statistic, 2.11, read on the normal curve gives p = **0.035**, and H₀ is rejected. That is the shortcut the Learn page warns about: with small samples it makes p too small.
 4. **Change the test to the pooled t.** t = **1.97** with **9** df and p = **0.080**.
 

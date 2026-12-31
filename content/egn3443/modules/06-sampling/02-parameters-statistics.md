@@ -17,7 +17,7 @@ terms: [Parameter, Population, Sample, Standard deviation, Statistic]
 - A **parameter** describes the whole **population**: every resistor the line makes, every bridge deck in the state. It is one fixed number, but usually unknown, because the whole population is seldom measured.
 - A **statistic** describes a **sample** taken from the population. It is calculated from the data, so it is known, but it changes from sample to sample.
 
-A statistic is used to **estimate** a parameter. Greek letters are kept for parameters and Latin letters (or a hat) for statistics:
+A statistic is used to **estimate** a parameter. Most parameters have Greek letters, and most statistics have Latin letters or a hat. The proportion p and the population size N are the exceptions: they are Latin letters for parameters.
 
 | What it measures | Parameter (population) | Statistic (sample) |
 |---|---|---|
@@ -27,7 +27,7 @@ A statistic is used to **estimate** a parameter. Greek letters are kept for para
 | Proportion | p | p̂ ("p-hat") |
 | Size | N | n |
 
-A quick test: **could you work it out from the data you have?** If yes, it is a statistic. If it needs every member of the population, it is a parameter.
+A quick test: **which group does the number describe?** If it describes the whole population, it is a parameter, even when complete records make it known. If it is worked out from a sample, it is a statistic.
 
 ## Sampling error
 
@@ -35,7 +35,7 @@ The difference between a statistic and the parameter it estimates is the **sampl
 
 sampling error = x̄ − μ
 
-It is not a mistake. It comes from chance alone: which members happened to be in the sample. A bigger sample makes it smaller on average (item 6.4), but it never goes away. Mistakes, such as a miscalibrated gauge or a sample taken only from the morning shift, are a different thing: they are **bias**, and a bigger sample does not cure them.
+It is not a mistake. It comes from chance alone: which members happened to be in the sample. A bigger sample makes its typical size smaller (item 6.4). A sample mean can happen to equal μ, but the sample alone cannot tell you that it does. Mistakes, such as a miscalibrated gauge or a sample taken only from the morning shift, are a different thing: they are **bias**, and a bigger sample does not cure them.
 
 ## A worked case by hand
 

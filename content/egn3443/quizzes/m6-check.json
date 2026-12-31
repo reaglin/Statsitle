@@ -26,13 +26,13 @@
       "lookAgain": "st.m6.parameters-statistics",
       "prompt": "For the same utility, a second random sample of 200 homes gives a mean of 405 liters a day. What does the difference between 412 and 405 show?",
       "options": [
-        "Sampling variability: each sample gives a different x̄",
+        "Sampling variability: different samples can give a different x̄",
         "The population mean changed between the first and second samples",
         "One of the two samples was taken or calculated with a mistake",
         "The population mean must be exactly halfway, at 408.5 liters"
       ],
       "correct": [0],
-      "explanation": "x̄ is a statistic, so it changes from sample to sample by chance. The population mean μ stays the same, nothing points to a mistake, and neither sample nor their average gives μ exactly."
+      "explanation": "x̄ is a statistic, so it changes from sample to sample by chance. The population mean μ stays the same, nothing points to a mistake, and nothing says that either sample, or their average, equals μ."
     },
     {
       "id": "q3",
@@ -50,7 +50,7 @@
       "kind": "numeric",
       "objective": "st.m6.o2",
       "lookAgain": "st.m6.clt",
-      "prompt": "The breaking load of a rope has μ = 250 kN and σ = 20 kN. A test lab breaks a random sample of n = 25 ropes. What is the probability that their mean breaking load is **more than 256 kN**? Give it to three decimals or more.",
+      "prompt": "The breaking loads of a type of rope are normally distributed with μ = 250 kN and σ = 20 kN. A test lab breaks a random sample of n = 25 ropes. What is the probability that their mean breaking load is **more than 256 kN**? Give it to three decimals or more.",
       "answer": 0.0668,
       "tolerance": 0.001,
       "explanation": "SE = 20/√25 = 4 kN. z = (256 − 250)/4 = 1.5. P(x̄ > 256) = 1 − Φ(1.5) = 1 − 0.9332 = 0.0668. Using σ instead of the SE would give z = 0.3, as if the mean of 25 ropes varied as much as one rope does."
@@ -97,31 +97,31 @@
       "kind": "choice",
       "objective": "st.m6.o4",
       "lookAgain": "st.m6.clt",
-      "prompt": "A shuttle leaves every 10 minutes and riders arrive at random, so a rider's wait is uniform from 0 to 10 minutes: flat and symmetric, not skewed. The histogram shows 5000 sample means, each of **n = 5** waits, with the normal curve of mean μ and standard error σ/√n. Should a normal distribution be used for probabilities about x̄ at this sample size?",
+      "prompt": "A shuttle leaves every 10 minutes and riders arrive at random, so a rider's wait is uniform from 0 to 10 minutes: flat and symmetric, not skewed. The histogram shows 5000 sample means, each of **n = 5** waits, with the normal curve of mean μ and standard error σ/√n. Is a normal distribution a reasonable approximation for probabilities about x̄ at this sample size?",
       "figure": "figure: st.m6.check.uniform 1",
       "options": [
-        "Yes: with a symmetric population, x̄ is near normal at n = 5",
+        "Yes: for these uniform waits, x̄ is already near normal at n = 5",
         "No: the CLT needs n of 30 or more for every population that is not normal",
         "No: a uniform population gives uniform sample means at any sample size n",
         "Yes: the CLT makes x̄ normal for any population at any sample size n"
       ],
       "correct": [0],
-      "explanation": "The histogram is mound-shaped and the normal curve fits it closely. How large n must be depends on the population: about 30 for a strongly skewed one, but a symmetric population with no long tail, like this uniform one, gives a nearly normal x̄ at n of 5 or so. The means are not flat like the population. And not any n will do: an exponential population at n = 2 (item 6.3) still gives skewed means."
+      "explanation": "The histogram is mound-shaped and the normal curve fits it closely. How large n must be depends on the population: about 30 for a strongly skewed one, but a uniform population like this one gives a nearly normal x̄ at n of 5 or so. (Symmetry alone is not enough: a population of only two values, −1 and +1, gives just six possible means at n = 5.) The means are not flat like the population. And not any n will do: an exponential population at n = 2 (item 6.3) still gives skewed means."
     },
     {
       "id": "q9",
       "kind": "multiple",
       "objective": "st.m6.o4",
       "lookAgain": "st.m6.clt",
-      "prompt": "In which of these can x̄ be treated as approximately normal? The samples are random and independent in all four. Choose every one that applies.",
+      "prompt": "In which of these can x̄ be treated as approximately normal? The samples are random and independent in all four, and none has extreme outliers. Use the rules of thumb of item 6.3. Choose every one that applies.",
       "options": [
         "Weld strengths known to be normal, sample of n = 6",
-        "Repair costs strongly skewed to the right, sample of n = 50",
+        "Repair costs moderately skewed to the right, sample of n = 50",
         "Component lifetimes strongly skewed to the right, sample of n = 6",
         "Tank levels moderately skewed, sample of n = 40"
       ],
       "correct": [0, 1, 3],
-      "explanation": "A normal population gives a normal x̄ at any n, so n = 6 is fine for the welds. A skewed population needs n of about 30 or more: 50 and 40 qualify, but a strongly skewed population with n = 6 does not."
+      "explanation": "A normal population gives a normal x̄ at any n, so n = 6 is fine for the welds. For a moderately skewed population the rule of thumb is n of about 30 or more, so 50 and 40 qualify. Six is far too few for strongly skewed lifetimes. A rule of thumb is not a law: a very skewed population can need many more than 30."
     },
     {
       "id": "q10",
@@ -136,7 +136,7 @@
         "Shift 1 suggests the setting moved (z = 0.8); shift 2 is ordinary sampling variability (z = 3.4)"
       ],
       "correct": [0],
-      "explanation": "SE = 0.30/√36 = 0.05 mm. For shift 1, z = 0.04/0.05 = 0.8: a mean that high happens about 21 % of the time by chance. For shift 2, z = 0.17/0.05 = 3.4: by chance only about 0.03 % of the time, so the setting has probably moved. Comparing the means with σ instead of the standard error hides the shift."
+      "explanation": "SE = 0.30/√36 = 0.05 mm. For shift 1, z = 0.04/0.05 = 0.8: a mean that high happens about 21 % of the time by chance. For shift 2, z = 0.17/0.05 = 3.4: by chance only about 0.03 % of the time, strong evidence that the setting has moved. Comparing the means with σ instead of the standard error hides the shift."
     }
   ]
 }

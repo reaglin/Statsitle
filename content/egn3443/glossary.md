@@ -8,7 +8,7 @@ uses it: point at it to read its meaning.
 
 ## Alternative hypothesis
 Also: alternative hypotheses, H1
-The claim a test looks for evidence of, such as "the mean strength is above 50 MPa". The data support it only when they lead us to reject the null hypothesis.
+The claim a test looks for evidence of, such as "the mean strength is above 50 MPa". A test accepts the claim only when the evidence is strong enough to reject the null hypothesis.
 
 Example: For a machine set to 25.000 mm, the alternative hypothesis is that the mean is no longer 25.000 mm.
 
@@ -36,13 +36,13 @@ Example: Three box plots side by side show at a glance which of three machines h
 Picture: term-box-plot-parts; says The box spans 15 to 21 with a median of 18, whiskers at 12 and 23, and one outlier at 34.; credit Drawn by a program from calculated values
 
 ## Central limit theorem
-The rule that the sampling distribution of the sample mean is close to normal for a large enough sample, whatever the shape of the population (as long as its variance is finite), with standard error σ/√n.
+The rule that the sampling distribution of the sample mean is close to normal for a large enough sample, whatever the shape of the population (as long as its variance is finite), with standard error σ/√n for independent values.
 
 Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
 ## Chi-square test
 Also: chi-square tests, chi-squared test
-A test that compares counts with the counts expected: goodness of fit to stated proportions, or independence in a table of counts.
+A test that compares counts with the counts expected: goodness of fit to stated proportions, or independence in a table of counts. (Another chi-square test, on normal measurements, tests one variance.)
 
 ## Coefficient of determination
 Also: R², R-squared
@@ -111,10 +111,10 @@ How big a difference is, apart from whether it is statistically significant: the
 
 ## Expected value
 Also: expected values
-The long-run average of a random variable: each value times its probability, added up. The population mean.
+The long-run average of a random variable, the population mean. For a discrete variable, multiply each value by its probability and add; for a continuous one, integrate x times the density.
 
 ## Exponential distribution
-The continuous distribution of the time between events that happen at a steady rate λ, with mean 1/λ; it has no memory.
+The continuous distribution of the time between events of a Poisson process (independent events at a constant average rate λ), with mean 1/λ; it has no memory.
 
 ## F-test
 Also: F test, F statistic
@@ -185,7 +185,7 @@ Picture: term-mean-median-mode-skew; says On a right-skewed lognormal curve the 
 
 ## Median
 Also: medians
-The middle value when the data are in order (the average of the two middle values for an even count); half the data lie on each side.
+The middle value when the data are in order (the average of the two middle values for an even count); at least half the data are at or below it, and at least half are at or above it.
 
 Example: For repair times of 2, 3, 3, 4 and 28 hours the median is 3 hours, while the mean is 8 hours.
 
@@ -204,7 +204,7 @@ A regression with two or more predictors, each with its own coefficient.
 
 ## Nonparametric test
 Also: nonparametric tests, nonparametric
-A test that does not assume a normal distribution, usually working with ranks (Mann–Whitney, Wilcoxon, Kruskal–Wallis).
+A test that does not assume that the population follows a named family of distributions, such as the normal. It usually works with ranks or signs (Mann–Whitney, Wilcoxon, Kruskal–Wallis).
 
 ## Normal distribution
 Also: normal distributions, Gaussian distribution, bell curve
@@ -240,7 +240,7 @@ Picture: term-p-value-area; says Under the null hypothesis, the shaded area to t
 
 ## Paired samples
 Also: paired data, paired t-test, paired t test
-Two measurements on the same units (before and after, two gauges on each part); analyse the differences, not two separate samples.
+Two samples in which each value of one belongs with one value of the other: the same unit measured twice, two matched units, or a natural pair. Analyze the differences, not two separate samples.
 
 ## Parameter
 Also: parameters
@@ -344,7 +344,7 @@ Picture: term-normal-rule; says The shaded normal curve contains about 68%, 95%,
 
 ## Standard error
 Also: standard errors, SE
-The standard deviation of a statistic over repeated samples, such as σ/√n for the mean: how much the estimate wobbles.
+The standard deviation of a statistic over repeated samples, such as σ/√n for the mean of n independent values: how much the estimate wobbles.
 
 Picture: term-central-limit; says As sample size increases from 5 to 30, the means of exponential observations cluster more tightly around 1 and form a nearly bell-shaped distribution.; credit Drawn by a program from calculated values
 
@@ -374,7 +374,7 @@ Picture: term-p-value-area; says Under the null hypothesis, the shaded area to t
 
 ## Type I error
 Also: Type I errors
-Rejecting a null hypothesis that is true: a false alarm. Its probability is α.
+Rejecting a null hypothesis that is true: a false alarm. Its probability is α, the level you chose (close to α when the test uses an approximation).
 
 Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
@@ -385,7 +385,7 @@ Failing to reject a null hypothesis that is false: a missed effect. Its probabil
 Picture: term-alpha-beta-power; says At the critical value 1.645, the null curve shows Type I error on the right and the alternative curve shows Type II error on the left and power on the right.; credit Drawn by a program from calculated values
 
 ## Uniform distribution
-A distribution where every value in a range is equally likely.
+A distribution that is flat over a range: intervals of the same length inside the range have the same probability.
 
 ## Variance
 Also: variances, sample variance

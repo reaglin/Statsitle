@@ -53,7 +53,7 @@
         "It tells her how many more samples she must take before she can use x̄"
       ],
       "correct": [0],
-      "explanation": "One sample gives one x̄, and it misses μ by some amount. The sampling distribution, centered on μ with spread σ/√n, says how large that miss typically is. That is what confidence intervals (Module 7) and tests (Module 8) use. It never gives μ exactly."
+      "explanation": "One sample gives one x̄, and it misses μ by some amount. The sampling distribution, centered on μ with spread σ/√n, says how large that miss typically is. That is what confidence intervals (Module 7) and tests (Module 8) use. It does not tell her the exact value of μ."
     }
   ]
 }

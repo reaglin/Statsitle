@@ -64,7 +64,7 @@ Coating 2 may cut the defect rate by as much as 8 points, or not at all: the dat
 
 [[results: st.m10.proportions.eg]]
 
-p̂₁ = 42/600 = 0.0700 with the old stencil and p̂₂ = 19/550 = 0.0345 with the new one. The pooled proportion is 61/1150 = 0.0530, and every expected count is at least 29, so the condition holds. z = 2.68, and since H₁ is one-sided (p₁ > p₂), p = P(Z > 2.68) = **0.0037**: reject H₀. The new stencil lowers the defect rate. The 95 % interval for p₁ − p₂ is 0.0100 to 0.0609: it cuts defects by between about 1 and 6 percentage points, from a rate of 7 %.
+p̂₁ = 42/600 = 0.0700 with the old stencil and p̂₂ = 19/550 = 0.0345 with the new one. The pooled proportion is 61/1150 = 0.0530, and every expected count is at least 29, so the condition holds. z = 2.68, and since H₁ is one-sided (p₁ > p₂), p = P(Z > 2.68) = **0.0037**: reject H₀. Boards made with the new stencil have a lower defect rate. The 95 % interval for p₁ − p₂ is 0.0100 to 0.0609: between about 1 and 6 percentage points lower, from a rate of 7 %. The two groups were made one after the other, so the test alone cannot say that the stencil is the cause: something else may have changed too.
 
 [[figure: st.m10.proportions.eg 1]]
 

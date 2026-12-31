@@ -19,22 +19,22 @@ A process is meant to run at a target μ. A sample comes back with x̄ a little 
 1. **Sampling variability:** the process is still on target, and this sample just happened to come out a little high or low.
 2. **A real difference:** the process has moved.
 
-The sampling distribution of x̄, **assuming the process is on target**, settles which explanation is believable. If a sample mean like the one observed is common under that assumption, chance explains it. If it is rare, chance is a poor explanation, and the process has probably moved.
+The sampling distribution of x̄, **assuming the process is on target**, settles which explanation is believable. If a sample mean like the one observed is common under that assumption, chance explains it. If it is rare, chance is a poor explanation, and the process may have moved: look into it.
 
 ## How to read it
 
 1. Assume the process is at its target: mean μ, standard deviation σ.
 2. Work out the standard error, σ/√n, and check that x̄ is close to normal (item 6.3).
 3. Find how many standard errors the observed x̄ is from μ: z = (x̄ − μ)/(σ/√n).
-4. Find the probability of a sample mean at least that far out on that side: P(x̄ ≥ observed) = 1 − Φ(z) for a high mean, Φ(z) for a low one.
+4. Find the probability of a sample mean at least that far out on that side: P(x̄ ≥ observed) = 1 − Φ(z) for a high mean, Φ(z) for a low one. Choose the side **before** you see the data. If a move either way matters, count both sides: double the probability.
 
 A rough guide:
 
 | \|z\| | How often chance alone gives it (one side) | What it suggests |
 |---|---|---|
-| under 1 | more than 16 % | ordinary sampling variability |
+| under 1 | more than about 16 % | ordinary sampling variability |
 | about 2 | about 2.3 % | unusual: look into it |
-| 3 or more | 0.13 % or less | very unlikely by chance: the process has probably moved |
+| 3 or more | about 0.13 % or less | very unlikely by chance: strong evidence that the process has moved |
 
 This is the reasoning of a **hypothesis test** (Module 8) and of a **control chart** (Module 1's quality control): the limits of an x̄ chart are μ ± 3σ/√n.
 
@@ -53,7 +53,7 @@ Notice the role of n: a **single** reading of 116.2 would have z = −3.8/6 = �
 
 ## The Example: bolt lengths
 
-A bolt machine set correctly cuts μ = 50.00 mm with σ = 0.20 mm. The inspector measures n = 25 bolts every hour, and this hour x̄ = 50.09 mm.
+A bolt machine set correctly cuts normally distributed lengths with μ = 50.00 mm and σ = 0.20 mm. The inspector measures n = 25 bolts every hour, and this hour x̄ = 50.09 mm.
 
 [[figure: st.m6.applying.eg 1]]
 
@@ -100,7 +100,7 @@ On the **Exercise** tab, a technician weighs 16 bottles from a filler. Find how 
 This is the Learn page's worked case: a pump rated at μ = 120 L/min with σ = 6 L/min, and the mean of n = 9 readings, x̄ = 116.2 L/min. It starts there: the standard error is **2 L/min**, z = **−1.90**, and P(x̄ ≤ 116.2) = **0.0287**.
 
 1. **Change n to 1**, a single reading of 116.2. The standard error is σ = **6 L/min**, z is only **−0.63**, and the probability is **0.2633**: an ordinary reading.
-2. **Change n to 36.** The standard error is **1 L/min**, z = **−3.80**, and the probability is **0.0001**. The same 3.8 L/min gap, averaged over 36 readings, is very unlikely by chance: the pump has probably fallen short.
+2. **Change n to 36.** The standard error is **1 L/min**, z = **−3.80**, and the probability is **0.0001**. The same 3.8 L/min gap, averaged over 36 readings, is very unlikely by chance: strong evidence that the pump falls short.
 3. **Change n back to 9 and x̄ to 118.** z = **−1.00** and the probability is **0.1587**: ordinary sampling variability.
 
 [[try: st.m6.pump.try SampleSize=1..50 Value=112..124 | StandardError Z AtMost figure=1]]

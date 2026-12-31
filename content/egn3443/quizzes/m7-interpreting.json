@@ -30,7 +30,7 @@
         "There is a 10 % chance that this particular interval is wrong because of an arithmetic slip"
       ],
       "correct": [0, 1],
-      "explanation": "The first is the in-context statement, the second what the 90 % means. The middle of the interval is p̂, an estimate, not the true proportion. The 10 % is the share of intervals that miss p because of the luck of the sample; it has nothing to do with arithmetic."
+      "explanation": "The first is the in-context statement, the second what the 90 % means. The middle of the interval is an estimate (p̂, for the course's formula), not the true proportion. The 10 % is the share of intervals that miss p because of the luck of the sample; it has nothing to do with arithmetic."
     },
     {
       "id": "q3",
