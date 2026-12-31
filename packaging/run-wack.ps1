@@ -37,7 +37,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 # --- resolve paths before elevating, while the working directory is still the repo -----------
 if (-not $Package) {
     # make-msixupload.ps1 writes to artifacts\store (the release command); older builds went to artifacts\
-    foreach ($dir in 'artifacts\store', 'artifacts') {
+    foreach ($dir in 'artifacts\store-4.0.0', 'artifacts\store', 'artifacts') {
         $Package = Get-ChildItem (Join-Path $repoRoot $dir) -Filter *.msixbundle -ErrorAction SilentlyContinue |
             Sort-Object LastWriteTime -Descending | Select-Object -First 1 -ExpandProperty FullName
         if ($Package) { break }
