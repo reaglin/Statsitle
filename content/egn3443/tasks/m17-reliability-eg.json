@@ -1,0 +1,13 @@
+{
+  "id": "st.m17.reliability.eg",
+  "title": "Two of three pumps needed",
+  "analysis": "DiscreteDistribution",
+  "intro": "The station's three pumps each work for the month with probability 0.90, independently, and at least two are needed. X is the number working: Binomial(n = 3, p = 0.90). The reliability of the group is P(X ≥ 2) = 0.972. The whole station is worked in Python and R in Example 1.",
+  "settings": {
+    "Name": "Pumps working",
+    "Family": "Binomial",
+    "Trials": 3,
+    "SuccessProbability": 0.9,
+    "K": 2
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "st.m17.density.try",
+  "title": "The density against the supplier's limits",
+  "analysis": "ContinuousDistribution",
+  "intro": "What is known about the density, described by a normal distribution: mean 2699 kg/m³ and standard uncertainty 12 kg/m³. The supplier's limits are 2680 and 2720 kg/m³; the shaded area is the chance that the true value lies between them.",
+  "settings": {
+    "Name": "Density (kg/m³)",
+    "Family": "Normal",
+    "Mu": 2699,
+    "Sigma": 12,
+    "X": 2680,
+    "X2": 2720,
+    "Probability": 0.95
+  }
+}

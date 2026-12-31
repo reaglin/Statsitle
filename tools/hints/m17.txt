@@ -1,0 +1,30 @@
+m17-multivariate q4
+- Its temperature by itself is too low for a sound bearing :: The temperature's own z-score is −0.75. Three of the eight reference bearings are at 50 °C or below.
+- The eight reference bearings have the wrong correlation :: The eight bearings are the reference, and the ninth is judged against them. One new item does not make their pattern wrong.
+m17-multivariate q6
+- Both are divided by 1000 :: Write both formulas and see which of the two still has a unit after the division.
+- Neither of them changes at all :: Each deviation of the length is now a smaller number. Follow it through Σ(xᵢ − x̄)(yᵢ − ȳ).
+m17-multivariate q7
+- Four of the measurements contain only errors and can safely be deleted :: Nearly equal weights mean that all five take part in the component. The share says nothing about errors.
+- Each part has a chance of 88 % to be within its limits :: The 88 % is a share of the variance of the five measurements. It is not a probability for a part.
+m17-control-charts q5
+- Nothing yet, since a mean of 504.1 g is inside the specification :: The specification is for single fills. A mean of four varies less than one fill, so it needs its own limits.
+- Reject the four fills, since each one must be above 506 g :: Four fills with a mean of 504.1 g can all be below 506 g. Look at what a point on the X-bar chart is about.
+m17-control-charts q7
+- Rule 2: two of three beyond 2σ, on one side :: Look for values above 2 in the list. The largest is 1.6.
+- Rule 4: eight in a row on one side :: All the points are on one side, but count how many there are.
+m17-reliability q6
+- About half of such relays are still working at 20 000 h :: That would be the median life. For an exponential life the mean is longer than the median.
+- Nearly all of such relays are still working at 20 000 h :: Put t = 20 000 h into e^(−t/20 000) and see how much is left.
+m17-reliability q8
+- Adding a third supply of the same kind on the same circuit :: Ask which causes the third supply would share with the first two.
+- Labeling the two supplies clearly as main and spare :: A label may help a repair crew, but it changes neither of the two terms in the formula.
+m17-uncertainty q3
+- The voltmeter, because V is much the larger number of the two :: The size of a reading does not matter by itself. Compare its uncertainty with the reading, in percent.
+- Either one, because both enter R to the first power :: The powers are equal in size, but the two relative uncertainties, 0.5 % and 0.8 %, are not.
+m17-uncertainty q6
+- 200,000 draws are too few for a standard deviation :: With that many draws, chance changes the standard deviation by well under 1 %. The gap here is 25 %.
+- The Monte Carlo method needs the partial derivatives as well :: It only calculates the result for each draw. The other method is the one with derivatives.
+m17-uncertainty q7
+- It makes the stated uncertainty too large :: That happens for a difference, where shared errors work against each other. Here the readings are added.
+- It makes the length itself too small by 0.5 mm :: The value of the length is the sum of the readings. A correlation changes its uncertainty, not its value.

@@ -46,13 +46,11 @@ public sealed class WindowRoomTests
             Assert.Equal("1. Introduction to Statistics for Engineers", parts[0].Children[0].Header);
             Assert.Equal(content.Package.Modules.Select(m => m.Number), path.ModuleNodes.Select(n => n.Module!.Number));
             Assert.All(parts, p => Assert.All(p.Children, m => Assert.Same(p, m.Parent)));
-            // W.6: Part II is in development, its modules too, with no items yet; each part has a page.
+            // W.6: each part has a page.
             Assert.Contains("items complete", parts[0].Detail, StringComparison.Ordinal);
-            // Part II: Module 15 is written (its pilot, 2026-12-01), so the part counts its items; Modules 16 and 17 are still in development.
+            // Part II: every module is written (Module 15 on 2026-12-01, 16 to 18 on 2026-12-31), so the part counts its items.
             Assert.Contains("items complete", parts[1].Detail, StringComparison.Ordinal);
-            Assert.NotEmpty(parts[1].Children[0].Module!.Items);
-            Assert.NotEmpty(parts[1].Children[3].Module!.Items);   // Module 18, written 2026-12-31
-            Assert.All(parts[1].Children.Skip(1).Take(2), m => { Assert.Equal("In development", m.Detail); Assert.Empty(m.Module!.Items); });
+            Assert.All(parts[1].Children, m => { Assert.NotEqual("In development", m.Detail); Assert.NotEmpty(m.Module!.Items); });
             Assert.Contains("items complete", parts[2].Detail, StringComparison.Ordinal);
             Assert.All(parts, p => Assert.True(content.PartPages.ContainsKey(p.Header), p.Header));
             // W.2: My progress, Hand in a report, My notes, the Glossary and the Workbench (the book's tool), in PlusBook Tools.

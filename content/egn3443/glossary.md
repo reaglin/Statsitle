@@ -1246,6 +1246,123 @@ Example: For three factors, a central composite design with 8 corner runs, 6 axi
 
 Picture: term-response-surface; says Nine circles mark the central composite design, and a diamond marks the maximum at coded coordinates (0.273, 0.091) just above and to the right of the center.; credit Drawn by a program from calculated values
 
+## Covariance
+Also: covariances
+How two variables vary together: the average product of their deviations from their means (divided by n − 1 for a sample). Positive when they rise together. Its unit is the product of the two units; dividing by both standard deviations gives the correlation.
+
+Example: For a set of pipes, the covariance of length and mass is 0.8 kg·m; in centimeters and kilograms it is 80 kg·cm, although the pipes are the same.
+
+## Covariance matrix
+Also: covariance matrices, variance-covariance matrix
+A square table for several variables, with each variable's variance on the diagonal and the covariance of each pair off the diagonal.
+
+Example: For the speed, the current and the temperature of a motor, the covariance matrix has 3 rows and 3 columns: three variances and three different covariances, each written twice.
+
+## Bivariate normal distribution
+Also: bivariate normal
+A model for two measurements together, with two means, two standard deviations and a correlation. Pairs of equal density lie on ellipses, and each measurement on its own is normal.
+
+Example: The left and right wheel loads of many trucks can follow a bivariate normal distribution, because a heavy truck usually loads both wheels more.
+
+## Mahalanobis distance
+Also: Mahalanobis distances
+How far an item is from the center of a group when the spread and the correlations of its measurements are taken into account. With one variable it is the size of the z-score.
+
+Example: A person 190 cm tall who weighs 55 kg has a large Mahalanobis distance from a group of adults, although each number alone is found in the group.
+
+## Principal component
+Also: principal components, first principal component
+A weighted sum of several variables, uncorrelated with the other components. The first one is chosen to have the largest variance possible for weights whose squares add to 1.
+
+Example: For twelve temperatures in one furnace, the first principal component may be close to their average, since the whole furnace warms and cools together.
+
+## Control chart
+Also: control charts, X-bar chart, R chart, p chart, individuals chart
+A plot of a process in time order with a center line and control limits, used to tell common-cause variation from special causes.
+
+Example: A bakery plots the mean mass of five loaves every half hour on a control chart, and checks the oven only when the chart signals.
+
+## Common-cause variation
+Also: common-cause
+The scatter a stable process always has, from many small influences. Only a change of the process itself reduces it.
+
+Example: On a day with no accidents and no rain, a bus still takes between 24 and 28 minutes; that is common-cause variation.
+
+## Special-cause variation
+Also: special cause, special causes
+Variation from something that is not always present, such as a broken tool or a new batch. A control chart is used to detect it, so that the cause can be found and removed.
+
+Example: A bus that takes 55 minutes because a bridge is closed shows special-cause variation.
+
+## Control limits
+Also: control limit, upper control limit, lower control limit
+Lines on a control chart, usually three standard errors from the center line, calculated from data of a stable period. They say what the process does, not what the customer needs.
+
+Example: The daily water use of a plant has been stable for a month, and its data give control limits of 410 and 470 m³; a day at 495 m³ calls for a search for a leak.
+
+## Western Electric rules
+Rules for reading a control chart that signal on patterns as well as on a point beyond a limit: 2 of 3 points beyond 2σ, 4 of 5 beyond 1σ, or 8 in a row, each on one side of the center line.
+
+Example: Eight daily readings in a row are above the center line, all of them inside the limits; by the Western Electric rules this is a signal.
+
+## Specification limits
+Also: specification limit
+The smallest and largest value accepted for a single part. They come from the design or the customer, not from the data.
+
+Example: A drawing says 40.0 ± 0.2 mm, so the specification limits are 39.8 and 40.2 mm, whichever machine makes the part.
+
+## Process capability
+Also: Cpk, capability index
+How well the spread of a stable process fits inside its specification limits. Cp compares the widths; Cpk also counts how far the mean is from the center.
+
+Example: The specification is 12 g wide and the standard deviation of a stable process is 1.5 g, so its process capability is Cp = 12/(6 × 1.5) = 1.33.
+
+## System reliability
+The probability that a whole system works without failure for a stated time, found from the reliabilities of its parts and the way the system needs them.
+
+Example: A flashlight needs its battery (0.98) and its lamp (0.99) for a night, so its system reliability is 0.98 × 0.99 = 0.970 if they fail independently.
+
+## Redundancy
+More parts than the task needs, so the system still works when one fails. It helps most when the parts fail independently.
+
+Example: A truck with two wheels on each side of an axle can often reach a workshop after one tire fails; that is redundancy.
+
+## k-out-of-n system
+Also: k-out-of-n group, k out of n
+A system of n parts that works when at least k of them work. Series (k = n) and parallel (k = 1) are its two extremes.
+
+Example: A bridge held by six cables that is safe with any five of them is a 5-out-of-6 system.
+
+## Mean time between failures
+Also: MTBF
+The average working time from one failure to the next of a part that is repaired. For a constant failure rate λ it is 1/λ, and only about 37 % of such parts work that long without a failure.
+
+Example: A copier ran 6000 hours in all and failed 4 times, so its estimated mean time between failures is 1500 hours.
+
+## Common-cause failure
+Also: common-cause failures
+One event that disables several redundant parts at once, such as the loss of a shared power supply, so their failures are not independent.
+
+Example: Two servers back each other up, but both stand in one room, and a failed air conditioner stops both: a common-cause failure.
+
+## Standard uncertainty
+Also: standard uncertainties
+The uncertainty of a measured or calculated value, given as a standard deviation.
+
+Example: Nine weighings of a sample have a standard deviation of 0.6 mg, so the standard uncertainty of their mean is 0.6/√9 = 0.2 mg.
+
+## Uncertainty propagation
+Also: propagation of uncertainty, propagation of error
+Finding the uncertainty of a calculated result from the uncertainties of its inputs, to first order by weighting each with the partial derivative of the result.
+
+Example: The side of a square plate is known to 1 %; uncertainty propagation gives 2 % for its area.
+
+## Uncertainty budget
+Also: uncertainty budgets
+A table of what each input contributes to the variance of a result. It shows which measurement to improve first.
+
+Example: In an uncertainty budget for a flow rate, the stopwatch gives 5 % of the variance and the tank level 95 %, so a better stopwatch would be wasted money.
+
 ## Stochastic process
 Also: stochastic processes
 A collection of random variables, one for each time, that describes a system which chance moves as time passes.

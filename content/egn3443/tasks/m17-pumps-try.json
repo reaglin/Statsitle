@@ -1,0 +1,13 @@
+{
+  "id": "st.m17.pumps.try",
+  "title": "How many pumps, and how many are needed?",
+  "analysis": "DiscreteDistribution",
+  "intro": "X is the number of n pumps that work, each with probability p, independently. The group works when at least k do: read P(X ≥ k).",
+  "settings": {
+    "Name": "Pumps working",
+    "Family": "Binomial",
+    "Trials": 3,
+    "SuccessProbability": 0.9,
+    "K": 2
+  }
+}

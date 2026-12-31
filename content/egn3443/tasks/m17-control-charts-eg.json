@@ -1,0 +1,31 @@
+{
+  "id": "st.m17.control-charts.eg",
+  "title": "The twenty stable subgroup means in the Workbench",
+  "analysis": "DescriptiveStatistics",
+  "intro": "The means of subgroups 1 to 20 of the boring machine, in micrometers from 25.000 mm (illustrative data), as single values. The Workbench's control chart (the third figure) uses the mean ± 3 standard deviations of these twenty values: −11.18 and 11.20 µm. The limits from the mean range, −12.57 and 12.59 µm, are close to them, as they should be when nothing changes between the subgroups. An X-bar chart takes its limits from the mean range, because that is not affected by changes between subgroups.",
+  "settings": {
+    "Name": "Subgroup mean",
+    "Sample": [
+      -0.8,
+      -2.0,
+      5.0,
+      3.8,
+      0.8,
+      -1.6,
+      -7.8,
+      1.6,
+      -1.8,
+      -2.6,
+      -3.0,
+      -2.0,
+      3.4,
+      -2.0,
+      -5.2,
+      -0.6,
+      0.4,
+      2.4,
+      8.0,
+      4.2
+    ]
+  }
+}

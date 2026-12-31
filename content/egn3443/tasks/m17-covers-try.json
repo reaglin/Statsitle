@@ -1,0 +1,71 @@
+{
+  "id": "st.m17.covers.try",
+  "title": "What one odd pair does to the correlation",
+  "analysis": "SimpleRegression",
+  "intro": "Mass and length of 24 good covers. Change one length, and watch the correlation and the plot.",
+  "tables": [
+    {
+      "name": "Covers",
+      "columns": {
+        "Mass (g)": [
+          52.5,
+          51.8,
+          52.3,
+          51.0,
+          52.6,
+          53.0,
+          52.4,
+          51.7,
+          51.8,
+          52.1,
+          52.8,
+          52.2,
+          52.6,
+          52.7,
+          53.2,
+          52.0,
+          52.1,
+          52.7,
+          52.2,
+          51.7,
+          51.5,
+          52.1,
+          51.9,
+          52.2
+        ],
+        "Length (mm)": [
+          120.14,
+          119.9,
+          120.07,
+          119.88,
+          119.99,
+          120.17,
+          120.09,
+          119.97,
+          119.96,
+          120.08,
+          120.1,
+          120.09,
+          120.15,
+          120.01,
+          120.17,
+          120.04,
+          120.01,
+          120.08,
+          120.04,
+          119.81,
+          119.9,
+          119.94,
+          119.97,
+          120.03
+        ]
+      }
+    }
+  ],
+  "settings": {
+    "Name": "Covers: length on mass",
+    "XColumn": "@Covers/Mass (g)",
+    "YColumn": "@Covers/Length (mm)",
+    "Confidence": 0.95
+  }
+}

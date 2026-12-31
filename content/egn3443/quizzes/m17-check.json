@@ -1,0 +1,131 @@
+{
+  "id": "st.m17.check.quiz",
+  "title": "Module 17 check: multivariate and reliability analysis",
+  "passThreshold": 0.8,
+  "practice": false,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m17.o1",
+      "lookAgain": "st.m17.multivariate",
+      "prompt": "The thickness and the hardness of a coating have standard deviations 2 µm and 5 HV, and a covariance of 6 µm·HV. What is their correlation? Give one decimal.",
+      "answer": 0.6,
+      "tolerance": 0.01,
+      "explanation": "r = 6/(2 × 5) = 0.6. The covariance is divided by both standard deviations."
+    },
+    {
+      "id": "q2",
+      "kind": "choice",
+      "objective": "st.m17.o1",
+      "lookAgain": "st.m17.multivariate",
+      "prompt": "A valve's height and stem length are each within three standard deviations of their means, but its squared Mahalanobis distance is 25 (99.73 % limit: 11.8). What does this mean?",
+      "options": [
+        "One of the two measurements must be outside its own separate limits",
+        "The two measurements must be uncorrelated in this process",
+        "The valve is normal, because each measurement is inside",
+        "The combination is unusual, given how the two vary together"
+      ],
+      "correct": [3],
+      "explanation": "D² takes the correlation into account. A value far above the limit says that this pair of values does not follow the pattern of the others, even when each value alone is ordinary."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m17.o1",
+      "lookAgain": "st.m17.multivariate",
+      "prompt": "The clearance is the hole diameter minus the shaft diameter. Their standard deviations are 5 µm and 4 µm, and their covariance is 12 µm². What is the standard deviation of the clearance, in µm? Give two decimals.",
+      "answer": 4.12,
+      "tolerance": 0.01,
+      "unit": "µm",
+      "explanation": "The variance is 25 + 16 − 2 × 12 = 17 µm², and √17 = 4.12 µm. For a difference, the covariance term is subtracted."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m17.o2",
+      "lookAgain": "st.m17.control-charts",
+      "prompt": "Subgroups of n = 5 from a stable process have a grand mean of 80.0 N and a mean range of 5.0 N. With A₂ = 0.577, what is the **lower** control limit of the X-bar chart? Give one decimal.",
+      "answer": 77.1,
+      "tolerance": 0.06,
+      "unit": "N",
+      "explanation": "80.0 − 0.577 × 5.0 = 80.0 − 2.885 = 77.1 N."
+    },
+    {
+      "id": "q5",
+      "kind": "choice",
+      "objective": "st.m17.o2",
+      "lookAgain": "st.m17.control-charts",
+      "prompt": "All the points on a plant's X-bar and R charts are inside the control limits, and 4 % of the parts are outside the specification. Which statement fits?",
+      "options": [
+        "The charts are wrong, because stable processes make no bad parts at all",
+        "The process is stable, but not capable of meeting the specification",
+        "The process is capable, because no point is outside the limits",
+        "The bad parts come from a special cause that the charts missed"
+      ],
+      "correct": [1],
+      "explanation": "Control limits describe what the process does. The specification says what is needed. A stable process can be too spread out or off center, and then the process itself must be changed."
+    },
+    {
+      "id": "q6",
+      "kind": "numeric",
+      "objective": "st.m17.o2",
+      "lookAgain": "st.m17.control-charts",
+      "prompt": "A stable process has mean 10.02 mm and standard deviation 0.010 mm. The specification is 10.00 ± 0.05 mm. What is Cpk? Give two decimals.",
+      "answer": 1.0,
+      "tolerance": 0.01,
+      "explanation": "The nearer limit is 10.05: (10.05 − 10.02)/(3 × 0.010) = 0.03/0.03 = 1.00. Cp is 1.67, so centering the process would help a lot."
+    },
+    {
+      "id": "q7",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "lookAgain": "st.m17.reliability",
+      "prompt": "A control unit with reliability 0.95 is in series with two parallel power supplies of 0.90 each. The parts fail independently. What is the reliability of the system? Give three decimals.",
+      "answer": 0.941,
+      "tolerance": 0.001,
+      "explanation": "The pair: 1 − 0.10² = 0.99. In series: 0.95 × 0.99 = 0.9405."
+    },
+    {
+      "id": "q8",
+      "kind": "choice",
+      "objective": "st.m17.o3",
+      "lookAgain": "st.m17.reliability",
+      "prompt": "Two pumps of the same model, installed by the same crew, back each other up. Each fails in a month with probability 0.05. Why may the chance that both fail be well above 0.0025?",
+      "options": [
+        "Parallel parts must have their reliabilities multiplied, not their failures",
+        "The probability that both fail is the sum, 0.05 + 0.05 = 0.10",
+        "One cause can disable both, so their failures are not independent",
+        "Two pumps always have a shorter mean life than one pump has"
+      ],
+      "correct": [2],
+      "explanation": "0.05² = 0.0025 assumes independence. A shared design fault, a shared installation error or a shared supply can fail both together: a common-cause failure."
+    },
+    {
+      "id": "q9",
+      "kind": "numeric",
+      "objective": "st.m17.o4",
+      "lookAgain": "st.m17.uncertainty",
+      "prompt": "A result is y = a·b², with uncorrelated relative uncertainties of 3 % for a and 2 % for b. What is the relative uncertainty of y, in percent, by the first-order formula?",
+      "answer": 5,
+      "tolerance": 0.05,
+      "unit": "%",
+      "explanation": "The power of b doubles its 2 % to 4 %. √(3² + 4²) = 5 %."
+    },
+    {
+      "id": "q10",
+      "kind": "choice",
+      "objective": "st.m17.o4",
+      "lookAgain": "st.m17.uncertainty",
+      "prompt": "A temperature rise is the difference of two readings from one thermometer, and their errors are positively correlated. What does the correlation do to the uncertainty of the rise?",
+      "options": [
+        "It makes it smaller, because a shared error partly cancels",
+        "It makes it larger, because two errors are always added together",
+        "It has no effect, because the formula uses squares only",
+        "It makes it zero, because both readings share the device"
+      ],
+      "correct": [0],
+      "explanation": "In a difference the partial derivatives are +1 and −1, so the covariance term is negative. It cancels completely only if the correlation is 1 and the two uncertainties are equal."
+    }
+  ]
+}

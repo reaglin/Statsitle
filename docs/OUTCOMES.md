@@ -166,15 +166,19 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m16.o1` | Model a system that evolves over time as a Markov chain or a Poisson process, and find its long-run behavior | **none** | — | 0 / 0 |
-| `st.m16.o2` | Describe the Wiener process (Brownian motion) and the idea of stochastic calculus for systems driven by noise | **none** | — | 0 / 0 |
+| `st.m16.o1` | Model a system as a Markov chain, and calculate its state probabilities after n steps, its long-run (steady) state and the mean return time to a state | 16.1 Markov chains | — | 3 / 7 |
+| `st.m16.o2` | Calculate probabilities for the counts and the waiting times of a Poisson process, including merged and thinned processes | 16.2 Poisson processes | — | 3 / 7 |
+| `st.m16.o3` | Explain how a random walk leads to Brownian motion (the Wiener process), and calculate the mean, the variance and probabilities of a Wiener process with drift | 16.3 Random walks and Brownian motion | — | 2 / 7 |
+| `st.m16.o4` | Simulate a system driven by noise step by step with the Euler–Maruyama method, and explain why its mean and its typical path can differ | 16.4 Systems driven by noise | — | 2 / 7 |
 
 ## Module 17: "Multivariate and Reliability Analysis"
 
 | ID | The learner can | Taught in | Graded exercises | Questions (check / practice) |
 |---|---|---|---|---|
-| `st.m17.o1` | Analyze several correlated measurements together with multivariate models, and monitor a process with quality-control charts | **none** | — | 0 / 0 |
-| `st.m17.o2` | Find the reliability of a system from its components, and propagate the uncertainty of inputs to a result | **none** | — | 0 / 0 |
+| `st.m17.o1` | Summarize several correlated measurements by their mean vector, covariance matrix and correlation matrix, and use the Mahalanobis distance to find an unusual combination | 17.1 Several measurements together | — | 3 / 7 |
+| `st.m17.o2` | Calculate the limits of a control chart, read its signals, and compare a stable process with its specification by Cp and Cpk | 17.2 Control charts and capability | — | 3 / 7 |
+| `st.m17.o3` | Calculate the reliability of series, parallel, k-out-of-n and mixed systems, over time for exponential parts, and judge when independence fails | 17.3 System reliability | — | 2 / 8 |
+| `st.m17.o4` | Propagate the uncertainty of measured inputs to a calculated result, with correlation where it exists, and check the result by simulation | 17.4 Uncertainty propagation | — | 2 / 7 |
 
 ## Module 18: "Bayesian and Computational Statistics"
 
@@ -253,7 +257,7 @@ Written by `tools/make-outcomes.py`; do not edit by hand. `ContentTests` fails i
 
 ## Totals
 
-121 outcomes; 137 graded exercises, 220 module-check questions and 244 practice questions
+125 outcomes; 137 graded exercises, 240 module-check questions and 301 practice questions
 list one of them (an exercise counts once for each outcome its item lists).
 
 ## How the outcomes meet the statewide course guides (W.13)
@@ -274,30 +278,30 @@ who steers the course; it is not a fault the book must close.
 | Guide | What it asks | The book's outcomes that meet it |
 |---|---|---|
 | 1 | Probability theory | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3` |
-| 2 | Discrete probability distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m20.o4`, `st.m21.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
-| 3 | Continuous probability distributions | `st.m1.o2`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m21.o1`, `st.m21.o3`, `st.m22.o5` |
-| 4 | Joint and marginal distributions | `st.m20.o5` |
+| 2 | Discrete probability distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m16.o2`, `st.m20.o4`, `st.m21.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
+| 3 | Continuous probability distributions | `st.m1.o2`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m16.o2`, `st.m16.o3`, `st.m21.o1`, `st.m21.o3`, `st.m22.o5` |
+| 4 | Joint and marginal distributions | `st.m17.o1`, `st.m17.o4`, `st.m20.o5` |
 | 5 | Sampling distributions and the CLT | `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2` |
 | 6 | Point estimation | `st.m7.o1`, `st.m18.o2` |
 | 7 | Confidence intervals | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m9.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m23.o6` |
 | 8 | Hypothesis testing | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
 | 9 | Simple and multiple linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m15.o1`, `st.m15.o3`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m24.o2` |
-| 10 | Correlation analysis | `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
+| 10 | Correlation analysis | `st.m17.o1`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
 | 11 | Analysis of variance | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o5` |
 | 12 | Design of experiments | `st.m15.o4`, `st.m19.o1` |
-| 13 | Statistical process control | `st.m1.o5`, `st.m23.o5` |
-| 14 | Reliability engineering | `st.m19.o4`, `st.m23.o6` |
+| 13 | Statistical process control | `st.m1.o5`, `st.m17.o2`, `st.m23.o5` |
+| 14 | Reliability engineering | `st.m17.o3`, `st.m19.o4`, `st.m23.o6` |
 | 15 | Statistical software | `st.m0.o2` |
 | 16 | Communicating statistical results | `st.m0.o3`, `st.m2.o5`, `st.m7.o5`, `st.m11.o5` |
 | optional 1 | Advanced regression | `st.m12.o5`, `st.m13.o1`, `st.m13.o4`, `st.m13.o5`, `st.m15.o1`, `st.m15.o2`, `st.m15.o3`, `st.m19.o6`, `st.m23.o2` |
 | optional 2 | Advanced ANOVA and DOE | `st.m14.o4`, `st.m15.o4`, `st.m15.o5` |
-| optional 3 | Advanced reliability | **none** |
-| optional 4 | Monte Carlo simulation | `st.m3.o3`, `st.m18.o3` |
+| optional 3 | Advanced reliability | `st.m17.o3` |
+| optional 4 | Monte Carlo simulation | `st.m3.o3`, `st.m17.o4`, `st.m16.o4`, `st.m18.o3` |
 | optional 5 | Bayesian statistics | `st.m18.o1` |
 | optional 6 | Nonparametric statistics | `st.m9.o5`, `st.m21.o2`, `st.m24.o4` |
 | topic 1 | Introduction: descriptive statistics, population and sample | `st.m1.o1`, `st.m1.o4`, `st.m1.o5`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m6.o1` |
 
-Gaps, left to the instructor: optional 3 (Advanced reliability).
+Every outcome of this guide is met.
 
 ### STA2023 · Elementary Statistics
 
@@ -305,7 +309,7 @@ Gaps, left to the instructor: optional 3 (Advanced reliability).
 |---|---|---|
 | 1 | Visualise and summarise data | `st.m1.o1`, `st.m1.o4`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m23.o5` |
 | 2 | Basic probability | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3`, `st.m24.o5` |
-| 3 | Random variables, sampling distributions, the CLT | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m6.o1`, `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2`, `st.m20.o4`, `st.m21.o5`, `st.m22.o5` |
+| 3 | Random variables, sampling distributions, the CLT | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m6.o1`, `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2`, `st.m16.o2`, `st.m20.o4`, `st.m21.o5`, `st.m22.o5` |
 | 4 | Confidence intervals and hypothesis tests | `st.m1.o3`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m20.o6`, `st.m22.o1`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m23.o6` |
 | 5 | Correlation and linear regression | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m13.o2`, `st.m15.o1`, `st.m15.o3`, `st.m20.o1`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o2`, `st.m24.o6` |
 | optional 1 | A statistical package | `st.m0.o2` |
@@ -322,16 +326,16 @@ Every outcome of this guide is met.
 |---|---|---|
 | 1 | Describe and summarise engineering data | `st.m1.o1`, `st.m1.o4`, `st.m1.o5`, `st.m2.o1`, `st.m2.o2`, `st.m2.o3`, `st.m2.o4`, `st.m2.o5`, `st.m6.o1` |
 | 2 | Probability, conditional probability, Bayes' theorem | `st.m3.o1`, `st.m3.o2`, `st.m3.o3`, `st.m3.o4`, `st.m3.o5`, `st.m19.o2`, `st.m19.o3`, `st.m23.o4`, `st.m24.o3` |
-| 3 | Discrete and continuous random variables, expectation and variance | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m20.o4`, `st.m21.o1`, `st.m21.o3`, `st.m21.o5`, `st.m22.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
-| 4 | The common distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m20.o4`, `st.m21.o1`, `st.m21.o3`, `st.m21.o5`, `st.m22.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
+| 3 | Discrete and continuous random variables, expectation and variance | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m16.o2`, `st.m16.o3`, `st.m20.o4`, `st.m21.o1`, `st.m21.o3`, `st.m21.o5`, `st.m22.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
+| 4 | The common distributions | `st.m1.o2`, `st.m4.o1`, `st.m4.o2`, `st.m4.o3`, `st.m4.o4`, `st.m4.o5`, `st.m5.o1`, `st.m5.o2`, `st.m5.o3`, `st.m5.o4`, `st.m16.o2`, `st.m16.o3`, `st.m20.o4`, `st.m21.o1`, `st.m21.o3`, `st.m21.o5`, `st.m22.o5`, `st.m23.o6`, `st.m24.o3`, `st.m24.o5` |
 | 5 | Sampling distributions and the CLT | `st.m6.o2`, `st.m6.o3`, `st.m6.o4`, `st.m6.o5`, `st.m7.o2` |
 | 6 | Confidence intervals | `st.m1.o3`, `st.m7.o1`, `st.m7.o3`, `st.m7.o4`, `st.m7.o5`, `st.m9.o4`, `st.m10.o5`, `st.m18.o2`, `st.m20.o6`, `st.m22.o1`, `st.m23.o6` |
 | 7 | Hypothesis tests and the two errors | `st.m1.o3`, `st.m8.o1`, `st.m8.o2`, `st.m8.o3`, `st.m8.o4`, `st.m8.o5`, `st.m9.o1`, `st.m9.o2`, `st.m9.o3`, `st.m9.o4`, `st.m10.o1`, `st.m10.o2`, `st.m10.o3`, `st.m10.o4`, `st.m10.o5`, `st.m19.o5`, `st.m20.o6`, `st.m22.o3`, `st.m22.o6`, `st.m23.o3`, `st.m24.o4` |
 | 8 | Fit a regression model and judge its adequacy | `st.m11.o1`, `st.m11.o2`, `st.m11.o3`, `st.m11.o4`, `st.m11.o5`, `st.m12.o1`, `st.m12.o5`, `st.m13.o1`, `st.m13.o2`, `st.m13.o3`, `st.m13.o4`, `st.m13.o5`, `st.m15.o2`, `st.m15.o3`, `st.m19.o6`, `st.m20.o1`, `st.m20.o2`, `st.m20.o3`, `st.m20.o5`, `st.m21.o2`, `st.m23.o2`, `st.m24.o2` |
 | optional 1 | Multiple regression | `st.m12.o1`, `st.m12.o2`, `st.m12.o3`, `st.m12.o4`, `st.m12.o5`, `st.m15.o1` |
-| optional 2 | Joint distributions, covariance and correlation | `st.m20.o5`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
+| optional 2 | Joint distributions, covariance and correlation | `st.m17.o1`, `st.m17.o4`, `st.m20.o5`, `st.m22.o2`, `st.m22.o4`, `st.m24.o1`, `st.m24.o6` |
 | optional 3 | ANOVA for designed experiments | `st.m14.o1`, `st.m14.o2`, `st.m14.o3`, `st.m14.o4`, `st.m14.o5`, `st.m15.o4`, `st.m15.o5`, `st.m19.o1` |
-| optional 4 | Statistical process control and reliability | `st.m1.o5`, `st.m19.o4`, `st.m23.o5`, `st.m23.o6` |
+| optional 4 | Statistical process control and reliability | `st.m1.o5`, `st.m17.o2`, `st.m17.o3`, `st.m19.o4`, `st.m23.o5`, `st.m23.o6` |
 | optional 5 | Analysis with software | `st.m0.o2` |
 | optional topic 6 | Nonparametric methods | `st.m9.o5`, `st.m21.o2`, `st.m24.o4` |
 
@@ -339,6 +343,6 @@ Every outcome of this guide is met.
 
 ### The book's own
 
-Outcomes no guide asks for: `st.m0.o1`, `st.m18.o4`, `st.m21.o4`, `st.m21.o6`, `st.m23.o1`.
+Outcomes no guide asks for: `st.m0.o1`, `st.m16.o1`, `st.m18.o4`, `st.m21.o4`, `st.m21.o6`, `st.m23.o1`.
 
 Part II's Module 15 (its pilot, written 2026-12-01) brings design of experiments (EGN3443 12 and optional 2; STA3032 optional 3) and advanced regression (EGN3443 optional 1). Still thin, and taught in Part II's Modules 16-18 when they are written (in development): statistical process control and reliability (EGN3443 13, 14; STA3032 optional 4; Module 17), joint distributions (EGN3443 4; Module 17). Module 18 (written 2026-12-31) brings maximum likelihood (6), Monte Carlo simulation (optional 4) and Bayesian statistics (optional 5); its bootstrap is the book's own.

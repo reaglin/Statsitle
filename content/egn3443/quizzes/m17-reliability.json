@@ -1,0 +1,93 @@
+{
+  "id": "st.m17.reliability.quiz",
+  "title": "A cooling loop and its redundancy",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "prompt": "A cooling loop needs a fan (reliability 0.99 for a year), at least one of two pumps (0.92 each) and at least three of four sensors (0.90 each). The parts fail independently. What is the reliability of the **pump pair**? Give four decimals.",
+      "answer": 0.9936,
+      "tolerance": 0.0002,
+      "explanation": "Both pumps must fail for the pair to fail: 1 − 0.08² = 1 − 0.0064 = 0.9936."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "prompt": "In the same loop, what is the reliability of the group of four sensors, of which at least three must work? Give four decimals.",
+      "answer": 0.9477,
+      "tolerance": 0.0003,
+      "explanation": "4 × 0.90³ × 0.10 + 0.90⁴ = 0.2916 + 0.6561 = 0.9477. In Python: `stats.binom.sf(2, 4, 0.9)`; in R: `pbinom(2, 4, 0.9, lower.tail = FALSE)`."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "prompt": "What is the reliability of the whole loop: fan, pump pair and sensor group in series? Give three decimals.",
+      "answer": 0.932,
+      "tolerance": 0.001,
+      "explanation": "0.99 × 0.9936 × 0.9477 = 0.932."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "prompt": "Three parts in series have constant failure rates, with MTBFs of 4000, 10 000 and 20 000 h. What is the MTBF of the system, in hours?",
+      "answer": 2500,
+      "tolerance": 5,
+      "unit": "h",
+      "explanation": "The rates add: 0.00025 + 0.00010 + 0.00005 = 0.00040 per hour, and 1/0.00040 = 2500 h. It is shorter than the shortest MTBF of the three."
+    },
+    {
+      "id": "q5",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "prompt": "What is that system's reliability for 500 h? Give three decimals.",
+      "answer": 0.819,
+      "tolerance": 0.001,
+      "explanation": "R(500) = e^(−0.0004 × 500) = e^(−0.2) = 0.819."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m17.o3",
+      "prompt": "A relay has a constant failure rate and an MTBF of 20 000 h. A buyer writes: \"It will run 20 000 h before it fails.\" What is right?",
+      "options": [
+        "About 37 % of such relays are still working at 20 000 h",
+        "About half of such relays are still working at 20 000 h",
+        "Nearly all of such relays are still working at 20 000 h",
+        "None of such relays are still working after 20 000 h"
+      ],
+      "correct": [0],
+      "hints": ["", "That would be the median life. For an exponential life the mean is longer than the median.", "Put t = 20 000 h into e^(−t/20 000) and see how much is left.", ""],
+      "explanation": "R(MTBF) = e⁻¹ = 0.37 for an exponential life. The MTBF is a mean, and long lives pull it above the median, which is 0.693 × 20 000 = 13 900 h."
+    },
+    {
+      "id": "q7",
+      "kind": "numeric",
+      "objective": "st.m17.o3",
+      "prompt": "Two redundant power supplies each fail during a mission with probability 0.02. A fraction β = 0.10 of that comes from causes that disable both. By the beta-factor model, what is the probability that both fail? Give four decimals.",
+      "answer": 0.0023,
+      "tolerance": 6e-05,
+      "explanation": "((1 − 0.10) × 0.02)² + 0.10 × 0.02 = 0.000324 + 0.002 = 0.0023. Independence would give 0.0004, almost six times less."
+    },
+    {
+      "id": "q8",
+      "kind": "choice",
+      "objective": "st.m17.o3",
+      "prompt": "In the last question, which change lowers the probability that both supplies fail the most?",
+      "options": [
+        "Adding a third supply of the same kind on the same circuit",
+        "Testing for the mission with a longer list of parts",
+        "Labeling the two supplies clearly as main and spare",
+        "Feeding the two supplies from separate circuits"
+      ],
+      "correct": [3],
+      "hints": ["Ask which causes the third supply would share with the first two.", "", "A label may help a repair crew, but it changes neither of the two terms in the formula.", ""],
+      "explanation": "Most of the 0.0023 is the common-cause part, 0.0020. Separate circuits attack that part. A third supply of the same kind on the same circuit is disabled by the same causes."
+    }
+  ]
+}

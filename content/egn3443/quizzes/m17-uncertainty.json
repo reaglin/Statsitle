@@ -1,0 +1,93 @@
+{
+  "id": "st.m17.uncertainty.quiz",
+  "title": "The uncertainty of a resistance",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m17.o4",
+      "prompt": "A resistance is found as R = V/I with V = 12.00 V, u(V) = 0.06 V, I = 1.500 A and u(I) = 0.012 A. The two are uncorrelated. What is the standard uncertainty of R? Give three decimals.",
+      "answer": 0.075,
+      "tolerance": 0.001,
+      "unit": "Ω",
+      "explanation": "The relative uncertainties are 0.5 % and 0.8 %. √(0.5² + 0.8²) = 0.943 %, and 0.00943 × 8.00 = 0.075 Ω. A division counts like a multiplication."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m17.o4",
+      "prompt": "In that budget, what percentage of the variance of R comes from the current? Give a whole number.",
+      "answer": 72,
+      "tolerance": 1,
+      "unit": "%",
+      "explanation": "0.8²/(0.5² + 0.8²) = 0.64/0.89 = 0.72, so 72 %."
+    },
+    {
+      "id": "q3",
+      "kind": "choice",
+      "objective": "st.m17.o4",
+      "prompt": "You can afford one better meter, which halves the uncertainty of what it measures. Which gives the smaller uncertainty of R?",
+      "options": [
+        "The voltmeter, because V is much the larger number of the two",
+        "The ammeter, because its share of the variance is larger",
+        "The voltmeter, because V is in the numerator of R",
+        "Either one, because both enter R to the first power"
+      ],
+      "correct": [1],
+      "hints": ["The size of a reading does not matter by itself. Compare its uncertainty with the reading, in percent.", "", "", "The powers are equal in size, but the two relative uncertainties, 0.5 % and 0.8 %, are not."],
+      "explanation": "Halving u(I) gives √(0.5² + 0.4²) = 0.64 %. Halving u(V) gives √(0.25² + 0.8²) = 0.84 %. The largest share of the budget is where an improvement helps most."
+    },
+    {
+      "id": "q4",
+      "kind": "numeric",
+      "objective": "st.m17.o4",
+      "prompt": "Both readings come from one instrument, and their errors have correlation r = 0.6. What is the standard uncertainty of R = V/I now? Give three decimals.",
+      "answer": 0.051,
+      "tolerance": 0.001,
+      "unit": "Ω",
+      "explanation": "For a quotient the partial derivatives have opposite signs, so the covariance term is subtracted: √(0.5² + 0.8² − 2 × 0.6 × 0.5 × 0.8) = √0.41 = 0.640 %, and 0.00640 × 8.00 = 0.051 Ω."
+    },
+    {
+      "id": "q5",
+      "kind": "numeric",
+      "objective": "st.m17.o4",
+      "prompt": "The power of a wind turbine is proportional to the cube of the wind speed. The speed is known to 2 %, and nothing else matters. What is the relative uncertainty of the power, in percent, by the first-order formula?",
+      "answer": 6,
+      "tolerance": 0.05,
+      "unit": "%",
+      "explanation": "The power 3 multiplies the relative uncertainty: 3 × 2 % = 6 %."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m17.o4",
+      "prompt": "The first-order formula gives u = 60, and a Monte Carlo run of 200,000 draws gives a skewed histogram with a standard deviation of 75. Both used the same inputs. What is the likely reason?",
+      "options": [
+        "200,000 draws are too few for a standard deviation",
+        "The Monte Carlo method needs the partial derivatives as well",
+        "The function is far from straight over the inputs' ranges",
+        "The first-order formula is only for correlated inputs"
+      ],
+      "correct": [2],
+      "hints": ["With that many draws, chance changes the standard deviation by well under 1 %. The gap here is 25 %.", "It only calculates the result for each draw. The other method is the one with derivatives.", "", ""],
+      "explanation": "The formula replaces the function by its tangent. When the function bends over the range of the inputs, the result is skewed and the formula is off. With 200,000 draws, the simulated standard deviation is good to about 1 %."
+    },
+    {
+      "id": "q7",
+      "kind": "choice",
+      "objective": "st.m17.o4",
+      "prompt": "A length is the sum of two readings from the same ruler, 0.5 mm uncertain each, and the ruler's scale error is in both. How does treating them as uncorrelated change the stated uncertainty?",
+      "options": [
+        "It makes the stated uncertainty too small",
+        "It makes the stated uncertainty too large",
+        "It makes no difference, because the readings are added",
+        "It makes the length itself too small by 0.5 mm"
+      ],
+      "correct": [0],
+      "hints": ["", "That happens for a difference, where shared errors work against each other. Here the readings are added.", "", "The value of the length is the sum of the readings. A correlation changes its uncertainty, not its value."],
+      "explanation": "For a sum, a shared error builds up: the covariance term is positive. Leaving it out states less uncertainty than there is. For a difference, it would be the other way around."
+    }
+  ]
+}

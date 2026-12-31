@@ -1427,6 +1427,129 @@
     ]
    }
   ],
+  "st.m16": [
+   {
+    "outcome": "st.m16.o1",
+    "meets": []
+   },
+   {
+    "outcome": "st.m16.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "2: Discrete probability distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA2023",
+      "what": "3: Random variables, sampling distributions, the CLT"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m16.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "3: Continuous probability distributions"
+     },
+     {
+      "course": "STA3032",
+      "what": "3: Discrete and continuous random variables, expectation and variance"
+     },
+     {
+      "course": "STA3032",
+      "what": "4: The common distributions"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m16.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "optional 4: Monte Carlo simulation"
+     }
+    ]
+   }
+  ],
+  "st.m17": [
+   {
+    "outcome": "st.m17.o1",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "4: Joint and marginal distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "10: Correlation analysis"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m17.o2",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "13: Statistical process control"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m17.o3",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "14: Reliability engineering"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 3: Advanced reliability"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 4: Statistical process control and reliability"
+     }
+    ]
+   },
+   {
+    "outcome": "st.m17.o4",
+    "meets": [
+     {
+      "course": "EGN3443",
+      "what": "4: Joint and marginal distributions"
+     },
+     {
+      "course": "EGN3443",
+      "what": "optional 4: Monte Carlo simulation"
+     },
+     {
+      "course": "STA3032",
+      "what": "optional 2: Joint distributions, covariance and correlation"
+     }
+    ]
+   }
+  ],
   "st.m18": [
    {
     "outcome": "st.m18.o1",

@@ -1,0 +1,91 @@
+{
+  "id": "st.m17.multivariate.quiz",
+  "title": "Bearings: vibration and temperature together",
+  "passThreshold": 0.8,
+  "practice": true,
+  "questions": [
+    {
+      "id": "q1",
+      "kind": "numeric",
+      "objective": "st.m17.o1",
+      "prompt": "Eight bearings: vibration 2.1, 2.4, 2.6, 2.9, 3.1, 3.3, 3.6, 4.0 mm/s; temperature 48, 50, 49, 53, 54, 53, 58, 59 °C (in the same order; also at the end of the Learn page, ready to copy). What is the sample covariance of vibration and temperature? Give two decimals.",
+      "answer": 2.43,
+      "tolerance": 0.01,
+      "unit": "mm/s·°C",
+      "explanation": "The means are 3.0 mm/s and 53 °C. The products of the deviations add to 17.0, and 17.0/7 = 2.43. Python's `np.cov(x, y)[0, 1]` and R's `cov(x, y)` divide by n − 1. Dividing by 8 gives 2.13, which is not the sample covariance."
+    },
+    {
+      "id": "q2",
+      "kind": "numeric",
+      "objective": "st.m17.o1",
+      "prompt": "For the same eight bearings, what is the correlation? Give three decimals.",
+      "answer": 0.96,
+      "tolerance": 0.0015,
+      "explanation": "r = 2.4286/√(0.4 × 16) = 0.960. The variances are 0.4 for vibration and 16 for temperature."
+    },
+    {
+      "id": "q3",
+      "kind": "numeric",
+      "objective": "st.m17.o1",
+      "prompt": "A ninth bearing reads 3.9 mm/s and 50 °C. Its z-scores against the eight are 1.42 and −0.75, so each reading alone is ordinary. What is its squared Mahalanobis distance D² from the eight? Give one decimal, from the unrounded covariance matrix.",
+      "answer": 59.1,
+      "tolerance": 0.25,
+      "explanation": "The deviations from the means are 0.9 and −3. With S = [[0.4, 2.4286], [2.4286, 16]], D² = d·S⁻¹·d = 59.1. In Python: `d @ np.linalg.solve(S, d)`; in R: `mahalanobis(new, colMeans(X), cov(X))`. The square root, 7.7, is D and not D²."
+    },
+    {
+      "id": "q4",
+      "kind": "choice",
+      "objective": "st.m17.o1",
+      "prompt": "A new bearing judged against these eight has a 95 % limit for D² of 13.5 (the F-based limit for n = 8 and p = 2). What does the ninth bearing's D² say?",
+      "options": [
+        "Its two readings do not go together as the others' do",
+        "Its temperature by itself is too low for a sound bearing",
+        "The eight reference bearings have the wrong correlation",
+        "Its vibration by itself is too high for a sound bearing"
+      ],
+      "correct": [0],
+      "hints": ["", "The temperature's own z-score is −0.75. Three of the eight reference bearings are at 50 °C or below.", "The eight bearings are the reference, and the ninth is judged against them. One new item does not make their pattern wrong.", ""],
+      "explanation": "D² is far above 13.5, while both z-scores are small. The pattern is what is unusual: high vibration normally comes with a high temperature, and here it does not. The first thing to check may be the temperature sensor."
+    },
+    {
+      "id": "q5",
+      "kind": "numeric",
+      "objective": "st.m17.o1",
+      "prompt": "Two rods are joined end to end. Their lengths have standard deviations 0.06 mm and 0.08 mm and correlation 0.5. What is the standard deviation of the total length? Give three decimals.",
+      "answer": 0.122,
+      "tolerance": 0.001,
+      "unit": "mm",
+      "explanation": "The variance is 0.06² + 0.08² + 2 × 0.5 × 0.06 × 0.08 = 0.0036 + 0.0064 + 0.0048 = 0.0148 mm², and √0.0148 = 0.122 mm. Without the covariance it would be 0.100 mm."
+    },
+    {
+      "id": "q6",
+      "kind": "choice",
+      "objective": "st.m17.o1",
+      "prompt": "Lengths in a data table are changed from millimeters to meters. What happens to the length's covariance and correlation with mass?",
+      "options": [
+        "Both are divided by 1000",
+        "Neither of them changes at all",
+        "The covariance is divided by 1000; the correlation is the same",
+        "The correlation is divided by 1000; the covariance is the same"
+      ],
+      "correct": [2],
+      "hints": ["Write both formulas and see which of the two still has a unit after the division.", "Each deviation of the length is now a smaller number. Follow it through Σ(xᵢ − x̄)(yᵢ − ȳ).", "", ""],
+      "explanation": "The covariance carries the units of both variables, so it changes with them. The correlation has the units divided out."
+    },
+    {
+      "id": "q7",
+      "kind": "choice",
+      "objective": "st.m17.o1",
+      "prompt": "The first principal component of five standardized measurements carries 88 % of the variance, with nearly equal weights. What does this suggest?",
+      "options": [
+        "Four of the measurements contain only errors and can safely be deleted",
+        "One shared influence may drive most of the variation in all five",
+        "The five measurements are independent of each other",
+        "Each part has a chance of 88 % to be within its limits"
+      ],
+      "correct": [1],
+      "hints": ["Nearly equal weights mean that all five take part in the component. The share says nothing about errors.", "", "", "The 88 % is a share of the variance of the five measurements. It is not a probability for a part."],
+      "explanation": "One direction holds most of the variation, so the five move together. The method does not name the cause, and it does not say that a measurement is wrong."
+    }
+  ]
+}

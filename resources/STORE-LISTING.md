@@ -70,13 +70,14 @@ descriptive statistics; probability; discrete and continuous distributions; samp
 distributions and the central limit theorem; estimation; hypothesis testing; two-sample tests;
 simple, multiple and validating regression; and analysis of variance.
 
-Part II - Advanced Statistics. Module 15, Advanced Regression and Experimental Design, is
-written: indicator variables and interactions with the partial F-test, polynomial and nonlinear
+Part II - Advanced Statistics. Advanced Regression and Experimental Design: indicator variables and interactions with the partial F-test, polynomial and nonlinear
 regression, checking and comparing models, two-level factorial designs (with Lenth's method for
 unreplicated runs), fractional factorials, and response surfaces with their stationary point.
-Modules 16-18 (stochastic processes, multivariate and reliability analysis, Bayesian and
-computational statistics) are in development: they are in the path, so you can see where they
-fit, and come as free updates.
+Stochastic Processes: Markov chains, Poisson processes, random walks and systems driven by noise.
+Multivariate and Reliability Analysis: correlated measurements, control charts and capability,
+system reliability, uncertainty propagation. Bayesian and Computational Statistics: Bayesian
+inference, maximum likelihood, Monte Carlo simulation, bootstrapping. These three modules work in
+Python and R, with complete programs and their output in the lessons.
 
 Part III - Additional Applications of Statistics. How statistics is used in six fields, with each
 field's own questions and vocabulary:
@@ -232,7 +233,9 @@ Version 4.0: read it like a book, and see what is expected of you.
 - The Exercise tab now comes before the Laboratory tab (Ctrl+3 and Ctrl+4).
 - Reviewed for accuracy, module by module, with many corrections: conditions that a method needs
   are now stated, and results are described with more care.
-- Modules 16-18 are still in development and come as free updates. Still free, no add-ons.
+- Three new modules complete Part II: 16 Stochastic Processes, 17 Multivariate and Reliability
+  Analysis, and 18 Bayesian and Computational Statistics, with programs in Python and R.
+- Still free, no add-ons.
 ```
 
 The 3.6.0 text:

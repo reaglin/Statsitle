@@ -199,8 +199,8 @@ Statistics+ is a statistics course and calculator. The expected answers, all neg
 > graded), Review; Reference, Resources (links to free readings); My notes, Feedback, Print. **Next ▸** and
 > **◂ Previous**, at the top right and at the foot of the learning tabs, go through every page, example and question and on to the next item.
 > Each module has its own Glossary and an Outcomes page, on the left under the module. **Part III** holds
-> applications in six fields (for example Module 24 · Sports). **Part II** opens with Module 15 (advanced regression and
-> experimental design); its Modules 16–18 are marked "In development" and open to a notice. The **Print** tab (Ctrl+9) shows the
+> applications in six fields (for example Module 24 · Sports). **Part II** is advanced statistics, Modules 15 to 18;
+> Modules 16 to 18 show their analyses in Python and R, which the student runs outside the book. The **Print** tab (Ctrl+9) shows the
 > open item's whole module as text, with Print and Save buttons. The Workbench (the strip at the top, or "Just the
 > Workbench" in **Course Tools** on the first screen, no sign-in) is the statistics calculator: open a sample project from
 > File > Open, or add a Data table and an analysis from the left rail; every analysis has an Instructions tab and a Code

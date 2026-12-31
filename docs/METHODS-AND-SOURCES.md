@@ -221,9 +221,26 @@ The reference numbers below were computed once, at build time, with scipy 1.18.1
 
 The book's Module 15 data are illustrative (made up, labelled so on the module page). Montgomery's filtration data and the NIST data sets are used only in the tests, as published reference cases.
 
+## Part II · Module 17: multivariate and reliability analysis (2026-12-31)
+
+No new Workbench analysis (Ron, 2026-12-31): the lessons calculate these in Python and R. `python -B -X utf8 tools/check_lesson_programs.py 17` (numpy 2.5.5, scipy 1.18.1) runs every program and compares its output with the page. The R was run in webR (R in the browser) on 2026-12-31: every program runs and agrees with the page, simulations within their random error.
+
+| Item | Formula | Source | Checked by |
+|---|---|---|---|
+| Covariance, correlation, variance of aX + bY | s_xy = Σ(xᵢ − x̄)(yᵢ − ȳ)/(n − 1); a²Var X + b²Var Y + 2ab Cov | M&R Ch. 5 | hand case and `np.cov` |
+| Mahalanobis distance and its limits | D² = (x − μ)ᵀΣ⁻¹(x − μ); χ²_p when μ, Σ are known; p(n + 1)(n − 1)/(n(n − p))·F(p, n − p) for a new item against n others | Johnson and Wichern, *Applied Multivariate Statistical Analysis*, 6th ed., Ch. 4–5 (T² for a future observation) | hand case and `np.linalg.solve` |
+| First principal component | eigenvector of the correlation matrix with the largest eigenvalue λ₁; share λ₁/p | Johnson and Wichern Ch. 8 | `np.linalg.eigh` |
+| X-bar, R, individuals, moving range, p, c charts | x̿ ± A₂R̄; D₃R̄, D₄R̄; x̄ ± 2.66MR̄; 3.267MR̄; p̄ ± 3√(p̄(1 − p̄)/n); c̄ ± 3√c̄ | Montgomery, *Introduction to Statistical Quality Control*, Ch. 6–7 | the constants for n = 2 to 10 calculated from the distribution of the normal range (scipy `quad`): all agree with the published table to its last digit, within 1 unit |
+| Western Electric rules; false alarms 1 in 370 and 1 in 92 | rules 1–4 | Western Electric (1956); Champ and Woodall, *Technometrics* 29 (1987) 393–399 | 1/0.0027 = 370; the 92 is the published value |
+| Cp, Cpk | (USL − LSL)/6σ̂; min(USL − x̿, x̿ − LSL)/3σ̂; σ̂ = R̄/d₂ | Montgomery Ch. 6, 8 | hand case and program |
+| Series, parallel, k out of n | ΠRᵢ; 1 − Π(1 − Rᵢ); binomial | M&R Ch. 2–3; NIST e-Handbook Ch. 8 | hand case; a simulation of 200,000 stations |
+| Exponential parts | rates add in series; two in parallel 1.5/λ; two of three 5/(6λ) | Rausand, Barros and Høyland, *System Reliability Theory*, 3rd ed. | the same simulation |
+| Common cause (beta factor) | ((1 − β)q)² + βq | the same | hand case |
+| First-order uncertainty, with correlation | u² = Σcᵢ²uᵢ² + 2ΣΣcᵢcⱼrᵢⱼuᵢuⱼ | JCGM 100:2008 (GUM) §5.1, 5.2 | Monte Carlo (JCGM 101:2008), 200,000 draws |
+
 ## Part II · Module 16: stochastic processes (2026-12-31)
 
-No new analysis (Ron, 2026-12-31: the advanced examples are done in Python or R). Each lesson has a complete Python program with the output it printed (numpy 2.5.5, scipy 1.18.1, seed 16) and the same work in base R, which has not been run (no R on the building machine). The pictures are drawn by `tools/drawings/m16_stochastic.py`. The Poisson, geometric, binomial, exponential, normal and lognormal probabilities come from the analyses above.
+No new analysis (Ron, 2026-12-31: the advanced examples are done in Python or R). Each lesson has a complete Python program with the output it printed (numpy 2.5.5, scipy 1.18.1, seed 16) and the same work in base R. The R was run in webR (R in the browser) on 2026-12-31: every program runs and agrees with the page, simulations within their random error. The pictures are drawn by `tools/drawings/m16_stochastic.py`. The Poisson, geometric, binomial, exponential, normal and lognormal probabilities come from the analyses above.
 
 | Item | Formula | Source | Python | R |
 |---|---|---|---|---|
@@ -241,7 +258,7 @@ The book's Module 16 data are illustrative (made up, labeled so on the module pa
 
 ## Part II · Module 18: Bayesian and computational statistics (2026-12-31)
 
-No new analysis (Ron, 2026-12-31): the lessons work these methods in Python and R. Every Python program on the pages was run with numpy 2.5.5 and scipy 1.18.1, and the output on the page is what it printed (seed 18). The R was read, not run: R is not installed on the machine that built the module.
+No new analysis (Ron, 2026-12-31): the lessons work these methods in Python and R. Every Python program on the pages was run with numpy 2.5.5 and scipy 1.18.1, and the output on the page is what it printed (seed 18). The R was run in webR (R in the browser) on 2026-12-31: every program runs and agrees with the page, simulations within their random error.
 
 | Item | Formula | Python | R | Source |
 |---|---|---|---|---|
