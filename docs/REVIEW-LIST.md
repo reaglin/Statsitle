@@ -8,6 +8,7 @@ older ⚠️ rows of phases 6–17 were passed in Ron's rounds 2026-11-23, 23b a
 
 | # | Since | What | Plan |
 |---|---|---|---|
+| 8 | 2026-12-30 | **4.0.0 on Learning Core 4.0.3**: hand-test round "4.0.0" (9 steps, 15 minutes; it replaces round 3.6.1). The question in step 9: is the Module 1 writing right for this book? The other modules follow it | X.1–X.10 |
 | 6 | 2026-12-22 | **3.6.1 on Learning Core 3.6.6**: hand-test round "3.6.1" on `manual-test\Statistle.exe` (the picture, the Course button, quizzes, report totals); the 3.6.1.0 msixupload waits for this review. And a decision: move the Course to the core's `MarkdownView` (U.3)? | "3.6.1 on Learning Core 3.6.6" U.3, U.6 |
 | 5b | 2026-12-19 | In active review: picture paired-windows, website question 1 (`docs/review-questions.json`). **Fair quiz answers**: 146 questions rebalanced so the longest option no longer gives the answer away (longest 130 → 52, glaring 57 → 0); read a module check if you wish | Quiz-fair, VIS-001-review |
 | 5 | 2026-12-19 | **Astra review + Neon images**: the paired-windows picture on 10.2 with its films A/B paragraph, the Course button naming the lesson after Open in the Workbench, m2-check q10 rebalanced | plan "Astra review + Neon images (2026-12-19)" |
