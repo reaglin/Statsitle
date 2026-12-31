@@ -22,7 +22,7 @@ title: Which continuous distribution?
 
 ## Checking against data
 
-Fit each candidate to the data, then look at the histogram with the fitted curve and the Q–Q plot, and compare the Q–Q correlation r: the larger r fits better. When two fit about equally well, report the simpler one, and the one the physics supports.
+Fit each candidate to the data, then look at the histogram with the fitted curve and the Q–Q plot, and compare the Q–Q correlation r: the larger r usually fits better, but a difference in the third decimal decides nothing. When two fit about equally well, report the simpler one, and the one the physics supports.
 
 ## Sources
 
