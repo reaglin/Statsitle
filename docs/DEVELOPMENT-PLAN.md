@@ -325,7 +325,7 @@ packaged when every module has the new writing.
 | X.8 | 19 glossary drawings from Astra (`..\docs\V4-GLOSSARY-DRAWINGS-1.md`), then placed as `Picture:` lines | done 2026-12-31: 64 terms have one (`tools/add_drawings.py`) |
 | X.9 | The book's own `NotesPanel` is kept: highlighting (a color without a note) needs the core's | to do |
 | X.10 | Checks: 832 tests pass; they run in 4 parts at once in about 90 seconds. No UX review yet | UX review before release |
-| X.11 | **Accuracy audit of Modules 1–5** (Neon, Astra; checked by Claude, `..\CODEX_REVIEW\Audits\Statsitle-76a2126\VERIFIED.md`): the 34 confirmed corrections made 2026-12-31. No answer key was wrong. Part C, what to tell a manager about a pipeline alarm (`m3-interpreting` q4), waits for Ron | ⚠️ Ron: part C |
+| X.11 | **Accuracy audit of Modules 1–5** (Neon, Astra; checked by Claude, `..\CODEX_REVIEW\Audits\Statsitle-76a2126\VERIFIED.md`): the 34 confirmed corrections made 2026-12-31. No answer key was wrong. Part C, what to tell a manager about a pipeline alarm (`m3-interpreting` q4), now says to answer every alarm by the site's emergency procedure and expect some to be false (Ron's approval 2026-12-31, passed on by the UniversityPhysics session) | ⚠️ Ron: check |
 
 ## 3.6.1 on Learning Core 3.6.6 (2026-12-22)
 

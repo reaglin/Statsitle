@@ -42,13 +42,13 @@
       "objective": "st.m3.o4",
       "prompt": "Which is the best way to report the result of question 3 to the operations manager?",
       "options": [
-        "\"About 2 alarms in 3 are real leaks, 1 in 3 false. Answer every alarm, but check quickly before shutting the line to avoid most needless shutdowns.\"",
+        "\"About 2 alarms in 3 are real leaks, 1 in 3 false. Answer every alarm by the site's emergency procedure, and expect some to be false.\"",
         "\"The detector is 98 % accurate, so an alarm almost certainly means a real leak. Every alarm should be treated as a leak, and the line shut down at once to be safe.\"",
         "\"P(leak | alarm) = 0.6323.\"",
         "\"About 1 alarm in 3 is false, so the detector is wrong a third of the time. It should be replaced with a better one before it causes more needless shutdowns.\""
       ],
       "correct": [0],
-      "explanation": "The first turns 0.63 into a frequency, gives both sides, and draws a decision from them. The second confuses P(alarm | leak) with P(leak | alarm). The third is right but leaves the manager to interpret it. The fourth misreads it: 1 alarm in 3 is false, but the detector misses only 2 % of leaks; the false alarms come from the many leak-free days."
+      "explanation": "The first turns 0.63 into a frequency, gives both sides, and says what to expect. The second confuses P(alarm | leak) with P(leak | alarm). The third is right but leaves the manager to interpret it. The fourth misreads it: 1 alarm in 3 is false, but the detector misses only 2 % of leaks; the false alarms come from the many leak-free days."
     },
     {
       "id": "q5",
